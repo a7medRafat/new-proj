@@ -1,6 +1,6 @@
-import 'package:firebase_messaging/firebase_messaging.dart';
+// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
-import 'package:jai/utill/app_constants.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 export 'package:dio/dio.dart';
@@ -14,14 +14,14 @@ class AppProvider extends ChangeNotifier {
   bool _darkTheme = true;
   bool get darkTheme => _darkTheme;
 
-  Future<String?> getFCMToken() async {
-    String? fcmToken;
-    FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
-    await firebaseMessaging.getToken().then((token) {
-      fcmToken = token;
-    });
-    return fcmToken;
-  }
+  // Future<String?> getFCMToken() async {
+  //   String? fcmToken;
+  // FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
+  //   await firebaseMessaging.getToken().then((token) {
+  //     fcmToken = token;
+  //   });
+  //   return fcmToken;
+  // }
 
   void toggleTheme() async {
     final SharedPreferences sharedPreferences =

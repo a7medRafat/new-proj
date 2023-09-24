@@ -1,0 +1,82 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+class DetailsRow extends StatelessWidget {
+  const DetailsRow(
+      {super.key,
+      required this.title,
+      required this.data,
+      this.dataStyle,
+      this.isSecondaryColor = false,
+      this.withBackground = false,
+      this.isClickableLauncher = false,
+      this.dataAssetPath});
+
+  final String title;
+  final String data;
+  final TextStyle? dataStyle;
+  final String? dataAssetPath;
+  final bool isSecondaryColor;
+  final bool withBackground;
+  final bool isClickableLauncher;
+
+  _launch() async {
+    launchUrl(Uri.tryParse('tel://$data')!);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: isClickableLauncher ? _launch : null,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: withBackground
+            ? BoxDecoration(
+                borderRadius: BorderRadius.circular(4),
+                color: Theme.of(context).primaryColor.withOpacity(0.05),
+              )
+            : null,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              title,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                  fontWeight: FontWeight.w400),
+            ),
+            Row(
+              children: [
+                Directionality(
+                  textDirection: data.contains('+') || data.contains('#')
+                      ? TextDirection.ltr
+                      : context.locale.languageCode == 'en'
+                          ? TextDirection.ltr
+                          : TextDirection.rtl,
+                  child: Text(
+                    data,
+                    style: dataStyle ??
+                        (isSecondaryColor
+                                ? Theme.of(context).textTheme.labelMedium
+                                : Theme.of(context).textTheme.bodyLarge)
+                            ?.copyWith(
+                                fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                fontWeight: FontWeight.w700),
+                  ),
+                ),
+                4.pw,
+                if (dataAssetPath != null)
+                  SvgPicture.asset(dataAssetPath!.toSvg),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
