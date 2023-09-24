@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <g id="Group_180724" data-name="Group 180724" transform="translate(367 76) rotate(180)">
+    <rect id="Rectangle_169" data-name="Rectangle 169" width="24" height="24" transform="translate(343 52)" opacity="0"/>
+    <g id="arrow" transform="translate(1.004 -5)">
+      <path id="Path_36636" data-name="Path 36636" d="M16.666,101.534l-.555-.559a.929.929,0,0,0-1.311,0L8.472,107.3l-6.336-6.336a.929.929,0,0,0-1.31,0l-.555.555a.927.927,0,0,0,0,1.31L7.815,110.4a.947.947,0,0,0,.657.3h0a.947.947,0,0,0,.655-.3l7.537-7.55a.936.936,0,0,0,.271-.662A.926.926,0,0,0,16.666,101.534Z" transform="translate(248.298 77.469) rotate(-90)" fill="#2b2d2c"/>
+    </g>
+  </g>
+</svg>

@@ -9,10 +9,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/auth/forget_password_screen.dart';
+import 'package:jai/features/screens/auth/otp_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:local_auth/error_codes.dart' as auth_error;
 import 'package:local_auth/local_auth.dart';
+import 'package:quiver/strings.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -32,6 +34,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!_autoValidate) setState(() => _autoValidate = true);
       return;
     }
+
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
     try {
@@ -43,12 +46,14 @@ class _LoginScreenState extends State<LoginScreen> {
       // if (!mounted) return;
       // _isLoading = false;
       // setState(() {});
-      // Navigator.pushReplacement(
-      //   context,
-      //   CupertinoPageRoute(
-      //     builder: (_) => const OrdersScreen(),
-      //   ),
-      // );
+      Navigator.push(
+        context,
+        CupertinoPageRoute(
+          builder: (_) => OTPScreen(phone: _phone ?? ''),
+        ),
+      );
+      _isLoading = false;
+      setState(() {});
     } catch (e) {
       _isLoading = false;
       setState(() {});
@@ -167,10 +172,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     readOnly: _isLoading,
                     labelText: tr('phone'),
                     hintText: '543543543',
-                    isValidating: !_autoValidate,
+                    isValidating: isBlank(_phone),
                     keyboardType: TextInputType.phone,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    onSaved: (phone) => _phone = phone,
+                    onChanged: (phone) {
+                      setState(() {
+                        _phone = phone;
+                      });
+                    },
                     validator: Validator(
                       rules: [
                         RequiredRule(validationMessage: tr('phone_validation')),
