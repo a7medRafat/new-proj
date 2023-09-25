@@ -26,5 +26,6 @@
   "gender": "الجنس",
   "select_gender": "اختر الجنس",
   "gender_validation": "برجاء إختيار الجنس",
-  "signup": "تسجيل"
+  "signup": "تسجيل",
+  "skip": "تخطي"
 }
