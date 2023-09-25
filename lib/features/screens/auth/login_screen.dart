@@ -8,8 +8,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/features/screens/auth/forget_password_screen.dart';
 import 'package:jai/features/screens/auth/otp_screen.dart';
+import 'package:jai/features/screens/auth/signup_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:local_auth/error_codes.dart' as auth_error;
@@ -225,10 +225,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   60.ph,
                   Center(
                     child: TextButton(
-                      onPressed: () => Navigator.push(
+                      onPressed: () => Navigator.pushReplacement(
                         context,
                         CupertinoPageRoute(
-                          builder: (_) => const ForgetPasswordScreen(),
+                          builder: (_) => const SignupScreen(),
                         ),
                       ),
                       child: Text.rich(

@@ -14,13 +14,14 @@ class SimpleDropDown<T> extends StatefulWidget {
   final FormFieldValidator<T>? validator;
   final FormFieldSetter<T>? onSaved;
   final Widget? prefixIcon;
-
+  final bool above;
   const SimpleDropDown({
     Key? key,
     this.value,
     @required this.onChanged,
     this.hintText,
     this.small = false,
+    this.above = false,
     this.labelText,
     this.text,
     @required this.list,
@@ -57,12 +58,12 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (widget.text != null) ...{
+        if (widget.labelText != null && widget.above) ...{
           Text(
-            widget.text!,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontSize: Dimensions.FONT_SIZE_LARGE,
-                fontWeight: FontWeight.w500),
+            widget.labelText!,
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                fontWeight: FontWeight.w700),
           ),
           4.ph,
         },
@@ -73,11 +74,14 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
           focusNode: _focus,
           validator: widget.validator,
           onSaved: widget.onSaved,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               fontWeight: FontWeight.w400,
               fontSize: Dimensions.FONT_SIZE_LARGE),
           icon: widget.list!.isNotEmpty
-              ? SvgPicture.asset('arrow_down'.toSvg)
+              ? SvgPicture.asset(
+                  'arrow_down'.toSvg,
+                  color: Theme.of(context).primaryColor,
+                )
               : SvgPicture.asset(
                   'arrow_down'.toSvg,
                   color: Colors.grey,
@@ -91,7 +95,7 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
                           '$e',
                           style: Theme.of(context)
                               .textTheme
-                              .bodyMedium
+                              .bodyLarge
                               ?.copyWith(
                                   fontWeight: FontWeight.w400,
                                   fontSize: Dimensions.FONT_SIZE_LARGE),
@@ -100,7 +104,7 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
                       )
                     : Text(
                         '$e',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             fontWeight: FontWeight.w400,
                             fontSize: Dimensions.FONT_SIZE_LARGE),
                         overflow: TextOverflow.ellipsis,
@@ -117,9 +121,9 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
               .toList(),
           decoration: InputDecoration(
             filled: true,
-            fillColor: Colors.white,
+            fillColor: Theme.of(context).cardColor,
             hintText: widget.hintText,
-            labelText: widget.labelText,
+            labelText: widget.above ? null : widget.labelText,
             prefixIcon: widget.prefixIcon,
             prefixIconConstraints:
                 const BoxConstraints(maxHeight: 24, maxWidth: 24),
