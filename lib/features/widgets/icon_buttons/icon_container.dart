@@ -31,7 +31,7 @@ class IconContainer extends StatelessWidget {
         width: width ?? 45,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: Theme.of(context).backgroundColor),
+          border: Border.all(color: Theme.of(context).colorScheme.background),
           color: isGradient ? null : color ?? Theme.of(context).cardColor,
           boxShadow: hasShadow
               ? [

@@ -11,13 +11,13 @@ class LightAppTheme {
       highlightColor: Colors.transparent,
       shadowColor: const Color(0xFF000000),
       cardColor: const Color(0xFFFFFFFF),
-      backgroundColor: const Color(0xFFE8EBEC),
       disabledColor: const Color(0xFF797979),
       primaryColor: const Color(0xFF1E3B4B),
       colorScheme: const ColorScheme.light(
         primary: Color(0xFF1E3B4B),
         secondary: Color(0xFFEB1700),
         error: Color(0xFFDB1D1D),
+        background: Color(0xFFE8EBEC),
       ),
       dividerColor: const Color(0xFFCCD2E3),
       textTheme: const TextTheme(
@@ -55,7 +55,7 @@ class LightAppTheme {
           color: Color(0xFFFFC10E),
         ),
         labelLarge: TextStyle(
-          color: Color(0xFFDB1D1D),
+          color: Color(0xFF1E3B4B),
         ),
       ),
       timePickerTheme: TimePickerThemeData(

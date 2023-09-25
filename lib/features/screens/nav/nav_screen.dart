@@ -1,6 +1,10 @@
 import 'package:curved_labeled_navigation_bar/curved_navigation_bar.dart';
 import 'package:curved_labeled_navigation_bar/curved_navigation_bar_item.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
 
 class NavScreen extends StatefulWidget {
   const NavScreen({Key? key, this.index}) : super(key: key);
@@ -12,14 +16,14 @@ class NavScreen extends StatefulWidget {
 
 class _NavScreenState extends State<NavScreen> {
   late List<Widget> _widgetOptions = <Widget>[];
-  int? selectedIndex;
+  int? _selectedIndex;
   // final NotchBottomBarController _notchBottomBarController =
   //     NotchBottomBarController();
 
   @override
   void initState() {
     super.initState();
-    selectedIndex = widget.index ?? 0;
+    _selectedIndex = widget.index ?? 0;
     _widgetOptions = <Widget>[
       const SizedBox(),
       const SizedBox(),
@@ -39,7 +43,7 @@ class _NavScreenState extends State<NavScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: IndexedStack(
-        index: selectedIndex,
+        index: _selectedIndex,
         children: [
           ..._widgetOptions.map((e) => e).toList(),
         ],
@@ -47,31 +51,68 @@ class _NavScreenState extends State<NavScreen> {
       bottomNavigationBar: CurvedNavigationBar(
         backgroundColor: Colors.transparent,
         color: Theme.of(context).cardColor,
+        onTap: (index) {
+          _selectedIndex = index;
+          setState(() {});
+        },
         items: [
           CurvedNavigationBarItem(
-            child: Icon(Icons.home_outlined),
-            label: 'Home',
-          ),
+              child: SvgPicture.asset(
+                'home'.toSvg,
+                color: _selectedIndex == 0
+                    ? Theme.of(context).primaryColor
+                    : Theme.of(context).textTheme.labelSmall!.color!,
+              ),
+              label: tr('home'),
+              labelStyle: (_selectedIndex == 0
+                      ? Theme.of(context).textTheme.labelLarge
+                      : Theme.of(context).textTheme.labelSmall)
+                  ?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      fontWeight: FontWeight.w700)),
           CurvedNavigationBarItem(
-            child: Icon(Icons.search),
-            label: 'Search',
-          ),
+              child: SvgPicture.asset(
+                'cart'.toSvg,
+                color: _selectedIndex == 1
+                    ? Theme.of(context).primaryColor
+                    : Theme.of(context).textTheme.labelSmall!.color!,
+              ),
+              label: tr('cart'),
+              labelStyle: (_selectedIndex == 1
+                      ? Theme.of(context).textTheme.labelLarge
+                      : Theme.of(context).textTheme.labelSmall)
+                  ?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      fontWeight: FontWeight.w700)),
           CurvedNavigationBarItem(
-            child: Icon(Icons.chat_bubble_outline),
-            label: 'Chat',
-          ),
+              child: SvgPicture.asset(
+                'orders'.toSvg,
+                color: _selectedIndex == 2
+                    ? Theme.of(context).primaryColor
+                    : Theme.of(context).textTheme.labelSmall!.color!,
+              ),
+              label: tr('orders'),
+              labelStyle: (_selectedIndex == 2
+                      ? Theme.of(context).textTheme.labelLarge
+                      : Theme.of(context).textTheme.labelSmall)
+                  ?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      fontWeight: FontWeight.w700)),
           CurvedNavigationBarItem(
-            child: Icon(Icons.newspaper),
-            label: 'Feed',
-          ),
-          CurvedNavigationBarItem(
-            child: Icon(Icons.perm_identity),
-            label: 'Personal',
-          ),
+              child: SvgPicture.asset(
+                'settings'.toSvg,
+                color: _selectedIndex == 3
+                    ? Theme.of(context).primaryColor
+                    : Theme.of(context).textTheme.labelSmall!.color!,
+              ),
+              label: tr('settings'),
+              labelStyle: (_selectedIndex == 3
+                      ? Theme.of(context).textTheme.labelLarge
+                      : Theme.of(context).textTheme.labelSmall)
+                  ?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      fontWeight: FontWeight.w700)),
         ],
-        onTap: (index) {
-          // Handle button tap
-        },
       ),
       // bottomNavigationBar: AnimatedNotchBottomBar(
       //   onTap: (v) {},

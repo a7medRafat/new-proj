@@ -25,8 +25,10 @@ class LanguageCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
-          color:
-              Theme.of(context).backgroundColor.withOpacity(selected ? 1 : 0.3),
+          color: Theme.of(context)
+              .colorScheme
+              .background
+              .withOpacity(selected ? 1 : 0.3),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

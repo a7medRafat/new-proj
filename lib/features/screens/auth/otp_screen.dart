@@ -166,7 +166,7 @@ class _OTPScreenState extends State<OTPScreen> {
                       decoration: BoxDecoration(
                         color: _counter == 0
                             ? Theme.of(context).primaryColor
-                            : Theme.of(context).backgroundColor,
+                            : Theme.of(context).colorScheme.background,
                         shape: BoxShape.circle,
                       ),
                       child: Text(

@@ -32,7 +32,7 @@ class MoreCard extends StatelessWidget {
             Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Theme.of(context).backgroundColor,
+                color: Theme.of(context).colorScheme.background,
               ),
               padding: const EdgeInsets.all(10),
               child: SvgPicture.asset(assetPath.toSvg),

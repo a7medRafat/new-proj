@@ -27,5 +27,9 @@
   "select_gender": "اختر الجنس",
   "gender_validation": "برجاء إختيار الجنس",
   "signup": "تسجيل",
-  "skip": "تخطي"
+  "skip": "تخطي",
+  "home": "الرئيسية",
+  "cart": "السلة",
+  "orders": "الطلبات",
+  "settings": "الإعدادات"
 }
