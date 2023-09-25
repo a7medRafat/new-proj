@@ -68,7 +68,7 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
           4.ph,
         },
         DropdownButtonFormField<T>(
-          dropdownColor: Theme.of(context).scaffoldBackgroundColor,
+          dropdownColor: Theme.of(context).cardColor,
           value: widget.value,
           onChanged: widget.onChanged,
           focusNode: _focus,
@@ -121,7 +121,7 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
               .toList(),
           decoration: InputDecoration(
             filled: true,
-            fillColor: Theme.of(context).cardColor,
+            fillColor: Theme.of(context).scaffoldBackgroundColor,
             hintText: widget.hintText,
             labelText: widget.above ? null : widget.labelText,
             prefixIcon: widget.prefixIcon,

@@ -27,9 +27,8 @@ class _TableDetailsScreenState extends State<TableDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).cardColor,
       appBar: AppBar(
-        backgroundColor: Theme.of(context).cardColor,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         title: Text(
           tr('details'),
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -45,7 +44,7 @@ class _TableDetailsScreenState extends State<TableDetailsScreen> {
           margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: Theme.of(context).scaffoldBackgroundColor,
+            color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(15),
           ),
           child: Column(

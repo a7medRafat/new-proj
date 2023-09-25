@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
 
@@ -51,8 +53,9 @@ class _OTPScreenState extends State<OTPScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Theme.of(context).cardColor,
       appBar: AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: Theme.of(context).cardColor,
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
@@ -109,7 +112,7 @@ class _OTPScreenState extends State<OTPScreen> {
                 hasTextBorderColor: Theme.of(context).colorScheme.secondary,
                 maxLength: pinLength,
                 hasError: hasError,
-                pinBoxColor: Theme.of(context).cardColor,
+                pinBoxColor: Theme.of(context).scaffoldBackgroundColor,
                 pinBoxRadius: 8,
                 pinBoxBorderWidth: 1,
                 onTextChanged: (text) {
@@ -134,7 +137,12 @@ class _OTPScreenState extends State<OTPScreen> {
             ),
             16.ph,
             CustomButton(
-              onTap: () {},
+              onTap: () => Navigator.pushAndRemoveUntil(
+                  context,
+                  CupertinoPageRoute(
+                    builder: (_) => const NavScreen(),
+                  ),
+                  (route) => false),
               title: tr('activate'),
             ),
             16.ph,
@@ -145,7 +153,7 @@ class _OTPScreenState extends State<OTPScreen> {
                 decoration: BoxDecoration(
                   color: _counter == 0
                       ? Theme.of(context).primaryColor.withOpacity(0.5)
-                      : Theme.of(context).cardColor,
+                      : Theme.of(context).scaffoldBackgroundColor,
                   borderRadius: BorderRadius.circular(30),
                 ),
                 child: Row(

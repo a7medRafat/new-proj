@@ -33,7 +33,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
       child: Scaffold(
         key: _scaffoldKey,
         appBar: AppBar(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: Theme.of(context).cardColor,
           title: Text(
             tr('orders'),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(

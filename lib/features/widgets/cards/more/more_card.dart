@@ -23,7 +23,7 @@ class MoreCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         decoration: BoxDecoration(
-          color: Theme.of(context).scaffoldBackgroundColor,
+          color: Theme.of(context).cardColor,
           border: const Border(
               bottom: BorderSide(color: Color(0xFFF5E9DD), width: 0.5)),
         ),

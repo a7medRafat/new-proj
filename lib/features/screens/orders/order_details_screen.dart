@@ -23,7 +23,6 @@ class OrderDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).cardColor,
       appBar: AppBar(
         backgroundColor: Theme.of(context).cardColor,
         title: Text(
@@ -41,7 +40,7 @@ class OrderDetailsScreen extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: Theme.of(context).scaffoldBackgroundColor,
+            color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(15),
           ),
           child: Column(

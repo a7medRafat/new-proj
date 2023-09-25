@@ -32,7 +32,7 @@ class ArrowBackButton extends StatelessWidget {
                   .labelMedium
                   ?.color
                   ?.withOpacity(0.15)
-              : Theme.of(context).scaffoldBackgroundColor),
+              : Theme.of(context).cardColor),
     );
   }
 }

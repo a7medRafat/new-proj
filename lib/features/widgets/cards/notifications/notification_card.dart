@@ -12,7 +12,7 @@ class NotificationCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Theme.of(context).scaffoldBackgroundColor,
+        color: Theme.of(context).cardColor,
         border: Border.all(color: const Color(0xFFF5E9DD)),
         borderRadius: BorderRadius.circular(10),
       ),

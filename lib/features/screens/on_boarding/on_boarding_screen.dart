@@ -73,7 +73,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   'background_circles'.toImage,
                   height: 450.h,
                   width: double.infinity,
-                  color: Theme.of(context).scaffoldBackgroundColor,
+                  color: Theme.of(context).cardColor,
                   fit: BoxFit.cover,
                 ),
                 Column(
@@ -134,15 +134,14 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                         activeSize: const Size(12, 12),
                         size: const Size(12, 12),
                         shape: RoundedRectangleBorder(
-                            side: BorderSide(
-                                color:
-                                    Theme.of(context).scaffoldBackgroundColor),
+                            side:
+                                BorderSide(color: Theme.of(context).cardColor),
                             borderRadius: BorderRadius.circular(900)),
                         activeShape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(900)),
                         spacing: const EdgeInsets.symmetric(horizontal: 4),
                         color: Colors.transparent,
-                        activeColor: Theme.of(context).scaffoldBackgroundColor,
+                        activeColor: Theme.of(context).cardColor,
                       ),
                     ),
                     32.ph,
@@ -167,7 +166,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                             height: 48,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: Theme.of(context).scaffoldBackgroundColor,
+                              color: Theme.of(context).cardColor,
                             ),
                             alignment: Alignment.center,
                             child: Icon(
@@ -189,8 +188,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                               duration: const Duration(milliseconds: 800),
                               builder: (context, value, _) =>
                                   CircularProgressIndicator(
-                                color:
-                                    Theme.of(context).scaffoldBackgroundColor,
+                                color: Theme.of(context).cardColor,
                                 value: value,
                               ),
                             ),

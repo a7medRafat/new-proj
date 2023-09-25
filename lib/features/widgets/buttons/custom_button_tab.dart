@@ -19,7 +19,7 @@ class CustomButtonTab extends StatelessWidget {
           borderRadius: BorderRadius.circular(13),
           color: selected
               ? Theme.of(context).colorScheme.secondary
-              : Theme.of(context).scaffoldBackgroundColor,
+              : Theme.of(context).cardColor,
           border: selected
               ? null
               : Border.all(color: Theme.of(context).dividerColor),

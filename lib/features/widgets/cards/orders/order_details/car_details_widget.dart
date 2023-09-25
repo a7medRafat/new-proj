@@ -68,8 +68,10 @@ class _CarDetailsWidgetState extends State<CarDetailsWidget> {
                     spacing: const EdgeInsets.symmetric(horizontal: 2),
                     size: const Size(5.0, 5.0),
                     activeSize: const Size(15.0, 5.0),
-                    activeColor: Theme.of(context).cardColor,
-                    color: Theme.of(context).cardColor.withOpacity(0.5),
+                    activeColor: Theme.of(context).scaffoldBackgroundColor,
+                    color: Theme.of(context)
+                        .scaffoldBackgroundColor
+                        .withOpacity(0.5),
                     activeShape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(5.0)),
                   ),

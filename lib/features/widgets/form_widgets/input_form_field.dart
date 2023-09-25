@@ -112,7 +112,8 @@ class InputFormField extends StatelessWidget {
                     readOnly: true,
                     decoration: InputDecoration(
                       filled: true,
-                      fillColor: fillColor ?? Theme.of(context).cardColor,
+                      fillColor: fillColor ??
+                          Theme.of(context).scaffoldBackgroundColor,
                       prefixIcon: SvgPicture.asset(
                         'arabic'.toSvg,
                         height: 16,
@@ -157,7 +158,8 @@ class InputFormField extends StatelessWidget {
                   readOnly: readOnly,
                   decoration: InputDecoration(
                     filled: true,
-                    fillColor: fillColor ?? Theme.of(context).cardColor,
+                    fillColor:
+                        fillColor ?? Theme.of(context).scaffoldBackgroundColor,
                     hintText: hintText,
                     labelText: above ? null : labelText,
                     hintStyle: isSearch

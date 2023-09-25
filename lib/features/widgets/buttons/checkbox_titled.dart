@@ -23,7 +23,7 @@ class CheckboxTitled extends StatelessWidget {
             decoration: BoxDecoration(
               color: selected
                   ? Theme.of(context).primaryColor
-                  : Theme.of(context).scaffoldBackgroundColor,
+                  : Theme.of(context).cardColor,
               border: selected
                   ? null
                   : Border.all(color: Theme.of(context).dividerColor),

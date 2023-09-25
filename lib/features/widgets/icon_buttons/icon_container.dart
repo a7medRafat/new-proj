@@ -32,9 +32,7 @@ class IconContainer extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(color: Theme.of(context).backgroundColor),
-          color: isGradient
-              ? null
-              : color ?? Theme.of(context).scaffoldBackgroundColor,
+          color: isGradient ? null : color ?? Theme.of(context).cardColor,
           boxShadow: hasShadow
               ? [
                   BoxShadow(
@@ -60,7 +58,7 @@ class IconContainer extends StatelessWidget {
           iconPath,
           color: iconColor ??
               (color == Theme.of(context).primaryColor
-                  ? Theme.of(context).scaffoldBackgroundColor
+                  ? Theme.of(context).cardColor
                   : null),
         ),
       ),

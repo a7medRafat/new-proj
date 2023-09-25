@@ -47,7 +47,7 @@ class CustomButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: color ??
               (onlyBorder
-                  ? Theme.of(context).scaffoldBackgroundColor
+                  ? Theme.of(context).cardColor
                   : Theme.of(context).primaryColor),
           borderRadius: BorderRadius.circular(30),
           border: onlyBorder

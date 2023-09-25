@@ -32,7 +32,7 @@ class _TablesScreenState extends State<TablesScreen> {
       child: Scaffold(
         key: _scaffoldKey,
         appBar: AppBar(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: Theme.of(context).cardColor,
           title: Text(
             tr('tables'),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(

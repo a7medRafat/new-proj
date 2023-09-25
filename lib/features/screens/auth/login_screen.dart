@@ -10,6 +10,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/auth/otp_screen.dart';
 import 'package:jai/features/screens/auth/signup_screen.dart';
+import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:local_auth/error_codes.dart' as auth_error;
@@ -71,14 +72,14 @@ class _LoginScreenState extends State<LoginScreen> {
     final List<BiometricType> availableBiometrics =
         await auth.getAvailableBiometrics();
 
-    if (availableBiometrics.isNotEmpty) {
+    if (canAuthenticate && availableBiometrics.isNotEmpty) {
       // Some biometrics are enrolled.
-      print('000000 $canAuthenticateWithBiometrics');
-      print('111111 $canAuthenticate');
-      print('typeeee ${availableBiometrics}');
-      for (final type in availableBiometrics) {
-        print('typeeee ${type.name}');
-      }
+      // print('000000 $canAuthenticateWithBiometrics');
+      // print('111111 $canAuthenticate');
+      // print('typeeee ${availableBiometrics}');
+      // for (final type in availableBiometrics) {
+      //   print('typeeee ${type.name}');
+      // }
 
       try {
         final bool didAuthenticate = await auth.authenticate(
@@ -90,7 +91,14 @@ class _LoginScreenState extends State<LoginScreen> {
               useErrorDialogs: false,
             ));
         if (!didAuthenticate) {
-          print('! didAuthenticate');
+          if (!mounted) return;
+          // print('! didAuthenticate');
+          Navigator.pushAndRemoveUntil(
+              context,
+              CupertinoPageRoute(
+                builder: (_) => const NavScreen(),
+              ),
+              (route) => false);
         }
       } on PlatformException catch (e, s) {
         if (e.code == auth_error.notEnrolled) {
@@ -110,12 +118,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
       // print('dsa;djkaslj ${didAuthenticate}');
     }
-
-    if (availableBiometrics.contains(BiometricType.strong) ||
-        availableBiometrics.contains(BiometricType.face)) {
-      // Specific types of biometrics are available.
-      // Use checks like this with caution!
-    }
+    //
+    // if (availableBiometrics.contains(BiometricType.strong) ||
+    //     availableBiometrics.contains(BiometricType.face)) {
+    //   // Specific types of biometrics are available.
+    //   // Use checks like this with caution!
+    // }
   }
 
   @override
@@ -134,7 +142,7 @@ class _LoginScreenState extends State<LoginScreen> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
               decoration: BoxDecoration(
-                color: Theme.of(context).scaffoldBackgroundColor,
+                color: Theme.of(context).cardColor,
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(30)),
               ),

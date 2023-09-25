@@ -29,7 +29,7 @@ class _MyDrawerState extends State<MyDrawer> {
           width: MediaQuery.of(context).size.width * 3 / 4,
           margin: EdgeInsets.symmetric(vertical: 70.h),
           decoration: BoxDecoration(
-            color: Theme.of(context).scaffoldBackgroundColor,
+            color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.horizontal(
               left: context.locale.languageCode == 'ar'
                   ? const Radius.circular(30)
@@ -157,8 +157,7 @@ class _MyDrawerState extends State<MyDrawer> {
           decoration: BoxDecoration(
             color: Theme.of(context).dividerColor,
             shape: BoxShape.circle,
-            border: Border.all(
-                color: Theme.of(context).scaffoldBackgroundColor, width: 8),
+            border: Border.all(color: Theme.of(context).cardColor, width: 8),
           ),
           alignment: Alignment.center,
           child: SvgPicture.asset('user'.toSvg),
