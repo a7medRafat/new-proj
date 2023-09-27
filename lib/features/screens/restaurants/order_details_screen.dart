@@ -5,13 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
-import 'package:jai/features/widgets/cards/orders/order_details/car_details_widget.dart';
-import 'package:jai/features/widgets/cards/orders/order_details/meal_details_card.dart';
-import 'package:jai/features/widgets/cards/orders/order_details/order_details_widget.dart';
-import 'package:jai/features/widgets/cards/orders/order_details/price_details_widget.dart';
-import 'package:jai/features/widgets/cards/tables/table_details/status_card.dart';
+import 'package:jai/features/widgets/cards/restaurants/order_details/car_details_widget.dart';
+import 'package:jai/features/widgets/cards/restaurants/order_details/meal_details_card.dart';
+import 'package:jai/features/widgets/cards/restaurants/order_details/order_details_widget.dart';
+import 'package:jai/features/widgets/cards/restaurants/order_details/price_details_widget.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
-import 'package:jai/features/widgets/pop_ups/change_status_popup.dart';
 import 'package:jai/features/widgets/pop_ups/confirm_delivered_popup.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -51,24 +49,6 @@ class OrderDetailsScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  InkWell(
-                      onTap: status == 'canceled' ||
-                              status == 'delivered' ||
-                              status == 'done'
-                          ? null
-                          : () => showDialog(
-                              context: context,
-                              builder: (_) => ChangeStatusPopUp(
-                                    selectedOption: status,
-                                    options: const [
-                                      'pending',
-                                      'processing',
-                                      'ready',
-                                      'delivered',
-                                      'cancel',
-                                    ],
-                                  )),
-                      child: StatusCard(status: status)),
                   IconButton(
                     onPressed: () => Share.share(
                         'Hello, Here Is Invoice Details https://kabret.com'),

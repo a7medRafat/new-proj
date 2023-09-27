@@ -1,10 +1,12 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/restaurants/restaurants_screen.dart';
 import 'package:jai/features/widgets/cards/base/title_widget.dart';
 import 'package:jai/features/widgets/cards/home/order_type_card.dart';
 import 'package:jai/features/widgets/cards/home/reorder_card.dart';
@@ -170,26 +172,38 @@ class _HomeScreenState extends State<HomeScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           OrderTypeCard(
-                            onTap: () {},
+                            onTap: () => Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) => const RestaurantsScreen())),
                             title: tr('all'),
                             assetPath: 'type_all'.toSvg,
                             textStyle: Theme.of(context).textTheme.labelLarge!,
                           ),
                           OrderTypeCard(
-                            onTap: () {},
+                            onTap: () => Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) => const RestaurantsScreen())),
                             title: tr('receiving'),
                             assetPath: 'type_receiving'.toSvg,
                             textStyle: Theme.of(context).textTheme.labelMedium!,
                           ),
                           OrderTypeCard(
-                            onTap: () {},
+                            onTap: () => Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) => const RestaurantsScreen())),
                             title: tr('car_deliver'),
                             assetPath: 'type_car'.toSvg,
                             textStyle:
                                 Theme.of(context).textTheme.headlineSmall!,
                           ),
                           OrderTypeCard(
-                            onTap: () {},
+                            onTap: () => Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) => const RestaurantsScreen())),
                             title: tr('booking'),
                             assetPath: 'type_booking'.toSvg,
                             textStyle:

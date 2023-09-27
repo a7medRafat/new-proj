@@ -1,0 +1,133 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
+
+class RestaurantCard extends StatefulWidget {
+  const RestaurantCard({super.key});
+
+  @override
+  State<RestaurantCard> createState() => _RestaurantCardState();
+}
+
+class _RestaurantCardState extends State<RestaurantCard> {
+  bool _favourite = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () {},
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        margin: const EdgeInsets.only(bottom: 8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: Theme.of(context).cardColor,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Row(
+                children: [
+                  Image.asset(
+                    'restaurant_circle'.toImage,
+                    fit: BoxFit.cover,
+                  ),
+                  12.pw,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'لوريم إيبسوم نص شكلي',
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_SMALL,
+                            fontWeight: FontWeight.w400),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      8.ph,
+                      Row(
+                        children: [
+                          SvgPicture.asset('clock'.toSvg),
+                          4.pw,
+                          Text(
+                            '20 ${tr('minute')}',
+                            style: Theme.of(context)
+                                .textTheme
+                                .displayMedium
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                    fontWeight: FontWeight.w400),
+                          ),
+                          14.pw,
+                          SvgPicture.asset('location'.toSvg),
+                          4.pw,
+                          Text(
+                            '2 ${tr('km')}',
+                            style: Theme.of(context)
+                                .textTheme
+                                .displayMedium
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                    fontWeight: FontWeight.w400),
+                          ),
+                        ],
+                      ),
+                      8.ph,
+                      Row(
+                        children: [
+                          RatingBar(
+                            initialRating: 4,
+                            direction: Axis.horizontal,
+                            allowHalfRating: true,
+                            itemSize: 10,
+                            itemCount: 5,
+                            ratingWidget: RatingWidget(
+                              full: SvgPicture.asset('star_filled'.toSvg),
+                              half: SvgPicture.asset('star_half'.toSvg),
+                              empty: SvgPicture.asset('star'.toSvg),
+                            ),
+                            ignoreGestures: true,
+                            itemPadding:
+                                const EdgeInsets.symmetric(horizontal: 1),
+                            onRatingUpdate: (rating) {},
+                          ),
+                          4.pw,
+                          Text(
+                            '(118)',
+                            style: Theme.of(context)
+                                .textTheme
+                                .displayMedium
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                    fontWeight: FontWeight.w400),
+                          ),
+                          12.pw,
+                          Row(
+                            children: [
+                              SvgPicture.asset('restaurant'.toSvg),
+                              6.pw,
+                              SvgPicture.asset('booking'.toSvg),
+                              6.pw,
+                              SvgPicture.asset('car'.toSvg),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+                onPressed: () => setState(() => _favourite = !_favourite),
+                icon: SvgPicture.asset(
+                    (_favourite ? 'heart_filled' : 'heart').toSvg)),
+          ],
+        ),
+      ),
+    );
+  }
+}

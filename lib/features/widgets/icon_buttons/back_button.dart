@@ -10,7 +10,7 @@ class Back extends StatelessWidget {
     return IconButton(
       onPressed: () => Navigator.pop(context),
       icon: Icon(
-        Platform.isAndroid ? Icons.arrow_back : Icons.arrow_back_ios,
+        Icons.arrow_back_ios,
         color: Theme.of(context).primaryColor,
       ),
     );

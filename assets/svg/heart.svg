@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+  <g id="Group_180732" data-name="Group 180732" transform="translate(-129 -720)">
+    <circle id="Ellipse_7514" data-name="Ellipse 7514" cx="11" cy="11" r="11" transform="translate(129 720)" fill="#e8ebec"/>
+    <path id="heart" d="M12.145,5.973a3.018,3.018,0,0,1-.839,2.095c-1.238,1.284-2.439,2.622-3.723,3.859A.743.743,0,0,1,6.539,11.9l-3.7-3.836a3.036,3.036,0,0,1,0-4.19,2.83,2.83,0,0,1,4.1,0l.135.139.134-.139a2.829,2.829,0,0,1,4.1,0,3.018,3.018,0,0,1,.839,2.095Z" transform="translate(132.5 723.5)" fill="none" stroke="#1e3b4b" stroke-linejoin="round" stroke-width="1"/>
+  </g>
+</svg>

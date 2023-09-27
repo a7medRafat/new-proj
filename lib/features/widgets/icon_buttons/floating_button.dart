@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/features/widgets/pop_ups/filter_popup.dart';
 
 class FloatingButton extends StatelessWidget {
   const FloatingButton({super.key, this.isTables = false});
@@ -11,8 +10,7 @@ class FloatingButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FloatingActionButton(
-      onPressed: () =>
-          showDialog(context: context, builder: (_) => const FilterPopUp()),
+      onPressed: () {},
       child: SvgPicture.asset('filter'.toSvg),
     );
   }
