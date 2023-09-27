@@ -137,6 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           reverse: true,
+          padding: EdgeInsets.zero,
           children: [
             Container(
               width: double.infinity,

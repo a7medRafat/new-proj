@@ -1,0 +1,4 @@
+<svg id="Map" xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 27 27">
+  <rect id="Rectangle_28170" data-name="Rectangle 28170" width="27" height="27" rx="5" fill="#fff" opacity="0"/>
+  <path id="map-2" data-name="map" d="M9,19,3.79,20.737a.6.6,0,0,1-.79-.57V5.433a.6.6,0,0,1,.41-.569L9,3M9,19l6,2M9,19V3m6,18,5.59-1.863a.6.6,0,0,0,.41-.57V3.832a.6.6,0,0,0-.79-.569L15,5m0,16V5m0,0L9,3" transform="translate(1.5 1.5)" fill="none" stroke="#1e3b4b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+</svg>

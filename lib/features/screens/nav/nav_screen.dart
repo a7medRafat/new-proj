@@ -2,9 +2,10 @@ import 'package:curved_labeled_navigation_bar/curved_navigation_bar.dart';
 import 'package:curved_labeled_navigation_bar/curved_navigation_bar_item.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/nav/screens/home.dart';
 
 class NavScreen extends StatefulWidget {
   const NavScreen({Key? key, this.index}) : super(key: key);
@@ -16,7 +17,7 @@ class NavScreen extends StatefulWidget {
 
 class _NavScreenState extends State<NavScreen> {
   late List<Widget> _widgetOptions = <Widget>[];
-  int? _selectedIndex;
+  int _selectedIndex = 0;
   // final NotchBottomBarController _notchBottomBarController =
   //     NotchBottomBarController();
 
@@ -25,7 +26,7 @@ class _NavScreenState extends State<NavScreen> {
     super.initState();
     _selectedIndex = widget.index ?? 0;
     _widgetOptions = <Widget>[
-      const SizedBox(),
+      const HomeScreen(),
       const SizedBox(),
       const SizedBox(),
       const SizedBox(),
@@ -42,12 +43,14 @@ class _NavScreenState extends State<NavScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: [
-          ..._widgetOptions.map((e) => e).toList(),
-        ],
-      ),
+      //body: IndexedStack(
+      //         index: _selectedIndex,
+      //         children: [
+      //           ..._widgetOptions.map((e) => e).toList(),
+      //         ],
+      //       ),
+      body: _widgetOptions.elementAt(_selectedIndex),
+      extendBody: true,
       bottomNavigationBar: CurvedNavigationBar(
         backgroundColor: Colors.transparent,
         color: Theme.of(context).cardColor,
@@ -114,20 +117,29 @@ class _NavScreenState extends State<NavScreen> {
                       fontWeight: FontWeight.w700)),
         ],
       ),
+
       // bottomNavigationBar: AnimatedNotchBottomBar(
-      //   onTap: (v) {},
+      //   onTap: (index) {
+      //     _selectedIndex = index;
+      //     print(_selectedIndex);
+      //     setState(() {});
+      //   },
       //   notchBottomBarController: _notchBottomBarController,
       //   bottomBarItems: [
-      //     const BottomBarItem(
-      //       inActiveItem: Icon(
-      //         Icons.home_filled,
-      //         color: Colors.blueGrey,
+      //     BottomBarItem(
+      //       inActiveItem: SvgPicture.asset(
+      //         'home'.toSvg,
+      //         color: Theme.of(context).textTheme.labelSmall!.color!,
       //       ),
-      //       activeItem: Icon(
-      //         Icons.home_filled,
-      //         color: Colors.blueAccent,
+      //       activeItem: SvgPicture.asset(
+      //         'home'.toSvg,
+      //         color: Theme.of(context).primaryColor,
       //       ),
-      //       itemLabel: 'Page 1',
+      //       // activeItem: Icon(
+      //       //   Icons.home_filled,
+      //       //   color: Colors.blueAccent,
+      //       // ),
+      //       itemLabel: tr('home'),
       //     ),
       //     const BottomBarItem(
       //       inActiveItem: Icon(

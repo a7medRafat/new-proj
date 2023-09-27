@@ -172,6 +172,30 @@ class InputFormField extends StatelessWidget {
                           horizontal: hasConstraints ? 8.0 : 0.0),
                       child: prefixIcon,
                     ),
+                    disabledBorder: borderRadius == null
+                        ? null
+                        : OutlineInputBorder(
+                            borderSide: BorderSide.none,
+                            borderRadius: borderRadius!,
+                          ),
+                    enabledBorder: borderRadius == null
+                        ? null
+                        : OutlineInputBorder(
+                            borderSide: BorderSide.none,
+                            borderRadius: borderRadius!,
+                          ),
+                    focusedBorder: borderRadius == null
+                        ? null
+                        : OutlineInputBorder(
+                            borderSide: BorderSide.none,
+                            borderRadius: borderRadius!,
+                          ),
+                    border: borderRadius == null
+                        ? null
+                        : OutlineInputBorder(
+                            borderSide: BorderSide.none,
+                            borderRadius: borderRadius!,
+                          ),
                     prefixIconConstraints: hasConstraints
                         ? const BoxConstraints(maxWidth: 60, maxHeight: 60)
                         : null,

@@ -11,11 +11,13 @@ class IconContainer extends StatelessWidget {
       this.height,
       this.width,
       this.onTap,
+      this.gradientColors,
       this.isGradient = false})
       : super(key: key);
   final String iconPath;
   final bool hasShadow;
   final Color? color;
+  final List<Color>? gradientColors;
   final Color? iconColor;
   final bool isGradient;
   final double? height;
@@ -31,7 +33,7 @@ class IconContainer extends StatelessWidget {
         width: width ?? 45,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: Theme.of(context).colorScheme.background),
+          // border: Border.all(color: Theme.of(context).colorScheme.background),
           color: isGradient ? null : color ?? Theme.of(context).cardColor,
           boxShadow: hasShadow
               ? [
@@ -44,10 +46,7 @@ class IconContainer extends StatelessWidget {
               : null,
           gradient: isGradient
               ? LinearGradient(
-                  colors: [
-                    Theme.of(context).colorScheme.primary,
-                    Theme.of(context).colorScheme.secondary,
-                  ],
+                  colors: gradientColors!,
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                 )

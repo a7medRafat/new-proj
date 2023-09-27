@@ -1,0 +1,247 @@
+import 'package:carousel_slider/carousel_slider.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/widgets/cards/base/title_widget.dart';
+import 'package:jai/features/widgets/cards/home/order_type_card.dart';
+import 'package:jai/features/widgets/cards/home/reorder_card.dart';
+import 'package:jai/features/widgets/cards/home/restaurant_card.dart';
+import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
+import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _currentIndex = 0;
+
+  final _data = [
+    'banner_1'.toImage,
+    'banner_2'.toImage,
+    'banner_3'.toImage,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Column(
+        children: [
+          24.ph,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        SvgPicture.asset(
+                          'logo'.toSvg,
+                          height: 30,
+                          width: 20,
+                          color: Theme.of(context).colorScheme.secondary,
+                        ),
+                        32.pw,
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Text(
+                                  tr('current_location'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w400),
+                                ),
+                                10.pw,
+                                SvgPicture.asset(
+                                  'arrow_down'.toSvg,
+                                  height: 4,
+                                  width: 6,
+                                  color: Theme.of(context).primaryColor,
+                                ),
+                              ],
+                            ),
+                            4.ph,
+                            Text(
+                              'النعيم - شارع الأمير سلطان',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displayMedium
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                                      fontWeight: FontWeight.w400),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        InkWell(
+                          onTap: () {},
+                          child: SvgPicture.asset('route'.toSvg),
+                        ),
+                        8.pw,
+                        InkWell(
+                          onTap: () {},
+                          child: SvgPicture.asset('map'.toSvg),
+                        ),
+                        8.pw,
+                        InkWell(
+                          onTap: () {},
+                          child: SvgPicture.asset('notifications'.toSvg),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                13.ph,
+                Row(
+                  children: [
+                    Expanded(
+                      child: InputFormField(
+                        fillColor: Theme.of(context).cardColor,
+                        hintText: tr('search_restaurant'),
+                        prefixIcon: SvgPicture.asset(
+                          'search'.toSvg,
+                          matchTextDirection: true,
+                        ),
+                        onChanged: (search) {},
+                        borderRadius: BorderRadius.circular(40),
+                      ),
+                    ),
+                    10.pw,
+                    IconContainer(
+                      onTap: () {},
+                      iconPath: 'filter'.toSvg,
+                      iconColor: Theme.of(context).primaryColor,
+                    )
+                  ],
+                ),
+                12.ph,
+              ],
+            ),
+          ),
+          Expanded(
+            child: ListView(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    children: [
+                      CarouselSlider.builder(
+                        options: CarouselOptions(
+                          height: 140,
+                          viewportFraction: 5 / 6,
+                          enableInfiniteScroll: true,
+                          autoPlay: true,
+                          scrollDirection: Axis.horizontal,
+                          onPageChanged: (index, _) {
+                            _currentIndex = index;
+                            setState(() {});
+                          },
+                        ),
+                        itemCount: _data.length,
+                        itemBuilder: (BuildContext context, int index, int i) {
+                          return ClipRRect(
+                            borderRadius: BorderRadius.circular(20),
+                            child: Image.asset(
+                              _data[index],
+                              fit: BoxFit.cover,
+                            ),
+                          );
+                        },
+                      ),
+                      12.ph,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          OrderTypeCard(
+                            onTap: () {},
+                            title: tr('all'),
+                            assetPath: 'type_all'.toSvg,
+                            textStyle: Theme.of(context).textTheme.labelLarge!,
+                          ),
+                          OrderTypeCard(
+                            onTap: () {},
+                            title: tr('receiving'),
+                            assetPath: 'type_receiving'.toSvg,
+                            textStyle: Theme.of(context).textTheme.labelMedium!,
+                          ),
+                          OrderTypeCard(
+                            onTap: () {},
+                            title: tr('car_deliver'),
+                            assetPath: 'type_car'.toSvg,
+                            textStyle:
+                                Theme.of(context).textTheme.headlineSmall!,
+                          ),
+                          OrderTypeCard(
+                            onTap: () {},
+                            title: tr('booking'),
+                            assetPath: 'type_booking'.toSvg,
+                            textStyle:
+                                Theme.of(context).textTheme.headlineMedium!,
+                          ),
+                        ],
+                      ),
+                      22.ph,
+                      TitleWidget(
+                        onTap: () {},
+                        title: tr('special_offers'),
+                      ),
+                    ],
+                  ),
+                ),
+                13.ph,
+                SizedBox(
+                  height: 210.h,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    children: const [
+                      RestaurantCard(status: 1),
+                      RestaurantCard(status: 0),
+                      RestaurantCard(status: 2),
+                    ],
+                  ),
+                ),
+                22.ph,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: TitleWidget(title: tr('reorder')),
+                ),
+                14.ph,
+                SizedBox(
+                  height: 74.h,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    children: [
+                      const ReorderCard(),
+                      8.pw,
+                      const ReorderCard(),
+                    ],
+                  ),
+                ),
+                30.ph,
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

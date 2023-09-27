@@ -27,7 +27,7 @@ dependencies:
   geocoding: ^2.1.0
   google_maps_flutter: ^2.5.0
   quiver: ^3.2.1
-  cached_network_image: ^3.2.3
+  cached_network_image: ^3.3.0
   intl: ^0.18.0
   pin_code_text_field: ^1.8.0
   flutter_polyline_points: ^2.0.0
@@ -43,6 +43,9 @@ dependencies:
   share_plus: ^7.1.0
 #  animated_notch_bottom_bar: ^1.0.0
   curved_labeled_navigation_bar: ^2.0.2
+  flutter_animated_icons: ^1.0.1
+  lottie: ^1.4.3
+  flutter_rating_bar: ^4.0.1
 
 dev_dependencies:
   flutter_test:

@@ -72,6 +72,7 @@ class _SignupScreenState extends State<SignupScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           reverse: true,
+          padding: EdgeInsets.zero,
           children: [
             Container(
               width: double.infinity,
