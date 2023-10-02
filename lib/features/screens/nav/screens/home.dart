@@ -139,6 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           Expanded(
             child: ListView(
+              physics: const BouncingScrollPhysics(),
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -223,6 +224,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 SizedBox(
                   height: 210.h,
                   child: ListView(
+                    physics: const BouncingScrollPhysics(),
                     scrollDirection: Axis.horizontal,
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     children: const [
@@ -241,6 +243,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 SizedBox(
                   height: 74.h,
                   child: ListView(
+                    physics: const BouncingScrollPhysics(),
                     scrollDirection: Axis.horizontal,
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     children: [

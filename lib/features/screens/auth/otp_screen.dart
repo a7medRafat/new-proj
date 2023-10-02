@@ -72,6 +72,7 @@ class _OTPScreenState extends State<OTPScreen> {
         ),
       ),
       body: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.symmetric(
             horizontal: Dimensions.PADDING_SIZE_DEFAULT,
             vertical: Dimensions.PADDING_SIZE_LARGE),

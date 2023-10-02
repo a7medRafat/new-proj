@@ -17,16 +17,15 @@ class RestaurantsScreen extends StatefulWidget {
 
 class _RestaurantsScreenState extends State<RestaurantsScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  final List<String> tabs = [
+    tr('all'),
+    tr('receiving'),
+    tr('car_deliver'),
+    tr('booking'),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    final List<String> tabs = [
-      tr('all'),
-      tr('receiving'),
-      tr('car_deliver'),
-      tr('booking'),
-    ];
-
     return DefaultTabController(
       length: tabs.length,
       child: Scaffold(

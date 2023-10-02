@@ -2,10 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 
 class CustomTabBar extends StatefulWidget {
-  const CustomTabBar({super.key, required this.onTap, required this.tabs});
+  const CustomTabBar(
+      {super.key,
+      required this.onTap,
+      required this.tabs,
+      this.takeFullSize = false});
 
   final List<String> tabs;
   final Function(int) onTap;
+  final bool takeFullSize;
 
   @override
   State<CustomTabBar> createState() => _CustomTabBarState();
@@ -23,6 +28,7 @@ class _CustomTabBarState extends State<CustomTabBar>
 
   @override
   Widget build(BuildContext context) {
+    final double width = MediaQuery.of(context).size.width;
     return Container(
       height: 44,
       padding: const EdgeInsets.all(2),
@@ -47,16 +53,23 @@ class _CustomTabBarState extends State<CustomTabBar>
           borderRadius: BorderRadius.circular(50),
         ),
         tabs: widget.tabs
-            .map((tab) => Tab(
-                    child: Text(
-                  tab,
-                  style: (widget.tabs[_tabController.index] == tab
-                          ? Theme.of(context).textTheme.labelMedium
-                          : Theme.of(context).textTheme.displaySmall)
-                      ?.copyWith(
-                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                          fontWeight: FontWeight.w700),
-                )))
+            .map((tab) => SizedBox(
+                  width: widget.tabs.length == 2 && widget.takeFullSize
+                      ? width * 0.35
+                      : widget.tabs.length == 2 && !widget.takeFullSize
+                          ? width * 0.15
+                          : null,
+                  child: Tab(
+                      child: Text(
+                    tab,
+                    style: (widget.tabs[_tabController.index] == tab
+                            ? Theme.of(context).textTheme.labelMedium
+                            : Theme.of(context).textTheme.displaySmall)
+                        ?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w700),
+                  )),
+                ))
             .toList(),
       ),
     );

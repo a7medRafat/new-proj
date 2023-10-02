@@ -1,0 +1,142 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
+
+class TimeWidget extends StatefulWidget {
+  const TimeWidget({super.key, this.onChanged, this.disabledDates});
+
+  final Function(DateTime)? onChanged;
+  final List<String>? disabledDates;
+
+  @override
+  State<TimeWidget> createState() => _TimeWidgetState();
+}
+
+class _TimeWidgetState extends State<TimeWidget> {
+  final List<String> tabs = [
+    tr('day'),
+    tr('night'),
+  ];
+
+  final List<String> _times = [];
+  final List<String> _selectedTimes = [];
+
+  @override
+  void initState() {
+    super.initState();
+    for (int time = 1; time <= 11; time++) {
+      _times.add('$time:00');
+    }
+    _times.insert(0, '12:00');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          tr('booking_time'),
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              fontSize: Dimensions.FONT_SIZE_DEFAULT,
+              fontWeight: FontWeight.w700),
+        ),
+        12.pw,
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                  width: MediaQuery.of(context).size.width / 2,
+                  child: CustomTabBar(onTap: (value) {}, tabs: tabs)),
+              24.ph,
+              SizedBox(
+                height: 28,
+                child: ListView(
+                  physics: const BouncingScrollPhysics(),
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  children: _times
+                      .map((time) => TimeCard(
+                            time: time,
+                            isDisabled:
+                                widget.disabledDates?.contains(time) ?? false,
+                            selected: _selectedTimes.contains(time),
+                            onSelect: (selectedTime) {
+                              if (_selectedTimes.contains(selectedTime)) {
+                                _selectedTimes
+                                    .removeWhere((t) => t == selectedTime);
+                              } else {
+                                _selectedTimes.add(selectedTime);
+                              }
+                              setState(() {});
+                            },
+                          ))
+                      .toList(),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class TimeCard extends StatelessWidget {
+  const TimeCard(
+      {super.key,
+      required this.time,
+      this.selected = false,
+      this.isDisabled = false,
+      required this.onSelect});
+  final String time;
+  final bool selected;
+  final bool isDisabled;
+  final Function(String) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: isDisabled ? null : () => onSelect(time),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            margin: const EdgeInsets.symmetric(horizontal: 2),
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(15),
+                color: isDisabled
+                    ? Theme.of(context).colorScheme.background.withOpacity(0.2)
+                    : selected
+                        ? Theme.of(context).colorScheme.secondary
+                        : Theme.of(context).colorScheme.background),
+            alignment: Alignment.center,
+            child: Text(
+              time,
+              style: (isDisabled
+                      ? Theme.of(context).textTheme.bodyMedium
+                      : selected
+                          ? Theme.of(context).textTheme.displaySmall
+                          : Theme.of(context).textTheme.bodyLarge)
+                  ?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      fontWeight: FontWeight.w400),
+            ),
+          ),
+          if (isDisabled) SvgPicture.asset('disabled'.toSvg),
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,292 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/restaurants/details_tabs/menu_view.dart';
+import 'package:jai/features/screens/restaurants/details_tabs/table_booking_view.dart';
+import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
+import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
+
+class RestaurantDetailsScreen extends StatefulWidget {
+  const RestaurantDetailsScreen({super.key});
+
+  @override
+  State<RestaurantDetailsScreen> createState() =>
+      _RestaurantDetailsScreenState();
+}
+
+class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
+  bool _favourite = false;
+  int _selectedTab = 0;
+  final List<String> tabs = [
+    tr('menu'),
+    tr('table_booking'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: tabs.length,
+      child: Scaffold(
+        body: Stack(
+          alignment: Alignment.bottomCenter,
+          children: [
+            CustomScrollView(
+              physics: const BouncingScrollPhysics(),
+              slivers: <Widget>[
+                SliverAppBar(
+                  pinned: true,
+                  snap: false,
+                  floating: false,
+                  backgroundColor: Theme.of(context).cardColor,
+                  expandedHeight: 275.h,
+                  leading: IconButton(
+                    onPressed: () => Navigator.pop(context),
+                    icon: SvgPicture.asset(
+                      'arrow_back'.toSvg,
+                      matchTextDirection: true,
+                      height: 24,
+                      width: 24,
+                    ),
+                  ),
+                  flexibleSpace: FlexibleSpaceBar(
+                    background: Image.asset(
+                      'restaurant_cover'.toImage,
+                      width: double.infinity,
+                      height: 275.h,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Column(
+                          children: [
+                            16.ph,
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Row(
+                                    children: [
+                                      Image.asset(
+                                        'restaurant_circle'.toImage,
+                                        fit: BoxFit.cover,
+                                      ),
+                                      12.pw,
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'لوريم إيبسوم نص شكلي',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .labelLarge
+                                                  ?.copyWith(
+                                                      fontSize: Dimensions
+                                                          .FONT_SIZE_SMALL,
+                                                      fontWeight:
+                                                          FontWeight.w400),
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                            4.ph,
+                                            Text(
+                                              'لوريم إيبسوم طريقة لكتابة النصوص في النشر والتصميم',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .displayMedium
+                                                  ?.copyWith(
+                                                      fontSize: Dimensions
+                                                          .FONT_SIZE_EXTRA_SMALL,
+                                                      fontWeight:
+                                                          FontWeight.w400),
+                                            ),
+                                            4.ph,
+                                            Row(
+                                              children: [
+                                                RatingBar(
+                                                  initialRating: 4,
+                                                  direction: Axis.horizontal,
+                                                  allowHalfRating: true,
+                                                  itemSize: 10,
+                                                  itemCount: 5,
+                                                  ratingWidget: RatingWidget(
+                                                    full: SvgPicture.asset(
+                                                        'star_filled'.toSvg),
+                                                    half: SvgPicture.asset(
+                                                        'star_half'.toSvg),
+                                                    empty: SvgPicture.asset(
+                                                        'star'.toSvg),
+                                                  ),
+                                                  ignoreGestures: true,
+                                                  itemPadding: const EdgeInsets
+                                                      .symmetric(horizontal: 1),
+                                                  onRatingUpdate: (rating) {},
+                                                ),
+                                                4.pw,
+                                                Text(
+                                                  '(118)',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displayMedium
+                                                      ?.copyWith(
+                                                          fontSize: Dimensions
+                                                              .FONT_SIZE_EXTRA_SMALL,
+                                                          fontWeight:
+                                                              FontWeight.w400),
+                                                ),
+                                                12.pw,
+                                                Row(
+                                                  children: [
+                                                    SvgPicture.asset(
+                                                        'restaurant'.toSvg),
+                                                    6.pw,
+                                                    SvgPicture.asset(
+                                                        'booking'.toSvg),
+                                                    6.pw,
+                                                    SvgPicture.asset(
+                                                        'car'.toSvg),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                IconButton(
+                                    onPressed: () => setState(
+                                        () => _favourite = !_favourite),
+                                    icon: SvgPicture.asset(
+                                        (_favourite ? 'heart_filled' : 'heart')
+                                            .toSvg)),
+                              ],
+                            ),
+                            16.ph,
+                            CustomTabBar(
+                                onTap: (value) {
+                                  _selectedTab = value;
+                                  setState(() {});
+                                },
+                                takeFullSize: true,
+                                tabs: tabs),
+                          ],
+                        ),
+                      ),
+                      _selectedTab == 0
+                          ? TweenAnimation(
+                              key: UniqueKey(),
+                              child: const MenuView(),
+                            )
+                          : TweenAnimation(
+                              key: UniqueKey(),
+                              child: const TableBookingView(),
+                            ),
+                      80.ph,
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            if (_selectedTab == 0)
+              Container(
+                margin:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                child: Stack(
+                  children: [
+                    Container(
+                      margin: EdgeInsets.only(
+                        right: context.locale.languageCode == 'ar' ? 32 : 0,
+                        left: context.locale.languageCode == 'en' ? 32 : 0,
+                      ),
+                      height: 50,
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Theme.of(context).primaryColor,
+                        boxShadow: [
+                          BoxShadow(
+                            color:
+                                Theme.of(context).shadowColor.withOpacity(0.02),
+                            offset: const Offset(0, 0),
+                            blurRadius: 5,
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              40.pw,
+                              Text(
+                                tr('cart_orders'),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                        fontWeight: FontWeight.w700),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Text(
+                                '100 ${tr('rs')}',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                        fontWeight: FontWeight.w700),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              12.pw,
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      height: 50,
+                      width: 50,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.secondary,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Theme.of(context).scaffoldBackgroundColor,
+                          width: 6,
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        '1',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(
+                                fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

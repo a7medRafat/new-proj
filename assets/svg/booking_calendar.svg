@@ -1,0 +1,17 @@
+<svg id="calendar_1_" data-name="calendar (1)" xmlns="http://www.w3.org/2000/svg" width="16.981" height="16.981" viewBox="0 0 16.981 16.981">
+  <g id="Group_175995" data-name="Group 175995">
+    <g id="Group_175994" data-name="Group 175994">
+      <circle id="Ellipse_7495" data-name="Ellipse 7495" cx="0.729" cy="0.729" r="0.729" transform="translate(12.133 6.304)" fill="#fff"/>
+      <path id="Path_82657" data-name="Path 82657" d="M14.327,1.327h-.862V.663a.663.663,0,0,0-1.327,0v.663H9.12V.663a.663.663,0,1,0-1.327,0v.663H4.809V.663a.663.663,0,0,0-1.327,0v.663H2.653A2.656,2.656,0,0,0,0,3.98V14.327a2.656,2.656,0,0,0,2.653,2.653H7.728a.663.663,0,1,0,0-1.327H2.653a1.328,1.328,0,0,1-1.327-1.327V3.98A1.328,1.328,0,0,1,2.653,2.653h.829v.663a.663.663,0,0,0,1.327,0V2.653H7.794v.663a.663.663,0,1,0,1.327,0V2.653h3.018v.663a.663.663,0,0,0,1.327,0V2.653h.862A1.328,1.328,0,0,1,15.654,3.98V7.761a.663.663,0,0,0,1.327,0V3.98A2.656,2.656,0,0,0,14.327,1.327Z" fill="#fff"/>
+      <path id="Path_82658" data-name="Path 82658" d="M274.013,270a4.013,4.013,0,1,0,4.013,4.013A4.018,4.018,0,0,0,274.013,270Zm0,6.7a2.686,2.686,0,1,1,2.686-2.686A2.689,2.689,0,0,1,274.013,276.7Z" transform="translate(-261.045 -261.045)" fill="#fff"/>
+      <path id="Path_82659" data-name="Path 82659" d="M372.625,331.36h-.3v-.7a.663.663,0,0,0-1.327,0v1.36a.663.663,0,0,0,.663.663h.962a.663.663,0,0,0,0-1.327Z" transform="translate(-358.696 -319.055)" fill="#fff"/>
+      <circle id="Ellipse_7496" data-name="Ellipse 7496" cx="0.729" cy="0.729" r="0.729" transform="translate(9.219 6.304)" fill="#fff"/>
+      <circle id="Ellipse_7497" data-name="Ellipse 7497" cx="0.729" cy="0.729" r="0.729" transform="translate(6.304 9.219)" fill="#fff"/>
+      <circle id="Ellipse_7498" data-name="Ellipse 7498" cx="0.729" cy="0.729" r="0.729" transform="translate(3.39 6.304)" fill="#fff"/>
+      <circle id="Ellipse_7499" data-name="Ellipse 7499" cx="0.729" cy="0.729" r="0.729" transform="translate(3.39 9.219)" fill="#fff"/>
+      <circle id="Ellipse_7500" data-name="Ellipse 7500" cx="0.729" cy="0.729" r="0.729" transform="translate(3.39 12.133)" fill="#fff"/>
+      <circle id="Ellipse_7501" data-name="Ellipse 7501" cx="0.729" cy="0.729" r="0.729" transform="translate(6.304 12.133)" fill="#fff"/>
+      <circle id="Ellipse_7502" data-name="Ellipse 7502" cx="0.729" cy="0.729" r="0.729" transform="translate(6.304 6.304)" fill="#fff"/>
+    </g>
+  </g>
+</svg>

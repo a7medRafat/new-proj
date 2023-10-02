@@ -47,5 +47,21 @@
   "km": "كم",
   "reorder": "اطلب من جديد",
   "rs": "ر.س",
-  "restaurants": "المطاعم"
+  "restaurants": "المطاعم",
+  "menu": "قائمة الطعام",
+  "table_booking": "حجز طاولة",
+  "cart_orders": "الطلبات في السلة",
+  "select_date": "اختر التاريخ",
+  "booking_time": "وقت الحجز",
+  "day": "صباحاً",
+  "night": "مساءً",
+  "table_fees": "رسوم حجز الطاولة ({amount} ريال)",
+  "members_count": "عدد الأفراد",
+  "notes": "ملاحظات",
+  "add_notes": "أضف ملاحظاتك",
+  "members_count_validation": "برجاء إدخال عدد الأفراد",
+  "book_table": "حجز الطاولة",
+  "table_position": "مكان الطاولة",
+  "inside": "داخلى",
+  "outside": "خارجي"
 }
