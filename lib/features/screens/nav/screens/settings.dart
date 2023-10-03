@@ -5,6 +5,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/settings/faqs/faqs_screen.dart';
+import 'package:jai/features/widgets/bottom_sheets/change_language_bottom_sheet.dart';
 import 'package:jai/features/widgets/bottom_sheets/rate_app_bottom_sheet.dart';
 import 'package:jai/features/widgets/cards/more/more_card.dart';
 import 'package:jai/features/widgets/cards/more/more_circle_card.dart';
@@ -142,7 +143,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     title: 'add_new_location',
                   ),
                   MoreCard(
-                    onTap: () {},
+                    onTap: () => showModalBottomSheet(
+                      context: context,
+                      backgroundColor: Colors.transparent,
+                      isScrollControlled: true,
+                      builder: (builder) => const ChangeLanguageBottomSheet(),
+                    ),
                     title: 'change_language',
                     isLast: true,
                   ),

@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
+import 'package:jai/features/widgets/icon_buttons/close.dart';
 
 class RateAppBottomSheet extends StatefulWidget {
   const RateAppBottomSheet({Key? key}) : super(key: key);
@@ -26,16 +27,10 @@ class _RateAppBottomSheetState extends State<RateAppBottomSheet> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
+          const Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              IconButton(
-                onPressed: () => Navigator.pop(context),
-                icon: SvgPicture.asset(
-                  'close'.toSvg,
-                  matchTextDirection: true,
-                ),
-              ),
+              Close(),
             ],
           ),
           4.ph,

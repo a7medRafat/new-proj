@@ -82,5 +82,6 @@
   "not_now": "ليس الآن",
   "notifications": "الإشعارات",
   "notifications_empty": "لا يوجد لديك إشعارات  في الوقت الحالي",
-  "delete": "حذف"
+  "delete": "حذف",
+  "app_language": "لغة التطبيق"
 }
