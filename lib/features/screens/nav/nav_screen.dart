@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/nav/screens/home.dart';
+import 'package:jai/features/screens/nav/screens/settings.dart';
 
 class NavScreen extends StatefulWidget {
   const NavScreen({Key? key, this.index}) : super(key: key);
@@ -29,7 +30,7 @@ class _NavScreenState extends State<NavScreen> {
       const HomeScreen(),
       const SizedBox(),
       const SizedBox(),
-      const SizedBox(),
+      const SettingsScreen(),
     ];
     // SystemChrome.setSystemUIOverlayStyle(
     //   const SystemUiOverlayStyle(

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
@@ -7,57 +8,51 @@ class MoreCard extends StatelessWidget {
   const MoreCard(
       {super.key,
       required this.title,
-      required this.assetPath,
-      required this.description,
-      this.onTap});
+      this.assetPath,
+      this.onTap,
+      this.isRed = false,
+      this.isLast = false,
+      this.withoutIcon = false});
 
-  final String assetPath;
   final String title;
-  final String description;
+  final String? assetPath;
+  final bool withoutIcon;
+  final bool isRed;
   final VoidCallback? onTap;
+  final bool isLast;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          border: const Border(
-              bottom: BorderSide(color: Color(0xFFF5E9DD), width: 0.5)),
-        ),
-        child: Row(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Theme.of(context).colorScheme.background,
-              ),
-              padding: const EdgeInsets.all(10),
-              child: SvgPicture.asset(assetPath.toSvg),
-            ),
-            10.pw,
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  title,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                      fontWeight: FontWeight.w400),
+                  tr(title),
+                  style: (isRed
+                          ? Theme.of(context).textTheme.bodySmall
+                          : Theme.of(context).textTheme.bodyLarge)
+                      ?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          fontWeight: FontWeight.w400),
                 ),
-                4.ph,
-                Text(
-                  description,
-                  style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                      fontWeight: FontWeight.w400),
-                ),
+                if (!withoutIcon)
+                  SvgPicture.asset((assetPath ?? 'arrow_profile').toSvg,
+                      matchTextDirection: true),
               ],
             ),
-          ],
-        ),
+          ),
+          if (!isLast)
+            Divider(
+              height: 0,
+              color: Theme.of(context).dividerColor.withOpacity(0.5),
+            ),
+        ],
       ),
     );
   }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="21.5" height="21.5" viewBox="0 0 21.5 21.5">
+  <g id="chat-bubble-question" transform="translate(0.75 0.75)">
+    <path id="Path_84057" data-name="Path 84057" d="M9,9c0-3.5,5.5-3.5,5.5,0,0,2.5-2.5,2-2.5,5m0,4.01L12.01,18" transform="translate(-2 -2)" fill="none" stroke="#eb1700" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Path_84058" data-name="Path 84058" d="M12,22a10,10,0,1,0-8.662-5L2.5,21.5,7,20.662A9.955,9.955,0,0,0,12,22Z" transform="translate(-2 -2)" fill="none" stroke="#eb1700" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+</svg>

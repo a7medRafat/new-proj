@@ -39,7 +39,7 @@ class MealCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                40.pw,
+                64.pw,
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,19 +51,9 @@ class MealCard extends StatelessWidget {
                             fontWeight: FontWeight.w400),
                         overflow: TextOverflow.ellipsis,
                       ),
-                      8.ph,
+                      4.ph,
                       Row(
                         children: [
-                          Text(
-                            '100 ${tr('rs')}',
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelMedium
-                                ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_SMALL,
-                                    fontWeight: FontWeight.w700),
-                          ),
-                          16.pw,
                           SvgPicture.asset('clock'.toSvg),
                           4.pw,
                           Text(
@@ -76,6 +66,16 @@ class MealCard extends StatelessWidget {
                                     fontWeight: FontWeight.w400),
                           ),
                         ],
+                      ),
+                      4.ph,
+                      Text(
+                        '100 ${tr('rs')}',
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelMedium
+                            ?.copyWith(
+                                fontSize: Dimensions.FONT_SIZE_SMALL,
+                                fontWeight: FontWeight.w700),
                       ),
                     ],
                   ),
@@ -93,8 +93,8 @@ class MealCard extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: 64,
-            width: 64,
+            height: 84,
+            width: 84,
             child: CircleAvatar(
               radius: 56,
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -103,8 +103,8 @@ class MealCard extends StatelessWidget {
                 child: ClipOval(
                   child: Image.asset(
                     'food'.toImage,
-                    height: 64,
-                    width: 64,
+                    height: 84,
+                    width: 84,
                     fit: BoxFit.fill,
                   ),
                 ),

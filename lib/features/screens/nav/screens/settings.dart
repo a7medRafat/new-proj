@@ -1,0 +1,181 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/widgets/cards/more/more_card.dart';
+import 'package:jai/features/widgets/cards/more/more_circle_card.dart';
+import 'package:jai/features/widgets/cards/more/more_group_widget.dart';
+
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Image.asset(
+          'settings_top'.toImage,
+          width: double.infinity,
+          fit: BoxFit.cover,
+        ),
+        SafeArea(
+          child: ListView(
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  0.pw,
+                  Row(
+                    children: [
+                      Container(
+                        height: 70,
+                        width: 70,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).dividerColor,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                              color: Theme.of(context).scaffoldBackgroundColor,
+                              width: 8),
+                        ),
+                        alignment: Alignment.center,
+                        child: SvgPicture.asset(
+                          'user'.toSvg,
+                          color: Theme.of(context).primaryColor,
+                        ),
+                      ),
+                      16.pw,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'هلا , لوريم',
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                                    fontWeight: FontWeight.w700),
+                          ),
+                          10.ph,
+                          Text(
+                            '+966 000 000 000',
+                            textDirection: TextDirection.ltr,
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                                    fontWeight: FontWeight.w400),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  SvgPicture.asset('notifications_more'.toSvg),
+                ],
+              ),
+              27.ph,
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 22, vertical: 20),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).cardColor,
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    MoreCircleCard(
+                      onTap: () {},
+                      assetPath: 'more_fav',
+                      title: 'favourites',
+                    ),
+                    MoreCircleCard(
+                      onTap: () {},
+                      assetPath: 'more_orders',
+                      title: 'my_orders',
+                    ),
+                    MoreCircleCard(
+                      onTap: () {},
+                      assetPath: 'more_cars',
+                      title: 'my_cars',
+                    ),
+                    MoreCircleCard(
+                      onTap: () {},
+                      assetPath: 'more_gift',
+                      title: 'gifts',
+                    ),
+                  ],
+                ),
+              ),
+              16.ph,
+              MoreGroupWidget(
+                title: 'settings',
+                assetPath: 'settings',
+                cards: [
+                  MoreCard(
+                    onTap: () {},
+                    title: 'change_name_phone',
+                  ),
+                  MoreCard(
+                    onTap: () {},
+                    title: 'location',
+                  ),
+                  MoreCard(
+                    onTap: () {},
+                    title: 'add_new_location',
+                  ),
+                  MoreCard(
+                    onTap: () {},
+                    title: 'change_language',
+                    isLast: true,
+                  ),
+                ],
+              ),
+              16.ph,
+              MoreGroupWidget(
+                title: 'help',
+                assetPath: 'help',
+                cards: [
+                  MoreCard(
+                    onTap: () {},
+                    title: 'faqs',
+                  ),
+                  MoreCard(
+                    onTap: () {},
+                    title: 'rate_app',
+                  ),
+                  MoreCard(
+                    onTap: () {},
+                    title: 'delete_account',
+                    isRed: true,
+                    withoutIcon: true,
+                    isLast: true,
+                  ),
+                ],
+              ),
+              16.ph,
+              MoreGroupWidget(
+                cards: [
+                  MoreCard(
+                    onTap: () {},
+                    title: 'logout',
+                    assetPath: 'logout',
+                    isLast: true,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

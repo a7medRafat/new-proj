@@ -63,5 +63,18 @@
   "book_table": "حجز الطاولة",
   "table_position": "مكان الطاولة",
   "inside": "داخلى",
-  "outside": "خارجي"
+  "outside": "خارجي",
+  "favourites": "المفضلة",
+  "my_orders": "طلباتي",
+  "my_cars": "سياراتي",
+  "gifts": "المكافآت",
+  "change_name_phone": "تغير الاسم أو رقم الجوال",
+  "location": "الموقع",
+  "add_new_location": "إضافة موقع جديد",
+  "change_language": "تغيير اللغة",
+  "help": "المساعدة",
+  "faqs": "الأسئلة الشائعة",
+  "rate_app": "تقييم التطبيق",
+  "delete_account": "حذف الحساب",
+  "logout": "تسجيل الخروج"
 }

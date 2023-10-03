@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="21.5" height="21.5" viewBox="0 0 21.5 21.5">
+  <g id="cart" transform="translate(-1.25 -1.25)">
+    <path id="Path_84061" data-name="Path 84061" d="M19.5,22A1.5,1.5,0,1,0,18,20.5,1.5,1.5,0,0,0,19.5,22Zm-10,0A1.5,1.5,0,1,0,8,20.5,1.5,1.5,0,0,0,9.5,22Z" fill="#f9f9f9" stroke="#1e3b4b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Path_84062" data-name="Path 84062" d="M5,4H22L20,15H7ZM5,4A2.925,2.925,0,0,0,2,2M20,15H5.23c-1.784,0-2.73.781-2.73,2s.946,2,2.73,2H19.5" fill="none" stroke="#1e3b4b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+</svg>
