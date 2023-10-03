@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+  <g id="Group_180579" data-name="Group 180579" transform="translate(-20 -85)">
+    <circle id="Ellipse_7514" data-name="Ellipse 7514" cx="11" cy="11" r="11" transform="translate(20 85)" fill="#eb1700"/>
+    <g id="Group_74294" data-name="Group 74294" transform="translate(23.957 89.065)">
+      <g id="vuesax_linear_trash" data-name="vuesax/linear/trash" transform="translate(0.107 0)">
+        <g id="trash">
+          <path id="Vector" d="M0,0H13.87V13.87H0Z" fill="none" opacity="0"/>
+          <path id="trash-2" data-name="trash" d="M13.272,6.23l-1.205,6.856a1.208,1.208,0,0,1-1.19,1H6a1.208,1.208,0,0,1-1.19-1L3.6,6.23M13.876,4.417h-3.4M3,4.417H6.4m0,0V3.208A1.208,1.208,0,0,1,7.607,2H9.269a1.208,1.208,0,0,1,1.208,1.208V4.417m-4.079,0h4.079" transform="translate(-1.489 -1.094)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

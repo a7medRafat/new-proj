@@ -7,6 +7,7 @@ import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/settings/change_name_or_phone/edit_data_screen.dart';
 import 'package:jai/features/screens/settings/faqs/faqs_screen.dart';
+import 'package:jai/features/screens/settings/my_cars/my_cars_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/change_language_bottom_sheet.dart';
 import 'package:jai/features/widgets/bottom_sheets/rate_app_bottom_sheet.dart';
 import 'package:jai/features/widgets/cards/more/more_card.dart';
@@ -115,7 +116,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       title: 'my_orders',
                     ),
                     MoreCircleCard(
-                      onTap: () {},
+                      onTap: () => Navigator.push(
+                          context,
+                          CupertinoPageRoute(
+                            builder: (_) => const MyCarsScreen(),
+                          )),
                       assetPath: 'more_cars',
                       title: 'my_cars',
                     ),

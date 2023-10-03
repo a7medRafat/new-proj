@@ -69,163 +69,165 @@ class _EditDataScreenState extends State<EditDataScreen> {
         leading: const Back(),
         elevation: 0,
       ),
-      body: LayoutBuilder(builder: (context, constraints) {
-        return SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: EdgeInsets.zero,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-                minWidth: constraints.maxWidth,
-                minHeight: constraints.maxHeight),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Form(
-                  key: _formKey,
-                  autovalidateMode: _autoValidate
-                      ? AutovalidateMode.always
-                      : AutovalidateMode.disabled,
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 24),
-                    margin: const EdgeInsets.symmetric(horizontal: 16),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius:
-                          const BorderRadius.vertical(top: Radius.circular(10)),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            padding: EdgeInsets.zero,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                  minWidth: constraints.maxWidth,
+                  minHeight: constraints.maxHeight),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Form(
+                    key: _formKey,
+                    autovalidateMode: _autoValidate
+                        ? AutovalidateMode.always
+                        : AutovalidateMode.disabled,
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 24),
+                      margin: const EdgeInsets.symmetric(horizontal: 16),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(10)),
+                      ),
+                      child: Column(
+                        children: [
+                          InputFormField(
+                            above: true,
+                            isPhone: true,
+                            readOnly: _isLoading,
+                            labelText: tr('phone'),
+                            initialValue: '594876332',
+                            hintText: '543543543',
+                            isValidating: isBlank(_phone),
+                            keyboardType: TextInputType.phone,
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly
+                            ],
+                            onChanged: (phone) {
+                              _phone = phone;
+                              setState(() {});
+                            },
+                            validator: Validator(
+                              rules: [
+                                RequiredRule(
+                                    validationMessage: tr('phone_validation')),
+                              ],
+                            ),
+                          ),
+                          12.ph,
+                          InputFormField(
+                            above: true,
+                            readOnly: _isLoading,
+                            labelText: tr('full_name'),
+                            hintText: tr('enter_full_name'),
+                            initialValue: 'Ahmed Mohamed',
+                            suffixIcon: SvgPicture.asset('user'.toSvg),
+                            onChanged: (name) {
+                              _name = name;
+                              setState(() {});
+                            },
+                            validator: Validator(
+                              rules: [
+                                RequiredRule(
+                                    validationMessage:
+                                        tr('full_name_validation')),
+                              ],
+                            ),
+                          ),
+                          12.ph,
+                          InputFormField(
+                            above: true,
+                            readOnly: true,
+                            onTap: () async {
+                              final date = await showDatePicker(
+                                context: context,
+                                firstDate: DateTime(1960),
+                                lastDate: DateTime(DateTime.now().year - 10),
+                                initialDate: DateTime(DateTime.now().year - 10),
+                              );
+
+                              if (date != null) {
+                                _birthdateController.text =
+                                    DateFormat('dd-MM-y').format(date);
+                                setState(() {});
+                              }
+                            },
+                            controller: _birthdateController,
+                            labelText: tr('birthdate'),
+                            hintText: tr('enter_birthdate'),
+                            suffixIcon: SvgPicture.asset('calendar'.toSvg),
+                            validator: Validator(
+                              rules: [
+                                RequiredRule(
+                                    validationMessage:
+                                        tr('birthdate_validation')),
+                              ],
+                            ),
+                          ),
+                          12.ph,
+                          SimpleDropDown<String>(
+                            list: [tr('male'), tr('female')],
+                            above: true,
+                            labelText: tr('gender'),
+                            hintText: tr('select_gender'),
+                            value: _gender,
+                            onChanged: (v) {},
+                            onSaved: (gender) => _gender = gender,
+                            validator: Validator(
+                              rules: [
+                                RequiredRule(
+                                    validationMessage: tr('gender_validation')),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 22),
                     child: Column(
                       children: [
-                        InputFormField(
-                          above: true,
-                          isPhone: true,
-                          readOnly: _isLoading,
-                          labelText: tr('phone'),
-                          initialValue: '594876332',
-                          hintText: '543543543',
-                          isValidating: isBlank(_phone),
-                          keyboardType: TextInputType.phone,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly
-                          ],
-                          onChanged: (phone) {
-                            _phone = phone;
-                            setState(() {});
-                          },
-                          validator: Validator(
-                            rules: [
-                              RequiredRule(
-                                  validationMessage: tr('phone_validation')),
-                            ],
-                          ),
+                        20.ph,
+                        !_isLoading
+                            ? CustomButton(
+                                onTap: _submit,
+                                title: tr('save'),
+                              )
+                            : Center(
+                                child: CircularProgressIndicator(
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                    Theme.of(context).primaryColor),
+                              )),
+                        8.ph,
+                        CustomButton(
+                          onTap: () => Navigator.pop(context),
+                          title: tr('cancel'),
+                          color: Theme.of(context).colorScheme.background,
+                          textStyle: Theme.of(context)
+                              .textTheme
+                              .bodyLarge
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                                  fontWeight: FontWeight.w700),
                         ),
-                        12.ph,
-                        InputFormField(
-                          above: true,
-                          readOnly: _isLoading,
-                          labelText: tr('full_name'),
-                          hintText: tr('enter_full_name'),
-                          initialValue: 'Ahmed Mohamed',
-                          suffixIcon: SvgPicture.asset('user'.toSvg),
-                          onChanged: (name) {
-                            _name = name;
-                            setState(() {});
-                          },
-                          validator: Validator(
-                            rules: [
-                              RequiredRule(
-                                  validationMessage:
-                                      tr('full_name_validation')),
-                            ],
-                          ),
-                        ),
-                        12.ph,
-                        InputFormField(
-                          above: true,
-                          readOnly: true,
-                          onTap: () async {
-                            final date = await showDatePicker(
-                              context: context,
-                              firstDate: DateTime(1960),
-                              lastDate: DateTime(DateTime.now().year - 10),
-                              initialDate: DateTime(DateTime.now().year - 10),
-                            );
-
-                            if (date != null) {
-                              _birthdateController.text =
-                                  DateFormat('dd-MM-y').format(date);
-                              setState(() {});
-                            }
-                          },
-                          controller: _birthdateController,
-                          labelText: tr('birthdate'),
-                          hintText: tr('enter_birthdate'),
-                          suffixIcon: SvgPicture.asset('calendar'.toSvg),
-                          validator: Validator(
-                            rules: [
-                              RequiredRule(
-                                  validationMessage:
-                                      tr('birthdate_validation')),
-                            ],
-                          ),
-                        ),
-                        12.ph,
-                        SimpleDropDown<String>(
-                          list: [tr('male'), tr('female')],
-                          above: true,
-                          labelText: tr('gender'),
-                          hintText: tr('select_gender'),
-                          value: _gender,
-                          onChanged: (v) {},
-                          onSaved: (gender) => _gender = gender,
-                          validator: Validator(
-                            rules: [
-                              RequiredRule(
-                                  validationMessage: tr('gender_validation')),
-                            ],
-                          ),
-                        ),
+                        20.ph,
                       ],
                     ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 22),
-                  child: Column(
-                    children: [
-                      20.ph,
-                      !_isLoading
-                          ? CustomButton(
-                              onTap: _submit,
-                              title: tr('save'),
-                            )
-                          : Center(
-                              child: CircularProgressIndicator(
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                  Theme.of(context).primaryColor),
-                            )),
-                      8.ph,
-                      CustomButton(
-                        onTap: () => Navigator.pop(context),
-                        title: tr('cancel'),
-                        color: Theme.of(context).colorScheme.background,
-                        textStyle: Theme.of(context)
-                            .textTheme
-                            .bodyLarge
-                            ?.copyWith(
-                                fontSize: Dimensions.FONT_SIZE_LARGE,
-                                fontWeight: FontWeight.w700),
-                      ),
-                      20.ph,
-                    ],
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        );
-      }),
+          );
+        },
+      ),
     );
   }
 }
