@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurants_screen.dart';
 import 'package:jai/features/widgets/cards/base/title_widget.dart';
 import 'package:jai/features/widgets/cards/home/order_type_card.dart';
@@ -103,7 +104,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         8.pw,
                         InkWell(
-                          onTap: () {},
+                          onTap: () => Navigator.push(
+                              context,
+                              CupertinoPageRoute(
+                                  builder: (_) => const NotificationsScreen())),
                           child: SvgPicture.asset('notifications'.toSvg),
                         ),
                       ],

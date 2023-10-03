@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
@@ -45,7 +47,12 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
             8.pw,
             SvgPicture.asset('map'.toSvg),
             8.pw,
-            SvgPicture.asset('notifications'.toSvg),
+            InkWell(
+                onTap: () => Navigator.push(
+                    context,
+                    CupertinoPageRoute(
+                        builder: (_) => const NotificationsScreen())),
+                child: SvgPicture.asset('notifications'.toSvg)),
             8.pw,
           ],
         ),

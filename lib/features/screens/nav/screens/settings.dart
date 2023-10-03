@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/features/screens/more/faqs_screen.dart';
+import 'package:jai/features/screens/notifications/notifications_screen.dart';
+import 'package:jai/features/screens/settings/faqs/faqs_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/rate_app_bottom_sheet.dart';
 import 'package:jai/features/widgets/cards/more/more_card.dart';
 import 'package:jai/features/widgets/cards/more/more_circle_card.dart';
@@ -81,7 +82,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ],
                   ),
-                  SvgPicture.asset('notifications_more'.toSvg),
+                  InkWell(
+                      onTap: () => Navigator.push(
+                          context,
+                          CupertinoPageRoute(
+                              builder: (_) => const NotificationsScreen())),
+                      child: SvgPicture.asset('notifications_more'.toSvg)),
                 ],
               ),
               27.ph,
