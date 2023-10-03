@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
 
 class FaqCard extends StatefulWidget {
   const FaqCard({super.key, this.opened = false});
@@ -42,11 +41,22 @@ class _FaqCardState extends State<FaqCard> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'كيف يمكنني حجز موعد ؟',
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                        fontWeight: FontWeight.w700),
+                  Row(
+                    children: [
+                      SvgPicture.asset(
+                        'help'.toSvg,
+                        height: 20,
+                        width: 20,
+                        color: Theme.of(context).colorScheme.background,
+                      ),
+                      12.pw,
+                      Text(
+                        'كيف يمكنني حجز موعد ؟',
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w700),
+                      ),
+                    ],
                   ),
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 350),
