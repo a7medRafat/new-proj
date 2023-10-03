@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/widgets/bottom_sheets/rate_app_bottom_sheet.dart';
 import 'package:jai/features/widgets/cards/more/more_card.dart';
 import 'package:jai/features/widgets/cards/more/more_circle_card.dart';
 import 'package:jai/features/widgets/cards/more/more_group_widget.dart';
@@ -149,7 +150,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     title: 'faqs',
                   ),
                   MoreCard(
-                    onTap: () {},
+                    onTap: () => showModalBottomSheet(
+                      context: context,
+                      backgroundColor: Colors.transparent,
+                      isScrollControlled: true,
+                      builder: (builder) => const RateAppBottomSheet(),
+                    ),
                     title: 'rate_app',
                   ),
                   MoreCard(
