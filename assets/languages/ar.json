@@ -83,5 +83,7 @@
   "notifications": "الإشعارات",
   "notifications_empty": "لا يوجد لديك إشعارات  في الوقت الحالي",
   "delete": "حذف",
-  "app_language": "لغة التطبيق"
+  "app_language": "لغة التطبيق",
+  "save": "حفظ",
+  "cancel": "إلغاء"
 }

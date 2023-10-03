@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
+import 'package:jai/features/screens/settings/change_name_or_phone/edit_data_screen.dart';
 import 'package:jai/features/screens/settings/faqs/faqs_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/change_language_bottom_sheet.dart';
 import 'package:jai/features/widgets/bottom_sheets/rate_app_bottom_sheet.dart';
@@ -131,7 +133,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 assetPath: 'settings',
                 cards: [
                   MoreCard(
-                    onTap: () {},
+                    onTap: () => Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (_) => const EditDataScreen(),
+                        )),
                     title: 'change_name_phone',
                   ),
                   MoreCard(
@@ -177,7 +183,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     title: 'rate_app',
                   ),
                   MoreCard(
-                    onTap: () {},
+                    onTap: () => Navigator.pushAndRemoveUntil(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (_) => const LoginScreen(),
+                        ),
+                        (route) => false),
                     title: 'delete_account',
                     isRed: true,
                     withoutIcon: true,
@@ -189,7 +200,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
               MoreGroupWidget(
                 cards: [
                   MoreCard(
-                    onTap: () {},
+                    onTap: () => Navigator.pushAndRemoveUntil(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (_) => const LoginScreen(),
+                        ),
+                        (route) => false),
                     title: 'logout',
                     assetPath: 'logout',
                     isLast: true,
