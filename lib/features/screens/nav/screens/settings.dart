@@ -1,7 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/more/faqs_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/rate_app_bottom_sheet.dart';
 import 'package:jai/features/widgets/cards/more/more_card.dart';
 import 'package:jai/features/widgets/cards/more/more_circle_card.dart';
@@ -146,7 +148,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 assetPath: 'help',
                 cards: [
                   MoreCard(
-                    onTap: () {},
+                    onTap: () => Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (_) => const FaqsScreen(),
+                        )),
                     title: 'faqs',
                   ),
                   MoreCard(
