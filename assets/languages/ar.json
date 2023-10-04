@@ -105,5 +105,11 @@
   "count": "عدد",
   "meals": "الوجبات",
   "current": "الحالي",
-  "history": "السجل"
+  "history": "السجل",
+  "order_number": "رقم الطلب",
+  "am": "ص",
+  "pm": "م",
+  "processing": "جاري التجهيز",
+  "receive": "استلام",
+  "details": "التفاصيل"
 }
