@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/filter/filter_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurants_screen.dart';
 import 'package:jai/features/widgets/cards/base/title_widget.dart';
@@ -131,7 +132,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     10.pw,
                     IconContainer(
-                      onTap: () {},
+                      onTap: () => Navigator.push(
+                          context,
+                          CupertinoPageRoute(
+                              builder: (_) => const FilterScreen())),
                       iconPath: 'filter'.toSvg,
                       iconColor: Theme.of(context).primaryColor,
                     )

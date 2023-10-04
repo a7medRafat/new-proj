@@ -117,5 +117,11 @@
   "came": "تم الحضور",
   "canceled": "ملغي",
   "reservation_number": "رقم الحجز",
-  "members_number": "عدد الأفراد"
+  "members_number": "عدد الأفراد",
+  "filter": "الفلتر",
+  "type": "النوع",
+  "rate": "التقييم",
+  "distance": "المسافة",
+  "stars": "نجوم",
+  "apply": "تطبيق"
 }
