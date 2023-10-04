@@ -8,7 +8,8 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
 
 class RestaurantCard extends StatefulWidget {
-  const RestaurantCard({super.key});
+  const RestaurantCard({super.key, this.isFavourite = false});
+  final bool isFavourite;
 
   @override
   State<RestaurantCard> createState() => _RestaurantCardState();
@@ -16,6 +17,12 @@ class RestaurantCard extends StatefulWidget {
 
 class _RestaurantCardState extends State<RestaurantCard> {
   bool _favourite = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _favourite = widget.isFavourite;
+  }
 
   @override
   Widget build(BuildContext context) {

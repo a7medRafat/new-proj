@@ -7,6 +7,7 @@ import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/settings/change_name_or_phone/edit_data_screen.dart';
 import 'package:jai/features/screens/settings/faqs/faqs_screen.dart';
+import 'package:jai/features/screens/settings/favourites/favourites_screen.dart';
 import 'package:jai/features/screens/settings/my_cars/my_cars_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/change_language_bottom_sheet.dart';
 import 'package:jai/features/widgets/bottom_sheets/rate_app_bottom_sheet.dart';
@@ -106,7 +107,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     MoreCircleCard(
-                      onTap: () {},
+                      onTap: () => Navigator.push(
+                          context,
+                          CupertinoPageRoute(
+                            builder: (_) => const FavouritesScreen(),
+                          )),
                       assetPath: 'more_fav',
                       title: 'favourites',
                     ),
