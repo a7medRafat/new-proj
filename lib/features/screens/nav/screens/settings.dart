@@ -9,11 +9,12 @@ import 'package:jai/features/screens/settings/change_name_or_phone/edit_data_scr
 import 'package:jai/features/screens/settings/faqs/faqs_screen.dart';
 import 'package:jai/features/screens/settings/favourites/favourites_screen.dart';
 import 'package:jai/features/screens/settings/my_cars/my_cars_screen.dart';
+import 'package:jai/features/screens/settings/my_orders/my_orders_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/change_language_bottom_sheet.dart';
 import 'package:jai/features/widgets/bottom_sheets/rate_app_bottom_sheet.dart';
-import 'package:jai/features/widgets/cards/more/more_card.dart';
-import 'package:jai/features/widgets/cards/more/more_circle_card.dart';
-import 'package:jai/features/widgets/cards/more/more_group_widget.dart';
+import 'package:jai/features/widgets/cards/settings/settings_card.dart';
+import 'package:jai/features/widgets/cards/settings/settings_circle_card.dart';
+import 'package:jai/features/widgets/cards/settings/settings_group_widget.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -106,7 +107,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    MoreCircleCard(
+                    SettingsCircleCard(
                       onTap: () => Navigator.push(
                           context,
                           CupertinoPageRoute(
@@ -115,12 +116,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       assetPath: 'more_fav',
                       title: 'favourites',
                     ),
-                    MoreCircleCard(
-                      onTap: () {},
+                    SettingsCircleCard(
+                      onTap: () => Navigator.push(
+                          context,
+                          CupertinoPageRoute(
+                            builder: (_) => const MyOrdersScreen(),
+                          )),
                       assetPath: 'more_orders',
                       title: 'my_orders',
                     ),
-                    MoreCircleCard(
+                    SettingsCircleCard(
                       onTap: () => Navigator.push(
                           context,
                           CupertinoPageRoute(
@@ -129,7 +134,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       assetPath: 'more_cars',
                       title: 'my_cars',
                     ),
-                    MoreCircleCard(
+                    SettingsCircleCard(
                       onTap: () {},
                       assetPath: 'more_gift',
                       title: 'gifts',
@@ -138,11 +143,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
               16.ph,
-              MoreGroupWidget(
+              SettingsGroupWidget(
                 title: 'settings',
                 assetPath: 'settings',
                 cards: [
-                  MoreCard(
+                  SettingsCard(
                     onTap: () => Navigator.push(
                         context,
                         CupertinoPageRoute(
@@ -150,15 +155,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         )),
                     title: 'change_name_phone',
                   ),
-                  MoreCard(
+                  SettingsCard(
                     onTap: () {},
                     title: 'location',
                   ),
-                  MoreCard(
+                  SettingsCard(
                     onTap: () {},
                     title: 'add_new_location',
                   ),
-                  MoreCard(
+                  SettingsCard(
                     onTap: () => showModalBottomSheet(
                       context: context,
                       backgroundColor: Colors.transparent,
@@ -171,11 +176,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
               16.ph,
-              MoreGroupWidget(
+              SettingsGroupWidget(
                 title: 'help',
                 assetPath: 'help',
                 cards: [
-                  MoreCard(
+                  SettingsCard(
                     onTap: () => Navigator.push(
                         context,
                         CupertinoPageRoute(
@@ -183,7 +188,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         )),
                     title: 'faqs',
                   ),
-                  MoreCard(
+                  SettingsCard(
                     onTap: () => showModalBottomSheet(
                       context: context,
                       backgroundColor: Colors.transparent,
@@ -192,7 +197,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     title: 'rate_app',
                   ),
-                  MoreCard(
+                  SettingsCard(
                     onTap: () => Navigator.pushAndRemoveUntil(
                         context,
                         CupertinoPageRoute(
@@ -207,9 +212,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
               16.ph,
-              MoreGroupWidget(
+              SettingsGroupWidget(
                 cards: [
-                  MoreCard(
+                  SettingsCard(
                     onTap: () => Navigator.pushAndRemoveUntil(
                         context,
                         CupertinoPageRoute(

@@ -7,8 +7,6 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/settings/favourites/tabs/favourite_meals_view.dart';
 import 'package:jai/features/screens/settings/favourites/tabs/favourite_restaurants_view.dart';
-import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
-import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_card.dart';
 import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
@@ -27,7 +25,7 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
     tr('restaurants'),
   ];
 
-  int _selectedtab = 0;
+  int _selectedTab = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -65,8 +63,8 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
             children: [
               CustomTabBar(
                   onTap: (value) {
-                    if (_selectedtab == value) return;
-                    _selectedtab = value;
+                    if (_selectedTab == value) return;
+                    _selectedTab = value;
                     setState(() {});
                   },
                   tabs: tabs,
@@ -75,7 +73,7 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
                 // child: Center(
                 //   child: SvgPicture.asset('fav_empty'.toSvg),
                 // ),
-                child: _selectedtab == 0
+                child: _selectedTab == 0
                     ? TweenAnimation(
                         key: UniqueKey(),
                         child: const FavouriteMealsView(),

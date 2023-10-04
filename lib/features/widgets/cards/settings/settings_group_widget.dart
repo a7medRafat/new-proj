@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/features/widgets/cards/more/more_card.dart';
+import 'package:jai/features/widgets/cards/settings/settings_card.dart';
 
-class MoreGroupWidget extends StatelessWidget {
-  const MoreGroupWidget(
+class SettingsGroupWidget extends StatelessWidget {
+  const SettingsGroupWidget(
       {super.key, this.assetPath, this.title, required this.cards});
 
   final String? assetPath;
   final String? title;
-  final List<MoreCard> cards;
+  final List<SettingsCard> cards;
 
   @override
   Widget build(BuildContext context) {
