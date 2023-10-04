@@ -1,0 +1,60 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/widgets/buttons/custom_button.dart';
+import 'package:jai/features/widgets/icon_buttons/close.dart';
+
+class TakePhotoPopUp extends StatelessWidget {
+  final void Function()? takeImageOnPressed;
+  final void Function()? pickImageOnPressed;
+
+  const TakePhotoPopUp(
+      {Key? key, this.pickImageOnPressed, this.takeImageOnPressed})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      titlePadding: EdgeInsets.zero,
+      title: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          16.pw,
+          Text(
+            tr('put_image'),
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                fontWeight: FontWeight.w700),
+          ),
+          const Close()
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: CustomButton(
+                  onTap: takeImageOnPressed,
+                  title: tr('camera'),
+                ),
+              ),
+              10.pw,
+              Expanded(
+                child: CustomButton(
+                  onTap: pickImageOnPressed,
+                  title: tr('gallery'),
+                ),
+              ),
+            ],
+          ),
+          20.ph,
+        ],
+      ),
+    );
+  }
+}

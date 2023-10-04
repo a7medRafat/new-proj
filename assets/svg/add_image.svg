@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="48" viewBox="0 0 60 48">
+  <g id="Group_180587" data-name="Group 180587" transform="translate(-296 -496)">
+    <g id="Rectangle_29452" data-name="Rectangle 29452" transform="translate(296 496)" fill="#f9f9f9" stroke="#e4e4e4" stroke-width="1">
+      <rect width="60" height="48" rx="10" stroke="none"/>
+      <rect x="0.5" y="0.5" width="59" height="47" rx="9.5" fill="none"/>
+    </g>
+    <path id="bx-plus" d="M19,11H13V5H11v6H5v2h6v6h2V13h6Z" transform="translate(314 508)" fill="#b4b4b4"/>
+  </g>
+</svg>

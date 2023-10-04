@@ -10,7 +10,12 @@ class CarCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(8),
+      padding: EdgeInsets.only(
+        top: 8,
+        bottom: 8,
+        left: context.locale.languageCode == 'ar' ? 20 : 8,
+        right: context.locale.languageCode == 'en' ? 20 : 8,
+      ),
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
@@ -44,9 +49,10 @@ class CarCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                12.ph,
+                4.ph,
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     CarDetailWidget(
                       title: tr('car_plate'),
@@ -54,16 +60,18 @@ class CarCard extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        IconButton(
-                            onPressed: () {},
-                            icon: SvgPicture.asset('edit_circle'.toSvg)),
-                        IconButton(
-                            onPressed: () {},
-                            icon: SvgPicture.asset('delete_circle'.toSvg)),
+                        InkWell(
+                            onTap: () {},
+                            child: SvgPicture.asset('edit_circle'.toSvg)),
+                        4.pw,
+                        InkWell(
+                            onTap: () {},
+                            child: SvgPicture.asset('delete_circle'.toSvg)),
                       ],
                     ),
                   ],
                 ),
+                12.ph,
               ],
             ),
           ),

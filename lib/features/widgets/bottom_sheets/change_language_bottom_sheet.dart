@@ -20,10 +20,15 @@ class ChangeLanguageBottomSheet extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Stack(
+            alignment: Alignment.center,
             children: [
-              0.pw,
+              const Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Close(),
+                ],
+              ),
               Text(
                 tr('app_language'),
                 textAlign: TextAlign.center,
@@ -31,7 +36,6 @@ class ChangeLanguageBottomSheet extends StatelessWidget {
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
                     fontWeight: FontWeight.w700),
               ),
-              const Close(),
             ],
           ),
           20.ph,

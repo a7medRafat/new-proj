@@ -89,5 +89,18 @@
   "car_type": "نوع السيارة",
   "car_plate": "لوحة السيارة",
   "car_color": "لون السيارة",
-  "add_new_car": "إضافة سيارة جديدة"
+  "add_new_car": "إضافة سيارة جديدة",
+  "add_car": "إضافة سيارة",
+  "enter_car_type": "ادخل نوع السيارة",
+  "car_type_validation": "برجاء إدخال نوع السيارة",
+  "enter_car_color": "ادخل لون السيارة",
+  "car_color_validation": "برجاء إدخال لون السيارة",
+  "car_plate_characters_validation": "برجاء إدخال حروف السيارة",
+  "car_plate_numbers_validation": "برجاء إدخال أرقام السيارة",
+  "car_images_validation": "برجاء إدخال صور للسيارة",
+  "put_image": "اختر كيف تريد وضع الصورة",
+  "camera": "الكاميرا",
+  "gallery": "المعرض",
+  "car_images": "صور السيارة",
+  "count": "عدد"
 }
