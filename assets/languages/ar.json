@@ -111,5 +111,11 @@
   "pm": "م",
   "processing": "جاري التجهيز",
   "receive": "استلام",
-  "details": "التفاصيل"
+  "details": "التفاصيل",
+  "my_reservations": "حجوزاتي",
+  "reserved": "محجوزة",
+  "came": "تم الحضور",
+  "canceled": "ملغي",
+  "reservation_number": "رقم الحجز",
+  "members_number": "عدد الأفراد"
 }

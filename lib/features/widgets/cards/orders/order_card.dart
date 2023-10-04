@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/widgets/cards/base/status_card.dart';
 
 class OrderCard extends StatelessWidget {
   const OrderCard(
@@ -87,7 +88,7 @@ class OrderCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    if (!isHistory)
+                    if (!isHistory) ...{
                       Row(
                         children: [
                           SvgPicture.asset('green_dot'.toSvg),
@@ -103,7 +104,8 @@ class OrderCard extends StatelessWidget {
                           ),
                         ],
                       ),
-                    8.ph,
+                      8.ph,
+                    },
                     StatusCard(
                       title: status,
                       textStyle: statusTextStyle,
@@ -135,30 +137,6 @@ class OrderCard extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class StatusCard extends StatelessWidget {
-  const StatusCard(
-      {super.key, required this.title, this.textStyle, required this.color});
-
-  final String title;
-  final TextStyle? textStyle;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Text(
-        title,
-        style: textStyle,
       ),
     );
   }

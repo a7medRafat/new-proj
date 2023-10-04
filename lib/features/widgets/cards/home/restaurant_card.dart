@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/features/widgets/cards/base/status_card.dart';
+import 'package:jai/features/widgets/cards/home/status_card.dart';
 import 'package:lottie/lottie.dart';
 
 class RestaurantCard extends StatefulWidget {
