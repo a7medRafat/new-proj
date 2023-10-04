@@ -110,6 +110,7 @@
   "am": "ص",
   "pm": "م",
   "processing": "جاري التجهيز",
+  "receive_way": "طريقة الاستلام",
   "receive": "استلام",
   "details": "التفاصيل",
   "my_reservations": "حجوزاتي",
@@ -123,5 +124,14 @@
   "rate": "التقييم",
   "distance": "المسافة",
   "stars": "نجوم",
-  "apply": "تطبيق"
+  "apply": "تطبيق",
+  "order_details": "تفاصيل الطلب",
+  "quantity": "الكمية",
+  "product_price": "سعر المنتج",
+  "discounts": "الخصومات",
+  "extras": "الأضافات",
+  "tax": "الضريبة",
+  "total": "المبلغ الأجمالى",
+  "confirm_arrival": "تأكيد وصول",
+  "cancel_order": "إلغاء الطلب"
 }

@@ -59,6 +59,7 @@ class IconContainer extends StatelessWidget {
               (color == Theme.of(context).primaryColor
                   ? Theme.of(context).cardColor
                   : null),
+          fit: BoxFit.cover,
         ),
       ),
     );

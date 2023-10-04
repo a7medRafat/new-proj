@@ -5,8 +5,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
-import 'package:jai/features/screens/settings/favourites/tabs/favourite_meals_view.dart';
-import 'package:jai/features/screens/settings/favourites/tabs/favourite_restaurants_view.dart';
 import 'package:jai/features/screens/settings/my_orders/tabs/current_orders_view.dart';
 import 'package:jai/features/screens/settings/my_orders/tabs/history_orders_view.dart';
 import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
@@ -21,7 +19,6 @@ class MyOrdersScreen extends StatefulWidget {
 }
 
 class _MyOrdersScreenState extends State<MyOrdersScreen> {
-  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final List<String> tabs = [
     tr('current'),
     tr('history'),
@@ -34,9 +31,8 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
     return DefaultTabController(
       length: tabs.length,
       child: Scaffold(
-        key: _scaffoldKey,
         appBar: AppBar(
-          backgroundColor: Theme.of(context).cardColor,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           title: Text(
             tr('my_orders'),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(

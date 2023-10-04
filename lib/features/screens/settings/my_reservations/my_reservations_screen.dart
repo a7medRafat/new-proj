@@ -19,7 +19,6 @@ class MyReservationsScreen extends StatefulWidget {
 }
 
 class _MyReservationsScreenState extends State<MyReservationsScreen> {
-  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final List<String> tabs = [
     tr('current'),
     tr('history'),
@@ -32,9 +31,8 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
     return DefaultTabController(
       length: tabs.length,
       child: Scaffold(
-        key: _scaffoldKey,
         appBar: AppBar(
-          backgroundColor: Theme.of(context).cardColor,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           title: Text(
             tr('my_reservations'),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(

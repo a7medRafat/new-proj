@@ -19,7 +19,6 @@ class FavouritesScreen extends StatefulWidget {
 }
 
 class _FavouritesScreenState extends State<FavouritesScreen> {
-  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final List<String> tabs = [
     tr('meals'),
     tr('restaurants'),
@@ -32,9 +31,8 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
     return DefaultTabController(
       length: tabs.length,
       child: Scaffold(
-        key: _scaffoldKey,
         appBar: AppBar(
-          backgroundColor: Theme.of(context).cardColor,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           title: Text(
             tr('favourites'),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
