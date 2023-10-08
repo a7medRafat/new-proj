@@ -26,6 +26,8 @@ class OrderDetailsScreen extends StatefulWidget {
 }
 
 class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
+  bool _arrived = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -144,10 +146,31 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             48.ph,
             Row(
               children: [
-                if (widget.isCarReceiving)
+                if (widget.isCarReceiving && !_arrived)
                   Expanded(
                     child: CustomButton(
-                      onTap: () {},
+                      onTap: () {
+                        _arrived = true;
+                        setState(() {});
+                        final snackBar = SnackBar(
+                          content: Center(
+                            child: Text(
+                              tr('arrival_confirmed'),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                                      fontWeight: FontWeight.w400),
+                            ),
+                          ),
+                          backgroundColor:
+                              Theme.of(context).textTheme.headlineMedium?.color,
+                          behavior: SnackBarBehavior.floating,
+                          shape: const StadiumBorder(),
+                        );
+                        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                      },
                       title: tr('confirm_arrival'),
                       color: Theme.of(context).textTheme.headlineMedium?.color,
                     ),
