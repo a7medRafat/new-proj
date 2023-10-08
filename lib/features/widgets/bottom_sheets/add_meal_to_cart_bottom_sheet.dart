@@ -28,17 +28,26 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   final List<String> _extras = [];
 
   _submit() async {
-    FocusScope.of(context).unfocus();
     try {
       _isLoading = true;
       setState(() {});
-      // final fcmToken = await context.read<AppProvider>().getFCMToken();
-      // if (!mounted) return;
-      // await context.read<AuthProvider>().login(_phone!, _password!, fcmToken!);
-      // if (!mounted) return;
-      // _isLoading = false;
-      // setState(() {});
       Navigator.pop(context);
+      final snackBar = SnackBar(
+        content: Text(
+          tr('added_to_cart'),
+          style: Theme.of(context).textTheme.displaySmall?.copyWith(
+              fontSize: Dimensions.FONT_SIZE_LARGE,
+              fontWeight: FontWeight.w400),
+        ),
+        backgroundColor: Theme.of(context).colorScheme.secondary,
+        behavior: SnackBarBehavior.floating,
+        action: SnackBarAction(
+          onPressed: () {},
+          label: tr('show_cart'),
+          textColor: Theme.of(context).cardColor,
+        ),
+      );
+      ScaffoldMessenger.of(context).showSnackBar(snackBar);
       _isLoading = false;
       setState(() {});
     } catch (e) {
