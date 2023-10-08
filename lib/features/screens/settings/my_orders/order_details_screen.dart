@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
+import 'package:jai/features/widgets/bottom_sheets/cancel_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/custom_data_row.dart';
 import 'package:jai/features/widgets/cards/base/order_details_restaurant_widget.dart';
@@ -27,6 +28,7 @@ class OrderDetailsScreen extends StatefulWidget {
 
 class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   bool _arrived = false;
+  bool _canceled = false;
 
   @override
   Widget build(BuildContext context) {
@@ -142,7 +144,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           const OrderDetailsWidget(),
           24.ph,
           const PriceDetailsWidget(),
-          if (!widget.isHistory) ...{
+          if (!widget.isHistory && !_canceled) ...{
             48.ph,
             Row(
               children: [
@@ -175,21 +177,26 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       color: Theme.of(context).textTheme.headlineMedium?.color,
                     ),
                   ),
-                if (widget.isCarReceiving && !widget.isHistory) 10.pw,
-                if (!widget.isHistory)
-                  Expanded(
-                    child: CustomButton(
-                      onTap: () {},
-                      title: tr('cancel_order'),
-                      color: Theme.of(context).colorScheme.background,
-                      textStyle: Theme.of(context)
-                          .textTheme
-                          .bodyLarge
-                          ?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_LARGE,
-                              fontWeight: FontWeight.w700),
-                    ),
+                if (widget.isCarReceiving && !_arrived) 10.pw,
+                Expanded(
+                  child: CustomButton(
+                    onTap: () async {
+                      _canceled = await showModalBottomSheet(
+                            context: context,
+                            backgroundColor: Colors.transparent,
+                            isScrollControlled: true,
+                            builder: (builder) => const CancelBottomSheet(),
+                          ) ??
+                          false;
+                      setState(() {});
+                    },
+                    title: tr('cancel_order'),
+                    color: Theme.of(context).colorScheme.background,
+                    textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                        fontWeight: FontWeight.w700),
                   ),
+                ),
               ],
             ),
           },

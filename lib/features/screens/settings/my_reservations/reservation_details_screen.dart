@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
+import 'package:jai/features/widgets/bottom_sheets/cancel_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/order_details_restaurant_widget.dart';
 import 'package:jai/features/widgets/cards/reservations/reservation_details/reservation_details_widget.dart';
@@ -21,6 +22,7 @@ class ReservationDetailsScreen extends StatefulWidget {
 }
 
 class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
+  bool _canceled = false;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -98,10 +100,20 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
           24.ph,
           const ReservationDetailsWidget(),
           12.ph,
-          if (!widget.isHistory) ...{
+          if (!widget.isHistory && !_canceled) ...{
             48.ph,
             CustomButton(
-              onTap: () {},
+              onTap: () async {
+                _canceled = await showModalBottomSheet(
+                      context: context,
+                      backgroundColor: Colors.transparent,
+                      isScrollControlled: true,
+                      builder: (builder) =>
+                          const CancelBottomSheet(isReservation: true),
+                    ) ??
+                    false;
+                setState(() {});
+              },
               title: tr('cancel_reservation'),
               color: Theme.of(context).colorScheme.background,
               textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(

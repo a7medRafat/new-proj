@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/features/widgets/cards/base/custom_radio_selector.dart';
+import 'package:jai/features/widgets/cards/base/radio_selector_widget.dart';
 
 class MealSizesWidget extends StatelessWidget {
   const MealSizesWidget(
@@ -27,22 +27,22 @@ class MealSizesWidget extends StatelessWidget {
               fontWeight: FontWeight.w700),
         ),
         12.ph,
-        CustomRadioSelector(
-          onSelect: onSelect,
+        RadioSelectorWidget(
+          onTap: onSelect,
           title: tr('small'),
           price: 0,
           selected: selectedSize == tr('small'),
         ),
         10.ph,
-        CustomRadioSelector(
-          onSelect: onSelect,
+        RadioSelectorWidget(
+          onTap: onSelect,
           title: tr('medium'),
           price: 10,
           selected: selectedSize == tr('medium'),
         ),
         10.ph,
-        CustomRadioSelector(
-          onSelect: onSelect,
+        RadioSelectorWidget(
+          onTap: onSelect,
           title: tr('large'),
           price: 20,
           selected: selectedSize == tr('large'),

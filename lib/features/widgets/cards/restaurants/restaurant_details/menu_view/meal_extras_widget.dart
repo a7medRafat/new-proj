@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/features/widgets/cards/base/custom_radio_selector.dart';
+import 'package:jai/features/widgets/cards/base/radio_selector_widget.dart';
 
 class MealExtrasWidget extends StatelessWidget {
   const MealExtrasWidget(
@@ -45,24 +45,24 @@ class MealExtrasWidget extends StatelessWidget {
               fontWeight: FontWeight.w400),
         ),
         12.ph,
-        CustomRadioSelector(
-          onSelect: onSelect,
+        RadioSelectorWidget(
+          onTap: onSelect,
           title: tr('extra_cheese'),
           price: 3,
           isCheckbox: true,
           selected: selectedExtras.contains(tr('extra_cheese')),
         ),
         10.ph,
-        CustomRadioSelector(
-          onSelect: onSelect,
+        RadioSelectorWidget(
+          onTap: onSelect,
           title: tr('extra_chicken'),
           price: 7,
           isCheckbox: true,
           selected: selectedExtras.contains(tr('extra_chicken')),
         ),
         10.ph,
-        CustomRadioSelector(
-          onSelect: onSelect,
+        RadioSelectorWidget(
+          onTap: onSelect,
           title: tr('extra_meat'),
           price: 10,
           isCheckbox: true,

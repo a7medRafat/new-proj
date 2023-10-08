@@ -159,5 +159,15 @@
   "add_cart": "إضافة الى السلة",
   "added_to_cart": "تم الأضافة الى السلة",
   "show_cart": "عرض السلة",
-  "arrival_confirmed": "تم تأكيد وصولك"
+  "arrival_confirmed": "تم تأكيد وصولك",
+  "cancel_reason": "حدد سبب الإلغاء",
+  "wrong_food": "طلبت الطعام الخاطئ",
+  "too_much_time_deliver": "وقت التسليم هو أكثر من اللازم",
+  "other_reasons": "أسباب أخري",
+  "confirm": "تأكيد",
+  "back": "الرجوع",
+  "select_reason": "برجاء تحديد سبب الإلغاء",
+  "canceled_successfully": "تم الغاء {type} بنجاح",
+  "reservation": "الحجز",
+  "order": "الطلب"
 }
