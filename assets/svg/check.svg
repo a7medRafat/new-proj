@@ -1,4 +1,15 @@
-<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="0.5" y="0.5" width="16" height="16" rx="3.5" fill="#1E3B4B" stroke="#1E3B4B"/>
-<path d="M6.91667 10.9997L9.8299 13.9163L15.6667 8.08301" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <g id="Group_180730" data-name="Group 180730" transform="translate(-374 -504)">
+    <g id="Group_180731" data-name="Group 180731">
+      <g id="Group_180732" data-name="Group 180732">
+        <g id="Group_180733" data-name="Group 180733">
+          <g id="Rectangle_29481" data-name="Rectangle 29481" transform="translate(374 504)" fill="#eb1700" stroke="#eb1700" stroke-width="1">
+            <rect width="16" height="16" rx="4" stroke="none"/>
+            <rect x="0.5" y="0.5" width="15" height="15" rx="3.5" fill="none"/>
+          </g>
+          <path id="success" d="M3.936,12.805a.9.9,0,0,1-.67-.288L.317,9.261a.756.756,0,0,1-.189-.812.858.858,0,0,1,.694-.531.91.91,0,0,1,.834.318L3.8,10.607l4.647-7.4a.915.915,0,0,1,1.192-.293.768.768,0,0,1,.319,1.1L4.691,12.4a.883.883,0,0,1-.681.4q-.037,0-.075,0Z" transform="translate(376.92 504.195)" fill="#fff"/>
+        </g>
+      </g>
+    </g>
+  </g>
 </svg>

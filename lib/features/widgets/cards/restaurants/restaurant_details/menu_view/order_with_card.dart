@@ -1,0 +1,123 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
+
+class OrderWithCard extends StatefulWidget {
+  const OrderWithCard(
+      {super.key,
+      required this.title,
+      required this.price,
+      required this.imagePath});
+
+  final String imagePath;
+  final String title;
+  final num price;
+
+  @override
+  State<OrderWithCard> createState() => _OrderWithCardState();
+}
+
+class _OrderWithCardState extends State<OrderWithCard> {
+  bool _added = false;
+  int _quantity = 1;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 170,
+      child: Column(
+        children: [
+          Container(
+            height: 150,
+            width: 170,
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              border:
+                  Border.all(color: Theme.of(context).colorScheme.secondary),
+              color: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+            ),
+            alignment: Alignment.center,
+            child: Image.asset(widget.imagePath),
+          ),
+          8.ph,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  widget.title,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      fontWeight: FontWeight.w400),
+                ),
+                Text(
+                  '${widget.price} ${tr('rs')}',
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      fontWeight: FontWeight.w400),
+                ),
+              ],
+            ),
+          ),
+          10.ph,
+          if (!_added)
+            InkWell(
+              onTap: () {
+                _added = true;
+                setState(() {});
+              },
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 2, horizontal: 24),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.secondary,
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Text(
+                  tr('add'),
+                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      fontWeight: FontWeight.w700),
+                ),
+              ),
+            )
+          else
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton(
+                  onPressed: () {
+                    _quantity++;
+                    setState(() {});
+                  },
+                  icon: SvgPicture.asset('add'.toSvg),
+                ),
+                Text(
+                  '$_quantity',
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                      fontWeight: FontWeight.w700),
+                ),
+                IconButton(
+                  onPressed: () {
+                    if (_quantity == 1) {
+                      _added = false;
+                      setState(() {});
+                      return;
+                    }
+                    _quantity--;
+                    setState(() {});
+                  },
+                  icon: SvgPicture.asset('minus'.toSvg),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+}

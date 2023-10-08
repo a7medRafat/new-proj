@@ -142,5 +142,19 @@
   "table": "طاولة",
   "reservation_date": "تاريخ الحجز",
   "time": "الساعة",
-  "members": "أفراد"
+  "members": "أفراد",
+  "desc": "الوصف",
+  "size": "الحجم",
+  "small": "صغير",
+  "medium": "وسط",
+  "large": "كبير",
+  "extra_cheese": "جبن إضافي",
+  "extra_chicken": "دجاج إضافي",
+  "extra_meat": "لحم إضافي",
+  "extra_options": "طلبات إضافية",
+  "optional": "(أختيارى)",
+  "extra_condition": "تحتاج إلى تحديد من 1 إلى 2 كحد أقصى",
+  "add": "اضف",
+  "total_price": "اجمالى السعر",
+  "add_cart": "إضافة الى السلة"
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/widgets/bottom_sheets/add_meal_to_cart_bottom_sheet.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 
 class MealCard extends StatelessWidget {
@@ -82,7 +83,13 @@ class MealCard extends StatelessWidget {
                 ),
                 8.pw,
                 IconContainer(
-                  onTap: () {},
+                  onTap: () => showModalBottomSheet(
+                    context: context,
+                    backgroundColor: Colors.transparent,
+                    isScrollControlled: true,
+                    useSafeArea: true,
+                    builder: (builder) => const AddMealToCartBottomSheet(),
+                  ),
                   height: 22,
                   width: 22,
                   iconPath: 'plus'.toSvg,

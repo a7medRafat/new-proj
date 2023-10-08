@@ -35,8 +35,8 @@ class CheckboxTitled extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_SMALL,
                   fontWeight: FontWeight.w400),
             ),
           ),
