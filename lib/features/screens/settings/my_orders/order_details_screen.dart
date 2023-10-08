@@ -7,17 +7,19 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/custom_data_row.dart';
-import 'package:jai/features/widgets/cards/base/price_details_widget.dart';
+import 'package:jai/features/widgets/cards/base/order_details_restaurant_widget.dart';
 import 'package:jai/features/widgets/cards/base/status_card.dart';
 import 'package:jai/features/widgets/cards/orders/order_details/car_details_widget.dart';
-import 'package:jai/features/widgets/cards/orders/order_details/order_details_restaurant_widget.dart';
 import 'package:jai/features/widgets/cards/orders/order_details/order_details_widget.dart';
+import 'package:jai/features/widgets/cards/orders/order_details/price_details_widget.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
-  const OrderDetailsScreen({super.key, this.isCarReceiving = false});
+  const OrderDetailsScreen(
+      {super.key, this.isCarReceiving = false, this.isHistory = false});
 
   final bool isCarReceiving;
+  final bool isHistory;
 
   @override
   State<OrderDetailsScreen> createState() => _OrderDetailsScreenState();
@@ -138,31 +140,36 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           const OrderDetailsWidget(),
           24.ph,
           const PriceDetailsWidget(),
-          48.ph,
-          Row(
-            children: [
-              if (widget.isCarReceiving) ...{
-                Expanded(
-                  child: CustomButton(
-                    onTap: () {},
-                    title: tr('confirm_arrival'),
-                    color: Theme.of(context).textTheme.headlineMedium?.color,
+          if (!widget.isHistory) ...{
+            48.ph,
+            Row(
+              children: [
+                if (widget.isCarReceiving)
+                  Expanded(
+                    child: CustomButton(
+                      onTap: () {},
+                      title: tr('confirm_arrival'),
+                      color: Theme.of(context).textTheme.headlineMedium?.color,
+                    ),
                   ),
-                ),
-                10.pw,
-              },
-              Expanded(
-                child: CustomButton(
-                  onTap: () {},
-                  title: tr('cancel_order'),
-                  color: Theme.of(context).colorScheme.background,
-                  textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      fontWeight: FontWeight.w700),
-                ),
-              ),
-            ],
-          ),
+                if (widget.isCarReceiving && !widget.isHistory) 10.pw,
+                if (!widget.isHistory)
+                  Expanded(
+                    child: CustomButton(
+                      onTap: () {},
+                      title: tr('cancel_order'),
+                      color: Theme.of(context).colorScheme.background,
+                      textStyle: Theme.of(context)
+                          .textTheme
+                          .bodyLarge
+                          ?.copyWith(
+                              fontSize: Dimensions.FONT_SIZE_LARGE,
+                              fontWeight: FontWeight.w700),
+                    ),
+                  ),
+              ],
+            ),
+          },
         ],
       ),
     );

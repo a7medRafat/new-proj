@@ -15,8 +15,10 @@ class HistoryOrdersView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 20),
       children: [
         OrderCard(
-          onTap: () => Navigator.push(context,
-              CupertinoPageRoute(builder: (_) => const OrderDetailsScreen())),
+          onTap: () => Navigator.push(
+              context,
+              CupertinoPageRoute(
+                  builder: (_) => const OrderDetailsScreen(isHistory: true))),
           status: tr('details'),
           statusTextStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
               fontSize: Dimensions.FONT_SIZE_SMALL,
@@ -26,8 +28,10 @@ class HistoryOrdersView extends StatelessWidget {
           isHistory: true,
         ),
         OrderCard(
-          onTap: () => Navigator.push(context,
-              CupertinoPageRoute(builder: (_) => const OrderDetailsScreen())),
+          onTap: () => Navigator.push(
+              context,
+              CupertinoPageRoute(
+                  builder: (_) => const OrderDetailsScreen(isHistory: true))),
           status: tr('details'),
           statusTextStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
               fontSize: Dimensions.FONT_SIZE_SMALL,

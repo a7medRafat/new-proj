@@ -126,6 +126,7 @@
   "stars": "نجوم",
   "apply": "تطبيق",
   "order_details": "تفاصيل الطلب",
+  "reservation_details": "تفاصيل الحجز",
   "quantity": "الكمية",
   "product_price": "سعر المنتج",
   "discounts": "الخصومات",
@@ -134,5 +135,12 @@
   "total": "المبلغ الأجمالى",
   "confirm_arrival": "تأكيد وصول",
   "cancel_order": "إلغاء الطلب",
-  "status": "الحالة"
+  "cancel_reservation": "إلغاء الحجز",
+  "status": "الحالة",
+  "nothing": "لا يوجد",
+  "the_table": "الطاولة",
+  "table": "طاولة",
+  "reservation_date": "تاريخ الحجز",
+  "time": "الساعة",
+  "members": "أفراد"
 }
