@@ -15,7 +15,9 @@ import 'package:jai/features/widgets/cards/orders/order_details/order_details_wi
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
-  const OrderDetailsScreen({super.key});
+  const OrderDetailsScreen({super.key, this.isCarReceiving = false});
+
+  final bool isCarReceiving;
 
   @override
   State<OrderDetailsScreen> createState() => _OrderDetailsScreenState();
@@ -114,31 +116,41 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           CustomDataRow(
             title: tr('receive_way'),
             tileWidget: StatusCard(
-              title: tr('receive'),
-              textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  fontSize: Dimensions.FONT_SIZE_SMALL,
-                  fontWeight: FontWeight.w400),
-              color: Theme.of(context).colorScheme.secondary.withOpacity(0.2),
+              title: widget.isCarReceiving ? tr('car_deliver') : tr('receive'),
+              textStyle: (widget.isCarReceiving
+                      ? Theme.of(context).textTheme.bodyLarge
+                      : Theme.of(context).textTheme.bodySmall)
+                  ?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      fontWeight: FontWeight.w400),
+              color: (widget.isCarReceiving
+                      ? Theme.of(context).textTheme.bodyLarge!.color!
+                      : Theme.of(context).colorScheme.secondary)
+                  .withOpacity(0.2),
             ),
             isLast: true,
           ),
           12.ph,
-          const CarDetailsWidget(),
-          24.ph,
+          if (widget.isCarReceiving) ...{
+            const CarDetailsWidget(),
+            24.ph,
+          },
           const OrderDetailsWidget(),
           24.ph,
           const PriceDetailsWidget(),
           48.ph,
           Row(
             children: [
-              Expanded(
-                child: CustomButton(
-                  onTap: () {},
-                  title: tr('confirm_arrival'),
-                  color: Theme.of(context).textTheme.headlineMedium?.color,
+              if (widget.isCarReceiving) ...{
+                Expanded(
+                  child: CustomButton(
+                    onTap: () {},
+                    title: tr('confirm_arrival'),
+                    color: Theme.of(context).textTheme.headlineMedium?.color,
+                  ),
                 ),
-              ),
-              10.pw,
+                10.pw,
+              },
               Expanded(
                 child: CustomButton(
                   onTap: () {},

@@ -133,5 +133,6 @@
   "tax": "الضريبة",
   "total": "المبلغ الأجمالى",
   "confirm_arrival": "تأكيد وصول",
-  "cancel_order": "إلغاء الطلب"
+  "cancel_order": "إلغاء الطلب",
+  "status": "الحالة"
 }

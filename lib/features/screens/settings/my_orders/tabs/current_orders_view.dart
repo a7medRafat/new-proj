@@ -15,8 +15,11 @@ class CurrentOrdersView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 20),
       children: [
         OrderCard(
-          onTap: () => Navigator.push(context,
-              CupertinoPageRoute(builder: (_) => const OrderDetailsScreen())),
+          onTap: () => Navigator.push(
+              context,
+              CupertinoPageRoute(
+                  builder: (_) =>
+                      const OrderDetailsScreen(isCarReceiving: true))),
           status: tr('car_deliver'),
           statusTextStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
               fontSize: Dimensions.FONT_SIZE_SMALL,
