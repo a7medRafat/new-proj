@@ -12,7 +12,9 @@ import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 
 class MyOrdersScreen extends StatefulWidget {
-  const MyOrdersScreen({super.key});
+  const MyOrdersScreen({super.key, this.fromNav = false});
+
+  final bool fromNav;
 
   @override
   State<MyOrdersScreen> createState() => _MyOrdersScreenState();
@@ -39,7 +41,7 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                 fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
                 fontWeight: FontWeight.w700),
           ),
-          leading: const Back(),
+          leading: widget.fromNav ? null : const Back(),
           elevation: 0,
           actions: [
             SvgPicture.asset('route'.toSvg),
