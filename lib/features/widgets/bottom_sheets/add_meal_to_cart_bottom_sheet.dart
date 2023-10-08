@@ -41,6 +41,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
         ),
         backgroundColor: Theme.of(context).colorScheme.secondary,
         behavior: SnackBarBehavior.floating,
+        shape: const StadiumBorder(),
         action: SnackBarAction(
           onPressed: () {},
           label: tr('show_cart'),
