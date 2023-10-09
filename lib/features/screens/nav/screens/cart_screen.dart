@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
+import 'package:jai/features/screens/settings/my_cars/my_cars_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/cart/cart_meal_card.dart';
 import 'package:jai/features/widgets/cards/cart/cart_price_details_widget.dart';
@@ -27,6 +28,7 @@ class _CartScreenState extends State<CartScreen> {
   bool _autoValidate = false;
 
   int _selectedTab = 0;
+  bool _carSelected = false;
   String? _coupon;
 
   _submitCoupon() {
@@ -99,6 +101,7 @@ class _CartScreenState extends State<CartScreen> {
                     onTap: () {
                       if (_selectedTab == 0) return;
                       _selectedTab = 0;
+                      _carSelected = false;
                       setState(() {});
                     },
                     title: tr('from_restaurant'),
@@ -108,12 +111,20 @@ class _CartScreenState extends State<CartScreen> {
                 10.pw,
                 Expanded(
                   child: ReceiveTypeSelector(
-                    onTap: () {
+                    onTap: () async {
                       if (_selectedTab == 1) return;
                       _selectedTab = 1;
+                      _carSelected = await Navigator.push(
+                              context,
+                              CupertinoPageRoute(
+                                  builder: (_) =>
+                                      const MyCarsScreen(selector: true))) !=
+                          null;
+                      if (!_carSelected) _selectedTab = 0;
                       setState(() {});
                     },
-                    title: tr('to_car'),
+                    title:
+                        '${tr('to_car')} ${_carSelected ? '(نيسان أكس تريل)' : ''}',
                     selected: _selectedTab == 1,
                   ),
                 ),

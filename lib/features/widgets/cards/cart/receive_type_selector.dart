@@ -34,6 +34,7 @@ class ReceiveTypeSelector extends StatelessWidget {
               ?.copyWith(
                   fontSize: Dimensions.FONT_SIZE_DEFAULT,
                   fontWeight: FontWeight.w400),
+          overflow: TextOverflow.ellipsis,
         ),
       ),
     );

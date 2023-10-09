@@ -1,19 +1,24 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/bottom_sheets/add_car_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/cars/car_card.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 
 class MyCarsScreen extends StatefulWidget {
-  const MyCarsScreen({super.key});
+  const MyCarsScreen({super.key, this.selector = false});
+
+  final bool selector;
 
   @override
   State<MyCarsScreen> createState() => _MyCarsScreenState();
 }
 
 class _MyCarsScreenState extends State<MyCarsScreen> {
+  int? _selectedIndex;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -40,21 +45,60 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Column(
+                  Column(
                     children: [
-                      CarCard(),
-                      CarCard(),
+                      CarCard(
+                        onTap: () {
+                          _selectedIndex = 0;
+                          setState(() {});
+                        },
+                        selector: widget.selector,
+                        selected: _selectedIndex == 0,
+                      ),
+                      CarCard(
+                        onTap: () {
+                          _selectedIndex = 1;
+                          setState(() {});
+                        },
+                        selector: widget.selector,
+                        selected: _selectedIndex == 1,
+                      ),
                     ],
                   ),
-                  CustomButton(
-                    onTap: () => showModalBottomSheet(
-                      context: context,
-                      backgroundColor: Colors.transparent,
-                      isScrollControlled: true,
-                      useSafeArea: true,
-                      builder: (builder) => const AddCarBottomSheet(),
-                    ),
-                    title: tr('add_new_car'),
+                  Column(
+                    children: [
+                      CustomButton(
+                        onTap: () => showModalBottomSheet(
+                          context: context,
+                          backgroundColor: Colors.transparent,
+                          isScrollControlled: true,
+                          useSafeArea: true,
+                          builder: (builder) => const AddCarBottomSheet(),
+                        ),
+                        title: tr('add_new_car'),
+                        color: widget.selector
+                            ? Theme.of(context).colorScheme.background
+                            : null,
+                        textStyle: widget.selector
+                            ? Theme.of(context).textTheme.labelLarge?.copyWith(
+                                fontSize: Dimensions.FONT_SIZE_LARGE,
+                                fontWeight: FontWeight.w700)
+                            : null,
+                      ),
+                      if (widget.selector) ...{
+                        8.ph,
+                        CustomButton(
+                          onTap: () {
+                            if (_selectedIndex == null) {
+                              showCustomSnackBar(tr('select_car'), context);
+                              return;
+                            }
+                            Navigator.pop(context, _selectedIndex);
+                          },
+                          title: tr('continue'),
+                        ),
+                      },
+                    ],
                   ),
                 ],
               ),
