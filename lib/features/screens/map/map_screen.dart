@@ -1,0 +1,239 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/widgets/buttons/custom_button.dart';
+import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
+import 'package:quiver/strings.dart';
+
+class MapScreen extends StatefulWidget {
+  const MapScreen({super.key});
+
+  @override
+  State<MapScreen> createState() => _MapScreenState();
+}
+
+class _MapScreenState extends State<MapScreen> {
+  final Completer<GoogleMapController> _controller = Completer();
+  List<Marker> _myMarker = [];
+  String? _search;
+  String? _subLocality;
+  String? _location;
+  late Uint8List _markerIcon;
+  bool _isLoading = false;
+  LatLng? _selectedLocation;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      _getLocation();
+    });
+  }
+
+  Future<void> _getLocation() async {
+    try {
+      _isLoading = true;
+      setState(() {});
+
+      LocationPermission permission = await Geolocator.requestPermission();
+
+      if (permission == LocationPermission.whileInUse ||
+          permission == LocationPermission.always) {
+        Position position = await Geolocator.getCurrentPosition(
+            desiredAccuracy: LocationAccuracy.high);
+        _selectedLocation = LatLng(position.latitude, position.longitude);
+
+        _handleTap(_selectedLocation!);
+        _isLoading = false;
+        if (mounted) setState(() {});
+      } else {
+        _isLoading = false;
+        if (mounted) setState(() {});
+      }
+    } catch (e) {
+      _isLoading = false;
+      if (mounted) setState(() {});
+    }
+  }
+
+  Future<Uint8List?> getBytesFromAsset(String path, int width) async {
+    ByteData data = await rootBundle.load(path);
+    ui.Codec codec = await ui.instantiateImageCodec(data.buffer.asUint8List(),
+        targetWidth: width);
+    ui.FrameInfo fi = await codec.getNextFrame();
+    return (await fi.image.toByteData(format: ui.ImageByteFormat.png))
+        ?.buffer
+        .asUint8List();
+  }
+
+  _handleTap(LatLng tappedPoint) async {
+    _selectedLocation = tappedPoint;
+    setState(() {
+      _myMarker = [];
+      _myMarker.add(Marker(
+        markerId: MarkerId(tappedPoint.toString()),
+        position: tappedPoint,
+        // icon: BitmapDescriptor.fromBytes(_markerIcon),
+      ));
+    });
+    final placeMarks = await placemarkFromCoordinates(
+      _selectedLocation?.latitude ?? 29.9728896,
+      _selectedLocation?.longitude ?? 31.2377344,
+      localeIdentifier: context.locale.languageCode,
+    );
+    _subLocality = placeMarks.first.locality;
+    _location =
+        '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+    setState(() {});
+  }
+
+  void _onMapCreated(GoogleMapController controller) {
+    _controller.complete(controller);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Stack(
+        children: [
+          _isLoading
+              ? Center(
+                  child: Platform.isAndroid
+                      ? const CircularProgressIndicator()
+                      : const CupertinoActivityIndicator(),
+                )
+              : GoogleMap(
+                  myLocationEnabled: false,
+                  myLocationButtonEnabled: false,
+                  markers: Set.from(_myMarker),
+                  zoomControlsEnabled: false,
+                  onCameraMove: (CameraPosition p) => _handleTap(p.target),
+                  initialCameraPosition: CameraPosition(
+                    target: _selectedLocation ??
+                        const LatLng(
+                          29.9728896,
+                          31.2377344,
+                        ),
+                    zoom: 14.0,
+                  ),
+                  onMapCreated: _onMapCreated,
+                ),
+          SafeArea(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: () => Navigator.pop(context),
+                          icon: SvgPicture.asset(
+                            'arrow_back'.toSvg,
+                            matchTextDirection: true,
+                          ),
+                        ),
+                        Text(
+                          tr('get_location'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyLarge
+                              ?.copyWith(
+                                  fontSize:
+                                      Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                                  fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    ),
+                    20.ph,
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: InputFormField(
+                        readOnly: _isLoading,
+                        hintText: tr('search_text'),
+                        borderRadius: BorderRadius.circular(40),
+                        suffixIcon: SvgPicture.asset('search_circle'.toSvg),
+                        onChanged: (search) {
+                          _search = search;
+                          setState(() {});
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+                if (!_isLoading)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            color: Theme.of(context).cardColor,
+                          ),
+                          child: Row(
+                            children: [
+                              SvgPicture.asset('active_location'.toSvg),
+                              14.pw,
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      _subLocality ?? '',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyLarge
+                                          ?.copyWith(
+                                              fontSize:
+                                                  Dimensions.FONT_SIZE_DEFAULT,
+                                              fontWeight: FontWeight.w700),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    5.ph,
+                                    Text(
+                                      _location ?? '',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.copyWith(
+                                              fontSize:
+                                                  Dimensions.FONT_SIZE_SMALL,
+                                              fontWeight: FontWeight.w400),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        16.ph,
+                        CustomButton(
+                          onTap: () {},
+                          title: tr('confirm'),
+                        ),
+                        32.ph,
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

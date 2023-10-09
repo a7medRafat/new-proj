@@ -198,5 +198,7 @@
   "ordered_successfully_desc": "جارى تجهيز طلبك ومتوقع وصوله خلال {minutes} دقيقة بحد أقصي",
   "back_to_main": "العودة الى الرئيسية",
   "rate_restaurant": "تقييم المطعم",
-  "rating": "تقييم"
+  "rating": "تقييم",
+  "get_location": " تحديد الموقع",
+  "search_text": "ابحث عن منطقة, اسم شارع"
 }

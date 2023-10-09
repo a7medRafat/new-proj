@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/map/map_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/settings/favourites/tabs/favourite_meals_view.dart';
 import 'package:jai/features/screens/settings/favourites/tabs/favourite_restaurants_view.dart';
@@ -44,7 +45,10 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
           actions: [
             SvgPicture.asset('route'.toSvg),
             8.pw,
-            SvgPicture.asset('map'.toSvg),
+            InkWell(
+                onTap: () => Navigator.push(context,
+                    CupertinoPageRoute(builder: (_) => const MapScreen())),
+                child: SvgPicture.asset('map'.toSvg)),
             8.pw,
             InkWell(
                 onTap: () => Navigator.push(

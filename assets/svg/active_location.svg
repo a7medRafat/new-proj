@@ -1,0 +1,4 @@
+<svg id="active_location" xmlns="http://www.w3.org/2000/svg" width="48.762" height="48" viewBox="0 0 48.762 48">
+  <rect id="Frame" width="48.762" height="48" rx="18" fill="#eb1700"/>
+  <path id="Icon_metro-my-location" data-name="Icon metro-my-location" d="M15.174,11.058a4.116,4.116,0,1,0,4.116,4.116A4.114,4.114,0,0,0,15.174,11.058Zm9.2,3.087A9.254,9.254,0,0,0,16.2,5.976V3.856H14.145v2.12a9.254,9.254,0,0,0-8.169,8.169H3.856V16.2h2.12a9.254,9.254,0,0,0,8.169,8.169v2.12H16.2v-2.12A9.254,9.254,0,0,0,24.372,16.2h2.12V14.145h-2.12Zm-9.2,8.231a7.2,7.2,0,1,1,7.2-7.2A7.2,7.2,0,0,1,15.174,22.376Z" transform="translate(9.144 9.144)" fill="#fff"/>
+</svg>
