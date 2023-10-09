@@ -169,5 +169,13 @@
   "select_reason": "برجاء تحديد سبب الإلغاء",
   "canceled_successfully": "تم الغاء {type} بنجاح",
   "reservation": "الحجز",
-  "order": "الطلب"
+  "order": "الطلب",
+  "shopping_cart": "سلة الشراء",
+  "from_restaurant": "من المطعم",
+  "to_car": "الى السيارة",
+  "coupon": "كود الخصم",
+  "enter_coupon_code": "قم بإدخال رمز القسيمة",
+  "coupon_validation": "برجاء إدخال رمز القسيمة أولا",
+  "payment_summary": "ملخص الدفع",
+  "pay": "الدفع"
 }

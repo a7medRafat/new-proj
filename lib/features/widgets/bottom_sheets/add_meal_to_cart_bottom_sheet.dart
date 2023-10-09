@@ -1,9 +1,11 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/nav/screens/cart_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_extras_widget.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_sizes_widget.dart';
@@ -12,7 +14,10 @@ import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 
 class AddMealToCartBottomSheet extends StatefulWidget {
-  const AddMealToCartBottomSheet({Key? key}) : super(key: key);
+  const AddMealToCartBottomSheet({Key? key, required this.context})
+      : super(key: key);
+
+  final BuildContext context;
 
   @override
   State<AddMealToCartBottomSheet> createState() =>
@@ -43,7 +48,8 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
         behavior: SnackBarBehavior.floating,
         shape: const StadiumBorder(),
         action: SnackBarAction(
-          onPressed: () {},
+          onPressed: () => Navigator.push(widget.context,
+              CupertinoPageRoute(builder: (_) => const CartScreen())),
           label: tr('show_cart'),
           textColor: Theme.of(context).cardColor,
         ),

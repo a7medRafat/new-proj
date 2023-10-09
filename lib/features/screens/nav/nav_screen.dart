@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/nav/screens/cart_screen.dart';
 import 'package:jai/features/screens/nav/screens/home.dart';
 import 'package:jai/features/screens/nav/screens/my_orders_screen.dart';
 import 'package:jai/features/screens/nav/screens/settings.dart';
@@ -29,7 +30,7 @@ class _NavScreenState extends State<NavScreen> {
     _selectedIndex = widget.index ?? 0;
     _widgetOptions = <Widget>[
       const HomeScreen(),
-      const SizedBox(),
+      const CartScreen(fromNav: true),
       const MyOrdersScreen(fromNav: true),
       const SettingsScreen(),
     ];

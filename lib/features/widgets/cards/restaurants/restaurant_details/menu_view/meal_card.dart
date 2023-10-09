@@ -88,7 +88,8 @@ class MealCard extends StatelessWidget {
                     backgroundColor: Colors.transparent,
                     isScrollControlled: true,
                     useSafeArea: true,
-                    builder: (builder) => const AddMealToCartBottomSheet(),
+                    builder: (builder) =>
+                        AddMealToCartBottomSheet(context: context),
                   ),
                   height: 22,
                   width: 22,
