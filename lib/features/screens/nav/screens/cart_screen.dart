@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
+import 'package:jai/features/screens/payment/payment_screen.dart';
 import 'package:jai/features/screens/settings/my_cars/my_cars_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/cart/cart_meal_card.dart';
@@ -157,7 +158,8 @@ class _CartScreenState extends State<CartScreen> {
             const CartPriceDetailsWidget(),
             24.ph,
             CustomButton(
-              onTap: () {},
+              onTap: () => Navigator.push(context,
+                  CupertinoPageRoute(builder: (_) => const PaymentScreen())),
               title: tr('pay'),
             ),
             100.ph,

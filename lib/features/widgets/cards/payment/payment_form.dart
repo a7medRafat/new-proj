@@ -1,0 +1,155 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flrx_validator/flrx_validator.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/widgets/buttons/checkbox_titled.dart';
+import 'package:jai/features/widgets/cards/payment/available_payment_way_card.dart';
+import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
+
+class PaymentForm extends StatefulWidget {
+  const PaymentForm(
+      {super.key,
+      required this.onSaveCard,
+      required this.onCardNumbersSaved,
+      required this.onExpiryDateSaved,
+      required this.onCCVSaved});
+
+  final Function(bool) onSaveCard;
+  final String? Function(String?) onCardNumbersSaved;
+  final String? Function(String?) onExpiryDateSaved;
+  final String? Function(String?) onCCVSaved;
+
+  @override
+  State<PaymentForm> createState() => _PaymentFormState();
+}
+
+class _PaymentFormState extends State<PaymentForm> {
+  final TextEditingController _dateController = TextEditingController();
+  String? _date = DateFormat('yyyy-MM-dd').format(DateTime.now());
+  DateTime? date;
+  bool _saveCard = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.onSaveCard(_saveCard);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            tr('available_payment_ways'),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                fontWeight: FontWeight.w700),
+          ),
+          18.ph,
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              spacing: 10,
+              runSpacing: 8,
+              alignment: WrapAlignment.spaceBetween,
+              children: [
+                AvailablePaymentWayCard(assetPath: 'visa'.toImage),
+                AvailablePaymentWayCard(assetPath: 'mastercard'.toImage),
+                AvailablePaymentWayCard(assetPath: 'mada'.toImage),
+                AvailablePaymentWayCard(assetPath: 'applepay'.toImage),
+              ],
+            ),
+          ),
+          16.ph,
+          InputFormField(
+            above: true,
+            labelText: tr('card_number'),
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            onSaved: widget.onCardNumbersSaved,
+            validator: Validator(
+              rules: [
+                RequiredRule(validationMessage: tr('card_number_validation')),
+              ],
+            ),
+          ),
+          12.ph,
+          Row(
+            children: [
+              Expanded(
+                flex: 2,
+                child: InputFormField(
+                  controller: _dateController,
+                  onTap: () async {
+                    date = await showDatePicker(
+                      context: context,
+                      firstDate: DateTime.now(),
+                      initialDate: DateTime.now(),
+                      currentDate: DateTime.now(),
+                      locale: context.locale..languageCode,
+                      lastDate: DateTime(DateTime.now().year + 10),
+                    );
+
+                    if (date != null) {
+                      _date = DateFormat('yyyy-MM-dd').format(date!);
+                      _dateController.text = _date ?? "";
+                    }
+                    setState(() {});
+                  },
+                  above: true,
+                  readOnly: true,
+                  onSaved: widget.onExpiryDateSaved,
+                  labelText: tr('expiry_date'),
+                  validator: Validator(
+                    rules: [
+                      RequiredRule(
+                          validationMessage: tr('expiry_date_validation')),
+                    ],
+                  ),
+                ),
+              ),
+              8.pw,
+              Expanded(
+                flex: 1,
+                child: InputFormField(
+                  above: true,
+                  labelText: 'CCV',
+                  onSaved: widget.onCCVSaved,
+                  maxLength: 3,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  validator: Validator(
+                    rules: [
+                      RequiredRule(validationMessage: tr('ccv_validation')),
+                      MinLengthRule(3,
+                          validationMessage: tr('ccv_length_validation')),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          10.ph,
+          CheckboxTitled(
+            onTap: () {
+              _saveCard = !_saveCard;
+              setState(() {});
+              widget.onSaveCard(_saveCard);
+            },
+            title: tr('save_card'),
+            selected: _saveCard,
+          ),
+        ],
+      ),
+    );
+  }
+}
