@@ -196,5 +196,7 @@
   "adding": "إضافة",
   "ordered_successfully": "تم الطلب بنجاح",
   "ordered_successfully_desc": "جارى تجهيز طلبك ومتوقع وصوله خلال {minutes} دقيقة بحد أقصي",
-  "back_to_main": "العودة الى الرئيسية"
+  "back_to_main": "العودة الى الرئيسية",
+  "rate_restaurant": "تقييم المطعم",
+  "rating": "تقييم"
 }

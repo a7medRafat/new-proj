@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/nav/nav_screen.dart';
+import 'package:jai/features/widgets/bottom_sheets/rate_restaurant_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 
 class SuccessfullyOrderedScreen extends StatefulWidget {
@@ -25,6 +26,12 @@ class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
             context,
             CupertinoPageRoute(builder: (_) => const NavScreen()),
             (route) => false);
+        showModalBottomSheet(
+          context: context,
+          backgroundColor: Colors.transparent,
+          isScrollControlled: true,
+          builder: (builder) => const RateRestaurantBottomSheet(),
+        );
         return true;
       },
       child: Scaffold(
@@ -62,10 +69,18 @@ class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
                 ),
                 120.h.ph,
                 CustomButton(
-                  onTap: () => Navigator.pushAndRemoveUntil(
-                      context,
-                      CupertinoPageRoute(builder: (_) => const NavScreen()),
-                      (route) => false),
+                  onTap: () {
+                    Navigator.pushAndRemoveUntil(
+                        context,
+                        CupertinoPageRoute(builder: (_) => const NavScreen()),
+                        (route) => false);
+                    showModalBottomSheet(
+                      context: context,
+                      backgroundColor: Colors.transparent,
+                      isScrollControlled: true,
+                      builder: (builder) => const RateRestaurantBottomSheet(),
+                    );
+                  },
                   title: tr('back_to_main'),
                 ),
               ],
