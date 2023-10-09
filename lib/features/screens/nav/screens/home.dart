@@ -1,9 +1,14 @@
+import 'dart:io';
+
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/filter/filter_screen.dart';
@@ -16,6 +21,7 @@ import 'package:jai/features/widgets/cards/home/reorder_card.dart';
 import 'package:jai/features/widgets/cards/home/restaurant_card.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
+import 'package:quiver/strings.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -26,12 +32,58 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
+  String? _subLocality;
+  String? _location;
+  bool _isLoading = true;
+  LatLng? _selectedLocation;
 
   final _data = [
     'banner_1'.toImage,
     'banner_2'.toImage,
     'banner_3'.toImage,
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      _getLocation();
+    });
+  }
+
+  Future<void> _getLocation() async {
+    try {
+      _isLoading = true;
+      setState(() {});
+
+      LocationPermission permission = await Geolocator.requestPermission();
+
+      if (permission == LocationPermission.whileInUse ||
+          permission == LocationPermission.always) {
+        Position position = await Geolocator.getCurrentPosition(
+            desiredAccuracy: LocationAccuracy.high);
+        _selectedLocation = LatLng(position.latitude, position.longitude);
+
+        if (!mounted) return;
+        final placeMarks = await placemarkFromCoordinates(
+          _selectedLocation?.latitude ?? 29.9728896,
+          _selectedLocation?.longitude ?? 31.2377344,
+          localeIdentifier: context.locale.languageCode,
+        );
+        _subLocality = placeMarks.first.locality;
+        _location =
+            '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+        _isLoading = false;
+        if (mounted) setState(() {});
+      } else {
+        _isLoading = false;
+        if (mounted) setState(() {});
+      }
+    } catch (e) {
+      _isLoading = false;
+      if (mounted) setState(() {});
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,20 +98,41 @@ class _HomeScreenState extends State<HomeScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        SvgPicture.asset(
-                          'logo'.toSvg,
-                          height: 30,
-                          width: 20,
-                          color: Theme.of(context).colorScheme.secondary,
-                        ),
-                        32.pw,
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
+                    Expanded(
+                      child: Row(
+                        children: [
+                          SvgPicture.asset(
+                            'logo'.toSvg,
+                            height: 30,
+                            width: 20,
+                            color: Theme.of(context).colorScheme.secondary,
+                          ),
+                          32.pw,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+                                // Row(
+                                //   children: [
+                                // Text(
+                                //   tr('current_location'),
+                                //   style: Theme.of(context)
+                                //       .textTheme
+                                //       .bodyLarge
+                                //       ?.copyWith(
+                                //           fontSize:
+                                //               Dimensions.FONT_SIZE_DEFAULT,
+                                //           fontWeight: FontWeight.w400),
+                                // ),
+                                // 10.pw,
+                                // SvgPicture.asset(
+                                //   'arrow_down'.toSvg,
+                                //   height: 4,
+                                //   width: 6,
+                                //   color: Theme.of(context).primaryColor,
+                                // ),
+                                //   ],
+                                // ),
                                 Text(
                                   tr('current_location'),
                                   style: Theme.of(context)
@@ -70,28 +143,32 @@ class _HomeScreenState extends State<HomeScreen> {
                                               Dimensions.FONT_SIZE_DEFAULT,
                                           fontWeight: FontWeight.w400),
                                 ),
-                                10.pw,
-                                SvgPicture.asset(
-                                  'arrow_down'.toSvg,
-                                  height: 4,
-                                  width: 6,
-                                  color: Theme.of(context).primaryColor,
-                                ),
+                                4.ph,
+                                _isLoading
+                                    ? SizedBox(
+                                        height: 20,
+                                        width: 20,
+                                        child: Platform.isAndroid
+                                            ? const CircularProgressIndicator()
+                                            : const CupertinoActivityIndicator(),
+                                      )
+                                    : Text(
+                                        '$_subLocality - $_location',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displayMedium
+                                            ?.copyWith(
+                                                fontSize:
+                                                    Dimensions.FONT_SIZE_SMALL,
+                                                fontWeight: FontWeight.w400),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                               ],
                             ),
-                            4.ph,
-                            Text(
-                              'النعيم - شارع الأمير سلطان',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displayMedium
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                                      fontWeight: FontWeight.w400),
-                            ),
-                          ],
-                        ),
-                      ],
+                          ),
+                          20.pw,
+                        ],
+                      ),
                     ),
                     Row(
                       children: [

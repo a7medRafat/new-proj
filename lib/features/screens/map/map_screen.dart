@@ -88,8 +88,8 @@ class _MapScreenState extends State<MapScreen> {
       ));
     });
     final placeMarks = await placemarkFromCoordinates(
-      _selectedLocation?.latitude ?? 29.9728896,
-      _selectedLocation?.longitude ?? 31.2377344,
+      tappedPoint.latitude,
+      tappedPoint.longitude,
       localeIdentifier: context.locale.languageCode,
     );
     _subLocality = placeMarks.first.locality;
