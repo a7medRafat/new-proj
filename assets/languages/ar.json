@@ -184,6 +184,7 @@
   "confirm_pay": "تأكيد الدفع",
   "my_cards": "بطاقاتي",
   "card_ending_with": "البطاقة التي تنتهي برقم {number}",
+  "add_new_card": "إضافة بطاقة جديدة",
   "available_payment_ways": "الطرق المدعومة للدفع",
   "card_number": "رقم البطاقة",
   "expiry_date": "تاريخ انتهاء الصلاحية",
@@ -191,5 +192,6 @@
   "card_number_validation": "برجاء إدخال رقم البطاقة",
   "expiry_date_validation": "برجاء إدخال تاريخ الإنتهاء",
   "ccv_validation": "إجباري",
-  "ccv_length_validation": "يجب إدخال 3 ارقام"
+  "ccv_length_validation": "يجب إدخال 3 ارقام",
+  "adding": "إضافة"
 }

@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
+import 'package:jai/features/screens/payment/add_new_card_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/payment/credit_card.dart';
 import 'package:jai/features/widgets/cards/payment/payment_form.dart';
@@ -120,7 +121,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               TextButton(
-                                onPressed: () {},
+                                onPressed: () => Navigator.push(
+                                    context,
+                                    CupertinoPageRoute(
+                                        builder: (_) =>
+                                            const AddNewCardScreen())),
                                 child: Row(
                                   children: [
                                     Icon(Icons.add,
@@ -129,7 +134,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                             .secondary),
                                     4.pw,
                                     Text(
-                                      tr('add_card'),
+                                      tr('add_new_card'),
                                       style: Theme.of(context)
                                           .textTheme
                                           .bodySmall
@@ -149,6 +154,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                             onCCVSaved: (value) => _ccv = value,
                             onSaveCard: (value) {
                               _saveCard = value;
+                              print(_saveCard);
                               setState(() {});
                             },
                           ),

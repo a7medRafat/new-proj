@@ -11,12 +11,12 @@ import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 class PaymentForm extends StatefulWidget {
   const PaymentForm(
       {super.key,
-      required this.onSaveCard,
+      this.onSaveCard,
       required this.onCardNumbersSaved,
       required this.onExpiryDateSaved,
       required this.onCCVSaved});
 
-  final Function(bool) onSaveCard;
+  final Function(bool)? onSaveCard;
   final String? Function(String?) onCardNumbersSaved;
   final String? Function(String?) onExpiryDateSaved;
   final String? Function(String?) onCCVSaved;
@@ -30,12 +30,6 @@ class _PaymentFormState extends State<PaymentForm> {
   String? _date = DateFormat('yyyy-MM-dd').format(DateTime.now());
   DateTime? date;
   bool _saveCard = false;
-
-  @override
-  void initState() {
-    super.initState();
-    widget.onSaveCard(_saveCard);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -139,15 +133,16 @@ class _PaymentFormState extends State<PaymentForm> {
             ],
           ),
           10.ph,
-          CheckboxTitled(
-            onTap: () {
-              _saveCard = !_saveCard;
-              setState(() {});
-              widget.onSaveCard(_saveCard);
-            },
-            title: tr('save_card'),
-            selected: _saveCard,
-          ),
+          if (widget.onSaveCard != null)
+            CheckboxTitled(
+              onTap: () {
+                _saveCard = !_saveCard;
+                setState(() {});
+                widget.onSaveCard!(_saveCard);
+              },
+              title: tr('save_card'),
+              selected: _saveCard,
+            ),
         ],
       ),
     );
