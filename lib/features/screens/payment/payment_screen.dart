@@ -7,6 +7,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/payment/add_new_card_screen.dart';
+import 'package:jai/features/screens/payment/successfully_ordered_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/payment/credit_card.dart';
 import 'package:jai/features/widgets/cards/payment/payment_form.dart';
@@ -35,6 +36,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
+    Navigator.push(context,
+        CupertinoPageRoute(builder: (_) => const SuccessfullyOrderedScreen()));
   }
 
   @override

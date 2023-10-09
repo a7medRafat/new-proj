@@ -35,7 +35,7 @@ class CartPriceDetailsWidget extends StatelessWidget {
           title: tr('tax'),
           data: '0.0 ${tr('rs')}',
         ),
-        const Divider(thickness: 0.5),
+        const Divider(),
         DetailsRow(
           title: tr('total'),
           data: '206 ${tr('rs')}',
