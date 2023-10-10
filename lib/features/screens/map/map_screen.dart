@@ -116,7 +116,6 @@ class _MapScreenState extends State<MapScreen> {
               : GoogleMap(
                   myLocationEnabled: false,
                   myLocationButtonEnabled: false,
-                  mapType: MapType.hybrid,
                   markers: Set.from(_myMarker),
                   zoomControlsEnabled: false,
                   onCameraMove: (CameraPosition p) => _handleTap(p.target),
