@@ -200,5 +200,7 @@
   "rate_restaurant": "تقييم المطعم",
   "rating": "تقييم",
   "get_location": " تحديد الموقع",
-  "search_text": "ابحث عن منطقة, اسم شارع"
+  "search_text": "ابحث عن منطقة, اسم شارع",
+  "location_validation": "برجاء تفعيل الموقع للحصول على المطاعم المجاورة",
+  "failed_get_location": "فشل الحصول على موقعك"
 }

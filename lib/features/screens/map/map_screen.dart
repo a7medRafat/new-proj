@@ -116,6 +116,7 @@ class _MapScreenState extends State<MapScreen> {
               : GoogleMap(
                   myLocationEnabled: false,
                   myLocationButtonEnabled: false,
+                  mapType: MapType.hybrid,
                   markers: Set.from(_myMarker),
                   zoomControlsEnabled: false,
                   onCameraMove: (CameraPosition p) => _handleTap(p.target),
@@ -172,63 +173,78 @@ class _MapScreenState extends State<MapScreen> {
                     ),
                   ],
                 ),
-                if (!_isLoading)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Column(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            color: Theme.of(context).cardColor,
-                          ),
-                          child: Row(
-                            children: [
-                              SvgPicture.asset('active_location'.toSvg),
-                              14.pw,
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      _subLocality ?? '',
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          color: Theme.of(context).cardColor,
+                        ),
+                        child: Row(
+                          children: [
+                            InkWell(
+                              onTap: _getLocation,
+                              child: SvgPicture.asset('active_location'.toSvg),
+                            ),
+                            14.pw,
+                            Expanded(
+                              child: _selectedLocation == null && !_isLoading
+                                  ? Text(
+                                      tr('location_validation'),
                                       style: Theme.of(context)
                                           .textTheme
-                                          .bodyLarge
+                                          .labelLarge
                                           ?.copyWith(
-                                              fontSize:
-                                                  Dimensions.FONT_SIZE_DEFAULT,
+                                              fontSize: Dimensions
+                                                  .FONT_SIZE_EXTRA_LARGE,
                                               fontWeight: FontWeight.w700),
-                                      overflow: TextOverflow.ellipsis,
+                                      textAlign: TextAlign.center,
+                                    )
+                                  : Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          _subLocality ?? '',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyLarge
+                                              ?.copyWith(
+                                                  fontSize: Dimensions
+                                                      .FONT_SIZE_DEFAULT,
+                                                  fontWeight: FontWeight.w700),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        5.ph,
+                                        Text(
+                                          _location ?? '',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyMedium
+                                              ?.copyWith(
+                                                  fontSize: Dimensions
+                                                      .FONT_SIZE_SMALL,
+                                                  fontWeight: FontWeight.w400),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ],
                                     ),
-                                    5.ph,
-                                    Text(
-                                      _location ?? '',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                              fontSize:
-                                                  Dimensions.FONT_SIZE_SMALL,
-                                              fontWeight: FontWeight.w400),
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
-                        16.ph,
-                        CustomButton(
-                          onTap: () {},
-                          title: tr('confirm'),
-                        ),
-                        32.ph,
-                      ],
-                    ),
+                      ),
+                      16.ph,
+                      CustomButton(
+                        onTap: () {},
+                        title: tr('confirm'),
+                      ),
+                      32.ph,
+                    ],
                   ),
+                ),
               ],
             ),
           ),
