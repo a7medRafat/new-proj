@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="13.815" height="12.272" viewBox="0 0 13.815 12.272">
+  <g id="Group_180733" data-name="Group 180733" transform="translate(-50.266 -122.5)">
+    <g id="Group_180732" data-name="Group 180732" transform="translate(51 117.5)">
+      <path id="heart" d="M14.195,6.574a3.628,3.628,0,0,1-1.009,2.518c-1.488,1.543-2.932,3.152-4.476,4.639A.893.893,0,0,1,7.457,13.7L3.009,9.093a3.649,3.649,0,0,1,0-5.037,3.4,3.4,0,0,1,4.927,0l.162.167.162-.167a3.4,3.4,0,0,1,4.927,0,3.628,3.628,0,0,1,1.009,2.518Z" transform="translate(-2 2.5)" fill="none" stroke="#eb1700" stroke-linejoin="round" stroke-width="1"/>
+      <path id="Path_85996" data-name="Path 85996" d="M16,17.387h1.387m1.387,0H17.387m0,0V16m0,1.387v1.387" transform="translate(-6.192 -2.001)" fill="none" stroke="#eb1700" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    </g>
+    <path id="Path_86018" data-name="Path 86018" d="M57.291,124.653l2.43-1.039,2.4,1.039.4,2.373-.986,2.1-4.239,4.047-3.855-3.516-1.973-2.98,1.118-2.477,2.637-.587Z" fill="#eb1700" stroke="#eb1700" stroke-width="1"/>
+  </g>
+</svg>

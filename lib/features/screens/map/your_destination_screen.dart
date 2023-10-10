@@ -1,0 +1,447 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:google_places_flutter/google_places_flutter.dart';
+import 'package:google_places_flutter/model/prediction.dart';
+import 'package:jai/core/const.dart';
+import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/map/map_screen.dart';
+import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
+import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:quiver/strings.dart';
+
+class YourDestinationScreen extends StatefulWidget {
+  const YourDestinationScreen({super.key});
+
+  @override
+  State<YourDestinationScreen> createState() => _YourDestinationScreenState();
+}
+
+class _YourDestinationScreenState extends State<YourDestinationScreen> {
+  final TextEditingController _fromController = TextEditingController();
+  final TextEditingController _toController = TextEditingController();
+  bool _fromFocus = false;
+  bool _toFocus = false;
+  bool _fromFav = false;
+  bool _toFav = false;
+  String? _subLocality;
+  String? _location;
+  bool _isLoading = true;
+  LatLng? _selectedLocation;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      _getLocation();
+    });
+  }
+
+  Future<void> _getLocation({LatLng? searchedLocation}) async {
+    try {
+      _isLoading = true;
+      setState(() {});
+      if (searchedLocation != null) {
+        await Future.delayed(const Duration(milliseconds: 300));
+        _selectedLocation = searchedLocation;
+
+        if (!mounted) return;
+        final placeMarks = await placemarkFromCoordinates(
+          _selectedLocation?.latitude ?? 29.9728896,
+          _selectedLocation?.longitude ?? 31.2377344,
+          localeIdentifier: context.locale.languageCode,
+        );
+        _subLocality = placeMarks.first.locality;
+        _location =
+            '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+        _isLoading = false;
+        if (mounted) {
+          setState(() {});
+        } else {
+          _isLoading = false;
+          if (mounted) setState(() {});
+        }
+      } else {
+        LocationPermission permission = await Geolocator.requestPermission();
+
+        if (permission == LocationPermission.whileInUse ||
+            permission == LocationPermission.always) {
+          Position position = await Geolocator.getCurrentPosition(
+              desiredAccuracy: LocationAccuracy.high);
+          _selectedLocation = LatLng(position.latitude, position.longitude);
+
+          if (!mounted) return;
+          final placeMarks = await placemarkFromCoordinates(
+            _selectedLocation?.latitude ?? 29.9728896,
+            _selectedLocation?.longitude ?? 31.2377344,
+            localeIdentifier: context.locale.languageCode,
+          );
+          _subLocality = placeMarks.first.locality;
+          _location =
+              '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+          _isLoading = false;
+          if (mounted) setState(() {});
+        } else {
+          _isLoading = false;
+          if (mounted) setState(() {});
+        }
+      }
+    } catch (e) {
+      _isLoading = false;
+      if (mounted) setState(() {});
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        title: Text(
+          tr('your_destination'),
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+              fontWeight: FontWeight.w700),
+        ),
+        leading: const Back(),
+        elevation: 0,
+      ),
+      body: ListView(
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+        children: [
+          FocusScope(
+            child: Focus(
+              onFocusChange: (focus) => setState(() => _fromFocus = focus),
+              child: GooglePlaceAutoCompleteTextField(
+                textEditingController: _fromController,
+                boxDecoration: const BoxDecoration(border: null),
+                googleAPIKey: mapKey,
+                inputDecoration: InputDecoration(
+                  filled: true,
+                  fillColor: Theme.of(context).scaffoldBackgroundColor,
+                  hintText: tr('starting_point'),
+                  prefixIcon: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: SvgPicture.asset(
+                      'green_dot'.toSvg,
+                      height: 6,
+                      width: 6,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  suffixIcon: InkWell(
+                    onTap: isBlank(_fromController.text)
+                        ? null
+                        : () {
+                            _fromFav = !_fromFav;
+                            setState(() {});
+                          },
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: SvgPicture.asset(
+                          (_fromFav ? 'fav_location_filled' : 'fav_location')
+                              .toSvg),
+                    ),
+                  ),
+                  disabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
+                    borderRadius: BorderRadius.circular(40),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
+                    borderRadius: BorderRadius.circular(40),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
+                    borderRadius: BorderRadius.circular(40),
+                  ),
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(
+                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
+                    borderRadius: BorderRadius.circular(40),
+                  ),
+                ),
+                debounceTime: 800,
+                countries: const ['sa', 'eg'],
+                isLatLngRequired: true,
+                getPlaceDetailWithLatLng: (Prediction prediction) {},
+                itemClick: (Prediction prediction) {
+                  _fromController.text = prediction.description!;
+                  _fromController.selection = TextSelection.fromPosition(
+                      TextPosition(offset: prediction.description!.length));
+                },
+                itemBuilder: (context, index, Prediction prediction) {
+                  return Container(
+                    padding: const EdgeInsets.all(10),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset('location_icon'.toSvg),
+                        7.pw,
+                        Expanded(child: Text(prediction.description ?? ""))
+                      ],
+                    ),
+                  );
+                },
+                seperatedBuilder: const Divider(),
+                isCrossBtnShown: false,
+              ),
+            ),
+          ),
+          FocusScope(
+            child: Focus(
+              onFocusChange: (focus) => setState(() => _toFocus = focus),
+              child: GooglePlaceAutoCompleteTextField(
+                textEditingController: _toController,
+                boxDecoration: const BoxDecoration(border: null),
+                googleAPIKey: mapKey,
+                inputDecoration: InputDecoration(
+                  filled: true,
+                  fillColor: Theme.of(context).scaffoldBackgroundColor,
+                  hintText: tr('arrival_point'),
+                  prefixIcon: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: SvgPicture.asset(
+                      'red_dot'.toSvg,
+                      height: 6,
+                      width: 6,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  suffixIcon: InkWell(
+                    onTap: isBlank(_toController.text)
+                        ? null
+                        : () {
+                            _toFav = !_toFav;
+                            setState(() {});
+                          },
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: SvgPicture.asset(
+                          (_toFav ? 'fav_location_filled' : 'fav_location')
+                              .toSvg),
+                    ),
+                  ),
+                  disabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
+                    borderRadius: BorderRadius.circular(40),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
+                    borderRadius: BorderRadius.circular(40),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
+                    borderRadius: BorderRadius.circular(40),
+                  ),
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(
+                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
+                    borderRadius: BorderRadius.circular(40),
+                  ),
+                ),
+                debounceTime: 800,
+                countries: const ['sa', 'eg'],
+                isLatLngRequired: true,
+                getPlaceDetailWithLatLng: (Prediction prediction) {},
+                itemClick: (Prediction prediction) {
+                  _toController.text = prediction.description!;
+                  _toController.selection = TextSelection.fromPosition(
+                      TextPosition(offset: prediction.description!.length));
+                },
+                itemBuilder: (context, index, Prediction prediction) {
+                  return Container(
+                    padding: const EdgeInsets.all(10),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset('location_icon'.toSvg),
+                        7.pw,
+                        Expanded(child: Text(prediction.description ?? ""))
+                      ],
+                    ),
+                  );
+                },
+                seperatedBuilder: const Divider(),
+                isCrossBtnShown: false,
+              ),
+            ),
+          ),
+          if (_fromFocus || _toFocus) ...{
+            TweenAnimation(
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      TextButton(
+                        onPressed: () async {
+                          final searchedLocation = await Navigator.push(
+                              context,
+                              CupertinoPageRoute(
+                                  builder: (_) => const MapScreen()));
+
+                          await _getLocation(
+                              searchedLocation: searchedLocation);
+                          if (_fromFocus) {
+                            _fromController.text = _location ?? '';
+                          }
+                          if (_toFocus) {
+                            _toController.text = _location ?? '';
+                          }
+                          setState(() {});
+                        },
+                        child: Row(
+                          children: [
+                            SvgPicture.asset('location_tap'.toSvg),
+                            10.pw,
+                            Text(
+                              tr('select_location_map'),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                                      fontWeight: FontWeight.w400),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  LocationCard(
+                    onTap: () async {
+                      await _getLocation();
+                      if (_fromFocus) {
+                        _fromController.text = _location ?? '';
+                      }
+                      if (_toFocus) {
+                        _toController.text = _location ?? '';
+                      }
+                      setState(() {});
+                    },
+                    title: tr('current_location'),
+                    assetPath: 'current_location'.toSvg,
+                  ),
+                  LocationCard(
+                    title: tr('favourites'),
+                    assetPath: 'fav_locations'.toSvg,
+                  ),
+                  LocationCard(
+                    onTap: () {
+                      _getLocation(
+                          searchedLocation:
+                              const LatLng(29.324234, 31.9048329));
+                      if (_fromFocus) {
+                        _fromController.text = 'كويزار للتسويق الرقمي';
+                      }
+                      if (_toFocus) {
+                        _toController.text = 'كويزار للتسويق الرقمي';
+                      }
+                      setState(() {});
+                    },
+                    title: 'كويزار للتسويق الرقمي',
+                    assetPath: 'location_icon'.toSvg,
+                    canFav: true,
+                  ),
+                  LocationCard(
+                    onTap: () {
+                      _getLocation(
+                          searchedLocation:
+                              const LatLng(29.324234, 31.9048329));
+                      if (_fromFocus) {
+                        _fromController.text = 'النعيم - شارع الأمير سلطان';
+                      }
+                      if (_toFocus) {
+                        _toController.text = 'النعيم - شارع الأمير سلطان';
+                      }
+                      setState(() {});
+                    },
+                    title: 'النعيم - شارع الأمير سلطان',
+                    assetPath: 'location_icon'.toSvg,
+                    canFav: true,
+                    isLast: true,
+                  ),
+                ],
+              ),
+            ),
+          },
+        ],
+      ),
+    );
+  }
+}
+
+class LocationCard extends StatefulWidget {
+  const LocationCard(
+      {super.key,
+      required this.assetPath,
+      required this.title,
+      this.isLast = false,
+      this.canFav = false,
+      this.onTap});
+
+  final String assetPath;
+  final String title;
+  final bool canFav;
+  final bool isLast;
+  final VoidCallback? onTap;
+
+  @override
+  State<LocationCard> createState() => _LocationCardState();
+}
+
+class _LocationCardState extends State<LocationCard> {
+  bool _fav = true;
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: widget.onTap,
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  SvgPicture.asset(widget.assetPath),
+                  10.pw,
+                  Text(
+                    widget.title,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        fontWeight: FontWeight.w400),
+                  ),
+                ],
+              ),
+              if (widget.canFav)
+                InkWell(
+                  onTap: () {
+                    _fav = !_fav;
+                    setState(() {});
+                  },
+                  child: SvgPicture.asset(
+                      (_fav ? 'fav_location_filled' : 'fav_location').toSvg),
+                ),
+            ],
+          ),
+          if (!widget.isLast) ...{
+            const Divider(),
+            10.ph,
+          },
+        ],
+      ),
+    );
+  }
+}

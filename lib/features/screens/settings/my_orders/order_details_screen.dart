@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/map/map_screen.dart';
+import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/cancel_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
@@ -45,7 +46,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
         leading: const Back(),
         elevation: 0,
         actions: [
-          SvgPicture.asset('route'.toSvg),
+          InkWell(
+              onTap: () => Navigator.push(
+                  context,
+                  CupertinoPageRoute(
+                      builder: (_) => const YourDestinationScreen())),
+              child: SvgPicture.asset('route'.toSvg)),
           8.pw,
           InkWell(
               onTap: () => Navigator.push(context,

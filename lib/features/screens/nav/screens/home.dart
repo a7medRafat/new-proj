@@ -13,6 +13,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/filter/filter_screen.dart';
 import 'package:jai/features/screens/map/map_screen.dart';
+import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurants_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
@@ -197,9 +198,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     Row(
                       children: [
                         InkWell(
-                          onTap: () {},
-                          child: SvgPicture.asset('route'.toSvg),
-                        ),
+                            onTap: () => Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) =>
+                                        const YourDestinationScreen())),
+                            child: SvgPicture.asset('route'.toSvg)),
                         8.pw,
                         InkWell(
                             onTap: () async {

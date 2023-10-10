@@ -12,6 +12,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
+import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
@@ -33,7 +34,7 @@ class _MapScreenState extends State<MapScreen> {
   late Uint8List _markerIcon;
   bool _isLoading = false;
   LatLng? _selectedLocation;
-  final TextEditingController controller = TextEditingController();
+  final TextEditingController _locationController = TextEditingController();
 
   @override
   void initState() {
@@ -175,9 +176,9 @@ class _MapScreenState extends State<MapScreen> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: GooglePlaceAutoCompleteTextField(
-                        textEditingController: controller,
+                        textEditingController: _locationController,
                         boxDecoration: const BoxDecoration(border: null),
-                        googleAPIKey: 'AIzaSyBs1FVztRY6z5NaGaVzS5Vc-vjfs0yZTn8',
+                        googleAPIKey: mapKey,
                         inputDecoration: InputDecoration(
                           filled: true,
                           fillColor: Theme.of(context).scaffoldBackgroundColor,
@@ -197,9 +198,9 @@ class _MapScreenState extends State<MapScreen> {
                                   double.parse(prediction.lng!)));
                         },
                         itemClick: (Prediction prediction) {
-                          controller.text = prediction.description!;
-                          controller.selection = TextSelection.fromPosition(
-                              TextPosition(
+                          _locationController.text = prediction.description!;
+                          _locationController.selection =
+                              TextSelection.fromPosition(TextPosition(
                                   offset: prediction.description!.length));
                         },
                         itemBuilder: (context, index, Prediction prediction) {
@@ -207,7 +208,7 @@ class _MapScreenState extends State<MapScreen> {
                             padding: const EdgeInsets.all(10),
                             child: Row(
                               children: [
-                                const Icon(Icons.location_on),
+                                SvgPicture.asset('location_icon'.toSvg),
                                 7.pw,
                                 Expanded(
                                     child: Text(prediction.description ?? ""))

@@ -202,5 +202,9 @@
   "get_location": " تحديد الموقع",
   "search_text": "ابحث عن منطقة, اسم شارع",
   "location_validation": "برجاء تفعيل الموقع للحصول على المطاعم المجاورة",
-  "failed_get_location": "فشل الحصول على موقعك"
+  "failed_get_location": "فشل الحصول على موقعك",
+  "your_destination": "وجهتك",
+  "starting_point": "نقطة البدء",
+  "arrival_point": "نقطة الوصول",
+  "select_location_map": "اختر الموقع من الخريطة"
 }
