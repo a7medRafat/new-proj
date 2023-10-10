@@ -206,5 +206,6 @@
   "your_destination": "وجهتك",
   "starting_point": "نقطة البدء",
   "arrival_point": "نقطة الوصول",
-  "select_location_map": "اختر الموقع من الخريطة"
+  "select_location_map": "اختر الموقع من الخريطة",
+  "select_locations": "اختر نقطة البداية ونقطة الوصول للمتابعة"
 }

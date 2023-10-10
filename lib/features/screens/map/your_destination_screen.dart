@@ -11,8 +11,10 @@ import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/map/map_screen.dart';
+import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/map/location_card.dart';
 import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:quiver/strings.dart';
 
@@ -112,273 +114,348 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
         leading: const Back(),
         elevation: 0,
       ),
-      body: ListView(
-        physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-        children: [
-          FocusScope(
-            child: Focus(
-              onFocusChange: (focus) => setState(() => _fromFocus = focus),
-              child: GooglePlaceAutoCompleteTextField(
-                textEditingController: _fromController,
-                boxDecoration: const BoxDecoration(border: null),
-                googleAPIKey: mapKey,
-                inputDecoration: InputDecoration(
-                  filled: true,
-                  fillColor: Theme.of(context).scaffoldBackgroundColor,
-                  hintText: tr('starting_point'),
-                  prefixIcon: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: SvgPicture.asset(
-                      'green_dot'.toSvg,
-                      height: 6,
-                      width: 6,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  suffixIcon: InkWell(
-                    onTap: isBlank(_fromController.text)
-                        ? null
-                        : () {
-                            _fromFav = !_fromFav;
-                            setState(() {});
-                          },
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: SvgPicture.asset(
-                          (_fromFav ? 'fav_location_filled' : 'fav_location')
-                              .toSvg),
-                    ),
-                  ),
-                  disabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
-                    borderRadius: BorderRadius.circular(40),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
-                    borderRadius: BorderRadius.circular(40),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
-                    borderRadius: BorderRadius.circular(40),
-                  ),
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
-                    borderRadius: BorderRadius.circular(40),
-                  ),
-                ),
-                debounceTime: 800,
-                countries: const ['sa', 'eg'],
-                isLatLngRequired: true,
-                getPlaceDetailWithLatLng: (Prediction prediction) {},
-                itemClick: (Prediction prediction) {
-                  _fromController.text = prediction.description!;
-                  _fromController.selection = TextSelection.fromPosition(
-                      TextPosition(offset: prediction.description!.length));
-                },
-                itemBuilder: (context, index, Prediction prediction) {
-                  return Container(
-                    padding: const EdgeInsets.all(10),
-                    child: Row(
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                  minWidth: constraints.maxWidth,
+                  minHeight: constraints.maxHeight),
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SvgPicture.asset('location_icon'.toSvg),
-                        7.pw,
-                        Expanded(child: Text(prediction.description ?? ""))
-                      ],
-                    ),
-                  );
-                },
-                seperatedBuilder: const Divider(),
-                isCrossBtnShown: false,
-              ),
-            ),
-          ),
-          FocusScope(
-            child: Focus(
-              onFocusChange: (focus) => setState(() => _toFocus = focus),
-              child: GooglePlaceAutoCompleteTextField(
-                textEditingController: _toController,
-                boxDecoration: const BoxDecoration(border: null),
-                googleAPIKey: mapKey,
-                inputDecoration: InputDecoration(
-                  filled: true,
-                  fillColor: Theme.of(context).scaffoldBackgroundColor,
-                  hintText: tr('arrival_point'),
-                  prefixIcon: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: SvgPicture.asset(
-                      'red_dot'.toSvg,
-                      height: 6,
-                      width: 6,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  suffixIcon: InkWell(
-                    onTap: isBlank(_toController.text)
-                        ? null
-                        : () {
-                            _toFav = !_toFav;
-                            setState(() {});
-                          },
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: SvgPicture.asset(
-                          (_toFav ? 'fav_location_filled' : 'fav_location')
-                              .toSvg),
-                    ),
-                  ),
-                  disabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
-                    borderRadius: BorderRadius.circular(40),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
-                    borderRadius: BorderRadius.circular(40),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
-                    borderRadius: BorderRadius.circular(40),
-                  ),
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color: Theme.of(context).primaryColor.withOpacity(0.4)),
-                    borderRadius: BorderRadius.circular(40),
-                  ),
-                ),
-                debounceTime: 800,
-                countries: const ['sa', 'eg'],
-                isLatLngRequired: true,
-                getPlaceDetailWithLatLng: (Prediction prediction) {},
-                itemClick: (Prediction prediction) {
-                  _toController.text = prediction.description!;
-                  _toController.selection = TextSelection.fromPosition(
-                      TextPosition(offset: prediction.description!.length));
-                },
-                itemBuilder: (context, index, Prediction prediction) {
-                  return Container(
-                    padding: const EdgeInsets.all(10),
-                    child: Row(
-                      children: [
-                        SvgPicture.asset('location_icon'.toSvg),
-                        7.pw,
-                        Expanded(child: Text(prediction.description ?? ""))
-                      ],
-                    ),
-                  );
-                },
-                seperatedBuilder: const Divider(),
-                isCrossBtnShown: false,
-              ),
-            ),
-          ),
-          if (_fromFocus || _toFocus) ...{
-            TweenAnimation(
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      TextButton(
-                        onPressed: () async {
-                          final searchedLocation = await Navigator.push(
-                              context,
-                              CupertinoPageRoute(
-                                  builder: (_) => const MapScreen()));
-
-                          await _getLocation(
-                              searchedLocation: searchedLocation);
-                          if (_fromFocus) {
-                            _fromController.text = _location ?? '';
-                          }
-                          if (_toFocus) {
-                            _toController.text = _location ?? '';
-                          }
-                          setState(() {});
-                        },
-                        child: Row(
-                          children: [
-                            SvgPicture.asset('location_tap'.toSvg),
-                            10.pw,
-                            Text(
-                              tr('select_location_map'),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                                      fontWeight: FontWeight.w400),
+                        FocusScope(
+                          child: Focus(
+                            onFocusChange: (focus) =>
+                                setState(() => _fromFocus = focus),
+                            child: GooglePlaceAutoCompleteTextField(
+                              textEditingController: _fromController,
+                              boxDecoration: const BoxDecoration(border: null),
+                              googleAPIKey: mapKey,
+                              inputDecoration: InputDecoration(
+                                filled: true,
+                                fillColor:
+                                    Theme.of(context).scaffoldBackgroundColor,
+                                hintText: tr('starting_point'),
+                                prefixIcon: Padding(
+                                  padding: const EdgeInsets.all(24),
+                                  child: SvgPicture.asset(
+                                    'green_dot'.toSvg,
+                                    height: 6,
+                                    width: 6,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                                suffixIcon: InkWell(
+                                  onTap: isBlank(_fromController.text)
+                                      ? null
+                                      : () {
+                                          _fromFav = !_fromFav;
+                                          setState(() {});
+                                        },
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(16),
+                                    child: SvgPicture.asset((_fromFav
+                                            ? 'fav_location_filled'
+                                            : 'fav_location')
+                                        .toSvg),
+                                  ),
+                                ),
+                                disabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context)
+                                          .primaryColor
+                                          .withOpacity(0.4)),
+                                  borderRadius: BorderRadius.circular(40),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context)
+                                          .primaryColor
+                                          .withOpacity(0.4)),
+                                  borderRadius: BorderRadius.circular(40),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context)
+                                          .primaryColor
+                                          .withOpacity(0.4)),
+                                  borderRadius: BorderRadius.circular(40),
+                                ),
+                                border: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context)
+                                          .primaryColor
+                                          .withOpacity(0.4)),
+                                  borderRadius: BorderRadius.circular(40),
+                                ),
+                              ),
+                              debounceTime: 800,
+                              countries: const ['sa', 'eg'],
+                              isLatLngRequired: true,
+                              getPlaceDetailWithLatLng:
+                                  (Prediction prediction) {},
+                              itemClick: (Prediction prediction) {
+                                _fromController.text = prediction.description!;
+                                _fromController.selection =
+                                    TextSelection.fromPosition(TextPosition(
+                                        offset:
+                                            prediction.description!.length));
+                              },
+                              itemBuilder:
+                                  (context, index, Prediction prediction) {
+                                return Container(
+                                  padding: const EdgeInsets.all(10),
+                                  child: Row(
+                                    children: [
+                                      SvgPicture.asset('location_icon'.toSvg),
+                                      7.pw,
+                                      Expanded(
+                                          child: Text(
+                                              prediction.description ?? ""))
+                                    ],
+                                  ),
+                                );
+                              },
+                              seperatedBuilder: const Divider(),
+                              isCrossBtnShown: false,
                             ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  LocationCard(
-                    onTap: () async {
-                      await _getLocation();
-                      if (_fromFocus) {
-                        _fromController.text = _location ?? '';
-                      }
-                      if (_toFocus) {
-                        _toController.text = _location ?? '';
-                      }
-                      setState(() {});
-                    },
-                    title: tr('current_location'),
-                    assetPath: 'current_location'.toSvg,
-                  ),
-                  LocationCard(
-                    title: tr('favourites'),
-                    assetPath: 'fav_locations'.toSvg,
-                  ),
-                  LocationCard(
-                    onTap: () {
-                      _getLocation(
-                          searchedLocation:
-                              const LatLng(29.324234, 31.9048329));
-                      if (_fromFocus) {
-                        _fromController.text = 'كويزار للتسويق الرقمي';
-                      }
-                      if (_toFocus) {
-                        _toController.text = 'كويزار للتسويق الرقمي';
-                      }
-                      setState(() {});
-                    },
-                    title: 'كويزار للتسويق الرقمي',
-                    assetPath: 'location_icon'.toSvg,
-                    canFav: true,
-                  ),
-                  LocationCard(
-                    onTap: () {
-                      _getLocation(
-                          searchedLocation:
-                              const LatLng(29.324234, 31.9048329));
-                      if (_fromFocus) {
-                        _fromController.text = 'النعيم - شارع الأمير سلطان';
-                      }
-                      if (_toFocus) {
-                        _toController.text = 'النعيم - شارع الأمير سلطان';
-                      }
-                      setState(() {});
-                    },
-                    title: 'النعيم - شارع الأمير سلطان',
-                    assetPath: 'location_icon'.toSvg,
-                    canFav: true,
-                    isLast: true,
-                  ),
-                ],
+                        FocusScope(
+                          child: Focus(
+                            onFocusChange: (focus) =>
+                                setState(() => _toFocus = focus),
+                            child: GooglePlaceAutoCompleteTextField(
+                              textEditingController: _toController,
+                              boxDecoration: const BoxDecoration(border: null),
+                              googleAPIKey: mapKey,
+                              inputDecoration: InputDecoration(
+                                filled: true,
+                                fillColor:
+                                    Theme.of(context).scaffoldBackgroundColor,
+                                hintText: tr('arrival_point'),
+                                prefixIcon: Padding(
+                                  padding: const EdgeInsets.all(24),
+                                  child: SvgPicture.asset(
+                                    'red_dot'.toSvg,
+                                    height: 6,
+                                    width: 6,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                                suffixIcon: InkWell(
+                                  onTap: isBlank(_toController.text)
+                                      ? null
+                                      : () {
+                                          _toFav = !_toFav;
+                                          setState(() {});
+                                        },
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(16),
+                                    child: SvgPicture.asset((_toFav
+                                            ? 'fav_location_filled'
+                                            : 'fav_location')
+                                        .toSvg),
+                                  ),
+                                ),
+                                disabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context)
+                                          .primaryColor
+                                          .withOpacity(0.4)),
+                                  borderRadius: BorderRadius.circular(40),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context)
+                                          .primaryColor
+                                          .withOpacity(0.4)),
+                                  borderRadius: BorderRadius.circular(40),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context)
+                                          .primaryColor
+                                          .withOpacity(0.4)),
+                                  borderRadius: BorderRadius.circular(40),
+                                ),
+                                border: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context)
+                                          .primaryColor
+                                          .withOpacity(0.4)),
+                                  borderRadius: BorderRadius.circular(40),
+                                ),
+                              ),
+                              debounceTime: 800,
+                              countries: const ['sa', 'eg'],
+                              isLatLngRequired: true,
+                              getPlaceDetailWithLatLng:
+                                  (Prediction prediction) {},
+                              itemClick: (Prediction prediction) {
+                                _toController.text = prediction.description!;
+                                _toController.selection =
+                                    TextSelection.fromPosition(TextPosition(
+                                        offset:
+                                            prediction.description!.length));
+                              },
+                              itemBuilder:
+                                  (context, index, Prediction prediction) {
+                                return Container(
+                                  padding: const EdgeInsets.all(10),
+                                  child: Row(
+                                    children: [
+                                      SvgPicture.asset('location_icon'.toSvg),
+                                      7.pw,
+                                      Expanded(
+                                          child: Text(
+                                              prediction.description ?? ""))
+                                    ],
+                                  ),
+                                );
+                              },
+                              seperatedBuilder: const Divider(),
+                              isCrossBtnShown: false,
+                            ),
+                          ),
+                        ),
+                        if (_fromFocus || _toFocus) ...{
+                          TweenAnimation(
+                            child: Column(
+                              children: [
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    TextButton(
+                                      onPressed: () async {
+                                        final searchedLocation =
+                                            await Navigator.push(
+                                                context,
+                                                CupertinoPageRoute(
+                                                    builder: (_) =>
+                                                        const MapScreen()));
+
+                                        await _getLocation(
+                                            searchedLocation: searchedLocation);
+                                        if (_fromFocus) {
+                                          _fromController.text =
+                                              _location ?? '';
+                                        }
+                                        if (_toFocus) {
+                                          _toController.text = _location ?? '';
+                                        }
+                                        setState(() {});
+                                      },
+                                      child: Row(
+                                        children: [
+                                          SvgPicture.asset(
+                                              'location_tap'.toSvg),
+                                          10.pw,
+                                          Text(
+                                            tr('select_location_map'),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall
+                                                ?.copyWith(
+                                                    fontSize: Dimensions
+                                                        .FONT_SIZE_LARGE,
+                                                    fontWeight:
+                                                        FontWeight.w400),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                LocationCard(
+                                  onTap: () async {
+                                    await _getLocation();
+                                    if (_fromFocus) {
+                                      _fromController.text = _location ?? '';
+                                    }
+                                    if (_toFocus) {
+                                      _toController.text = _location ?? '';
+                                    }
+                                    setState(() {});
+                                  },
+                                  title: tr('current_location'),
+                                  assetPath: 'current_location'.toSvg,
+                                ),
+                                LocationCard(
+                                  title: tr('favourites'),
+                                  assetPath: 'fav_locations'.toSvg,
+                                ),
+                                LocationCard(
+                                  onTap: () {
+                                    _getLocation(
+                                        searchedLocation: const LatLng(
+                                            29.324234, 31.9048329));
+                                    if (_fromFocus) {
+                                      _fromController.text =
+                                          'كويزار للتسويق الرقمي';
+                                    }
+                                    if (_toFocus) {
+                                      _toController.text =
+                                          'كويزار للتسويق الرقمي';
+                                    }
+                                    setState(() {});
+                                  },
+                                  title: 'كويزار للتسويق الرقمي',
+                                  assetPath: 'location_icon'.toSvg,
+                                  canFav: true,
+                                ),
+                                LocationCard(
+                                  onTap: () {
+                                    _getLocation(
+                                        searchedLocation: const LatLng(
+                                            29.324234, 31.9048329));
+                                    if (_fromFocus) {
+                                      _fromController.text =
+                                          'النعيم - شارع الأمير سلطان';
+                                    }
+                                    if (_toFocus) {
+                                      _toController.text =
+                                          'النعيم - شارع الأمير سلطان';
+                                    }
+                                    setState(() {});
+                                  },
+                                  title: 'النعيم - شارع الأمير سلطان',
+                                  assetPath: 'location_icon'.toSvg,
+                                  canFav: true,
+                                  isLast: true,
+                                ),
+                              ],
+                            ),
+                          ),
+                        },
+                        24.ph,
+                      ],
+                    ),
+                    CustomButton(
+                      onTap: () {
+                        if (isBlank(_fromController.text) ||
+                            isBlank(_toController.text)) {
+                          showCustomSnackBar(tr('select_locations'), context);
+                          return;
+                        }
+                      },
+                      title: tr('confirm'),
+                    ),
+                  ],
+                ),
               ),
             ),
-          },
-        ],
+          );
+        },
       ),
     );
   }
