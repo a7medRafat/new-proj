@@ -10,10 +10,11 @@ import 'package:flutter_svg/svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:google_places_flutter/google_places_flutter.dart';
+import 'package:google_places_flutter/model/prediction.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
-import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:quiver/strings.dart';
 
 class MapScreen extends StatefulWidget {
@@ -32,6 +33,7 @@ class _MapScreenState extends State<MapScreen> {
   late Uint8List _markerIcon;
   bool _isLoading = false;
   LatLng? _selectedLocation;
+  final TextEditingController controller = TextEditingController();
 
   @override
   void initState() {
@@ -41,25 +43,38 @@ class _MapScreenState extends State<MapScreen> {
     });
   }
 
-  Future<void> _getLocation() async {
+  Future<void> _getLocation({LatLng? searchedLocation}) async {
     try {
       _isLoading = true;
       setState(() {});
-
-      LocationPermission permission = await Geolocator.requestPermission();
-
-      if (permission == LocationPermission.whileInUse ||
-          permission == LocationPermission.always) {
-        Position position = await Geolocator.getCurrentPosition(
-            desiredAccuracy: LocationAccuracy.high);
-        _selectedLocation = LatLng(position.latitude, position.longitude);
+      if (searchedLocation != null) {
+        await Future.delayed(const Duration(milliseconds: 300));
+        _selectedLocation = searchedLocation;
 
         _handleTap(_selectedLocation!);
         _isLoading = false;
-        if (mounted) setState(() {});
+        if (mounted) {
+          setState(() {});
+        } else {
+          _isLoading = false;
+          if (mounted) setState(() {});
+        }
       } else {
-        _isLoading = false;
-        if (mounted) setState(() {});
+        LocationPermission permission = await Geolocator.requestPermission();
+
+        if (permission == LocationPermission.whileInUse ||
+            permission == LocationPermission.always) {
+          Position position = await Geolocator.getCurrentPosition(
+              desiredAccuracy: LocationAccuracy.high);
+          _selectedLocation = LatLng(position.latitude, position.longitude);
+
+          _handleTap(_selectedLocation!);
+          _isLoading = false;
+          if (mounted) setState(() {});
+        } else {
+          _isLoading = false;
+          if (mounted) setState(() {});
+        }
       }
     } catch (e) {
       _isLoading = false;
@@ -159,17 +174,64 @@ class _MapScreenState extends State<MapScreen> {
                     20.ph,
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: InputFormField(
-                        readOnly: _isLoading,
-                        hintText: tr('search_text'),
-                        borderRadius: BorderRadius.circular(40),
-                        suffixIcon: SvgPicture.asset('search_circle'.toSvg),
-                        onChanged: (search) {
-                          _search = search;
-                          setState(() {});
+                      child: GooglePlaceAutoCompleteTextField(
+                        textEditingController: controller,
+                        boxDecoration: const BoxDecoration(border: null),
+                        googleAPIKey: 'AIzaSyBs1FVztRY6z5NaGaVzS5Vc-vjfs0yZTn8',
+                        inputDecoration: InputDecoration(
+                          filled: true,
+                          fillColor: Theme.of(context).scaffoldBackgroundColor,
+                          hintText: tr('search_text'),
+                          prefixIcon: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: SvgPicture.asset('search_circle'.toSvg),
+                          ),
+                        ),
+                        debounceTime: 800,
+                        countries: const ["sa", "eg"],
+                        isLatLngRequired: true,
+                        getPlaceDetailWithLatLng: (Prediction prediction) {
+                          _getLocation(
+                              searchedLocation: LatLng(
+                                  double.parse(prediction.lat!),
+                                  double.parse(prediction.lng!)));
                         },
+                        itemClick: (Prediction prediction) {
+                          controller.text = prediction.description!;
+                          controller.selection = TextSelection.fromPosition(
+                              TextPosition(
+                                  offset: prediction.description!.length));
+                        },
+                        itemBuilder: (context, index, Prediction prediction) {
+                          return Container(
+                            padding: const EdgeInsets.all(10),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.location_on),
+                                7.pw,
+                                Expanded(
+                                    child: Text(prediction.description ?? ""))
+                              ],
+                            ),
+                          );
+                        },
+                        seperatedBuilder: const Divider(),
+                        isCrossBtnShown: true,
                       ),
                     ),
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(horizontal: 16),
+                    //   child: InputFormField(
+                    //     readOnly: _isLoading,
+                    //     hintText: tr('search_text'),
+                    //     borderRadius: BorderRadius.circular(40),
+                    //     suffixIcon: SvgPicture.asset('search_circle'.toSvg),
+                    //     onChanged: (search) {
+                    //       _search = search;
+                    //       setState(() {});
+                    //     },
+                    //   ),
+                    // ),
                   ],
                 ),
                 Padding(
