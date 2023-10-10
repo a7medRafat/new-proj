@@ -52,18 +52,13 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Future<void> _getLocation() async {
+  Future<void> _getLocation({LatLng? searchedLocation}) async {
     try {
       _isLoading = true;
       setState(() {});
-
-      LocationPermission permission = await Geolocator.requestPermission();
-
-      if (permission == LocationPermission.whileInUse ||
-          permission == LocationPermission.always) {
-        Position position = await Geolocator.getCurrentPosition(
-            desiredAccuracy: LocationAccuracy.high);
-        _selectedLocation = LatLng(position.latitude, position.longitude);
+      if (searchedLocation != null) {
+        await Future.delayed(const Duration(milliseconds: 300));
+        _selectedLocation = searchedLocation;
 
         if (!mounted) return;
         final placeMarks = await placemarkFromCoordinates(
@@ -75,10 +70,36 @@ class _HomeScreenState extends State<HomeScreen> {
         _location =
             '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
         _isLoading = false;
-        if (mounted) setState(() {});
+        if (mounted) {
+          setState(() {});
+        } else {
+          _isLoading = false;
+          if (mounted) setState(() {});
+        }
       } else {
-        _isLoading = false;
-        if (mounted) setState(() {});
+        LocationPermission permission = await Geolocator.requestPermission();
+
+        if (permission == LocationPermission.whileInUse ||
+            permission == LocationPermission.always) {
+          Position position = await Geolocator.getCurrentPosition(
+              desiredAccuracy: LocationAccuracy.high);
+          _selectedLocation = LatLng(position.latitude, position.longitude);
+
+          if (!mounted) return;
+          final placeMarks = await placemarkFromCoordinates(
+            _selectedLocation?.latitude ?? 29.9728896,
+            _selectedLocation?.longitude ?? 31.2377344,
+            localeIdentifier: context.locale.languageCode,
+          );
+          _subLocality = placeMarks.first.locality;
+          _location =
+              '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+          _isLoading = false;
+          if (mounted) setState(() {});
+        } else {
+          _isLoading = false;
+          if (mounted) setState(() {});
+        }
       }
     } catch (e) {
       _isLoading = false;
@@ -181,10 +202,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         8.pw,
                         InkWell(
-                            onTap: () => Navigator.push(
-                                context,
-                                CupertinoPageRoute(
-                                    builder: (_) => const MapScreen())),
+                            onTap: () async {
+                              final searchedLocation = await Navigator.push(
+                                  context,
+                                  CupertinoPageRoute(
+                                      builder: (_) => const MapScreen()));
+
+                              _getLocation(searchedLocation: searchedLocation);
+                            },
                             child: SvgPicture.asset('map'.toSvg)),
                         8.pw,
                         InkWell(

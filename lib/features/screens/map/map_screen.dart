@@ -299,7 +299,7 @@ class _MapScreenState extends State<MapScreen> {
                       ),
                       16.ph,
                       CustomButton(
-                        onTap: () {},
+                        onTap: () => Navigator.pop(context, _selectedLocation),
                         title: tr('confirm'),
                       ),
                       32.ph,
