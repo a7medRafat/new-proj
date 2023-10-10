@@ -207,5 +207,8 @@
   "starting_point": "نقطة البدء",
   "arrival_point": "نقطة الوصول",
   "select_location_map": "اختر الموقع من الخريطة",
-  "select_locations": "اختر نقطة البداية ونقطة الوصول للمتابعة"
+  "select_locations": "اختر نقطة البداية ونقطة الوصول للمتابعة",
+  "name": "الاسم",
+  "enter_location_name": "اكتب اسم الموقع هنا",
+  "location_name_validation": "برجاء إدخال اسم الموقع"
 }

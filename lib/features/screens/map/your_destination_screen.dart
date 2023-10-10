@@ -11,6 +11,7 @@ import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/map/map_screen.dart';
+import 'package:jai/features/widgets/bottom_sheets/add_favourite_location_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/map/location_card.dart';
 import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
@@ -156,7 +157,20 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                 suffixIcon: InkWell(
                                   onTap: isBlank(_fromController.text)
                                       ? null
-                                      : () {
+                                      : () async {
+                                          if (!_fromFav) {
+                                            await showModalBottomSheet(
+                                              context: context,
+                                              backgroundColor:
+                                                  Colors.transparent,
+                                              isScrollControlled: true,
+                                              useSafeArea: true,
+                                              builder: (builder) =>
+                                                  AddFavouriteLocationBottomSheet(
+                                                      name:
+                                                          _fromController.text),
+                                            );
+                                          }
                                           _fromFav = !_fromFav;
                                           setState(() {});
                                         },
@@ -255,6 +269,18 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                   onTap: isBlank(_toController.text)
                                       ? null
                                       : () {
+                                          if (!_toFav) {
+                                            showModalBottomSheet(
+                                              context: context,
+                                              backgroundColor:
+                                                  Colors.transparent,
+                                              isScrollControlled: true,
+                                              useSafeArea: true,
+                                              builder: (builder) =>
+                                                  AddFavouriteLocationBottomSheet(
+                                                      name: _toController.text),
+                                            );
+                                          }
                                           _toFav = !_toFav;
                                           setState(() {});
                                         },
