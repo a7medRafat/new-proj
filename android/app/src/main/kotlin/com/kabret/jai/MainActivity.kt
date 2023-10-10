@@ -1,4 +1,4 @@
-package com.example.jai
+package com.kabret.jai
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 
