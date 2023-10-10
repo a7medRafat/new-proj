@@ -63,7 +63,7 @@ class ReservationCard extends StatelessWidget {
                         ),
                         4.ph,
                         Text(
-                          '${tr('reservation_number')}: #100097  ${tr('members_number')}: 4',
+                          '${tr('reservation_number')}: #100097  ${tr('members_count')}: 4',
                           style: Theme.of(context)
                               .textTheme
                               .displayMedium
