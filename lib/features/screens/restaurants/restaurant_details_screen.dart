@@ -1,3 +1,5 @@
+import 'package:carousel_slider/carousel_slider.dart';
+import 'package:dots_indicator/dots_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -22,11 +24,20 @@ class RestaurantDetailsScreen extends StatefulWidget {
 }
 
 class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
+  final CarouselController _carouselController = CarouselController();
   bool _favourite = false;
   int _selectedTab = 0;
+  int _currentIndex = 0;
+
   final List<String> tabs = [
     tr('menu'),
     tr('table_booking'),
+  ];
+
+  final List<String> _data = [
+    'restaurant_cover'.toImage,
+    'restaurant_cover'.toImage,
+    'restaurant_cover'.toImage,
   ];
 
   @override
@@ -56,12 +67,63 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                     ),
                   ),
                   flexibleSpace: FlexibleSpaceBar(
-                    background: Image.asset(
-                      'restaurant_cover'.toImage,
-                      width: double.infinity,
-                      height: 275.h,
-                      fit: BoxFit.cover,
+                    background: Stack(
+                      alignment: Alignment.bottomCenter,
+                      children: [
+                        CarouselSlider.builder(
+                          carouselController: _carouselController,
+                          options: CarouselOptions(
+                            height: 300.h,
+                            viewportFraction: 1,
+                            enableInfiniteScroll: true,
+                            scrollDirection: Axis.horizontal,
+                            onPageChanged: (index, _) {
+                              _currentIndex = index;
+                              setState(() {});
+                            },
+                          ),
+                          itemCount: _data.length,
+                          itemBuilder:
+                              (BuildContext context, int index, int i) {
+                            return ClipRRect(
+                              borderRadius: const BorderRadius.vertical(
+                                  top: Radius.circular(10)),
+                              child: Image.asset(
+                                _data[index],
+                                width: double.infinity,
+                                height: 300.h,
+                                fit: BoxFit.cover,
+                              ),
+                            );
+                          },
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: DotsIndicator(
+                            dotsCount: _data.length,
+                            position: _currentIndex,
+                            decorator: DotsDecorator(
+                              spacing:
+                                  const EdgeInsets.symmetric(horizontal: 2),
+                              size: const Size(5.0, 5.0),
+                              activeSize: const Size(15.0, 5.0),
+                              activeColor: Theme.of(context).primaryColor,
+                              color: Theme.of(context)
+                                  .primaryColor
+                                  .withOpacity(0.5),
+                              activeShape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(5.0)),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
+                    // background: Image.asset(
+                    //   'restaurant_cover'.toImage,
+                    //   width: double.infinity,
+                    //   height: 275.h,
+                    //   fit: BoxFit.cover,
+                    // ),
                   ),
                 ),
                 SliverToBoxAdapter(
