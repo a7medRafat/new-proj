@@ -10,12 +10,13 @@ void main() async {
   await EasyLocalization.ensureInitialized();
 
   runApp(EasyLocalization(
-      supportedLocales: const [Locale('en'), Locale('ar')],
-      path: 'assets/languages',
-      fallbackLocale: const Locale('en'),
-      useOnlyLangCode: true,
-      startLocale: const Locale('ar'),
-      child: const MyApp()));
+    supportedLocales: const [Locale('en'), Locale('ar')],
+    path: 'assets/languages',
+    fallbackLocale: const Locale('en'),
+    useOnlyLangCode: true,
+    startLocale: const Locale('ar'),
+    child: const MyApp(),
+  ));
 }
 
 class MyApp extends StatefulWidget {

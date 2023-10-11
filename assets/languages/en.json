@@ -209,5 +209,6 @@
   "select_locations": "Choose the starting point and arrival point to continue",
   "name": "Name",
   "enter_location_name": "Type location name here",
-  "location_name_validation": "Please enter location name"
+  "location_name_validation": "Please enter location name",
+  "my_way": "My Way"
 }

@@ -11,6 +11,7 @@ import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/map/map_screen.dart';
+import 'package:jai/features/screens/map/on_my_way_map_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/add_favourite_location_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/map/location_card.dart';
@@ -33,42 +34,30 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
   bool _toFocus = false;
   bool _fromFav = false;
   bool _toFav = false;
-  String? _subLocality;
   String? _location;
   bool _isLoading = true;
-  LatLng? _selectedLocation;
+  LatLng? _startLocation;
+  LatLng? _endLocation;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      _getLocation();
+      _getLocation(isStart: true);
     });
   }
 
-  Future<void> _getLocation({LatLng? searchedLocation}) async {
+  Future<void> _getLocation(
+      {LatLng? searchedLocation, bool isStart = false}) async {
     try {
       _isLoading = true;
       setState(() {});
       if (searchedLocation != null) {
         await Future.delayed(const Duration(milliseconds: 300));
-        _selectedLocation = searchedLocation;
-
-        if (!mounted) return;
-        final placeMarks = await placemarkFromCoordinates(
-          _selectedLocation?.latitude ?? 29.9728896,
-          _selectedLocation?.longitude ?? 31.2377344,
-          localeIdentifier: context.locale.languageCode,
-        );
-        _subLocality = placeMarks.first.locality;
-        _location =
-            '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
-        _isLoading = false;
-        if (mounted) {
-          setState(() {});
+        if (isStart) {
+          _startLocation = searchedLocation;
         } else {
-          _isLoading = false;
-          if (mounted) setState(() {});
+          _endLocation = searchedLocation;
         }
       } else {
         LocationPermission permission = await Geolocator.requestPermission();
@@ -77,28 +66,42 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
             permission == LocationPermission.always) {
           Position position = await Geolocator.getCurrentPosition(
               desiredAccuracy: LocationAccuracy.high);
-          _selectedLocation = LatLng(position.latitude, position.longitude);
-
-          if (!mounted) return;
-          final placeMarks = await placemarkFromCoordinates(
-            _selectedLocation?.latitude ?? 29.9728896,
-            _selectedLocation?.longitude ?? 31.2377344,
-            localeIdentifier: context.locale.languageCode,
-          );
-          _subLocality = placeMarks.first.locality;
-          _location =
-              '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
-          _isLoading = false;
-          if (mounted) setState(() {});
-        } else {
-          _isLoading = false;
-          if (mounted) setState(() {});
+          if (isStart) {
+            _startLocation = LatLng(position.latitude, position.longitude);
+          } else {
+            _endLocation = LatLng(position.latitude, position.longitude);
+          }
         }
+      }
+      if (!mounted) return;
+      final placeMarks = await placemarkFromCoordinates(
+        (isStart ? _startLocation : _endLocation)?.latitude ?? 29.9728896,
+        (isStart ? _startLocation : _endLocation)?.longitude ?? 31.2377344,
+        localeIdentifier: context.locale.languageCode,
+      );
+      _location =
+          '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+      if (isStart) {
+        _fromController.text = _location ?? '';
+      }
+      _isLoading = false;
+      if (mounted) {
+        setState(() {});
+      } else {
+        _isLoading = false;
+        if (mounted) setState(() {});
       }
     } catch (e) {
       _isLoading = false;
       if (mounted) setState(() {});
     }
+  }
+
+  @override
+  void dispose() {
+    _fromController.dispose();
+    _toController.dispose();
+    super.dispose();
   }
 
   @override
@@ -371,7 +374,8 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                                         const MapScreen()));
 
                                         await _getLocation(
-                                            searchedLocation: searchedLocation);
+                                            searchedLocation: searchedLocation,
+                                            isStart: _fromFocus);
                                         if (_fromFocus) {
                                           _fromController.text =
                                               _location ?? '';
@@ -404,7 +408,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                 ),
                                 LocationCard(
                                   onTap: () async {
-                                    await _getLocation();
+                                    await _getLocation(isStart: _fromFocus);
                                     if (_fromFocus) {
                                       _fromController.text = _location ?? '';
                                     }
@@ -423,8 +427,9 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                 LocationCard(
                                   onTap: () {
                                     _getLocation(
-                                        searchedLocation: const LatLng(
-                                            29.324234, 31.9048329));
+                                        searchedLocation:
+                                            const LatLng(29.324234, 31.9048329),
+                                        isStart: _fromFocus);
                                     if (_fromFocus) {
                                       _fromController.text =
                                           'كويزار للتسويق الرقمي';
@@ -442,8 +447,9 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                 LocationCard(
                                   onTap: () {
                                     _getLocation(
-                                        searchedLocation: const LatLng(
-                                            29.324234, 31.9048329));
+                                        searchedLocation:
+                                            const LatLng(29.324234, 31.9048329),
+                                        isStart: _fromFocus);
                                     if (_fromFocus) {
                                       _fromController.text =
                                           'النعيم - شارع الأمير سلطان';
@@ -467,12 +473,24 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                       ],
                     ),
                     CustomButton(
-                      onTap: () {
+                      onTap: () async {
                         if (isBlank(_fromController.text) ||
                             isBlank(_toController.text)) {
                           showCustomSnackBar(tr('select_locations'), context);
                           return;
                         }
+                        // await context.read<ServiceProvider>().getDirections(
+                        //     _startLocation!.latitude,
+                        //     _startLocation!.longitude,
+                        //     _endLocation!.latitude,
+                        //     _endLocation!.longitude);
+                        Navigator.push(
+                            context,
+                            CupertinoPageRoute(
+                              builder: (_) => OnMyWayMapScreen(
+                                  startLocation: _startLocation!,
+                                  endLocation: _endLocation!),
+                            ));
                       },
                       title: tr('confirm'),
                     ),

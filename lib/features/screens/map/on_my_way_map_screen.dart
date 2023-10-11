@@ -1,0 +1,262 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_polyline_points/flutter_polyline_points.dart' as poly;
+import 'package:flutter_svg/svg.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:google_maps_webservice/directions.dart' as direction;
+import 'package:jai/core/const.dart';
+import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
+import 'package:location/location.dart' as location;
+
+class OnMyWayMapScreen extends StatefulWidget {
+  const OnMyWayMapScreen(
+      {super.key, required this.startLocation, required this.endLocation});
+
+  final LatLng startLocation;
+  final LatLng endLocation;
+
+  @override
+  State<OnMyWayMapScreen> createState() => _OnMyWayMapScreenState();
+}
+
+class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
+  final Completer<GoogleMapController> _controller = Completer();
+  List<Marker> _myMarker = [];
+  late Uint8List _startLocationMarkerIcon;
+  late Uint8List _endLocationMarkerIcon;
+  bool _isLoading = false;
+  LatLng? _currentLocation;
+  final TextEditingController _locationController = TextEditingController();
+  List<LatLng> polylineCoordinates = [];
+  Set<Polyline> polyLines = {};
+  final location.Location _location = location.Location();
+  late GoogleMapController _mapController;
+  StreamSubscription<location.LocationData>? _locationSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      _getLocation();
+      // _getDirections();
+      _locationSubscription = _location.onLocationChanged
+          .listen((location.LocationData locationData) {
+        setState(() {
+          _currentLocation =
+              LatLng(locationData.latitude!, locationData.longitude!);
+        });
+        _updateMapCamera();
+      });
+    });
+  }
+
+  Future<void> _getLocation() async {
+    try {
+      _isLoading = true;
+      setState(() {});
+      LocationPermission permission = await Geolocator.requestPermission();
+
+      if (permission == LocationPermission.whileInUse ||
+          permission == LocationPermission.always) {
+        Position position = await Geolocator.getCurrentPosition(
+            desiredAccuracy: LocationAccuracy.high);
+        _currentLocation = LatLng(position.latitude, position.longitude);
+        _startLocationMarkerIcon =
+            (await getBytesFromAsset('start_location'.toImage, 24))!;
+        _endLocationMarkerIcon =
+            (await getBytesFromAsset('end_location'.toImage, 24))!;
+        _handleTap(_currentLocation!);
+        _getDirections();
+        _isLoading = false;
+        if (mounted) setState(() {});
+      } else {
+        _isLoading = false;
+        if (mounted) setState(() {});
+      }
+    } catch (e) {
+      _isLoading = false;
+      if (mounted) setState(() {});
+    }
+  }
+
+  void _updateMapCamera() {
+    if (_currentLocation != null) {
+      _mapController.animateCamera(
+        CameraUpdate.newCameraPosition(
+          CameraPosition(
+            target: _currentLocation!,
+            zoom: 15.0,
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<Uint8List?> getBytesFromAsset(String path, int width) async {
+    ByteData data = await rootBundle.load(path);
+    ui.Codec codec = await ui.instantiateImageCodec(data.buffer.asUint8List(),
+        targetWidth: width);
+    ui.FrameInfo fi = await codec.getNextFrame();
+    return (await fi.image.toByteData(format: ui.ImageByteFormat.png))
+        ?.buffer
+        .asUint8List();
+  }
+
+  _handleTap(LatLng tappedPoint) async {
+    _currentLocation = tappedPoint;
+    setState(() {
+      _myMarker = [];
+      _myMarker.add(Marker(
+        markerId: MarkerId(tappedPoint.toString()),
+        position: tappedPoint,
+      ));
+      _myMarker.add(Marker(
+        markerId: const MarkerId('Start'),
+        position: widget.startLocation,
+        infoWindow: InfoWindow(title: tr('starting_point')),
+        icon: BitmapDescriptor.fromBytes(_startLocationMarkerIcon),
+      ));
+      _myMarker.add(Marker(
+        markerId: const MarkerId('End'),
+        position: widget.endLocation, // End point coordinates
+        infoWindow: InfoWindow(title: tr('arrival_point')),
+        icon: BitmapDescriptor.fromBytes(_endLocationMarkerIcon),
+      ));
+    });
+    setState(() {});
+  }
+
+  void _onMapCreated(GoogleMapController controller) {
+    _mapController = controller;
+    _controller.complete(controller);
+    setState(() {});
+  }
+
+  _getDirections() async {
+    try {
+      _isLoading = true;
+      setState(() {});
+      final directions = direction.GoogleMapsDirections(apiKey: mapKey);
+      direction.DirectionsResponse response = await directions.directions(
+        direction.Location(
+            lat: widget.startLocation.latitude,
+            lng: widget.startLocation.longitude),
+        direction.Location(
+            lat: widget.endLocation.latitude,
+            lng: widget.endLocation.longitude),
+        travelMode: direction.TravelMode.driving,
+      );
+
+      if (response.isOkay) {
+        poly.PolylineResult result =
+            await poly.PolylinePoints().getRouteBetweenCoordinates(
+          mapKey,
+          poly.PointLatLng(
+              widget.startLocation.latitude, widget.startLocation.longitude),
+          poly.PointLatLng(
+              widget.endLocation.latitude, widget.endLocation.longitude),
+          travelMode: poly.TravelMode.driving,
+        );
+
+        if (result.points.isNotEmpty) {
+          for (var point in result.points) {
+            polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+          }
+
+          setState(() {
+            Polyline polyline = Polyline(
+                polylineId: const PolylineId('poly'),
+                color: Theme.of(context).primaryColor,
+                points: polylineCoordinates,
+                width: 5);
+            polyLines.add(polyline);
+          });
+        }
+      }
+      _isLoading = false;
+      setState(() {});
+    } catch (e) {
+      _isLoading = false;
+      if (mounted) setState(() {});
+    }
+  }
+
+  @override
+  void dispose() {
+    _locationSubscription?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Stack(
+        children: [
+          _isLoading
+              ? Center(
+                  child: Platform.isAndroid
+                      ? const CircularProgressIndicator()
+                      : const CupertinoActivityIndicator(),
+                )
+              : GoogleMap(
+                  myLocationEnabled: false,
+                  myLocationButtonEnabled: false,
+                  markers: Set.from(_myMarker),
+                  zoomControlsEnabled: false,
+                  onCameraMove: (CameraPosition p) => _handleTap(p.target),
+                  polylines: polyLines,
+                  initialCameraPosition: CameraPosition(
+                    target: _currentLocation ??
+                        const LatLng(
+                          29.9728896,
+                          31.2377344,
+                        ),
+                    zoom: 15.0,
+                  ),
+                  onMapCreated: _onMapCreated,
+                ),
+          SafeArea(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: () => Navigator.pop(context),
+                          icon: SvgPicture.asset(
+                            'arrow_back'.toSvg,
+                            matchTextDirection: true,
+                          ),
+                        ),
+                        Text(
+                          tr('my_way'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyLarge
+                              ?.copyWith(
+                                  fontSize:
+                                      Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                                  fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
