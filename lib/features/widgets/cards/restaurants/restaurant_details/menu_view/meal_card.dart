@@ -14,7 +14,13 @@ class MealCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onTap,
+      onTap: () => showModalBottomSheet(
+        context: context,
+        backgroundColor: Colors.transparent,
+        isScrollControlled: true,
+        useSafeArea: true,
+        builder: (builder) => AddMealToCartBottomSheet(context: context),
+      ),
       child: Stack(
         alignment: context.locale.languageCode == 'ar'
             ? Alignment.centerRight
@@ -83,14 +89,6 @@ class MealCard extends StatelessWidget {
                 ),
                 8.pw,
                 IconContainer(
-                  onTap: () => showModalBottomSheet(
-                    context: context,
-                    backgroundColor: Colors.transparent,
-                    isScrollControlled: true,
-                    useSafeArea: true,
-                    builder: (builder) =>
-                        AddMealToCartBottomSheet(context: context),
-                  ),
                   height: 22,
                   width: 22,
                   iconPath: 'plus'.toSvg,
