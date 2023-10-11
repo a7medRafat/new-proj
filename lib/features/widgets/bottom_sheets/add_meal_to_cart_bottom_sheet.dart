@@ -10,6 +10,7 @@ import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_extras_widget.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_sizes_widget.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/order_with_card.dart';
+import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 
@@ -198,13 +199,23 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                   children: [
                     const Close(),
                     IconButton(
-                        onPressed: () =>
-                            setState(() => _favourite = !_favourite),
-                        icon: SvgPicture.asset(
-                          (_favourite ? 'heart_filled' : 'heart').toSvg,
-                          height: 26,
-                          width: 26,
-                        )),
+                      onPressed: () => setState(() => _favourite = !_favourite),
+                      icon: CustomAnimatedSwitcher(
+                        asset: _favourite
+                            ? SvgPicture.asset(
+                                'heart_filled'.toSvg,
+                                key: const ValueKey('icon1'),
+                                height: 26,
+                                width: 26,
+                              )
+                            : SvgPicture.asset(
+                                'heart'.toSvg,
+                                key: const ValueKey('icon2'),
+                                height: 26,
+                                width: 26,
+                              ),
+                      ),
+                    ),
                   ],
                 ),
               ],

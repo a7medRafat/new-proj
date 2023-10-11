@@ -15,6 +15,7 @@ import 'package:jai/features/screens/map/on_my_way_map_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/add_favourite_location_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/map/location_card.dart';
+import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
@@ -179,10 +180,20 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                         },
                                   child: Padding(
                                     padding: const EdgeInsets.all(16),
-                                    child: SvgPicture.asset((_fromFav
-                                            ? 'fav_location_filled'
-                                            : 'fav_location')
-                                        .toSvg),
+                                    child: CustomAnimatedSwitcher(
+                                      asset: _fromFav
+                                          ? SvgPicture.asset(
+                                              'fav_location_filled'.toSvg,
+                                              height: 16,
+                                              width: 16,
+                                              key: const ValueKey('icon1'),
+                                              fit: BoxFit.cover,
+                                            )
+                                          : SvgPicture.asset(
+                                              'fav_location'.toSvg,
+                                              key: const ValueKey('icon2'),
+                                            ),
+                                    ),
                                   ),
                                 ),
                                 disabledBorder: OutlineInputBorder(
@@ -289,10 +300,20 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                         },
                                   child: Padding(
                                     padding: const EdgeInsets.all(16),
-                                    child: SvgPicture.asset((_toFav
-                                            ? 'fav_location_filled'
-                                            : 'fav_location')
-                                        .toSvg),
+                                    child: CustomAnimatedSwitcher(
+                                      asset: _toFav
+                                          ? SvgPicture.asset(
+                                              'fav_location_filled'.toSvg,
+                                              height: 16,
+                                              width: 16,
+                                              key: const ValueKey('icon1'),
+                                              fit: BoxFit.cover,
+                                            )
+                                          : SvgPicture.asset(
+                                              'fav_location'.toSvg,
+                                              key: const ValueKey('icon2'),
+                                            ),
+                                    ),
                                   ),
                                 ),
                                 disabledBorder: OutlineInputBorder(

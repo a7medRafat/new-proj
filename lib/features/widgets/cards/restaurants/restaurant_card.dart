@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
+import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 
 class RestaurantCard extends StatefulWidget {
   const RestaurantCard({super.key, this.isFavourite = false});
@@ -132,9 +133,19 @@ class _RestaurantCardState extends State<RestaurantCard> {
               ),
             ),
             IconButton(
-                onPressed: () => setState(() => _favourite = !_favourite),
-                icon: SvgPicture.asset(
-                    (_favourite ? 'heart_filled' : 'heart').toSvg)),
+              onPressed: () => setState(() => _favourite = !_favourite),
+              icon: CustomAnimatedSwitcher(
+                asset: _favourite
+                    ? SvgPicture.asset(
+                        'heart_filled'.toSvg,
+                        key: const ValueKey('icon1'),
+                      )
+                    : SvgPicture.asset(
+                        'heart'.toSvg,
+                        key: const ValueKey('icon2'),
+                      ),
+              ),
+            ),
           ],
         ),
       ),

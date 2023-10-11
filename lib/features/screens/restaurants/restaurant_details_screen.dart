@@ -9,6 +9,7 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/nav/screens/cart_screen.dart';
 import 'package:jai/features/screens/restaurants/details_tabs/menu_view.dart';
 import 'package:jai/features/screens/restaurants/details_tabs/table_booking_view.dart';
+import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 
@@ -167,11 +168,20 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                   ),
                                 ),
                                 IconButton(
-                                    onPressed: () => setState(
-                                        () => _favourite = !_favourite),
-                                    icon: SvgPicture.asset(
-                                        (_favourite ? 'heart_filled' : 'heart')
-                                            .toSvg)),
+                                  onPressed: () =>
+                                      setState(() => _favourite = !_favourite),
+                                  icon: CustomAnimatedSwitcher(
+                                    asset: _favourite
+                                        ? SvgPicture.asset(
+                                            'heart_filled'.toSvg,
+                                            key: const ValueKey('icon1'),
+                                          )
+                                        : SvgPicture.asset(
+                                            'heart'.toSvg,
+                                            key: const ValueKey('icon2'),
+                                          ),
+                                  ),
+                                ),
                               ],
                             ),
                             16.ph,

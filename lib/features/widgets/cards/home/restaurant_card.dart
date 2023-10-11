@@ -1,13 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animated_icons/icons8.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/home/status_card.dart';
-import 'package:lottie/lottie.dart';
+import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 
 class RestaurantCard extends StatefulWidget {
   const RestaurantCard({super.key, required this.status});
@@ -21,7 +20,6 @@ class RestaurantCard extends StatefulWidget {
 class _RestaurantCardState extends State<RestaurantCard>
     with TickerProviderStateMixin {
   late AnimationController _favoriteController;
-
   bool _favourite = false;
 
   @override
@@ -73,15 +71,38 @@ class _RestaurantCardState extends State<RestaurantCard>
               IconButton(
                 iconSize: 24,
                 onPressed: () {
-                  if (_favoriteController.status == AnimationStatus.dismissed) {
-                    _favoriteController.reset();
-                    _favoriteController.animateTo(0.6);
-                  } else {
-                    _favoriteController.reverse();
-                  }
+                  // if (_favoriteController.status == AnimationStatus.dismissed) {
+                  //   _favoriteController.reset();
+                  //   _favoriteController.animateTo(0.6);
+                  // } else {
+                  //   _favoriteController.reverse();
+                  // }
+                  _favourite = !_favourite;
+                  setState(() {});
                 },
-                icon: Lottie.asset(Icons8.heart_color,
-                    height: 24, width: 24, controller: _favoriteController),
+                icon: CustomAnimatedSwitcher(
+                  asset: _favourite
+                      ? SvgPicture.asset(
+                          'favourite_filled'.toSvg,
+                          height: 16,
+                          width: 16,
+                          key: const ValueKey('icon1'),
+                          fit: BoxFit.cover,
+                        )
+                      : SvgPicture.asset(
+                          'favourite'.toSvg,
+                          height: 16,
+                          width: 16,
+                          key: const ValueKey('icon2'),
+                          fit: BoxFit.cover,
+                        ),
+                ),
+                // icon: AnimatedIcon(
+                //   icon: AnimatedIcons.,
+                //   progress: _animationController,
+                // ),
+                // icon: Lottie.asset(Icons8.heart_color,
+                //     height: 24, width: 24, controller: _favoriteController),
               ),
               // IconButton(
               //   onPressed: () {

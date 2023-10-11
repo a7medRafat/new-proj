@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 
 class LocationCard extends StatefulWidget {
   const LocationCard(
@@ -51,8 +52,20 @@ class _LocationCardState extends State<LocationCard> {
                     _fav = !_fav;
                     setState(() {});
                   },
-                  child: SvgPicture.asset(
-                      (_fav ? 'fav_location_filled' : 'fav_location').toSvg),
+                  child: CustomAnimatedSwitcher(
+                    asset: _fav
+                        ? SvgPicture.asset(
+                            'fav_location_filled'.toSvg,
+                            height: 16,
+                            width: 16,
+                            key: const ValueKey('icon1'),
+                            fit: BoxFit.cover,
+                          )
+                        : SvgPicture.asset(
+                            'fav_location'.toSvg,
+                            key: const ValueKey('icon2'),
+                          ),
+                  ),
                 ),
             ],
           ),
