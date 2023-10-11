@@ -154,7 +154,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           const OrderDetailsWidget(),
           24.ph,
           const PriceDetailsWidget(),
-          if (!widget.isHistory && !_canceled) ...{
+          if (!widget.isHistory && !_canceled && !_arrived) ...{
             48.ph,
             Row(
               children: [
