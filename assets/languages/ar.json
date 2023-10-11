@@ -211,5 +211,6 @@
   "name": "الاسم",
   "enter_location_name": "اكتب اسم الموقع هنا",
   "location_name_validation": "برجاء إدخال اسم الموقع",
-  "my_way": "طريقي"
+  "my_way": "طريقي",
+  "reservations": "الحجوزات"
 }

@@ -8,6 +8,7 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/nav/screens/cart_screen.dart';
 import 'package:jai/features/screens/nav/screens/home.dart';
 import 'package:jai/features/screens/nav/screens/my_orders_screen.dart';
+import 'package:jai/features/screens/nav/screens/my_reservations_screen.dart';
 import 'package:jai/features/screens/nav/screens/settings.dart';
 
 class NavScreen extends StatefulWidget {
@@ -31,6 +32,7 @@ class _NavScreenState extends State<NavScreen> {
     _widgetOptions = <Widget>[
       const HomeScreen(),
       const CartScreen(fromNav: true),
+      const MyReservationsScreen(fromNav: true),
       const MyOrdersScreen(fromNav: true),
       const SettingsScreen(),
     ];
@@ -92,12 +94,14 @@ class _NavScreenState extends State<NavScreen> {
                       fontWeight: FontWeight.w700)),
           CurvedNavigationBarItem(
               child: SvgPicture.asset(
-                'orders'.toSvg,
+                'reservations'.toSvg,
+                height: 24,
+                width: 24,
                 color: _selectedIndex == 2
                     ? Theme.of(context).primaryColor
                     : Theme.of(context).textTheme.labelSmall!.color!,
               ),
-              label: tr('orders'),
+              label: tr('reservations'),
               labelStyle: (_selectedIndex == 2
                       ? Theme.of(context).textTheme.labelLarge
                       : Theme.of(context).textTheme.labelSmall)
@@ -106,13 +110,27 @@ class _NavScreenState extends State<NavScreen> {
                       fontWeight: FontWeight.w700)),
           CurvedNavigationBarItem(
               child: SvgPicture.asset(
-                'settings'.toSvg,
+                'orders'.toSvg,
                 color: _selectedIndex == 3
                     ? Theme.of(context).primaryColor
                     : Theme.of(context).textTheme.labelSmall!.color!,
               ),
-              label: tr('settings'),
+              label: tr('orders'),
               labelStyle: (_selectedIndex == 3
+                      ? Theme.of(context).textTheme.labelLarge
+                      : Theme.of(context).textTheme.labelSmall)
+                  ?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      fontWeight: FontWeight.w700)),
+          CurvedNavigationBarItem(
+              child: SvgPicture.asset(
+                'settings'.toSvg,
+                color: _selectedIndex == 4
+                    ? Theme.of(context).primaryColor
+                    : Theme.of(context).textTheme.labelSmall!.color!,
+              ),
+              label: tr('settings'),
+              labelStyle: (_selectedIndex == 4
                       ? Theme.of(context).textTheme.labelLarge
                       : Theme.of(context).textTheme.labelSmall)
                   ?.copyWith(

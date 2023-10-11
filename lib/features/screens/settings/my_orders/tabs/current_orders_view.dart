@@ -20,6 +20,7 @@ class CurrentOrdersView extends StatelessWidget {
               CupertinoPageRoute(
                   builder: (_) =>
                       const OrderDetailsScreen(isCarReceiving: true))),
+          isCarReceiving: true,
           status: tr('car_deliver'),
           statusTextStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
               fontSize: Dimensions.FONT_SIZE_SMALL,

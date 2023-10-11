@@ -14,7 +14,9 @@ import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 
 class MyReservationsScreen extends StatefulWidget {
-  const MyReservationsScreen({super.key});
+  const MyReservationsScreen({super.key, this.fromNav = false});
+
+  final bool fromNav;
 
   @override
   State<MyReservationsScreen> createState() => _MyReservationsScreenState();
@@ -41,7 +43,7 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
                 fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
                 fontWeight: FontWeight.w700),
           ),
-          leading: const Back(),
+          leading: widget.fromNav ? null : const Back(),
           elevation: 0,
           actions: [
             InkWell(

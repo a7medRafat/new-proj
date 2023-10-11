@@ -12,6 +12,7 @@ class OrderCard extends StatelessWidget {
       required this.status,
       required this.statusBackgroundColor,
       this.isHistory = false,
+      this.isCarReceiving = false,
       this.statusTextStyle});
 
   final VoidCallback? onTap;
@@ -19,6 +20,7 @@ class OrderCard extends StatelessWidget {
   final TextStyle? statusTextStyle;
   final Color statusBackgroundColor;
   final bool isHistory;
+  final bool isCarReceiving;
 
   @override
   Widget build(BuildContext context) {
@@ -117,24 +119,41 @@ class OrderCard extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(
-            height: 84,
-            width: 84,
-            child: CircleAvatar(
-              radius: 56,
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-              child: Padding(
-                padding: const EdgeInsets.all(8), // Border radius
-                child: ClipOval(
-                  child: Image.asset(
-                    'food'.toImage,
-                    height: 84,
-                    width: 84,
-                    fit: BoxFit.fill,
+          Stack(
+            alignment: context.locale.languageCode == 'ar'
+                ? Alignment.topRight
+                : Alignment.topLeft,
+            children: [
+              SizedBox(
+                height: 84,
+                width: 84,
+                child: CircleAvatar(
+                  radius: 56,
+                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8), // Border radius
+                    child: ClipOval(
+                      child: Image.asset(
+                        'food'.toImage,
+                        height: 84,
+                        width: 84,
+                        fit: BoxFit.fill,
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
+              if (isCarReceiving)
+                Container(
+                  padding: const EdgeInsets.all(4),
+                  margin: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.secondary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: SvgPicture.asset('car_receiving'.toSvg),
+                ),
+            ],
           ),
         ],
       ),
