@@ -130,9 +130,9 @@ class _OTPScreenState extends State<OTPScreen> {
                     fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
                     fontWeight: FontWeight.w700),
                 pinTextAnimatedSwitcherTransition:
-                    ProvidedPinBoxTextAnimation.rotateTransition,
+                    ProvidedPinBoxTextAnimation.scalingTransition,
                 pinTextAnimatedSwitcherDuration:
-                    const Duration(milliseconds: 800),
+                    const Duration(milliseconds: 300),
                 keyboardType: TextInputType.number,
               ),
             ),
