@@ -55,9 +55,11 @@ class _TimeWidgetState extends State<TimeWidget> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                  width: MediaQuery.of(context).size.width / 2,
-                  child: CustomTabBar(onTap: (value) {}, tabs: tabs)),
+              Center(
+                child: SizedBox(
+                    width: MediaQuery.of(context).size.width / 2,
+                    child: CustomTabBar(onTap: (value) {}, tabs: tabs)),
+              ),
               24.ph,
               SizedBox(
                 height: 28,
@@ -74,7 +76,10 @@ class _TimeWidgetState extends State<TimeWidget> {
                             onSelect: (selectedTime) {
                               if (_selectedTimes.contains(selectedTime)) {
                                 _selectedTimes
-                                    .removeWhere((t) => t == selectedTime);
+                                    .removeWhere((e) => e == selectedTime);
+                              } else if (_selectedTimes.length == 2) {
+                                _selectedTimes.removeAt(0);
+                                _selectedTimes.add(selectedTime);
                               } else {
                                 _selectedTimes.add(selectedTime);
                               }
