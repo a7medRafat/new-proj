@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/auth/otp_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
@@ -212,12 +211,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   20.ph,
                   Center(
                     child: TextButton(
-                      onPressed: () => Navigator.pushReplacement(
-                        context,
-                        CupertinoPageRoute(
-                          builder: (_) => const LoginScreen(),
-                        ),
-                      ),
+                      onPressed: () => Navigator.pop(context),
                       child: Text.rich(
                         TextSpan(
                           children: [

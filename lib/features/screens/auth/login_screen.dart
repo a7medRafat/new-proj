@@ -52,6 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
         CupertinoPageRoute(
           builder: (_) => OTPScreen(phone: _phone ?? ''),
         ),
+        // CustomRouterAnimation(OTPScreen(phone: _phone ?? '')),
       );
       _isLoading = false;
       setState(() {});
@@ -234,9 +235,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   60.ph,
                   Center(
                     child: TextButton(
-                      onPressed: () => Navigator.pushReplacement(
+                      onPressed: () => Navigator.push(
                         context,
                         CupertinoPageRoute(
+                          fullscreenDialog: true,
                           builder: (_) => const SignupScreen(),
                         ),
                       ),
