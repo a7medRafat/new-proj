@@ -55,6 +55,34 @@ class OrderMealCard extends StatelessWidget {
                               fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
                               fontWeight: FontWeight.w400),
                     ),
+                    4.ph,
+                    Text(
+                      tr('extra_chicken'),
+                      style: Theme.of(context)
+                          .textTheme
+                          .displayMedium
+                          ?.copyWith(
+                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                              fontWeight: FontWeight.w400),
+                    ),
+                    Text(
+                      tr('extra_cheese'),
+                      style: Theme.of(context)
+                          .textTheme
+                          .displayMedium
+                          ?.copyWith(
+                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                              fontWeight: FontWeight.w400),
+                    ),
+                    Text(
+                      tr('extra_meat'),
+                      style: Theme.of(context)
+                          .textTheme
+                          .displayMedium
+                          ?.copyWith(
+                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                              fontWeight: FontWeight.w400),
+                    ),
                   ],
                 ),
               ),
