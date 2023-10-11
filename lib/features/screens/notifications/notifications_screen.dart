@@ -27,7 +27,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             setState(() {});
           },
           index: 0,
-          slidable: true,
           newNotification: true),
       NotificationCard(
           onDelete: (index) {
@@ -38,13 +37,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           index: 1,
           newNotification: true),
       NotificationCard(
-          onDelete: (index) {
-            _notifications
-                .removeWhere((notification) => notification.index == index);
-            setState(() {});
-          },
-          index: 2,
-          slidable: true),
+        onDelete: (index) {
+          _notifications
+              .removeWhere((notification) => notification.index == index);
+          setState(() {});
+        },
+        index: 2,
+      ),
       NotificationCard(
         onDelete: (index) {
           _notifications
@@ -54,13 +53,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         index: 3,
       ),
       NotificationCard(
-          onDelete: (index) {
-            _notifications
-                .removeWhere((notification) => notification.index == index);
-            setState(() {});
-          },
-          index: 4,
-          slidable: true),
+        onDelete: (index) {
+          _notifications
+              .removeWhere((notification) => notification.index == index);
+          setState(() {});
+        },
+        index: 4,
+      ),
       NotificationCard(
         onDelete: (index) {
           _notifications
@@ -70,13 +69,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         index: 5,
       ),
       NotificationCard(
-          onDelete: (index) {
-            _notifications
-                .removeWhere((notification) => notification.index == index);
-            setState(() {});
-          },
-          index: 6,
-          slidable: true),
+        onDelete: (index) {
+          _notifications
+              .removeWhere((notification) => notification.index == index);
+          setState(() {});
+        },
+        index: 6,
+      ),
       NotificationCard(
         onDelete: (index) {
           _notifications
