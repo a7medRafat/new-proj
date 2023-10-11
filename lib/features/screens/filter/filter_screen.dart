@@ -218,6 +218,32 @@ class _FilterScreenState extends State<FilterScreen> {
                             '${_selectedRange.start} ${tr('km')}',
                             '${_selectedRange.end} ${tr('km')}'),
                       ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              '${_selectedRange.start} ${tr('km')}',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelLarge
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                                      fontWeight: FontWeight.w700),
+                            ),
+                            Text(
+                              '${_selectedRange.end} ${tr('km')}',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelLarge
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                                      fontWeight: FontWeight.w700),
+                            ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
