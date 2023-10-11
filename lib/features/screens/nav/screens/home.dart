@@ -315,11 +315,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                 itemCount: _data.length,
                                 itemBuilder:
                                     (BuildContext context, int index, int i) {
-                                  return ClipRRect(
-                                    borderRadius: BorderRadius.circular(20),
-                                    child: Image.asset(
-                                      _data[index],
-                                      fit: BoxFit.cover,
+                                  return Container(
+                                    margin: const EdgeInsets.symmetric(
+                                        horizontal: 4),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(20),
+                                      child: Image.asset(
+                                        _data[index],
+                                        width: double.infinity,
+                                        fit: BoxFit.cover,
+                                      ),
                                     ),
                                   );
                                 },
