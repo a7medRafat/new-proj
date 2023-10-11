@@ -75,7 +75,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                   physics: const BouncingScrollPhysics(),
                   padding: const EdgeInsets.symmetric(vertical: 20),
                   children: const [
-                    RestaurantCard(),
+                    RestaurantCard(hasReservations: false),
                     RestaurantCard(),
                     RestaurantCard(),
                     RestaurantCard(),

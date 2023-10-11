@@ -16,7 +16,9 @@ import 'package:jai/features/widgets/custom_packages/animations/tween_animation.
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 
 class RestaurantDetailsScreen extends StatefulWidget {
-  const RestaurantDetailsScreen({super.key});
+  const RestaurantDetailsScreen({super.key, this.hasReservations = true});
+
+  final bool hasReservations;
 
   @override
   State<RestaurantDetailsScreen> createState() =>
@@ -29,16 +31,22 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
   int _selectedTab = 0;
   int _currentIndex = 0;
 
-  final List<String> tabs = [
-    tr('menu'),
-    tr('table_booking'),
-  ];
+  late List<String> tabs;
 
   final List<String> _data = [
     'restaurant_cover'.toImage,
     'restaurant_cover'.toImage,
     'restaurant_cover'.toImage,
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    tabs = [
+      tr('menu'),
+      if (widget.hasReservations) tr('table_booking'),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -214,9 +222,12 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                                     SvgPicture.asset(
                                                         'restaurant'.toSvg),
                                                     6.pw,
-                                                    SvgPicture.asset(
-                                                        'booking'.toSvg),
-                                                    6.pw,
+                                                    if (widget
+                                                        .hasReservations) ...{
+                                                      SvgPicture.asset(
+                                                          'booking'.toSvg),
+                                                      6.pw,
+                                                    },
                                                     SvgPicture.asset(
                                                         'car'.toSvg),
                                                   ],
@@ -247,13 +258,14 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                               ],
                             ),
                             16.ph,
-                            CustomTabBar(
-                                onTap: (value) {
-                                  _selectedTab = value;
-                                  setState(() {});
-                                },
-                                takeFullSize: true,
-                                tabs: tabs),
+                            if (tabs.length > 1)
+                              CustomTabBar(
+                                  onTap: (value) {
+                                    _selectedTab = value;
+                                    setState(() {});
+                                  },
+                                  takeFullSize: true,
+                                  tabs: tabs),
                           ],
                         ),
                       ),

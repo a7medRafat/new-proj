@@ -56,7 +56,7 @@ class _CustomTabBarState extends State<CustomTabBar>
             .map((tab) => SizedBox(
                   width: widget.tabs.length == 2 && widget.takeFullSize
                       ? width * 0.35
-                      : widget.tabs.length == 2 && !widget.takeFullSize
+                      : widget.tabs.length == 1 && widget.takeFullSize
                           ? width * 0.15
                           : null,
                   child: Tab(

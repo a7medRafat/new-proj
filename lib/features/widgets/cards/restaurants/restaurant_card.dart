@@ -9,8 +9,10 @@ import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart'
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 
 class RestaurantCard extends StatefulWidget {
-  const RestaurantCard({super.key, this.isFavourite = false});
+  const RestaurantCard(
+      {super.key, this.isFavourite = false, this.hasReservations = true});
   final bool isFavourite;
+  final bool hasReservations;
 
   @override
   State<RestaurantCard> createState() => _RestaurantCardState();
@@ -28,8 +30,11 @@ class _RestaurantCardState extends State<RestaurantCard> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => Navigator.push(context,
-          CupertinoPageRoute(builder: (_) => const RestaurantDetailsScreen())),
+      onTap: () => Navigator.push(
+          context,
+          CupertinoPageRoute(
+              builder: (_) => RestaurantDetailsScreen(
+                  hasReservations: widget.hasReservations))),
       child: Container(
         padding: const EdgeInsets.all(8),
         margin: const EdgeInsets.only(bottom: 8),
@@ -120,8 +125,10 @@ class _RestaurantCardState extends State<RestaurantCard> {
                             children: [
                               SvgPicture.asset('restaurant'.toSvg),
                               6.pw,
-                              SvgPicture.asset('booking'.toSvg),
-                              6.pw,
+                              if (widget.hasReservations) ...{
+                                SvgPicture.asset('booking'.toSvg),
+                                6.pw,
+                              },
                               SvgPicture.asset('car'.toSvg),
                             ],
                           ),
