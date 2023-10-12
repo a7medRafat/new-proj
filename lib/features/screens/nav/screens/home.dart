@@ -408,6 +408,27 @@ class _HomeScreenState extends State<HomeScreen> {
                         22.ph,
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: TitleWidget(
+                            onTap: () {},
+                            title: tr('restaurants'),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 210.h,
+                          child: ListView(
+                            physics: const BouncingScrollPhysics(),
+                            scrollDirection: Axis.horizontal,
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            children: const [
+                              RestaurantCard(status: 1),
+                              RestaurantCard(status: 0),
+                              RestaurantCard(status: 2),
+                            ],
+                          ),
+                        ),
+                        22.ph,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: TitleWidget(title: tr('reorder')),
                         ),
                         14.ph,
