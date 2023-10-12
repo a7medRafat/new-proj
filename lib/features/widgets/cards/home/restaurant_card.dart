@@ -1,10 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
 import 'package:jai/features/widgets/cards/home/status_card.dart';
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 
@@ -37,184 +39,191 @@ class _RestaurantCardState extends State<RestaurantCard>
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 200.w,
-      margin: const EdgeInsets.symmetric(horizontal: 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: Theme.of(context).cardColor,
-        boxShadow: [
-          BoxShadow(
-            color: Theme.of(context).shadowColor.withOpacity(0.05),
-            offset: const Offset(0, 0),
-            blurRadius: 5,
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Stack(
-            alignment: context.locale.languageCode == 'ar'
-                ? Alignment.topLeft
-                : Alignment.topRight,
-            children: [
-              ClipRRect(
-                  borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(10)),
-                  child: Image.asset(
-                    'restaurant'.toImage,
-                    width: 200.w,
-                    height: 100.h,
-                    fit: BoxFit.cover,
-                  )),
-
-              IconButton(
-                iconSize: 24,
-                onPressed: () {
-                  // if (_favoriteController.status == AnimationStatus.dismissed) {
-                  //   _favoriteController.reset();
-                  //   _favoriteController.animateTo(0.6);
-                  // } else {
-                  //   _favoriteController.reverse();
-                  // }
-                  _favourite = !_favourite;
-                  setState(() {});
-                },
-                icon: CustomAnimatedSwitcher(
-                  asset: _favourite
-                      ? SvgPicture.asset(
-                          'favourite_filled'.toSvg,
-                          height: 16,
-                          width: 16,
-                          key: const ValueKey('icon1'),
-                          fit: BoxFit.cover,
-                        )
-                      : SvgPicture.asset(
-                          'favourite'.toSvg,
-                          height: 16,
-                          width: 16,
-                          key: const ValueKey('icon2'),
-                          fit: BoxFit.cover,
-                        ),
-                ),
-                // icon: AnimatedIcon(
-                //   icon: AnimatedIcons.,
-                //   progress: _animationController,
-                // ),
-                // icon: Lottie.asset(Icons8.heart_color,
-                //     height: 24, width: 24, controller: _favoriteController),
-              ),
-              // IconButton(
-              //   onPressed: () {
-              //     _favourite = !_favourite;
-              //     setState(() {});
-              //   },
-              //   icon: SvgPicture.asset(
-              //               (!_favourite?'favourite':'favourite_filled').toSvg,
-              //               color: _favourite
-              //                   ? Theme.of(context).colorScheme.secondary
-              //                   : null,
-              //             ),
-              // ),
-            ],
-          ),
-          8.ph,
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Column(
+    return InkWell(
+      onTap: () => Navigator.push(context,
+          CupertinoPageRoute(builder: (_) => const RestaurantDetailsScreen())),
+      child: Container(
+        width: 200.w,
+        margin: const EdgeInsets.symmetric(horizontal: 8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: Theme.of(context).cardColor,
+          boxShadow: [
+            BoxShadow(
+              color: Theme.of(context).shadowColor.withOpacity(0.05),
+              offset: const Offset(0, 0),
+              blurRadius: 5,
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            Stack(
+              alignment: context.locale.languageCode == 'ar'
+                  ? Alignment.topLeft
+                  : Alignment.topRight,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        'لوريم إيبسوم نص شكلي',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_SMALL,
-                            fontWeight: FontWeight.w400),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    StatusCard(status: widget.status),
-                  ],
-                ),
-                8.ph,
-                Row(
-                  children: [
-                    SvgPicture.asset('clock'.toSvg),
-                    4.pw,
-                    Text(
-                      '20 ${tr('minute')}',
-                      style: Theme.of(context)
-                          .textTheme
-                          .displayMedium
-                          ?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                              fontWeight: FontWeight.w400),
-                    ),
-                    14.pw,
-                    SvgPicture.asset('location'.toSvg),
-                    4.pw,
-                    Text(
-                      '2 ${tr('km')}',
-                      style: Theme.of(context)
-                          .textTheme
-                          .displayMedium
-                          ?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                              fontWeight: FontWeight.w400),
-                    ),
-                  ],
-                ),
-                6.ph,
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        RatingBar(
-                          initialRating: 4,
-                          direction: Axis.horizontal,
-                          allowHalfRating: true,
-                          itemSize: 10,
-                          itemCount: 5,
-                          ratingWidget: RatingWidget(
-                            full: SvgPicture.asset('star_filled'.toSvg),
-                            half: SvgPicture.asset('star_half'.toSvg),
-                            empty: SvgPicture.asset('star'.toSvg),
+                ClipRRect(
+                    borderRadius:
+                        const BorderRadius.vertical(top: Radius.circular(10)),
+                    child: Image.asset(
+                      'restaurant'.toImage,
+                      width: 200.w,
+                      height: 100.h,
+                      fit: BoxFit.cover,
+                    )),
+
+                IconButton(
+                  iconSize: 24,
+                  onPressed: () {
+                    // if (_favoriteController.status == AnimationStatus.dismissed) {
+                    //   _favoriteController.reset();
+                    //   _favoriteController.animateTo(0.6);
+                    // } else {
+                    //   _favoriteController.reverse();
+                    // }
+                    _favourite = !_favourite;
+                    setState(() {});
+                  },
+                  icon: CustomAnimatedSwitcher(
+                    asset: _favourite
+                        ? SvgPicture.asset(
+                            'favourite_filled'.toSvg,
+                            height: 16,
+                            width: 16,
+                            key: const ValueKey('icon1'),
+                            fit: BoxFit.cover,
+                          )
+                        : SvgPicture.asset(
+                            'favourite'.toSvg,
+                            height: 16,
+                            width: 16,
+                            key: const ValueKey('icon2'),
+                            fit: BoxFit.cover,
                           ),
-                          ignoreGestures: true,
-                          itemPadding:
-                              const EdgeInsets.symmetric(horizontal: 1),
-                          onRatingUpdate: (rating) {},
-                        ),
-                        4.pw,
-                        Text(
-                          '(118)',
-                          style: Theme.of(context)
-                              .textTheme
-                              .displayMedium
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                  fontWeight: FontWeight.w400),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        SvgPicture.asset('restaurant'.toSvg),
-                        6.pw,
-                        SvgPicture.asset('booking'.toSvg),
-                        6.pw,
-                        SvgPicture.asset('car'.toSvg),
-                      ],
-                    ),
-                  ],
+                  ),
+                  // icon: AnimatedIcon(
+                  //   icon: AnimatedIcons.,
+                  //   progress: _animationController,
+                  // ),
+                  // icon: Lottie.asset(Icons8.heart_color,
+                  //     height: 24, width: 24, controller: _favoriteController),
                 ),
+                // IconButton(
+                //   onPressed: () {
+                //     _favourite = !_favourite;
+                //     setState(() {});
+                //   },
+                //   icon: SvgPicture.asset(
+                //               (!_favourite?'favourite':'favourite_filled').toSvg,
+                //               color: _favourite
+                //                   ? Theme.of(context).colorScheme.secondary
+                //                   : null,
+                //             ),
+                // ),
               ],
             ),
-          ),
-        ],
+            8.ph,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'لوريم إيبسوم نص شكلي',
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelLarge
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_SMALL,
+                                  fontWeight: FontWeight.w400),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      StatusCard(status: widget.status),
+                    ],
+                  ),
+                  8.ph,
+                  Row(
+                    children: [
+                      SvgPicture.asset('clock'.toSvg),
+                      4.pw,
+                      Text(
+                        '20 ${tr('minute')}',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displayMedium
+                            ?.copyWith(
+                                fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                fontWeight: FontWeight.w400),
+                      ),
+                      14.pw,
+                      SvgPicture.asset('location'.toSvg),
+                      4.pw,
+                      Text(
+                        '2 ${tr('km')}',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displayMedium
+                            ?.copyWith(
+                                fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                fontWeight: FontWeight.w400),
+                      ),
+                    ],
+                  ),
+                  6.ph,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          RatingBar(
+                            initialRating: 4,
+                            direction: Axis.horizontal,
+                            allowHalfRating: true,
+                            itemSize: 10,
+                            itemCount: 5,
+                            ratingWidget: RatingWidget(
+                              full: SvgPicture.asset('star_filled'.toSvg),
+                              half: SvgPicture.asset('star_half'.toSvg),
+                              empty: SvgPicture.asset('star'.toSvg),
+                            ),
+                            ignoreGestures: true,
+                            itemPadding:
+                                const EdgeInsets.symmetric(horizontal: 1),
+                            onRatingUpdate: (rating) {},
+                          ),
+                          4.pw,
+                          Text(
+                            '(118)',
+                            style: Theme.of(context)
+                                .textTheme
+                                .displayMedium
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                    fontWeight: FontWeight.w400),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          SvgPicture.asset('restaurant'.toSvg),
+                          6.pw,
+                          SvgPicture.asset('booking'.toSvg),
+                          6.pw,
+                          SvgPicture.asset('car'.toSvg),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

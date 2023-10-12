@@ -12,7 +12,6 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/filter/filter_screen.dart';
-import 'package:jai/features/screens/map/map_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurants_screen.dart';
@@ -206,14 +205,14 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: SvgPicture.asset('route'.toSvg)),
                         8.pw,
                         InkWell(
-                            onTap: () async {
-                              final searchedLocation = await Navigator.push(
-                                  context,
-                                  CupertinoPageRoute(
-                                      builder: (_) => const MapScreen()));
-
-                              _getLocation(searchedLocation: searchedLocation);
-                            },
+                            // onTap: () async {
+                            //   final searchedLocation = await Navigator.push(
+                            //       context,
+                            //       CupertinoPageRoute(
+                            //           builder: (_) => const MapScreen()));
+                            //
+                            //   _getLocation(searchedLocation: searchedLocation);
+                            // },
                             child: SvgPicture.asset('map'.toSvg)),
                         8.pw,
                         InkWell(
