@@ -1,9 +1,6 @@
-import 'package:carousel_slider/carousel_slider.dart';
-import 'package:dots_indicator/dots_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
@@ -11,7 +8,8 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/nav/screens/cart_screen.dart';
 import 'package:jai/features/screens/restaurants/details_tabs/menu_view.dart';
 import 'package:jai/features/screens/restaurants/details_tabs/table_booking_view.dart';
-import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
+import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restaurant_details_card.dart';
+import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restaurant_images_carousel_sliders_widget.dart';
 import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 
@@ -26,10 +24,7 @@ class RestaurantDetailsScreen extends StatefulWidget {
 }
 
 class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
-  final CarouselController _carouselController = CarouselController();
-  bool _favourite = false;
   int _selectedTab = 0;
-  int _currentIndex = 0;
 
   late List<String> tabs;
 
@@ -75,57 +70,8 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                     ),
                   ),
                   flexibleSpace: FlexibleSpaceBar(
-                    background: Stack(
-                      alignment: Alignment.bottomCenter,
-                      children: [
-                        CarouselSlider.builder(
-                          carouselController: _carouselController,
-                          options: CarouselOptions(
-                            height: 300.h,
-                            viewportFraction: 1,
-                            enableInfiniteScroll: true,
-                            scrollDirection: Axis.horizontal,
-                            onPageChanged: (index, _) {
-                              _currentIndex = index;
-                              setState(() {});
-                            },
-                          ),
-                          itemCount: _data.length,
-                          itemBuilder:
-                              (BuildContext context, int index, int i) {
-                            return ClipRRect(
-                              borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(10)),
-                              child: Image.asset(
-                                _data[index],
-                                width: double.infinity,
-                                height: 300.h,
-                                fit: BoxFit.cover,
-                              ),
-                            );
-                          },
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: DotsIndicator(
-                            dotsCount: _data.length,
-                            position: _currentIndex,
-                            decorator: DotsDecorator(
-                              spacing:
-                                  const EdgeInsets.symmetric(horizontal: 2),
-                              size: const Size(5.0, 5.0),
-                              activeSize: const Size(15.0, 5.0),
-                              activeColor: Theme.of(context).primaryColor,
-                              color: Theme.of(context)
-                                  .primaryColor
-                                  .withOpacity(0.5),
-                              activeShape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(5.0)),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                    background:
+                        RestaurantImagesCarouselSlidersWidget(data: _data),
                     // background: Image.asset(
                     //   'restaurant_cover'.toImage,
                     //   width: double.infinity,
@@ -142,146 +88,8 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                         child: Column(
                           children: [
                             16.ph,
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Expanded(
-                                  child: Row(
-                                    children: [
-                                      Image.asset(
-                                        'restaurant_circle'.toImage,
-                                        fit: BoxFit.cover,
-                                      ),
-                                      12.pw,
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              'لوريم إيبسوم نص شكلي',
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .labelLarge
-                                                  ?.copyWith(
-                                                      fontSize: Dimensions
-                                                          .FONT_SIZE_SMALL,
-                                                      fontWeight:
-                                                          FontWeight.w400),
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                            4.ph,
-                                            Text(
-                                              'لوريم إيبسوم طريقة لكتابة النصوص في النشر والتصميم',
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displayMedium
-                                                  ?.copyWith(
-                                                      fontSize: Dimensions
-                                                          .FONT_SIZE_EXTRA_SMALL,
-                                                      fontWeight:
-                                                          FontWeight.w400),
-                                            ),
-                                            4.ph,
-                                            Row(
-                                              children: [
-                                                RatingBar(
-                                                  initialRating: 4,
-                                                  direction: Axis.horizontal,
-                                                  allowHalfRating: true,
-                                                  itemSize: 10,
-                                                  itemCount: 5,
-                                                  ratingWidget: RatingWidget(
-                                                    full: SvgPicture.asset(
-                                                        'star_filled'.toSvg),
-                                                    half: SvgPicture.asset(
-                                                        'star_half'.toSvg),
-                                                    empty: SvgPicture.asset(
-                                                        'star'.toSvg),
-                                                  ),
-                                                  ignoreGestures: true,
-                                                  itemPadding: const EdgeInsets
-                                                      .symmetric(horizontal: 1),
-                                                  onRatingUpdate: (rating) {},
-                                                ),
-                                                4.pw,
-                                                Text(
-                                                  '(118)',
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .displayMedium
-                                                      ?.copyWith(
-                                                          fontSize: Dimensions
-                                                              .FONT_SIZE_EXTRA_SMALL,
-                                                          fontWeight:
-                                                              FontWeight.w400),
-                                                ),
-                                                12.pw,
-                                                Row(
-                                                  children: [
-                                                    SvgPicture.asset(
-                                                        'restaurant'.toSvg),
-                                                    6.pw,
-                                                    if (widget
-                                                        .hasReservations) ...{
-                                                      SvgPicture.asset(
-                                                          'booking'.toSvg),
-                                                      6.pw,
-                                                    },
-                                                    SvgPicture.asset(
-                                                        'car'.toSvg),
-                                                  ],
-                                                ),
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                IconButton(
-                                  onPressed: () {
-                                    _favourite = !_favourite;
-                                    setState(() {});
-                                  },
-                                  icon: CustomAnimatedSwitcher(
-                                    asset: _favourite
-                                        ? SvgPicture.asset(
-                                            'favourite_filled'.toSvg,
-                                            height: 16,
-                                            width: 16,
-                                            key: const ValueKey('icon1'),
-                                            fit: BoxFit.cover,
-                                          )
-                                        : SvgPicture.asset(
-                                            'favourite'.toSvg,
-                                            height: 16,
-                                            width: 16,
-                                            color:
-                                                Theme.of(context).primaryColor,
-                                            key: const ValueKey('icon2'),
-                                            fit: BoxFit.cover,
-                                          ),
-                                  ),
-                                ),
-                                // IconButton(
-                                //   onPressed: () =>
-                                //       setState(() => _favourite = !_favourite),
-                                //   icon: CustomAnimatedSwitcher(
-                                //     asset: _favourite
-                                //         ? SvgPicture.asset(
-                                //             'heart_filled'.toSvg,
-                                //             key: const ValueKey('icon1'),
-                                //           )
-                                //         : SvgPicture.asset(
-                                //             'heart'.toSvg,
-                                //             key: const ValueKey('icon2'),
-                                //           ),
-                                //   ),
-                                // ),
-                              ],
-                            ),
+                            RestaurantDetailsCard(
+                                hasReservations: widget.hasReservations),
                             16.ph,
                             if (tabs.length > 1)
                               CustomTabBar(
