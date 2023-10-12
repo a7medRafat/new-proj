@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -22,16 +24,23 @@ class OrderWithCard extends StatefulWidget {
 class _OrderWithCardState extends State<OrderWithCard> {
   bool _added = false;
   int _quantity = 1;
+  Timer? timer;
+
+  @override
+  void dispose() {
+    super.dispose();
+    timer?.cancel();
+  }
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 170,
+      width: 140,
       child: Column(
         children: [
           Container(
-            height: 150,
-            width: 170,
+            height: 120,
+            width: 140,
             margin: const EdgeInsets.symmetric(horizontal: 4),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
@@ -89,21 +98,35 @@ class _OrderWithCardState extends State<OrderWithCard> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                IconButton(
-                  onPressed: () {
+                GestureDetector(
+                  onTap: () {
                     _quantity++;
                     setState(() {});
                   },
-                  icon: SvgPicture.asset('add'.toSvg),
+                  onLongPress: () {
+                    timer = Timer.periodic(const Duration(milliseconds: 50),
+                        (timer) {
+                      _quantity++;
+                      setState(() {});
+                    });
+                    setState(() {});
+                  },
+                  onLongPressEnd: (_) {
+                    timer?.cancel();
+                    setState(() {});
+                  },
+                  child: SvgPicture.asset('add'.toSvg),
                 ),
+                10.pw,
                 Text(
                   '$_quantity',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
                       fontWeight: FontWeight.w700),
                 ),
-                IconButton(
-                  onPressed: () {
+                10.pw,
+                GestureDetector(
+                  onTap: () {
                     if (_quantity == 1) {
                       _added = false;
                       setState(() {});
@@ -112,7 +135,25 @@ class _OrderWithCardState extends State<OrderWithCard> {
                     _quantity--;
                     setState(() {});
                   },
-                  icon: SvgPicture.asset('minus'.toSvg),
+                  onLongPress: () {
+                    timer = Timer.periodic(const Duration(milliseconds: 50),
+                        (timer) {
+                      if (_quantity == 1) {
+                        _added = false;
+                        this.timer?.cancel();
+                        setState(() {});
+                        return;
+                      }
+                      _quantity--;
+                      setState(() {});
+                    });
+                    setState(() {});
+                  },
+                  onLongPressEnd: (_) {
+                    timer?.cancel();
+                    setState(() {});
+                  },
+                  child: SvgPicture.asset('minus'.toSvg),
                 ),
               ],
             ),
