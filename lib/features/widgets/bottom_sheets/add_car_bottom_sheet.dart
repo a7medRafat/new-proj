@@ -17,7 +17,8 @@ import 'package:pin_code_text_field/pin_code_text_field.dart';
 import 'package:quiver/strings.dart';
 
 class AddCarBottomSheet extends StatefulWidget {
-  const AddCarBottomSheet({Key? key}) : super(key: key);
+  const AddCarBottomSheet({Key? key, this.updating = false}) : super(key: key);
+  final bool updating;
 
   @override
   State<AddCarBottomSheet> createState() => _AddCarBottomSheetState();
@@ -113,6 +114,12 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    _plateCharactersController.text = widget.updating ? 'سرب' : '';
+  }
+
+  @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
@@ -157,6 +164,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                     InputFormField(
                       above: true,
                       readOnly: _isLoading,
+                      initialValue: widget.updating ? 'BMW' : null,
                       labelText: tr('car_type'),
                       hintText: tr('enter_car_type'),
                       onSaved: (carType) => _carType = carType,
@@ -171,6 +179,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                     InputFormField(
                       above: true,
                       readOnly: _isLoading,
+                      initialValue: widget.updating ? 'Black' : null,
                       labelText: tr('car_color'),
                       hintText: tr('enter_car_color'),
                       onSaved: (carColor) => _carColor = carColor,
@@ -247,6 +256,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                             readOnly: _isLoading,
                             onSaved: (carPlateNumbers) =>
                                 _carPlateNumbers = carPlateNumbers,
+                            initialValue: widget.updating ? '1564' : null,
                             keyboardType: TextInputType.number,
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly

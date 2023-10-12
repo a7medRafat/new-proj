@@ -6,11 +6,18 @@ import 'package:jai/features/widgets/cards/car/car_detail_widget.dart';
 
 class CarCard extends StatelessWidget {
   const CarCard(
-      {super.key, this.selector = false, this.selected = false, this.onTap});
+      {super.key,
+      this.selector = false,
+      this.selected = false,
+      this.onTap,
+      this.onUpdate,
+      this.onDelete});
 
   final bool selector;
   final bool selected;
   final VoidCallback? onTap;
+  final VoidCallback? onUpdate;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -74,11 +81,11 @@ class CarCard extends StatelessWidget {
                         Row(
                           children: [
                             InkWell(
-                                onTap: () {},
+                                onTap: onUpdate,
                                 child: SvgPicture.asset('edit_circle'.toSvg)),
                             4.pw,
                             InkWell(
-                                onTap: () {},
+                                onTap: onDelete,
                                 child: SvgPicture.asset('delete_circle'.toSvg)),
                           ],
                         ),
