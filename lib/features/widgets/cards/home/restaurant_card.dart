@@ -11,9 +11,10 @@ import 'package:jai/features/widgets/cards/home/status_card.dart';
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 
 class RestaurantCard extends StatefulWidget {
-  const RestaurantCard({super.key, required this.status});
+  const RestaurantCard({super.key, required this.status, this.isOffer = false});
 
   final int status;
+  final bool isOffer;
 
   @override
   State<RestaurantCard> createState() => _RestaurantCardState();
@@ -63,15 +64,39 @@ class _RestaurantCardState extends State<RestaurantCard>
                   ? Alignment.topLeft
                   : Alignment.topRight,
               children: [
-                ClipRRect(
-                    borderRadius:
-                        const BorderRadius.vertical(top: Radius.circular(10)),
-                    child: Image.asset(
-                      'restaurant'.toImage,
-                      width: 200.w,
-                      height: 100.h,
-                      fit: BoxFit.cover,
-                    )),
+                Stack(
+                  alignment: Alignment.topRight,
+                  children: [
+                    ClipRRect(
+                        borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(10)),
+                        child: Image.asset(
+                          'restaurant'.toImage,
+                          width: 200.w,
+                          height: 100.h,
+                          fit: BoxFit.cover,
+                        )),
+                    if (widget.isOffer)
+                      Container(
+                        margin: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).primaryColor,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text(
+                          tr('special_offer'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .displaySmall
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                  fontWeight: FontWeight.w400),
+                        ),
+                      ),
+                  ],
+                ),
 
                 IconButton(
                   iconSize: 24,

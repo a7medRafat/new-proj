@@ -388,9 +388,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             scrollDirection: Axis.horizontal,
                             padding: const EdgeInsets.symmetric(horizontal: 8),
                             children: const [
-                              RestaurantCard(status: 1),
-                              RestaurantCard(status: 0),
-                              RestaurantCard(status: 2),
+                              RestaurantCard(status: 1, isOffer: true),
+                              RestaurantCard(status: 0, isOffer: true),
+                              RestaurantCard(status: 2, isOffer: true),
                             ],
                           ),
                         ),

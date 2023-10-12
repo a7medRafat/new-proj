@@ -212,5 +212,6 @@
   "location_name_validation": "Please enter location name",
   "my_way": "My Way",
   "reservations": "Reservations",
-  "order_together": "Order together"
+  "order_together": "Order together",
+  "special_offer": "Special Offer"
 }
