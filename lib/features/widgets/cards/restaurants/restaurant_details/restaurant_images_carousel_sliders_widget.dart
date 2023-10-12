@@ -27,9 +27,8 @@ class _RestaurantImagesCarouselSlidersWidgetState
         CarouselSlider.builder(
           carouselController: _carouselController,
           options: CarouselOptions(
-            height: 300.h,
+            height: double.maxFinite,
             viewportFraction: 1,
-            aspectRatio: 1,
             enableInfiniteScroll: true,
             scrollDirection: Axis.horizontal,
             onPageChanged: (index, _) {
@@ -45,8 +44,8 @@ class _RestaurantImagesCarouselSlidersWidgetState
               child: Image.asset(
                 widget.data[index],
                 width: double.infinity,
-                height: 300.h,
-                fit: BoxFit.cover,
+                height: double.maxFinite,
+                fit: BoxFit.fitHeight,
               ),
             );
           },
