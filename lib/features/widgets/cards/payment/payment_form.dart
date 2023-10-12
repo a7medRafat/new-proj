@@ -7,6 +7,7 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/checkbox_titled.dart';
 import 'package:jai/features/widgets/cards/payment/available_payment_way_card.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
+import 'package:month_picker_dialog/month_picker_dialog.dart';
 
 class PaymentForm extends StatefulWidget {
   const PaymentForm(
@@ -84,17 +85,28 @@ class _PaymentFormState extends State<PaymentForm> {
                 child: InputFormField(
                   controller: _dateController,
                   onTap: () async {
-                    date = await showDatePicker(
+                    // date = await showDatePicker(
+                    //   context: context,
+                    //   firstDate: DateTime.now(),
+                    //   initialDate: DateTime.now(),
+                    //   currentDate: DateTime.now(),
+                    //   locale: context.locale.languageCode,
+                    //   lastDate: DateTime(DateTime.now().year + 10),
+                    // );
+
+                    date = await showMonthPicker(
                       context: context,
-                      firstDate: DateTime.now(),
                       initialDate: DateTime.now(),
-                      currentDate: DateTime.now(),
-                      locale: context.locale..languageCode,
+                      firstDate: DateTime.now(),
                       lastDate: DateTime(DateTime.now().year + 10),
+                      selectedMonthBackgroundColor:
+                          Theme.of(context).primaryColor,
+                      selectedMonthTextColor: Theme.of(context).cardColor,
+                      locale: context.locale,
                     );
 
                     if (date != null) {
-                      _date = DateFormat('yyyy-MM-dd').format(date!);
+                      _date = DateFormat('yy/MM').format(date!);
                       _dateController.text = _date ?? "";
                     }
                     setState(() {});

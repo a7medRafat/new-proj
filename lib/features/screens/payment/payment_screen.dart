@@ -167,7 +167,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
                             onCCVSaved: (value) => _ccv = value,
                             onSaveCard: (value) {
                               _saveCard = value;
-                              print(_saveCard);
                               setState(() {});
                             },
                           ),
