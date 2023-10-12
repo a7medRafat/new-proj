@@ -69,7 +69,14 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                           _selectedIndex = 1;
                           setState(() {});
                         },
-                        onUpdate: () {},
+                        onUpdate: () => showModalBottomSheet(
+                          context: context,
+                          backgroundColor: Colors.transparent,
+                          isScrollControlled: true,
+                          useSafeArea: true,
+                          builder: (builder) =>
+                              const AddCarBottomSheet(updating: true),
+                        ),
                         onDelete: () {},
                         selector: widget.selector,
                         selected: _selectedIndex == 1,
