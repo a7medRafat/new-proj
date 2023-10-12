@@ -233,7 +233,12 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                               countries: const ['sa', 'eg'],
                               isLatLngRequired: true,
                               getPlaceDetailWithLatLng:
-                                  (Prediction prediction) {},
+                                  (Prediction prediction) {
+                                _startLocation = LatLng(
+                                    double.parse(prediction.lat!),
+                                    double.parse(prediction.lng!));
+                                setState(() {});
+                              },
                               itemClick: (Prediction prediction) {
                                 _fromController.text = prediction.description!;
                                 _fromController.selection =
@@ -353,7 +358,12 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                               countries: const ['sa', 'eg'],
                               isLatLngRequired: true,
                               getPlaceDetailWithLatLng:
-                                  (Prediction prediction) {},
+                                  (Prediction prediction) {
+                                _endLocation = LatLng(
+                                    double.parse(prediction.lat!),
+                                    double.parse(prediction.lng!));
+                                setState(() {});
+                              },
                               itemClick: (Prediction prediction) {
                                 _toController.text = prediction.description!;
                                 _toController.selection =
