@@ -131,6 +131,8 @@ class _MapScreenState extends State<MapScreen> {
           '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
     });
 
+    await Future.delayed(const Duration(milliseconds: 500));
+
     _isLocationChangeLoading = false;
     setState(() {});
   }
