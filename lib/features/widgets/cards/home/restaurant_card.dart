@@ -60,22 +60,21 @@ class _RestaurantCardState extends State<RestaurantCard>
         child: Column(
           children: [
             Stack(
-              alignment: context.locale.languageCode == 'ar'
-                  ? Alignment.topLeft
-                  : Alignment.topRight,
+              alignment: Alignment.topCenter,
               children: [
-                Stack(
-                  alignment: Alignment.topRight,
+                ClipRRect(
+                    borderRadius:
+                        const BorderRadius.vertical(top: Radius.circular(10)),
+                    child: Image.asset(
+                      'restaurant'.toImage,
+                      width: 200.w,
+                      height: 100.h,
+                      fit: BoxFit.cover,
+                    )),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    ClipRRect(
-                        borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(10)),
-                        child: Image.asset(
-                          'restaurant'.toImage,
-                          width: 200.w,
-                          height: 100.h,
-                          fit: BoxFit.cover,
-                        )),
                     if (widget.isOffer)
                       Container(
                         margin: const EdgeInsets.all(10),
@@ -94,45 +93,46 @@ class _RestaurantCardState extends State<RestaurantCard>
                                   fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
                                   fontWeight: FontWeight.w400),
                         ),
+                      )
+                    else
+                      1.pw,
+                    IconButton(
+                      iconSize: 24,
+                      onPressed: () {
+                        // if (_favoriteController.status == AnimationStatus.dismissed) {
+                        //   _favoriteController.reset();
+                        //   _favoriteController.animateTo(0.6);
+                        // } else {
+                        //   _favoriteController.reverse();
+                        // }
+                        _favourite = !_favourite;
+                        setState(() {});
+                      },
+                      icon: CustomAnimatedSwitcher(
+                        asset: _favourite
+                            ? SvgPicture.asset(
+                                'favourite_filled'.toSvg,
+                                height: 16,
+                                width: 16,
+                                key: const ValueKey('icon1'),
+                                fit: BoxFit.cover,
+                              )
+                            : SvgPicture.asset(
+                                'favourite'.toSvg,
+                                height: 16,
+                                width: 16,
+                                key: const ValueKey('icon2'),
+                                fit: BoxFit.cover,
+                              ),
                       ),
+                      // icon: AnimatedIcon(
+                      //   icon: AnimatedIcons.,
+                      //   progress: _animationController,
+                      // ),
+                      // icon: Lottie.asset(Icons8.heart_color,
+                      //     height: 24, width: 24, controller: _favoriteController),
+                    ),
                   ],
-                ),
-
-                IconButton(
-                  iconSize: 24,
-                  onPressed: () {
-                    // if (_favoriteController.status == AnimationStatus.dismissed) {
-                    //   _favoriteController.reset();
-                    //   _favoriteController.animateTo(0.6);
-                    // } else {
-                    //   _favoriteController.reverse();
-                    // }
-                    _favourite = !_favourite;
-                    setState(() {});
-                  },
-                  icon: CustomAnimatedSwitcher(
-                    asset: _favourite
-                        ? SvgPicture.asset(
-                            'favourite_filled'.toSvg,
-                            height: 16,
-                            width: 16,
-                            key: const ValueKey('icon1'),
-                            fit: BoxFit.cover,
-                          )
-                        : SvgPicture.asset(
-                            'favourite'.toSvg,
-                            height: 16,
-                            width: 16,
-                            key: const ValueKey('icon2'),
-                            fit: BoxFit.cover,
-                          ),
-                  ),
-                  // icon: AnimatedIcon(
-                  //   icon: AnimatedIcons.,
-                  //   progress: _animationController,
-                  // ),
-                  // icon: Lottie.asset(Icons8.heart_color,
-                  //     height: 24, width: 24, controller: _favoriteController),
                 ),
                 // IconButton(
                 //   onPressed: () {
