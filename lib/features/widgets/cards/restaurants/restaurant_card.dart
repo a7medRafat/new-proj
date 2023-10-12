@@ -140,19 +140,43 @@ class _RestaurantCardState extends State<RestaurantCard> {
               ),
             ),
             IconButton(
-              onPressed: () => setState(() => _favourite = !_favourite),
+              onPressed: () {
+                _favourite = !_favourite;
+                setState(() {});
+              },
               icon: CustomAnimatedSwitcher(
                 asset: _favourite
                     ? SvgPicture.asset(
-                        'heart_filled'.toSvg,
+                        'favourite_filled'.toSvg,
+                        height: 16,
+                        width: 16,
                         key: const ValueKey('icon1'),
+                        fit: BoxFit.cover,
                       )
                     : SvgPicture.asset(
-                        'heart'.toSvg,
+                        'favourite'.toSvg,
+                        height: 16,
+                        width: 16,
+                        color: Theme.of(context).primaryColor,
                         key: const ValueKey('icon2'),
+                        fit: BoxFit.cover,
                       ),
               ),
             ),
+            // IconButton(
+            //   onPressed: () => setState(() => _favourite = !_favourite),
+            //   icon: CustomAnimatedSwitcher(
+            //     asset: _favourite
+            //         ? SvgPicture.asset(
+            //             'heart_filled'.toSvg,
+            //             key: const ValueKey('icon1'),
+            //           )
+            //         : SvgPicture.asset(
+            //             'heart'.toSvg,
+            //             key: const ValueKey('icon2'),
+            //           ),
+            //   ),
+            // ),
           ],
         ),
       ),

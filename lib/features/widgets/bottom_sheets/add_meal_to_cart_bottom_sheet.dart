@@ -199,23 +199,47 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                   children: [
                     const Close(),
                     IconButton(
-                      onPressed: () => setState(() => _favourite = !_favourite),
+                      onPressed: () {
+                        _favourite = !_favourite;
+                        setState(() {});
+                      },
                       icon: CustomAnimatedSwitcher(
                         asset: _favourite
                             ? SvgPicture.asset(
-                                'heart_filled'.toSvg,
+                                'favourite_filled'.toSvg,
+                                height: 16,
+                                width: 16,
                                 key: const ValueKey('icon1'),
-                                height: 26,
-                                width: 26,
+                                fit: BoxFit.cover,
                               )
                             : SvgPicture.asset(
-                                'heart'.toSvg,
+                                'favourite'.toSvg,
+                                height: 16,
+                                width: 16,
+                                color: Theme.of(context).primaryColor,
                                 key: const ValueKey('icon2'),
-                                height: 26,
-                                width: 26,
+                                fit: BoxFit.cover,
                               ),
                       ),
                     ),
+                    // IconButton(
+                    //   onPressed: () => setState(() => _favourite = !_favourite),
+                    //   icon: CustomAnimatedSwitcher(
+                    //     asset: _favourite
+                    //         ? SvgPicture.asset(
+                    //             'heart_filled'.toSvg,
+                    //             key: const ValueKey('icon1'),
+                    //             height: 26,
+                    //             width: 26,
+                    //           )
+                    //         : SvgPicture.asset(
+                    //             'heart'.toSvg,
+                    //             key: const ValueKey('icon2'),
+                    //             height: 26,
+                    //             width: 26,
+                    //           ),
+                    //   ),
+                    // ),
                   ],
                 ),
               ],
