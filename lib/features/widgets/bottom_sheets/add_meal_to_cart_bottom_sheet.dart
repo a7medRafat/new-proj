@@ -54,6 +54,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
           label: tr('show_cart'),
           textColor: Theme.of(context).cardColor,
         ),
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 80),
       );
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
       _isLoading = false;
