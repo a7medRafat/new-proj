@@ -234,10 +234,15 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                               isLatLngRequired: true,
                               getPlaceDetailWithLatLng:
                                   (Prediction prediction) {
-                                _startLocation = LatLng(
-                                    double.parse(prediction.lat!),
-                                    double.parse(prediction.lng!));
-                                setState(() {});
+                                // _startLocation = LatLng(
+                                //     double.parse(prediction.lat!),
+                                //     double.parse(prediction.lng!));
+                                // setState(() {});
+                                _getLocation(
+                                    searchedLocation: LatLng(
+                                        double.parse(prediction.lat!),
+                                        double.parse(prediction.lng!)),
+                                    isStart: true);
                               },
                               itemClick: (Prediction prediction) {
                                 _fromController.text = prediction.description!;
@@ -359,10 +364,15 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                               isLatLngRequired: true,
                               getPlaceDetailWithLatLng:
                                   (Prediction prediction) {
-                                _endLocation = LatLng(
-                                    double.parse(prediction.lat!),
-                                    double.parse(prediction.lng!));
-                                setState(() {});
+                                // _endLocation = LatLng(
+                                //     double.parse(prediction.lat!),
+                                //     double.parse(prediction.lng!));
+                                // setState(() {});
+
+                                _getLocation(
+                                    searchedLocation: LatLng(
+                                        double.parse(prediction.lat!),
+                                        double.parse(prediction.lng!)));
                               },
                               itemClick: (Prediction prediction) {
                                 _toController.text = prediction.description!;
