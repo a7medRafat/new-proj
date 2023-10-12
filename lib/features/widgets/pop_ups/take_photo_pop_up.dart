@@ -31,29 +31,35 @@ class TakePhotoPopUp extends StatelessWidget {
           const Close()
         ],
       ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: CustomButton(
-                  onTap: takeImageOnPressed,
-                  title: tr('camera'),
+      content: SizedBox(
+        width: 100000000,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Row(
+              children: [
+                Expanded(
+                  child: CustomButton(
+                    onTap: takeImageOnPressed,
+                    title: tr('camera'),
+                    assetPath: 'camera'.toSvg,
+                    assetColor: Theme.of(context).cardColor,
+                  ),
                 ),
-              ),
-              10.pw,
-              Expanded(
-                child: CustomButton(
-                  onTap: pickImageOnPressed,
-                  title: tr('gallery'),
+                4.pw,
+                Expanded(
+                  child: CustomButton(
+                    onTap: pickImageOnPressed,
+                    title: tr('gallery'),
+                    assetPath: 'gallery'.toSvg,
+                    assetColor: Theme.of(context).cardColor,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          20.ph,
-        ],
+              ],
+            ),
+            20.ph,
+          ],
+        ),
       ),
     );
   }

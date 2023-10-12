@@ -12,6 +12,7 @@ class CustomButton extends StatelessWidget {
       this.textStyle,
       this.onTap,
       this.color,
+      this.assetColor,
       this.withArrow = false,
       this.onlyBorder = false,
       this.isDynamic = false,
@@ -27,6 +28,7 @@ class CustomButton extends StatelessWidget {
   final bool isDynamic;
   final bool isSmall;
   final Color? color;
+  final Color? assetColor;
   final TextStyle? textStyle;
 
   @override
@@ -40,9 +42,8 @@ class CustomButton extends StatelessWidget {
                 : isDynamic
                     ? Dimensions.PADDING_SIZE_SOME_EXTRA_SMALL
                     : Dimensions.PADDING_SIZE_DEFAULT,
-            horizontal: isSmall || isDynamic
-                ? Dimensions.PADDING_SIZE_SUPER_EXTRA_LARGE
-                : 0),
+            horizontal:
+                isSmall ? Dimensions.PADDING_SIZE_SUPER_EXTRA_LARGE : 0),
         width: isDynamic ? null : double.infinity,
         decoration: BoxDecoration(
           color: color ??
@@ -60,7 +61,12 @@ class CustomButton extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (isNotBlank(assetPath)) ...{
-              SvgPicture.asset(assetPath!),
+              SvgPicture.asset(
+                assetPath!,
+                height: 24,
+                width: 24,
+                color: assetColor,
+              ),
               8.pw,
             },
             Text(
