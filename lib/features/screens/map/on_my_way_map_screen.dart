@@ -38,7 +38,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   List<LatLng> polylineCoordinates = [];
   Set<Polyline> polyLines = {};
   final location.Location _location = location.Location();
-  late GoogleMapController _mapController;
+  GoogleMapController? _mapController;
   StreamSubscription<location.LocationData>? _locationSubscription;
 
   @override
@@ -88,8 +88,8 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   }
 
   void _updateMapCamera() {
-    if (_currentLocation != null) {
-      _mapController.animateCamera(
+    if (_currentLocation != null && _mapController != null) {
+      _mapController!.animateCamera(
         CameraUpdate.newCameraPosition(
           CameraPosition(
             target: _currentLocation!,
@@ -192,6 +192,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   @override
   void dispose() {
     _locationSubscription?.cancel();
+    _mapController?.dispose();
     super.dispose();
   }
 

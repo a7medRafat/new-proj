@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -10,6 +11,7 @@ import 'package:google_places_flutter/model/prediction.dart';
 import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/map/map_screen.dart';
 import 'package:jai/features/screens/map/on_my_way_map_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/add_favourite_location_bottom_sheet.dart';
@@ -44,7 +46,9 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      _getLocation(isStart: true);
+      _getLocation(
+          searchedLocation: context.read<LocationCubit>().selectedLocation,
+          isStart: true);
     });
   }
 
@@ -505,13 +509,16 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                         //     _startLocation!.longitude,
                         //     _endLocation!.latitude,
                         //     _endLocation!.longitude);
-                        Navigator.push(
+                        await Navigator.push(
                             context,
                             CupertinoPageRoute(
                               builder: (_) => OnMyWayMapScreen(
                                   startLocation: _startLocation!,
-                                  endLocation: _endLocation!),
+                                  endLocation: _endLocation ?? _startLocation!),
                             ));
+                        _endLocation = null;
+                        _toController.text = '';
+                        setState(() {});
                       },
                       title: tr('confirm'),
                     ),

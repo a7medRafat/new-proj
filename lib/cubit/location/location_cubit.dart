@@ -12,4 +12,6 @@ class LocationCubit extends Cubit<LocationStates> {
   String? subLocality;
   String? location;
   LatLng? selectedLocation;
+  LatLng? startLocation;
+  LatLng? endLocation;
 }

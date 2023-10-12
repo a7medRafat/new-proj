@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -27,12 +28,15 @@ class MapScreen extends StatefulWidget {
 
 class _MapScreenState extends State<MapScreen> {
   final Completer<GoogleMapController> _controller = Completer();
-  List<Marker> _myMarker = [];
+  // List<Marker> _myMarker = [];
+  Marker _myLocationMarker = const Marker(markerId: MarkerId('my_location'));
+  final Set<Marker> _markers = {};
   String? _search;
   String? _subLocality;
   String? _location;
   late Uint8List _markerIcon;
   bool _isLoading = false;
+  bool _isLocationChangeLoading = false;
   LatLng? _selectedLocation;
   final TextEditingController _locationController = TextEditingController();
 
@@ -94,23 +98,40 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   _handleTap(LatLng tappedPoint) async {
+    _isLocationChangeLoading = true;
+    setState(() {});
+
     _selectedLocation = tappedPoint;
-    setState(() {
-      _myMarker = [];
-      _myMarker.add(Marker(
-        markerId: MarkerId(tappedPoint.toString()),
-        position: tappedPoint,
-        // icon: BitmapDescriptor.fromBytes(_markerIcon),
-      ));
-    });
-    final placeMarks = await placemarkFromCoordinates(
-      tappedPoint.latitude,
-      tappedPoint.longitude,
-      localeIdentifier: context.locale.languageCode,
+
+    final updatedMarker = _myLocationMarker.copyWith(
+      positionParam: tappedPoint,
     );
-    _subLocality = placeMarks.first.locality;
-    _location =
-        '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+
+    _markers.remove(_myLocationMarker);
+    _markers.add(updatedMarker);
+    _myLocationMarker = updatedMarker;
+
+    // _myMarker = [];
+    // _myMarker.add(Marker(
+    //   markerId: MarkerId(tappedPoint.toString()),
+    //   position: tappedPoint,
+    //   // icon: BitmapDescriptor.fromBytes(_markerIcon),
+    // ));
+    // setState(() {});
+
+    EasyDebounce.debounce('my-debouncer', const Duration(milliseconds: 500),
+        () async {
+      final placeMarks = await placemarkFromCoordinates(
+        tappedPoint.latitude,
+        tappedPoint.longitude,
+        localeIdentifier: context.locale.languageCode,
+      );
+      _subLocality = placeMarks.first.locality;
+      _location =
+          '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+    });
+
+    _isLocationChangeLoading = false;
     setState(() {});
   }
 
@@ -121,6 +142,7 @@ class _MapScreenState extends State<MapScreen> {
   @override
   void dispose() {
     _locationController.dispose();
+    EasyDebounce.cancelAll();
     super.dispose();
   }
 
@@ -138,7 +160,8 @@ class _MapScreenState extends State<MapScreen> {
               : GoogleMap(
                   myLocationEnabled: false,
                   myLocationButtonEnabled: false,
-                  markers: Set.from(_myMarker),
+                  // markers: Set.from(_myMarker),
+                  markers: _markers,
                   zoomControlsEnabled: false,
                   onCameraMove: (CameraPosition p) => _handleTap(p.target),
                   initialCameraPosition: CameraPosition(
@@ -241,78 +264,91 @@ class _MapScreenState extends State<MapScreen> {
                     // ),
                   ],
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Column(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          color: Theme.of(context).cardColor,
+                if (_isLocationChangeLoading)
+                  Expanded(
+                    child: Center(
+                      child: Platform.isAndroid
+                          ? const CircularProgressIndicator()
+                          : const CupertinoActivityIndicator(),
+                    ),
+                  )
+                else
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            color: Theme.of(context).cardColor,
+                          ),
+                          child: Row(
+                            children: [
+                              InkWell(
+                                onTap: _getLocation,
+                                child:
+                                    SvgPicture.asset('active_location'.toSvg),
+                              ),
+                              14.pw,
+                              Expanded(
+                                child: _selectedLocation == null && !_isLoading
+                                    ? Text(
+                                        tr('location_validation'),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelLarge
+                                            ?.copyWith(
+                                                fontSize: Dimensions
+                                                    .FONT_SIZE_EXTRA_LARGE,
+                                                fontWeight: FontWeight.w700),
+                                        textAlign: TextAlign.center,
+                                      )
+                                    : Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            _subLocality ?? '',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodyLarge
+                                                ?.copyWith(
+                                                    fontSize: Dimensions
+                                                        .FONT_SIZE_DEFAULT,
+                                                    fontWeight:
+                                                        FontWeight.w700),
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          5.ph,
+                                          Text(
+                                            _location ?? '',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium
+                                                ?.copyWith(
+                                                    fontSize: Dimensions
+                                                        .FONT_SIZE_SMALL,
+                                                    fontWeight:
+                                                        FontWeight.w400),
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ],
+                                      ),
+                              ),
+                            ],
+                          ),
                         ),
-                        child: Row(
-                          children: [
-                            InkWell(
-                              onTap: _getLocation,
-                              child: SvgPicture.asset('active_location'.toSvg),
-                            ),
-                            14.pw,
-                            Expanded(
-                              child: _selectedLocation == null && !_isLoading
-                                  ? Text(
-                                      tr('location_validation'),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelLarge
-                                          ?.copyWith(
-                                              fontSize: Dimensions
-                                                  .FONT_SIZE_EXTRA_LARGE,
-                                              fontWeight: FontWeight.w700),
-                                      textAlign: TextAlign.center,
-                                    )
-                                  : Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          _subLocality ?? '',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodyLarge
-                                              ?.copyWith(
-                                                  fontSize: Dimensions
-                                                      .FONT_SIZE_DEFAULT,
-                                                  fontWeight: FontWeight.w700),
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                        5.ph,
-                                        Text(
-                                          _location ?? '',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodyMedium
-                                              ?.copyWith(
-                                                  fontSize: Dimensions
-                                                      .FONT_SIZE_SMALL,
-                                                  fontWeight: FontWeight.w400),
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ],
-                                    ),
-                            ),
-                          ],
+                        16.ph,
+                        CustomButton(
+                          onTap: () =>
+                              Navigator.pop(context, _selectedLocation),
+                          title: tr('confirm'),
                         ),
-                      ),
-                      16.ph,
-                      CustomButton(
-                        onTap: () => Navigator.pop(context, _selectedLocation),
-                        title: tr('confirm'),
-                      ),
-                      32.ph,
-                    ],
+                        32.ph,
+                      ],
+                    ),
                   ),
-                ),
               ],
             ),
           ),
