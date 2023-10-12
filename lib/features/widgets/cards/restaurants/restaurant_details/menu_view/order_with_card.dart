@@ -6,8 +6,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 
-class OrderWithCard extends StatefulWidget {
-  const OrderWithCard(
+class OrderTogetherCard extends StatefulWidget {
+  const OrderTogetherCard(
       {super.key,
       required this.title,
       required this.price,
@@ -18,10 +18,10 @@ class OrderWithCard extends StatefulWidget {
   final num price;
 
   @override
-  State<OrderWithCard> createState() => _OrderWithCardState();
+  State<OrderTogetherCard> createState() => _OrderTogetherCardState();
 }
 
-class _OrderWithCardState extends State<OrderWithCard> {
+class _OrderTogetherCardState extends State<OrderTogetherCard> {
   bool _added = false;
   int _quantity = 1;
   Timer? timer;

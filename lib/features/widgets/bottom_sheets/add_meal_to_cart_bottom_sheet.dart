@@ -274,6 +274,13 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                     selectedSize: _size,
                   ),
                   24.ph,
+                  Text(
+                    tr('order_together'),
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        fontWeight: FontWeight.w700),
+                  ),
+                  2.ph,
                   MealExtrasWidget(
                     title: tr('extra_options'),
                     onSelect: (extra) {
@@ -297,22 +304,22 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                       scrollDirection: Axis.horizontal,
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       children: [
-                        OrderWithCard(
+                        OrderTogetherCard(
                           imagePath: 'mayo'.toImage,
                           price: 1,
                           title: 'مايونيز',
                         ),
-                        OrderWithCard(
+                        OrderTogetherCard(
                           imagePath: 'katchup'.toImage,
                           price: 1,
                           title: 'كاتشب',
                         ),
-                        OrderWithCard(
+                        OrderTogetherCard(
                           imagePath: 'mayo'.toImage,
                           price: 1,
                           title: 'مايونيز',
                         ),
-                        OrderWithCard(
+                        OrderTogetherCard(
                           imagePath: 'katchup'.toImage,
                           price: 1,
                           title: 'كاتشب',
