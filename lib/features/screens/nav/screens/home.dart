@@ -409,7 +409,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: TitleWidget(
-                            onTap: () {},
+                            onTap: () => Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) => const RestaurantsScreen())),
                             title: tr('restaurants'),
                           ),
                         ),
