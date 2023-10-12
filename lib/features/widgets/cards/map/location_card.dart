@@ -52,19 +52,22 @@ class _LocationCardState extends State<LocationCard> {
                     _fav = !_fav;
                     setState(() {});
                   },
-                  child: CustomAnimatedSwitcher(
-                    asset: _fav
-                        ? SvgPicture.asset(
-                            'fav_location_filled'.toSvg,
-                            height: 16,
-                            width: 16,
-                            key: const ValueKey('icon1'),
-                            fit: BoxFit.cover,
-                          )
-                        : SvgPicture.asset(
-                            'fav_location'.toSvg,
-                            key: const ValueKey('icon2'),
-                          ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: CustomAnimatedSwitcher(
+                      asset: _fav
+                          ? SvgPicture.asset(
+                              'fav_location_filled'.toSvg,
+                              height: 16,
+                              width: 16,
+                              key: const ValueKey('icon1'),
+                              fit: BoxFit.cover,
+                            )
+                          : SvgPicture.asset(
+                              'fav_location'.toSvg,
+                              key: const ValueKey('icon2'),
+                            ),
+                    ),
                   ),
                 ),
             ],
