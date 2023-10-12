@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/map_screen.dart';
 import 'package:jai/features/screens/nav/screens/my_orders_screen.dart';
@@ -161,8 +163,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     title: 'change_name_phone',
                   ),
                   SettingsCard(
-                    onTap: () => Navigator.push(context,
-                        CupertinoPageRoute(builder: (_) => const MapScreen())),
+                    onTap: () async {
+                      final location = await Navigator.push(
+                          context,
+                          CupertinoPageRoute(
+                              builder: (_) => const MapScreen()));
+
+                      if (!mounted) return;
+
+                      context.read<LocationCubit>().selectedLocation = location;
+                    },
                     title: 'location',
                   ),
                   // SettingsCard(

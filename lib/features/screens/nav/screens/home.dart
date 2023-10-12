@@ -4,6 +4,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geocoding/geocoding.dart';
@@ -11,6 +12,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/filter/filter_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
@@ -48,7 +50,8 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      _getLocation();
+      _getLocation(
+          searchedLocation: context.read<LocationCubit>().selectedLocation);
     });
   }
 
@@ -59,23 +62,6 @@ class _HomeScreenState extends State<HomeScreen> {
       if (searchedLocation != null) {
         await Future.delayed(const Duration(milliseconds: 300));
         _selectedLocation = searchedLocation;
-
-        if (!mounted) return;
-        final placeMarks = await placemarkFromCoordinates(
-          _selectedLocation?.latitude ?? 29.9728896,
-          _selectedLocation?.longitude ?? 31.2377344,
-          localeIdentifier: context.locale.languageCode,
-        );
-        _subLocality = placeMarks.first.locality;
-        _location =
-            '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
-        _isLoading = false;
-        if (mounted) {
-          setState(() {});
-        } else {
-          _isLoading = false;
-          if (mounted) setState(() {});
-        }
       } else {
         LocationPermission permission = await Geolocator.requestPermission();
 
@@ -84,22 +70,26 @@ class _HomeScreenState extends State<HomeScreen> {
           Position position = await Geolocator.getCurrentPosition(
               desiredAccuracy: LocationAccuracy.high);
           _selectedLocation = LatLng(position.latitude, position.longitude);
-
-          if (!mounted) return;
-          final placeMarks = await placemarkFromCoordinates(
-            _selectedLocation?.latitude ?? 29.9728896,
-            _selectedLocation?.longitude ?? 31.2377344,
-            localeIdentifier: context.locale.languageCode,
-          );
-          _subLocality = placeMarks.first.locality;
-          _location =
-              '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
-          _isLoading = false;
-          if (mounted) setState(() {});
-        } else {
-          _isLoading = false;
-          if (mounted) setState(() {});
         }
+      }
+      if (!mounted) return;
+      final placeMarks = await placemarkFromCoordinates(
+        _selectedLocation?.latitude ?? 29.9728896,
+        _selectedLocation?.longitude ?? 31.2377344,
+        localeIdentifier: context.locale.languageCode,
+      );
+
+      if (!mounted) return;
+      context.read<LocationCubit>().selectedLocation = _selectedLocation;
+      _subLocality = placeMarks.first.locality;
+      _location =
+          '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+      _isLoading = false;
+      if (mounted) {
+        setState(() {});
+      } else {
+        _isLoading = false;
+        if (mounted) setState(() {});
       }
     } catch (e) {
       _isLoading = false;
