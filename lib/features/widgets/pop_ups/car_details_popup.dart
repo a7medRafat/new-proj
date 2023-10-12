@@ -52,7 +52,7 @@ class _CarDetailsPopUpState extends State<CarDetailsPopUp> {
             alignment: Alignment.bottomCenter,
             children: [
               SizedBox(
-                width: 1000000.w,
+                width: double.maxFinite,
                 child: CarouselSlider.builder(
                   options: CarouselOptions(
                     height: 160.h,

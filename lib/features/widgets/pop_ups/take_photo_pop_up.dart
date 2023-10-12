@@ -32,7 +32,7 @@ class TakePhotoPopUp extends StatelessWidget {
         ],
       ),
       content: SizedBox(
-        width: 100000000,
+        width: double.maxFinite,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
