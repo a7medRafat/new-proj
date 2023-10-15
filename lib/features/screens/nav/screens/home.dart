@@ -374,7 +374,11 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               22.ph,
                               TitleWidget(
-                                onTap: () {},
+                                onTap: () => Navigator.push(
+                                    context,
+                                    CupertinoPageRoute(
+                                        builder: (_) => const RestaurantsScreen(
+                                            specialOffers: true))),
                                 title: tr('special_offers'),
                               ),
                             ],

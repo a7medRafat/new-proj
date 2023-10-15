@@ -10,9 +10,13 @@ import 'package:jai/features/widgets/custom_packages/animations/custom_animated_
 
 class RestaurantCard extends StatefulWidget {
   const RestaurantCard(
-      {super.key, this.isFavourite = false, this.hasReservations = true});
+      {super.key,
+      this.isFavourite = false,
+      this.hasReservations = true,
+      this.specialOffer = false});
   final bool isFavourite;
   final bool hasReservations;
+  final bool specialOffer;
 
   @override
   State<RestaurantCard> createState() => _RestaurantCardState();
@@ -139,29 +143,49 @@ class _RestaurantCardState extends State<RestaurantCard> {
                 ],
               ),
             ),
-            IconButton(
-              onPressed: () {
-                _favourite = !_favourite;
-                setState(() {});
-              },
-              icon: CustomAnimatedSwitcher(
-                asset: _favourite
-                    ? SvgPicture.asset(
-                        'favourite_filled'.toSvg,
-                        height: 16,
-                        width: 16,
-                        key: const ValueKey('icon1'),
-                        fit: BoxFit.cover,
-                      )
-                    : SvgPicture.asset(
-                        'favourite'.toSvg,
-                        height: 16,
-                        width: 16,
-                        color: Theme.of(context).primaryColor,
-                        key: const ValueKey('icon2'),
-                        fit: BoxFit.cover,
-                      ),
-              ),
+            Column(
+              children: [
+                if (widget.specialOffer)
+                  Container(
+                    margin: const EdgeInsets.all(10),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).primaryColor,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Text(
+                      tr('special_offer'),
+                      style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                          fontWeight: FontWeight.w400),
+                    ),
+                  ),
+                IconButton(
+                  onPressed: () {
+                    _favourite = !_favourite;
+                    setState(() {});
+                  },
+                  icon: CustomAnimatedSwitcher(
+                    asset: _favourite
+                        ? SvgPicture.asset(
+                            'favourite_filled'.toSvg,
+                            height: 16,
+                            width: 16,
+                            key: const ValueKey('icon1'),
+                            fit: BoxFit.cover,
+                          )
+                        : SvgPicture.asset(
+                            'favourite'.toSvg,
+                            height: 16,
+                            width: 16,
+                            color: Theme.of(context).primaryColor,
+                            key: const ValueKey('icon2'),
+                            fit: BoxFit.cover,
+                          ),
+                  ),
+                ),
+              ],
             ),
             // IconButton(
             //   onPressed: () => setState(() => _favourite = !_favourite),
