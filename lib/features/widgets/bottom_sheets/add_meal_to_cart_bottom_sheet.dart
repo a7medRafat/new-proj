@@ -275,13 +275,6 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                     selectedSize: _size,
                   ),
                   24.ph,
-                  Text(
-                    tr('order_together'),
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                        fontWeight: FontWeight.w700),
-                  ),
-                  2.ph,
                   MealExtrasWidget(
                     title: tr('extra_options'),
                     onSelect: (extra) {
@@ -298,6 +291,13 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                     selectedExtras: _extras,
                   ),
                   24.ph,
+                  Text(
+                    tr('order_together'),
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        fontWeight: FontWeight.w700),
+                  ),
+                  2.ph,
                   SizedBox(
                     height: 190,
                     child: ListView(
