@@ -253,7 +253,7 @@ class _FilterScreenState extends State<FilterScreen> {
                     children: [
                       Expanded(
                         child: CustomButton(
-                          onTap: () {},
+                          onTap: () => Navigator.pop(context),
                           title: tr('apply'),
                         ),
                       ),
