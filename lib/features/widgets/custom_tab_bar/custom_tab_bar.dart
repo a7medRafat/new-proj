@@ -6,11 +6,13 @@ class CustomTabBar extends StatefulWidget {
       {super.key,
       required this.onTap,
       required this.tabs,
-      this.takeFullSize = false});
+      this.takeFullSize = false,
+      this.isSmall = false});
 
   final List<String> tabs;
   final Function(int) onTap;
   final bool takeFullSize;
+  final bool isSmall;
 
   @override
   State<CustomTabBar> createState() => _CustomTabBarState();
@@ -55,7 +57,9 @@ class _CustomTabBarState extends State<CustomTabBar>
         tabs: widget.tabs
             .map((tab) => SizedBox(
                   width: widget.tabs.length == 2 && widget.takeFullSize
-                      ? width * 0.35
+                      ? widget.isSmall
+                          ? width * 0.15
+                          : width * 0.35
                       : widget.tabs.length == 1 && widget.takeFullSize
                           ? width * 0.15
                           : null,

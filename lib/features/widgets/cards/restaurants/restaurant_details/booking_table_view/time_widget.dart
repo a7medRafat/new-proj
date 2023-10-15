@@ -58,7 +58,12 @@ class _TimeWidgetState extends State<TimeWidget> {
               Center(
                 child: SizedBox(
                     width: MediaQuery.of(context).size.width / 2,
-                    child: CustomTabBar(onTap: (value) {}, tabs: tabs)),
+                    child: CustomTabBar(
+                      onTap: (value) {},
+                      tabs: tabs,
+                      isSmall: true,
+                      takeFullSize: true,
+                    )),
               ),
               24.ph,
               SizedBox(
