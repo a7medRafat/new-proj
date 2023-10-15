@@ -4,8 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 
-class SettingsCard extends StatelessWidget {
-  const SettingsCard(
+class MoreCard extends StatelessWidget {
+  const MoreCard(
       {super.key,
       required this.title,
       this.assetPath,

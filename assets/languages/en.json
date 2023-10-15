@@ -32,6 +32,7 @@
   "cart": "Cart",
   "orders": "Orders",
   "settings": "Settings",
+  "more": "More",
   "search_restaurant": "Find a restaurant",
   "all": "All",
   "receiving": "Receiving",
@@ -219,5 +220,4 @@
   "special_offer": "Special Offer",
   "enter_cvv": "Enter cvv code",
   "table_reserved_successfully": "Table reserved successfully"
-
 }

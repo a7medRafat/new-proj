@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/features/screens/settings/my_reservations/reservation_details_screen.dart';
+import 'package:jai/features/screens/more/my_reservations/reservation_details_screen.dart';
 import 'package:jai/features/widgets/cards/reservations/reservation_card.dart';
 
 class HistoryReservationsView extends StatelessWidget {

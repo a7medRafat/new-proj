@@ -4,8 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 
-class SettingsCircleCard extends StatelessWidget {
-  const SettingsCircleCard(
+class MoreCircleCard extends StatelessWidget {
+  const MoreCircleCard(
       {super.key, required this.assetPath, required this.title, this.onTap});
 
   final String assetPath;

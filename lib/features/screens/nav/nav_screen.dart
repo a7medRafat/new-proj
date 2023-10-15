@@ -7,9 +7,9 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/nav/screens/cart_screen.dart';
 import 'package:jai/features/screens/nav/screens/home.dart';
+import 'package:jai/features/screens/nav/screens/more.dart';
 import 'package:jai/features/screens/nav/screens/my_orders_screen.dart';
 import 'package:jai/features/screens/nav/screens/my_reservations_screen.dart';
-import 'package:jai/features/screens/nav/screens/settings.dart';
 
 class NavScreen extends StatefulWidget {
   const NavScreen({Key? key, this.index}) : super(key: key);
@@ -34,7 +34,7 @@ class _NavScreenState extends State<NavScreen> {
       const CartScreen(fromNav: true),
       const MyReservationsScreen(fromNav: true),
       const MyOrdersScreen(fromNav: true),
-      const SettingsScreen(),
+      const MoreScreen(),
     ];
     // SystemChrome.setSystemUIOverlayStyle(
     //   const SystemUiOverlayStyle(
@@ -124,12 +124,14 @@ class _NavScreenState extends State<NavScreen> {
                       fontWeight: FontWeight.w700)),
           CurvedNavigationBarItem(
               child: SvgPicture.asset(
-                'settings'.toSvg,
+                'logo'.toSvg,
+                height: 18,
+                width: 18,
                 color: _selectedIndex == 4
                     ? Theme.of(context).primaryColor
                     : Theme.of(context).textTheme.labelSmall!.color!,
               ),
-              label: tr('settings'),
+              label: tr('more'),
               labelStyle: (_selectedIndex == 4
                       ? Theme.of(context).textTheme.labelLarge
                       : Theme.of(context).textTheme.labelSmall)
