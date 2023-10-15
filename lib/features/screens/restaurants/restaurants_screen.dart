@@ -12,9 +12,11 @@ import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/features/widgets/icon_buttons/floating_button.dart';
 
 class RestaurantsScreen extends StatefulWidget {
-  const RestaurantsScreen({super.key, this.specialOffers = false});
+  const RestaurantsScreen(
+      {super.key, this.specialOffers = false, this.selectedTab});
 
   final bool specialOffers;
+  final int? selectedTab;
 
   @override
   State<RestaurantsScreen> createState() => _RestaurantsScreenState();
@@ -70,7 +72,11 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           child: Column(
             children: [
-              CustomTabBar(onTap: (value) {}, tabs: tabs),
+              CustomTabBar(
+                onTap: (value) {},
+                tabs: tabs,
+                selectedTab: widget.selectedTab,
+              ),
               Expanded(
                 child: ListView(
                   physics: const BouncingScrollPhysics(),

@@ -328,7 +328,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                         context,
                                         CupertinoPageRoute(
                                             builder: (_) =>
-                                                const RestaurantsScreen())),
+                                                const RestaurantsScreen(
+                                                    selectedTab: 0))),
                                     title: tr('all'),
                                     assetPath: 'type_all'.toSvg,
                                     textStyle:
@@ -339,7 +340,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                         context,
                                         CupertinoPageRoute(
                                             builder: (_) =>
-                                                const RestaurantsScreen())),
+                                                const RestaurantsScreen(
+                                                    selectedTab: 1))),
                                     title: tr('receiving'),
                                     assetPath: 'type_receiving'.toSvg,
                                     textStyle: Theme.of(context)
@@ -351,7 +353,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                         context,
                                         CupertinoPageRoute(
                                             builder: (_) =>
-                                                const RestaurantsScreen())),
+                                                const RestaurantsScreen(
+                                                    selectedTab: 2))),
                                     title: tr('car_deliver'),
                                     assetPath: 'type_car'.toSvg,
                                     textStyle: Theme.of(context)
@@ -363,7 +366,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                         context,
                                         CupertinoPageRoute(
                                             builder: (_) =>
-                                                const RestaurantsScreen())),
+                                                const RestaurantsScreen(
+                                                    selectedTab: 3))),
                                     title: tr('booking'),
                                     assetPath: 'type_booking'.toSvg,
                                     textStyle: Theme.of(context)

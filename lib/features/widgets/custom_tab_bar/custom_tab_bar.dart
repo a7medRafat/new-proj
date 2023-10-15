@@ -6,10 +6,12 @@ class CustomTabBar extends StatefulWidget {
       {super.key,
       required this.onTap,
       required this.tabs,
+      this.selectedTab,
       this.takeFullSize = false,
       this.isSmall = false});
 
   final List<String> tabs;
+  final int? selectedTab;
   final Function(int) onTap;
   final bool takeFullSize;
   final bool isSmall;
@@ -25,7 +27,10 @@ class _CustomTabBarState extends State<CustomTabBar>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: widget.tabs.length, vsync: this);
+    _tabController = TabController(
+        length: widget.tabs.length,
+        vsync: this,
+        initialIndex: widget.selectedTab ?? 0);
   }
 
   @override
