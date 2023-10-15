@@ -1,18 +1,23 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flrx_validator/flrx_validator.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/payment/payment_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/booking_table_view/date_widget.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/booking_table_view/table_position_card.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/booking_table_view/time_widget.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 
 class TableBookingView extends StatefulWidget {
-  const TableBookingView({super.key});
+  const TableBookingView({super.key, this.hasReservationFees = false});
+
+  final bool hasReservationFees;
 
   @override
   State<TableBookingView> createState() => _TableBookingViewState();
@@ -47,6 +52,14 @@ class _TableBookingViewState extends State<TableBookingView> {
       // setState(() {});
       _isLoading = false;
       setState(() {});
+      if (widget.hasReservationFees) {
+        Navigator.push(
+            context, CupertinoPageRoute(builder: (_) => const PaymentScreen()));
+      } else {
+        showCustomSnackBar(tr('table_reserved_successfully'), context,
+            isError: false);
+        Navigator.pop(context);
+      }
     } catch (e) {
       _isLoading = false;
       setState(() {});
@@ -91,23 +104,24 @@ class _TableBookingViewState extends State<TableBookingView> {
               ),
               child: Column(
                 children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context)
-                          .colorScheme
-                          .secondary
-                          .withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(100),
+                  if (widget.hasReservationFees)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .secondary
+                            .withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(100),
+                      ),
+                      child: Text(
+                        tr('table_fees', namedArgs: {'amount': '10'}),
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w400),
+                      ),
                     ),
-                    child: Text(
-                      tr('table_fees', namedArgs: {'amount': '10'}),
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                          fontWeight: FontWeight.w400),
-                    ),
-                  ),
                   9.ph,
                   InputFormField(
                     above: true,

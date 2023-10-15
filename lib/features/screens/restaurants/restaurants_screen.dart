@@ -80,8 +80,8 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                         specialOffer: widget.specialOffers,
                         hasReservations: false),
                     RestaurantCard(
-                      specialOffer: widget.specialOffers,
-                    ),
+                        specialOffer: widget.specialOffers,
+                        hasReservationFees: true),
                     RestaurantCard(
                       specialOffer: widget.specialOffers,
                     ),

@@ -10,12 +10,15 @@ import 'package:jai/features/screens/restaurants/details_tabs/menu_view.dart';
 import 'package:jai/features/screens/restaurants/details_tabs/table_booking_view.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restaurant_details_card.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restaurant_images_carousel_sliders_widget.dart';
-import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 
 class RestaurantDetailsScreen extends StatefulWidget {
-  const RestaurantDetailsScreen({super.key, this.hasReservations = true});
+  const RestaurantDetailsScreen(
+      {super.key,
+      this.hasReservations = true,
+      this.hasReservationFees = false});
 
+  final bool hasReservationFees;
   final bool hasReservations;
 
   @override
@@ -104,19 +107,14 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                         ),
                       ),
                       _selectedTab == 0
-                          ? TweenAnimation(
-                              key: UniqueKey(),
-                              child: MenuView(
-                                onCartAdded: (added) {
-                                  _addedCart = added;
-                                  setState(() {});
-                                },
-                              ),
+                          ? MenuView(
+                              onCartAdded: (added) {
+                                _addedCart = added;
+                                setState(() {});
+                              },
                             )
-                          : TweenAnimation(
-                              key: UniqueKey(),
-                              child: const TableBookingView(),
-                            ),
+                          : TableBookingView(
+                              hasReservationFees: widget.hasReservationFees),
                       80.ph,
                     ],
                   ),

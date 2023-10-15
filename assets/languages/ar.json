@@ -218,5 +218,6 @@
   "reservations": "الحجوزات",
   "order_together": "تطلب معاً",
   "special_offer": "عرض خاص",
-  "enter_cvv": "أدخل كود cvv"
+  "enter_cvv": "أدخل كود cvv",
+  "table_reserved_successfully": "تم حجز الطاولة بنجاح"
 }

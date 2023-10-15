@@ -13,10 +13,12 @@ class RestaurantCard extends StatefulWidget {
       {super.key,
       this.isFavourite = false,
       this.hasReservations = true,
+      this.hasReservationFees = false,
       this.specialOffer = false});
   final bool isFavourite;
   final bool hasReservations;
   final bool specialOffer;
+  final bool hasReservationFees;
 
   @override
   State<RestaurantCard> createState() => _RestaurantCardState();
@@ -38,6 +40,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
           context,
           CupertinoPageRoute(
               builder: (_) => RestaurantDetailsScreen(
+                  hasReservationFees: widget.hasReservationFees,
                   hasReservations: widget.hasReservations))),
       child: Container(
         padding: const EdgeInsets.all(8),
