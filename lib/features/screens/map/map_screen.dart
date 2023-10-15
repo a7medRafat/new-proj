@@ -8,7 +8,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
@@ -17,7 +16,6 @@ import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
-import 'package:quiver/strings.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -98,8 +96,8 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   _handleTap(LatLng tappedPoint) async {
-    _isLocationChangeLoading = true;
-    setState(() {});
+    // _isLocationChangeLoading = true;
+    // setState(() {});
 
     _selectedLocation = tappedPoint;
 
@@ -119,21 +117,23 @@ class _MapScreenState extends State<MapScreen> {
     // ));
     // setState(() {});
 
-    EasyDebounce.debounce('my-debouncer', const Duration(milliseconds: 500),
-        () async {
-      final placeMarks = await placemarkFromCoordinates(
-        tappedPoint.latitude,
-        tappedPoint.longitude,
-        localeIdentifier: context.locale.languageCode,
-      );
-      _subLocality = placeMarks.first.locality;
-      _location =
-          '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
-    });
+    // EasyDebounce.debounce('my-debouncer', const Duration(milliseconds: 500),
+    //     () async {
+    //   _isLocationChangeLoading = true;
+    //   setState(() {});
+    //   final placeMarks = await placemarkFromCoordinates(
+    //     tappedPoint.latitude,
+    //     tappedPoint.longitude,
+    //     localeIdentifier: context.locale.languageCode,
+    //   );
+    //   _subLocality = placeMarks.first.locality;
+    //   _location =
+    //       '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+    // });
+    //
+    // await Future.delayed(const Duration(milliseconds: 500));
 
-    await Future.delayed(const Duration(milliseconds: 500));
-
-    _isLocationChangeLoading = false;
+    // _isLocationChangeLoading = false;
     setState(() {});
   }
 
@@ -278,6 +278,7 @@ class _MapScreenState extends State<MapScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Container(
                           padding: const EdgeInsets.all(8),
@@ -285,61 +286,65 @@ class _MapScreenState extends State<MapScreen> {
                             borderRadius: BorderRadius.circular(20),
                             color: Theme.of(context).cardColor,
                           ),
-                          child: Row(
-                            children: [
-                              InkWell(
-                                onTap: _getLocation,
-                                child:
-                                    SvgPicture.asset('active_location'.toSvg),
-                              ),
-                              14.pw,
-                              Expanded(
-                                child: _selectedLocation == null && !_isLoading
-                                    ? Text(
-                                        tr('location_validation'),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .labelLarge
-                                            ?.copyWith(
-                                                fontSize: Dimensions
-                                                    .FONT_SIZE_EXTRA_LARGE,
-                                                fontWeight: FontWeight.w700),
-                                        textAlign: TextAlign.center,
-                                      )
-                                    : Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            _subLocality ?? '',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodyLarge
-                                                ?.copyWith(
-                                                    fontSize: Dimensions
-                                                        .FONT_SIZE_DEFAULT,
-                                                    fontWeight:
-                                                        FontWeight.w700),
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                          5.ph,
-                                          Text(
-                                            _location ?? '',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodyMedium
-                                                ?.copyWith(
-                                                    fontSize: Dimensions
-                                                        .FONT_SIZE_SMALL,
-                                                    fontWeight:
-                                                        FontWeight.w400),
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ],
-                                      ),
-                              ),
-                            ],
+                          child: InkWell(
+                            onTap: _getLocation,
+                            child: SvgPicture.asset('active_location'.toSvg),
                           ),
+                          // child: Row(
+                          //   children: [
+                          //     InkWell(
+                          //       onTap: _getLocation,
+                          //       child:
+                          //           SvgPicture.asset('active_location'.toSvg),
+                          //     ),
+                          //     // 14.pw,
+                          //     // Expanded(
+                          //     //   child: _selectedLocation == null && !_isLoading
+                          //     //       ? Text(
+                          //     //           tr('location_validation'),
+                          //     //           style: Theme.of(context)
+                          //     //               .textTheme
+                          //     //               .labelLarge
+                          //     //               ?.copyWith(
+                          //     //                   fontSize: Dimensions
+                          //     //                       .FONT_SIZE_EXTRA_LARGE,
+                          //     //                   fontWeight: FontWeight.w700),
+                          //     //           textAlign: TextAlign.center,
+                          //     //         )
+                          //     //       : Column(
+                          //     //           crossAxisAlignment:
+                          //     //               CrossAxisAlignment.start,
+                          //     //           children: [
+                          //     //             Text(
+                          //     //               _subLocality ?? '',
+                          //     //               style: Theme.of(context)
+                          //     //                   .textTheme
+                          //     //                   .bodyLarge
+                          //     //                   ?.copyWith(
+                          //     //                       fontSize: Dimensions
+                          //     //                           .FONT_SIZE_DEFAULT,
+                          //     //                       fontWeight:
+                          //     //                           FontWeight.w700),
+                          //     //               overflow: TextOverflow.ellipsis,
+                          //     //             ),
+                          //     //             5.ph,
+                          //     //             Text(
+                          //     //               _location ?? '',
+                          //     //               style: Theme.of(context)
+                          //     //                   .textTheme
+                          //     //                   .bodyMedium
+                          //     //                   ?.copyWith(
+                          //     //                       fontSize: Dimensions
+                          //     //                           .FONT_SIZE_SMALL,
+                          //     //                       fontWeight:
+                          //     //                           FontWeight.w400),
+                          //     //               overflow: TextOverflow.ellipsis,
+                          //     //             ),
+                          //     //           ],
+                          //     //         ),
+                          //     // ),
+                          //   ],
+                          // ),
                         ),
                         16.ph,
                         CustomButton(
