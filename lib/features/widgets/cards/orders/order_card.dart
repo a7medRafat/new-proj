@@ -108,6 +108,7 @@ class OrderCard extends StatelessWidget {
                       ),
                       8.ph,
                     },
+                    if(!isCarReceiving)
                     StatusCard(
                       title: status,
                       textStyle: statusTextStyle,
