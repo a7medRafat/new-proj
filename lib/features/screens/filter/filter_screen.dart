@@ -18,7 +18,7 @@ class FilterScreen extends StatefulWidget {
 class _FilterScreenState extends State<FilterScreen> {
   final List<String> _types = [];
   double _rating = 4;
-  RangeValues _selectedRange = const RangeValues(1, 5);
+  double _value = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -205,18 +205,16 @@ class _FilterScreenState extends State<FilterScreen> {
                             fontWeight: FontWeight.w700),
                       ),
                       12.ph,
-                      RangeSlider(
-                        values: _selectedRange,
+                      Slider(
+                        value: _value,
                         onChanged: (value) {
-                          _selectedRange = value;
+                          _value = value;
                           setState(() {});
                         },
                         min: 0,
                         max: 10,
                         divisions: 10,
-                        labels: RangeLabels(
-                            '${_selectedRange.start} ${tr('km')}',
-                            '${_selectedRange.end} ${tr('km')}'),
+                        label: '$_value ${tr('km')}',
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -224,7 +222,7 @@ class _FilterScreenState extends State<FilterScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              '${_selectedRange.start} ${tr('km')}',
+                              '0 ${tr('km')}',
                               style: Theme.of(context)
                                   .textTheme
                                   .labelLarge
@@ -233,7 +231,7 @@ class _FilterScreenState extends State<FilterScreen> {
                                       fontWeight: FontWeight.w700),
                             ),
                             Text(
-                              '${_selectedRange.end} ${tr('km')}',
+                              '$_value ${tr('km')}',
                               style: Theme.of(context)
                                   .textTheme
                                   .labelLarge
