@@ -136,7 +136,9 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
 
   void _onMapCreated(GoogleMapController controller) {
     _mapController = controller;
-    _controller.complete(controller);
+    if (!_controller.isCompleted) {
+      _controller.complete(controller);
+    }
     setState(() {});
   }
 
