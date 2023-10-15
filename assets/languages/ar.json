@@ -185,6 +185,7 @@
   "payment_ways": "طرق الدفع",
   "confirm_pay": "تأكيد الدفع",
   "my_cards": "بطاقاتي",
+  "no_cards": "لا يوجد اي بطاقات مسجلة",
   "card_ending_with": "البطاقة التي تنتهي برقم {number}",
   "add_new_card": "إضافة بطاقة جديدة",
   "available_payment_ways": "الطرق المدعومة للدفع",
@@ -216,5 +217,6 @@
   "my_way": "طريقي",
   "reservations": "الحجوزات",
   "order_together": "تطلب معاً",
-  "special_offer": "عرض خاص"
+  "special_offer": "عرض خاص",
+  "enter_cvv": "أدخل كود cvv"
 }

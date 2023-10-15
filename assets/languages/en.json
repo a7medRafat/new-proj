@@ -184,6 +184,7 @@
   "payment_ways": "Payment methods",
   "confirm_pay": "Confirm payment",
   "my_cards": "My cards",
+  "no_cards": "There is no saved cards",
   "card_ending_with": "Card ending with {number}",
   "add_new_card": "Add a new card",
   "available_payment_ways": "Supported payment methods",
@@ -215,5 +216,7 @@
   "my_way": "My Way",
   "reservations": "Reservations",
   "order_together": "Order together",
-  "special_offer": "Special Offer"
+  "special_offer": "Special Offer",
+  "enter_cvv": "Enter cvv code"
+
 }

@@ -12,7 +12,9 @@ import 'package:jai/features/screens/payment/successfully_ordered_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/payment/credit_card.dart';
 import 'package:jai/features/widgets/cards/payment/payment_form.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:quiver/strings.dart';
 
 class PaymentScreen extends StatefulWidget {
   const PaymentScreen({super.key});
@@ -27,15 +29,21 @@ class _PaymentScreenState extends State<PaymentScreen> {
   String? _cardNumber;
   String? _date;
   String? _ccv;
+  String? _savedCardCvv;
   String? _selectedPayMethod;
   bool _saveCard = false;
+  int? _selectedCard;
+  late List<CreditCard> _creditCards;
 
   _submit() {
     if (!_formKey.currentState!.validate()) {
       if (!_autoValidate) setState(() => _autoValidate = true);
       return;
     }
-
+    if (_selectedCard != null && isBlank(_savedCardCvv)) {
+      showCustomSnackBar(tr('enter_cvv'), context,bottomPadding: 100);
+      return;
+    }
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
     Navigator.push(context,
@@ -44,6 +52,72 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _creditCards = [
+      CreditCard(
+        onTap: () {
+          if (_selectedCard == 0) {
+            _selectedCard = null;
+            _savedCardCvv = null;
+            setState(() {});
+            return;
+          }
+          _selectedCard = 0;
+          _savedCardCvv = null;
+          setState(() {});
+        },
+        onDelete: (index) {
+          _creditCards
+              .removeWhere((notification) => notification.index == index);
+          setState(() {});
+        },
+        onCVVChanged: (cvv) {
+          _savedCardCvv = cvv;
+          setState(() {});
+        },
+        index: 0,
+        selected: _selectedCard == 0,
+      ),
+      CreditCard(
+        onTap: () {
+          if (_selectedCard == 1) {
+            _selectedCard = null;
+            _savedCardCvv = null;
+            setState(() {});
+            return;
+          }
+          _selectedCard = 1;
+          _savedCardCvv = null;
+          setState(() {});
+        },
+        onDelete: (index) {
+          _creditCards
+              .removeWhere((notification) => notification.index == index);
+          setState(() {});
+        },
+        index: 1,
+        selected: _selectedCard == 1,
+      ),
+      CreditCard(
+        onTap: () {
+          if (_selectedCard == 2) {
+            _selectedCard = null;
+            _savedCardCvv = null;
+            setState(() {});
+            return;
+          }
+          _selectedCard = 2;
+          _savedCardCvv = null;
+          setState(() {});
+        },
+        onDelete: (index) {
+          _creditCards
+              .removeWhere((notification) => notification.index == index);
+          setState(() {});
+        },
+        index: 2,
+        selected: _selectedCard == 2,
+      ),
+    ];
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -125,7 +199,22 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                             fontWeight: FontWeight.w700),
                                   ),
                                   16.ph,
-                                  const CreditCard(),
+                                  if (_creditCards.isEmpty)
+                                    Center(
+                                      child: Text(
+                                        tr('no_cards'),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyLarge
+                                            ?.copyWith(
+                                                fontSize: Dimensions
+                                                    .FONT_SIZE_DEFAULT,
+                                                fontWeight: FontWeight.w400),
+                                      ),
+                                    )
+                                  else
+                                    ..._creditCards
+                                        .map((creditCard) => creditCard),
                                 ],
                               ),
                             ),
@@ -161,17 +250,19 @@ class _PaymentScreenState extends State<PaymentScreen> {
                               ),
                             ],
                           ),
-                          PaymentForm(
-                            onCardNumbersSaved: (value) => _cardNumber = value,
-                            onExpiryDateSaved: (value) => _date = value,
-                            onCCVSaved: (value) => _ccv = value,
-                            onSaveCard: (value) {
-                              _saveCard = value;
-                              setState(() {});
-                            },
-                            onPayMethodSelected: (value) =>
-                                _selectedPayMethod = value,
-                          ),
+                          if (_selectedCard == null)
+                            PaymentForm(
+                              onCardNumbersSaved: (value) =>
+                                  _cardNumber = value,
+                              onExpiryDateSaved: (value) => _date = value,
+                              onCCVSaved: (value) => _ccv = value,
+                              onSaveCard: (value) {
+                                _saveCard = value;
+                                setState(() {});
+                              },
+                              onPayMethodSelected: (value) =>
+                                  _selectedPayMethod = value,
+                            ),
                           24.ph,
                         ],
                       ),

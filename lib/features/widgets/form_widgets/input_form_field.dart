@@ -167,42 +167,56 @@ class InputFormField extends StatelessWidget {
                             fontWeight: FontWeight.w400,
                             fontSize: Dimensions.FONT_SIZE_SMALL)
                         : null,
-                    prefixIcon: Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: hasConstraints ? 8.0 : 0.0),
-                      child: prefixIcon,
-                    ),
-                    disabledBorder: borderRadius == null
+                    prefixIcon: prefixIcon == null
+                        ? null
+                        : Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: hasConstraints ? 8.0 : 0.0),
+                            child: prefixIcon,
+                          ),
+                    disabledBorder: borderRadius == null && borderColor == null
                         ? null
                         : OutlineInputBorder(
-                            borderSide: BorderSide.none,
+                            borderSide: borderColor == null
+                                ? BorderSide.none
+                                : BorderSide(color: borderColor!),
                             borderRadius: borderRadius!,
                           ),
-                    enabledBorder: borderRadius == null
+                    enabledBorder: borderRadius == null && borderColor == null
                         ? null
                         : OutlineInputBorder(
-                            borderSide: BorderSide.none,
+                            borderSide: borderColor == null
+                                ? BorderSide.none
+                                : BorderSide(color: borderColor!),
                             borderRadius: borderRadius!,
                           ),
-                    focusedBorder: borderRadius == null
+                    focusedBorder: borderRadius == null && borderColor == null
                         ? null
                         : OutlineInputBorder(
-                            borderSide: BorderSide.none,
+                            borderSide: borderColor == null
+                                ? BorderSide.none
+                                : BorderSide(color: borderColor!),
                             borderRadius: borderRadius!,
                           ),
-                    border: borderRadius == null
+                    border: borderRadius == null && borderColor == null
                         ? null
                         : OutlineInputBorder(
-                            borderSide: BorderSide.none,
+                            borderSide: borderColor == null
+                                ? BorderSide.none
+                                : BorderSide(color: borderColor!),
                             borderRadius: borderRadius!,
                           ),
-                    prefixIconConstraints: hasConstraints
-                        ? const BoxConstraints(maxWidth: 60, maxHeight: 60)
-                        : null,
-                    suffixIcon: Padding(
-                      padding: EdgeInsets.all(isSearch ? 2 : 12),
-                      child: suffixIcon,
-                    ),
+                    prefixIconConstraints:
+                        const BoxConstraints(maxWidth: 60, maxHeight: 60),
+                    // prefixIconConstraints: hasConstraints
+                    //     ? const BoxConstraints(maxWidth: 60, maxHeight: 60)
+                    //     : null,
+                    suffixIcon: suffixIcon == null
+                        ? null
+                        : Padding(
+                            padding: EdgeInsets.all(isSearch ? 2 : 12),
+                            child: suffixIcon,
+                          ),
                     counterText: "",
                   ),
                 ),
