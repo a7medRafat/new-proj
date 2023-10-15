@@ -27,6 +27,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   String? _cardNumber;
   String? _date;
   String? _ccv;
+  String? _selectedPayMethod;
   bool _saveCard = false;
 
   _submit() {
@@ -168,6 +169,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                               _saveCard = value;
                               setState(() {});
                             },
+                            onPayMethodSelected: (value) =>
+                                _selectedPayMethod = value,
                           ),
                           24.ph,
                         ],

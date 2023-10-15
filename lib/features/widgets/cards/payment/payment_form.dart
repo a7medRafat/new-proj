@@ -15,12 +15,14 @@ class PaymentForm extends StatefulWidget {
       this.onSaveCard,
       required this.onCardNumbersSaved,
       required this.onExpiryDateSaved,
+      required this.onPayMethodSelected,
       required this.onCCVSaved});
 
   final Function(bool)? onSaveCard;
   final String? Function(String?) onCardNumbersSaved;
   final String? Function(String?) onExpiryDateSaved;
   final String? Function(String?) onCCVSaved;
+  final String? Function(String?) onPayMethodSelected;
 
   @override
   State<PaymentForm> createState() => _PaymentFormState();
@@ -31,6 +33,7 @@ class _PaymentFormState extends State<PaymentForm> {
   String? _date = DateFormat('yyyy-MM-dd').format(DateTime.now());
   DateTime? date;
   bool _saveCard = false;
+  String? _selectedMethod;
 
   @override
   Widget build(BuildContext context) {
@@ -57,10 +60,42 @@ class _PaymentFormState extends State<PaymentForm> {
               runSpacing: 8,
               alignment: WrapAlignment.spaceBetween,
               children: [
-                AvailablePaymentWayCard(assetPath: 'visa'.toImage),
-                AvailablePaymentWayCard(assetPath: 'mastercard'.toImage),
-                AvailablePaymentWayCard(assetPath: 'mada'.toImage),
-                AvailablePaymentWayCard(assetPath: 'applepay'.toImage),
+                AvailablePaymentWayCard(
+                  onTap: () {
+                    _selectedMethod = 'visa';
+                    widget.onPayMethodSelected(_selectedMethod);
+                    setState(() {});
+                  },
+                  selected: _selectedMethod == 'visa',
+                  assetPath: 'visa'.toImage,
+                ),
+                AvailablePaymentWayCard(
+                  onTap: () {
+                    _selectedMethod = 'mastercard';
+                    widget.onPayMethodSelected(_selectedMethod);
+                    setState(() {});
+                  },
+                  selected: _selectedMethod == 'mastercard',
+                  assetPath: 'mastercard'.toImage,
+                ),
+                AvailablePaymentWayCard(
+                  onTap: () {
+                    _selectedMethod = 'mada';
+                    widget.onPayMethodSelected(_selectedMethod);
+                    setState(() {});
+                  },
+                  selected: _selectedMethod == 'mada',
+                  assetPath: 'mada'.toImage,
+                ),
+                AvailablePaymentWayCard(
+                  onTap: () {
+                    _selectedMethod = 'applepay';
+                    widget.onPayMethodSelected(_selectedMethod);
+                    setState(() {});
+                  },
+                  selected: _selectedMethod == 'applepay',
+                  assetPath: 'applepay'.toImage,
+                ),
               ],
             ),
           ),

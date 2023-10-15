@@ -23,6 +23,7 @@ class _AddNewCardScreenState extends State<AddNewCardScreen> {
   String? _cardNumber;
   String? _date;
   String? _ccv;
+  String? _selectedPayMethod;
 
   _submit() {
     if (!_formKey.currentState!.validate()) {
@@ -95,6 +96,8 @@ class _AddNewCardScreenState extends State<AddNewCardScreen> {
                             onCardNumbersSaved: (value) => _cardNumber = value,
                             onExpiryDateSaved: (value) => _date = value,
                             onCCVSaved: (value) => _ccv = value,
+                            onPayMethodSelected: (value) =>
+                                _selectedPayMethod = value,
                           ),
                           24.ph,
                         ],
