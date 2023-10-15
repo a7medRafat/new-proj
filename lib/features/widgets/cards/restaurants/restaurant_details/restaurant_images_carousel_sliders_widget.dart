@@ -1,7 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class RestaurantImagesCarouselSlidersWidget extends StatefulWidget {
   const RestaurantImagesCarouselSlidersWidget({super.key, required this.data});
@@ -43,9 +42,9 @@ class _RestaurantImagesCarouselSlidersWidgetState
                   const BorderRadius.vertical(top: Radius.circular(10)),
               child: Image.asset(
                 widget.data[index],
-                width: double.infinity,
+                width: double.maxFinite,
                 height: double.maxFinite,
-                fit: BoxFit.fitHeight,
+                fit: BoxFit.cover,
               ),
             );
           },
