@@ -8,6 +8,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
@@ -143,6 +144,27 @@ class _MapScreenState extends State<MapScreen> {
     }
   }
 
+  void _onCameraIdle() async {
+    _isLocationChangeLoading = true;
+    setState(() {});
+    final position = _selectedLocation;
+
+    if (!mounted) return;
+
+    final List<Placemark> placeMarks = await placemarkFromCoordinates(
+      position!.latitude,
+      position.longitude,
+      localeIdentifier: context.locale.languageCode,
+    );
+
+    if (placeMarks.isNotEmpty) {
+      _subLocality = placeMarks.first.locality;
+      _location = '${placeMarks.first.subLocality}, ${placeMarks.first.street}';
+    }
+    _isLocationChangeLoading = false;
+    setState(() {});
+  }
+
   @override
   void dispose() {
     _locationController.dispose();
@@ -164,6 +186,7 @@ class _MapScreenState extends State<MapScreen> {
               : GoogleMap(
                   myLocationEnabled: false,
                   myLocationButtonEnabled: false,
+                  onCameraIdle: _onCameraIdle,
                   // markers: Set.from(_myMarker),
                   markers: _markers,
                   zoomControlsEnabled: false,
@@ -288,65 +311,65 @@ class _MapScreenState extends State<MapScreen> {
                             borderRadius: BorderRadius.circular(20),
                             color: Theme.of(context).cardColor,
                           ),
-                          child: InkWell(
-                            onTap: _getLocation,
-                            child: SvgPicture.asset('active_location'.toSvg),
-                          ),
-                          // child: Row(
-                          //   children: [
-                          //     InkWell(
-                          //       onTap: _getLocation,
-                          //       child:
-                          //           SvgPicture.asset('active_location'.toSvg),
-                          //     ),
-                          //     // 14.pw,
-                          //     // Expanded(
-                          //     //   child: _selectedLocation == null && !_isLoading
-                          //     //       ? Text(
-                          //     //           tr('location_validation'),
-                          //     //           style: Theme.of(context)
-                          //     //               .textTheme
-                          //     //               .labelLarge
-                          //     //               ?.copyWith(
-                          //     //                   fontSize: Dimensions
-                          //     //                       .FONT_SIZE_EXTRA_LARGE,
-                          //     //                   fontWeight: FontWeight.w700),
-                          //     //           textAlign: TextAlign.center,
-                          //     //         )
-                          //     //       : Column(
-                          //     //           crossAxisAlignment:
-                          //     //               CrossAxisAlignment.start,
-                          //     //           children: [
-                          //     //             Text(
-                          //     //               _subLocality ?? '',
-                          //     //               style: Theme.of(context)
-                          //     //                   .textTheme
-                          //     //                   .bodyLarge
-                          //     //                   ?.copyWith(
-                          //     //                       fontSize: Dimensions
-                          //     //                           .FONT_SIZE_DEFAULT,
-                          //     //                       fontWeight:
-                          //     //                           FontWeight.w700),
-                          //     //               overflow: TextOverflow.ellipsis,
-                          //     //             ),
-                          //     //             5.ph,
-                          //     //             Text(
-                          //     //               _location ?? '',
-                          //     //               style: Theme.of(context)
-                          //     //                   .textTheme
-                          //     //                   .bodyMedium
-                          //     //                   ?.copyWith(
-                          //     //                       fontSize: Dimensions
-                          //     //                           .FONT_SIZE_SMALL,
-                          //     //                       fontWeight:
-                          //     //                           FontWeight.w400),
-                          //     //               overflow: TextOverflow.ellipsis,
-                          //     //             ),
-                          //     //           ],
-                          //     //         ),
-                          //     // ),
-                          //   ],
+                          // child: InkWell(
+                          //   onTap: _getLocation,
+                          //   child: SvgPicture.asset('active_location'.toSvg),
                           // ),
+                          child: Row(
+                            children: [
+                              InkWell(
+                                onTap: _getLocation,
+                                child:
+                                    SvgPicture.asset('active_location'.toSvg),
+                              ),
+                              14.pw,
+                              Expanded(
+                                child: _selectedLocation == null && !_isLoading
+                                    ? Text(
+                                        tr('location_validation'),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelLarge
+                                            ?.copyWith(
+                                                fontSize: Dimensions
+                                                    .FONT_SIZE_EXTRA_LARGE,
+                                                fontWeight: FontWeight.w700),
+                                        textAlign: TextAlign.center,
+                                      )
+                                    : Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            _subLocality ?? '',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodyLarge
+                                                ?.copyWith(
+                                                    fontSize: Dimensions
+                                                        .FONT_SIZE_DEFAULT,
+                                                    fontWeight:
+                                                        FontWeight.w700),
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          5.ph,
+                                          Text(
+                                            _location ?? '',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium
+                                                ?.copyWith(
+                                                    fontSize: Dimensions
+                                                        .FONT_SIZE_SMALL,
+                                                    fontWeight:
+                                                        FontWeight.w400),
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ],
+                                      ),
+                              ),
+                            ],
+                          ),
                         ),
                         16.ph,
                         CustomButton(
