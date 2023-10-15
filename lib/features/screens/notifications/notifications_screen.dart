@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/widgets/cards/base/empty_widget.dart';
 import 'package:jai/features/widgets/cards/notifications/notification_card.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 
@@ -109,43 +110,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         elevation: 0,
       ),
       body: _notifications.isEmpty
-          ? const EmptyNotificationWidget()
+          ? EmptyWidget(
+              title: tr('notifications_empty'),
+              assetPath: 'notification_empty'.toSvg,
+            )
           : ListView(
               physics: const BouncingScrollPhysics(),
               padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
               children:
                   _notifications.map((notification) => notification).toList()),
-    );
-  }
-}
-
-class EmptyNotificationWidget extends StatelessWidget {
-  const EmptyNotificationWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: double.infinity,
-      width: double.infinity,
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 40),
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      alignment: Alignment.center,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SvgPicture.asset('notification_empty'.toSvg),
-          26.ph,
-          Text(
-            tr('notifications_empty'),
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                fontWeight: FontWeight.w700),
-          ),
-        ],
-      ),
     );
   }
 }

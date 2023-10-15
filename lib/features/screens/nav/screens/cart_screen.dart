@@ -10,6 +10,7 @@ import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/payment/payment_screen.dart';
 import 'package:jai/features/screens/settings/my_cars/my_cars_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
+import 'package:jai/features/widgets/cards/base/empty_widget.dart';
 import 'package:jai/features/widgets/cards/cart/cart_meal_card.dart';
 import 'package:jai/features/widgets/cards/cart/cart_price_details_widget.dart';
 import 'package:jai/features/widgets/cards/cart/receive_type_selector.dart';
@@ -32,6 +33,36 @@ class _CartScreenState extends State<CartScreen> {
   int _selectedTab = 0;
   bool _carSelected = false;
   String? _coupon;
+
+  late List<CartMealCard> _meals;
+
+  @override
+  void initState() {
+    super.initState();
+    _meals = [
+      CartMealCard(
+        onDelete: (index) {
+          _meals.removeWhere((notification) => notification.index == index);
+          setState(() {});
+        },
+        index: 0,
+      ),
+      CartMealCard(
+        onDelete: (index) {
+          _meals.removeWhere((notification) => notification.index == index);
+          setState(() {});
+        },
+        index: 1,
+      ),
+      CartMealCard(
+        onDelete: (index) {
+          _meals.removeWhere((notification) => notification.index == index);
+          setState(() {});
+        },
+        index: 2,
+      ),
+    ];
+  }
 
   _submitCoupon() {
     if (!_formKey.currentState!.validate()) {
@@ -78,103 +109,111 @@ class _CartScreenState extends State<CartScreen> {
           8.pw,
         ],
       ),
-      body: Form(
-        key: _formKey,
-        autovalidateMode:
-            _autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled,
-        child: ListView(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          children: [
-            Text(
-              tr('orders'),
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                  fontWeight: FontWeight.w700),
-            ),
-            6.ph,
-            const CartMealCard(),
-            const CartMealCard(),
-            const CartMealCard(),
-            24.ph,
-            Text(
-              tr('receive_way'),
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                  fontWeight: FontWeight.w700),
-            ),
-            6.ph,
-            Row(
-              children: [
-                Expanded(
-                  child: ReceiveTypeSelector(
-                    onTap: () {
-                      if (_selectedTab == 0) return;
-                      _selectedTab = 0;
-                      _carSelected = false;
-                      setState(() {});
-                    },
-                    title: tr('from_restaurant'),
-                    selected: _selectedTab == 0,
+      body: _meals.isEmpty
+          ? EmptyWidget(
+              title: tr('empty_cart'),
+              assetPath: 'empty_cart'.toSvg,
+            )
+          : Form(
+              key: _formKey,
+              autovalidateMode: _autoValidate
+                  ? AutovalidateMode.always
+                  : AutovalidateMode.disabled,
+              child: ListView(
+                physics: const BouncingScrollPhysics(),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                children: [
+                  Text(
+                    tr('orders'),
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        fontWeight: FontWeight.w700),
                   ),
-                ),
-                10.pw,
-                Expanded(
-                  child: ReceiveTypeSelector(
-                    onTap: () async {
-                      if (_selectedTab == 1) return;
-                      _selectedTab = 1;
-                      _carSelected = await Navigator.push(
-                              context,
-                              CupertinoPageRoute(
-                                  builder: (_) =>
-                                      const MyCarsScreen(selector: true))) !=
-                          null;
-                      if (!_carSelected) _selectedTab = 0;
-                      setState(() {});
-                    },
-                    title:
-                        '${tr('to_car')} ${_carSelected ? '(نيسان أكس تريل)' : ''}',
-                    selected: _selectedTab == 1,
+                  6.ph,
+                  ..._meals.map((meal) => meal),
+                  24.ph,
+                  Text(
+                    tr('receive_way'),
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        fontWeight: FontWeight.w700),
                   ),
-                ),
-              ],
-            ),
-            24.ph,
-            InputFormField(
-              above: true,
-              labelText: tr('coupon'),
-              hintText: tr('enter_coupon_code'),
-              fillColor: Theme.of(context).cardColor,
-              prefixIcon: SvgPicture.asset('coupon'.toSvg),
-              suffixIcon: InkWell(
-                onTap: _submitCoupon,
-                child: Text(
-                  tr('add'),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                      fontWeight: FontWeight.w400),
-                ),
-              ),
-              onSaved: (coupon) => _coupon = coupon,
-              validator: Validator(
-                rules: [
-                  RequiredRule(validationMessage: tr('coupon_validation')),
+                  6.ph,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ReceiveTypeSelector(
+                          onTap: () {
+                            if (_selectedTab == 0) return;
+                            _selectedTab = 0;
+                            _carSelected = false;
+                            setState(() {});
+                          },
+                          title: tr('from_restaurant'),
+                          selected: _selectedTab == 0,
+                        ),
+                      ),
+                      10.pw,
+                      Expanded(
+                        child: ReceiveTypeSelector(
+                          onTap: () async {
+                            if (_selectedTab == 1) return;
+                            _selectedTab = 1;
+                            _carSelected = await Navigator.push(
+                                    context,
+                                    CupertinoPageRoute(
+                                        builder: (_) => const MyCarsScreen(
+                                            selector: true))) !=
+                                null;
+                            if (!_carSelected) _selectedTab = 0;
+                            setState(() {});
+                          },
+                          title:
+                              '${tr('to_car')} ${_carSelected ? '(نيسان أكس تريل)' : ''}',
+                          selected: _selectedTab == 1,
+                        ),
+                      ),
+                    ],
+                  ),
+                  24.ph,
+                  InputFormField(
+                    above: true,
+                    labelText: tr('coupon'),
+                    hintText: tr('enter_coupon_code'),
+                    fillColor: Theme.of(context).cardColor,
+                    prefixIcon: SvgPicture.asset('coupon'.toSvg),
+                    suffixIcon: InkWell(
+                      onTap: _submitCoupon,
+                      child: Text(
+                        tr('add'),
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w400),
+                      ),
+                    ),
+                    onSaved: (coupon) => _coupon = coupon,
+                    validator: Validator(
+                      rules: [
+                        RequiredRule(
+                            validationMessage: tr('coupon_validation')),
+                      ],
+                    ),
+                  ),
+                  24.ph,
+                  const CartPriceDetailsWidget(),
+                  24.ph,
+                  CustomButton(
+                    onTap: () => Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                            builder: (_) => const PaymentScreen())),
+                    title: tr('pay'),
+                  ),
+                  100.ph,
                 ],
               ),
             ),
-            24.ph,
-            const CartPriceDetailsWidget(),
-            24.ph,
-            CustomButton(
-              onTap: () => Navigator.push(context,
-                  CupertinoPageRoute(builder: (_) => const PaymentScreen())),
-              title: tr('pay'),
-            ),
-            100.ph,
-          ],
-        ),
-      ),
     );
   }
 }

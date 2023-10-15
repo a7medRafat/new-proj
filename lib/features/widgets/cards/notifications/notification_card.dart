@@ -43,9 +43,7 @@ class NotificationCard extends StatelessWidget {
             // ),
             Expanded(
               child: InkWell(
-                onTap: () {
-                  onDelete(index);
-                },
+                onTap: () => onDelete(index),
                 child: Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.secondary,
