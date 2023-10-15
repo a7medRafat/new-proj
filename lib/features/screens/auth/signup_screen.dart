@@ -146,12 +146,12 @@ class _SignupScreenState extends State<SignupScreen> {
                       _name = name;
                       setState(() {});
                     },
-                    validator: Validator(
-                      rules: [
-                        RequiredRule(
-                            validationMessage: tr('full_name_validation')),
-                      ],
-                    ),
+                    // validator: Validator(
+                    //   rules: [
+                    //     RequiredRule(
+                    //         validationMessage: tr('full_name_validation')),
+                    //   ],
+                    // ),
                   ),
                   12.ph,
                   InputFormField(
@@ -175,12 +175,12 @@ class _SignupScreenState extends State<SignupScreen> {
                     labelText: tr('birthdate'),
                     hintText: tr('enter_birthdate'),
                     suffixIcon: SvgPicture.asset('calendar'.toSvg),
-                    validator: Validator(
-                      rules: [
-                        RequiredRule(
-                            validationMessage: tr('birthdate_validation')),
-                      ],
-                    ),
+                    // validator: Validator(
+                    //   rules: [
+                    //     RequiredRule(
+                    //         validationMessage: tr('birthdate_validation')),
+                    //   ],
+                    // ),
                   ),
                   12.ph,
                   SimpleDropDown<String>(
@@ -190,12 +190,13 @@ class _SignupScreenState extends State<SignupScreen> {
                     hintText: tr('select_gender'),
                     onChanged: (v) {},
                     onSaved: (gender) => _gender = gender,
-                    validator: Validator(
-                      rules: [
-                        RequiredRule(
-                            validationMessage: tr('gender_validation')),
-                      ],
-                    ),
+                    validator: null,
+                    // validator: Validator(
+                    //   rules: [
+                    //     RequiredRule(
+                    //         validationMessage: tr('gender_validation')),
+                    //   ],
+                    // ),
                   ),
                   16.ph,
                   !_isLoading
