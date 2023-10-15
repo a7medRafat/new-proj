@@ -7,20 +7,24 @@ import 'package:jai/features/widgets/bottom_sheets/add_meal_to_cart_bottom_sheet
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 
 class MealCard extends StatelessWidget {
-  const MealCard({super.key, this.onTap});
+  const MealCard({super.key, this.onTap, this.onCartAdded});
 
+  final Function(bool)? onCartAdded;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => showModalBottomSheet(
-        context: context,
-        backgroundColor: Colors.transparent,
-        isScrollControlled: true,
-        useSafeArea: true,
-        builder: (builder) => AddMealToCartBottomSheet(context: context),
-      ),
+      onTap: () async {
+        final added = await showModalBottomSheet(
+          context: context,
+          backgroundColor: Colors.transparent,
+          isScrollControlled: true,
+          useSafeArea: true,
+          builder: (builder) => AddMealToCartBottomSheet(context: context),
+        );
+        if (onCartAdded != null) onCartAdded!(added ?? false);
+      },
       child: Stack(
         alignment: context.locale.languageCode == 'ar'
             ? Alignment.centerRight

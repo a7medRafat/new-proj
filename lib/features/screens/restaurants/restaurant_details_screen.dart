@@ -25,6 +25,7 @@ class RestaurantDetailsScreen extends StatefulWidget {
 
 class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
   int _selectedTab = 0;
+  bool _addedCart = false;
 
   late List<String> tabs;
 
@@ -105,7 +106,12 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                       _selectedTab == 0
                           ? TweenAnimation(
                               key: UniqueKey(),
-                              child: const MenuView(),
+                              child: MenuView(
+                                onCartAdded: (added) {
+                                  _addedCart = added;
+                                  setState(() {});
+                                },
+                              ),
                             )
                           : TweenAnimation(
                               key: UniqueKey(),
@@ -119,8 +125,10 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
             ),
             if (_selectedTab == 0)
               InkWell(
-                onTap: () => Navigator.push(context,
-                    CupertinoPageRoute(builder: (_) => const CartScreen())),
+                onTap: _addedCart
+                    ? () => Navigator.push(context,
+                        CupertinoPageRoute(builder: (_) => const CartScreen()))
+                    : null,
                 child: Container(
                   margin:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -135,7 +143,9 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 8),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
-                          color: Theme.of(context).primaryColor,
+                          color: Theme.of(context)
+                              .primaryColor
+                              .withOpacity(_addedCart ? 1 : 0.5),
                           boxShadow: [
                             BoxShadow(
                               color: Theme.of(context)
@@ -188,16 +198,21 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                         height: 50,
                         width: 50,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.secondary,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .secondary
+                              .withOpacity(_addedCart ? 1 : 0.5),
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: Theme.of(context).scaffoldBackgroundColor,
+                            color: Theme.of(context)
+                                .scaffoldBackgroundColor
+                                .withOpacity(_addedCart ? 1 : 0.5),
                             width: 6,
                           ),
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          '1',
+                          _addedCart ? '1' : '0',
                           style: Theme.of(context)
                               .textTheme
                               .displaySmall

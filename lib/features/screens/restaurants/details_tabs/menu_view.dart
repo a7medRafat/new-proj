@@ -5,7 +5,9 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_card.dart';
 
 class MenuView extends StatefulWidget {
-  const MenuView({super.key});
+  const MenuView({super.key, required this.onCartAdded});
+
+  final Function(bool) onCartAdded;
 
   @override
   State<MenuView> createState() => _MenuViewState();
@@ -61,16 +63,16 @@ class _MenuViewState extends State<MenuView> {
             ],
           ),
           22.ph,
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(
               children: [
-                MealCard(),
-                MealCard(),
-                MealCard(),
-                MealCard(),
-                MealCard(),
-                MealCard(),
+                MealCard(onCartAdded: widget.onCartAdded),
+                MealCard(onCartAdded: widget.onCartAdded),
+                MealCard(onCartAdded: widget.onCartAdded),
+                MealCard(onCartAdded: widget.onCartAdded),
+                MealCard(onCartAdded: widget.onCartAdded),
+                MealCard(onCartAdded: widget.onCartAdded),
               ],
             ),
           ),

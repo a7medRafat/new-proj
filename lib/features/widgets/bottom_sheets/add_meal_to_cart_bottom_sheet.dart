@@ -1,11 +1,9 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/features/screens/nav/screens/cart_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_extras_widget.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_sizes_widget.dart';
@@ -37,26 +35,26 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
     try {
       _isLoading = true;
       setState(() {});
-      Navigator.pop(context);
-      final snackBar = SnackBar(
-        content: Text(
-          tr('added_to_cart'),
-          style: Theme.of(context).textTheme.displaySmall?.copyWith(
-              fontSize: Dimensions.FONT_SIZE_LARGE,
-              fontWeight: FontWeight.w400),
-        ),
-        backgroundColor: Theme.of(context).colorScheme.secondary,
-        behavior: SnackBarBehavior.floating,
-        shape: const StadiumBorder(),
-        action: SnackBarAction(
-          onPressed: () => Navigator.push(widget.context,
-              CupertinoPageRoute(builder: (_) => const CartScreen())),
-          label: tr('show_cart'),
-          textColor: Theme.of(context).cardColor,
-        ),
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 80),
-      );
-      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+      Navigator.pop(context, true);
+      // final snackBar = SnackBar(
+      //   content: Text(
+      //     tr('added_to_cart'),
+      //     style: Theme.of(context).textTheme.displaySmall?.copyWith(
+      //         fontSize: Dimensions.FONT_SIZE_LARGE,
+      //         fontWeight: FontWeight.w400),
+      //   ),
+      //   backgroundColor: Theme.of(context).colorScheme.secondary,
+      //   behavior: SnackBarBehavior.floating,
+      //   shape: const StadiumBorder(),
+      //   action: SnackBarAction(
+      //     onPressed: () => Navigator.push(widget.context,
+      //         CupertinoPageRoute(builder: (_) => const CartScreen())),
+      //     label: tr('show_cart'),
+      //     textColor: Theme.of(context).cardColor,
+      //   ),
+      //   margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 80),
+      // );
+      // ScaffoldMessenger.of(context).showSnackBar(snackBar);
       _isLoading = false;
       setState(() {});
     } catch (e) {
