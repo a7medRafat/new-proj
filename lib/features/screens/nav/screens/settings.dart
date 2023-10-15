@@ -13,6 +13,7 @@ import 'package:jai/features/screens/settings/change_name_or_phone/edit_data_scr
 import 'package:jai/features/screens/settings/faqs/faqs_screen.dart';
 import 'package:jai/features/screens/settings/favourites/favourites_screen.dart';
 import 'package:jai/features/screens/settings/my_cars/my_cars_screen.dart';
+import 'package:jai/features/screens/settings/terms_conditions/terms_conditions_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/change_language_bottom_sheet.dart';
 import 'package:jai/features/widgets/bottom_sheets/rate_app_bottom_sheet.dart';
 import 'package:jai/features/widgets/cards/settings/settings_card.dart';
@@ -108,7 +109,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   borderRadius: BorderRadius.circular(30),
                 ),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     SettingsCircleCard(
                       onTap: () => Navigator.push(
@@ -137,15 +139,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       assetPath: 'more_cars',
                       title: 'my_cars',
                     ),
-                    SettingsCircleCard(
-                      onTap: () {},
-                      // onTap: () => Navigator.push(
-                      //     context,
-                      //     CupertinoPageRoute(
-                      //         builder: (_) => const MyReservationsScreen())),
-                      assetPath: 'more_gift',
-                      title: 'gifts',
-                    ),
+                    // SettingsCircleCard(
+                    //   onTap: () {},
+                    //   // onTap: () => Navigator.push(
+                    //   //     context,
+                    //   //     CupertinoPageRoute(
+                    //   //         builder: (_) => const MyReservationsScreen())),
+                    //   assetPath: 'more_gift',
+                    //   title: 'gifts',
+                    // ),
                   ],
                 ),
               ),
@@ -203,6 +205,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           builder: (_) => const FaqsScreen(),
                         )),
                     title: 'faqs',
+                  ),
+                  SettingsCard(
+                    onTap: () => Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (_) => const TermsConditionsScreen(),
+                        )),
+                    title: 'terms_conditions',
                   ),
                   SettingsCard(
                     onTap: () => showModalBottomSheet(
