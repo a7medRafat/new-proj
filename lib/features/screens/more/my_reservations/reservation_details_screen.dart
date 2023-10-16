@@ -105,7 +105,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
             ),
           ),
           24.ph,
-          const OrderDetailRestaurantWidget(),
+          OrderDetailRestaurantWidget(isHistory: widget.isHistory),
           24.ph,
           const ReservationDetailsWidget(),
           12.ph,

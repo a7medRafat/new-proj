@@ -112,7 +112,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             ),
           ),
           24.ph,
-          const OrderDetailRestaurantWidget(),
+          OrderDetailRestaurantWidget(isHistory: widget.isHistory),
           24.ph,
           CustomDataRow(
             title: tr('status'),

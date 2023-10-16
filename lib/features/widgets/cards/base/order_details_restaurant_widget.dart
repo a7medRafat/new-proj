@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/widgets/bottom_sheets/rate_restaurant_bottom_sheet.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 import 'package:share_plus/share_plus.dart';
 
 class OrderDetailRestaurantWidget extends StatelessWidget {
-  const OrderDetailRestaurantWidget({super.key});
+  const OrderDetailRestaurantWidget({super.key, this.isHistory = false});
+
+  final bool isHistory;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +35,21 @@ class OrderDetailRestaurantWidget extends StatelessWidget {
                       fontSize: Dimensions.FONT_SIZE_SMALL,
                       fontWeight: FontWeight.w400),
                 ),
+                if (isHistory)
+                  TextButton(
+                    onPressed: () => showModalBottomSheet(
+                      context: context,
+                      backgroundColor: Colors.transparent,
+                      isScrollControlled: true,
+                      builder: (builder) => const RateRestaurantBottomSheet(),
+                    ),
+                    child: Text(
+                      'قيم المطعم',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_SMALL,
+                          fontWeight: FontWeight.w400),
+                    ),
+                  ),
               ],
             ),
           ],
