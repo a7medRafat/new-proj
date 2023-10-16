@@ -2,7 +2,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/on_boarding/on_boarding_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -15,10 +17,23 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    _checkNavigation();
+  }
+
+  _checkNavigation() async {
+    final SharedPreferences sharedPreferences =
+        await SharedPreferences.getInstance();
+
+    final onBoardingViewed =
+        sharedPreferences.getBool('on_boarding_viewed') ?? false;
+
     Future.delayed(const Duration(seconds: 2), () {
       Navigator.pushAndRemoveUntil(
           context,
-          CupertinoPageRoute(builder: (context) => const OnBoardingScreen()),
+          CupertinoPageRoute(
+              builder: (context) => onBoardingViewed
+                  ? const LoginScreen()
+                  : const OnBoardingScreen()),
           (route) => false);
     });
   }

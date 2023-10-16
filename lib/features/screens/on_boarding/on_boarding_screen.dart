@@ -8,6 +8,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/models/on_boarding_model.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class OnBoardingScreen extends StatefulWidget {
   const OnBoardingScreen({Key? key}) : super(key: key);
@@ -48,11 +49,19 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 TextButton(
-                  onPressed: () => Navigator.pushAndRemoveUntil(
-                      context,
-                      CupertinoPageRoute(
-                          builder: (context) => const LoginScreen()),
-                      (route) => false),
+                  onPressed: () async {
+                    final SharedPreferences sharedPreferences =
+                        await SharedPreferences.getInstance();
+                    sharedPreferences.setBool('on_boarding_viewed', true);
+
+                    if (!mounted) return;
+
+                    Navigator.pushAndRemoveUntil(
+                        context,
+                        CupertinoPageRoute(
+                            builder: (context) => const LoginScreen()),
+                        (route) => false);
+                  },
                   child: Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
@@ -145,8 +154,14 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   ),
                   32.ph,
                   InkWell(
-                    onTap: () {
+                    onTap: () async {
                       if (indicatorIndex == 2) {
+                        final SharedPreferences sharedPreferences =
+                            await SharedPreferences.getInstance();
+                        sharedPreferences.setBool('on_boarding_viewed', true);
+
+                        if (!mounted) return;
+
                         Navigator.pushAndRemoveUntil(
                             context,
                             CupertinoPageRoute(
