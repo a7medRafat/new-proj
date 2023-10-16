@@ -14,13 +14,15 @@ class CreditCard extends StatelessWidget {
       required this.onDelete,
       this.onTap,
       this.onCVVChanged,
-      this.selected = false});
+      this.selected = false,
+      required this.groupTag});
 
   final int index;
   final VoidCallback? onTap;
   final Function(int) onDelete;
   final String? Function(String?)? onCVVChanged;
   final bool selected;
+  final String groupTag;
 
   @override
   Widget build(BuildContext context) {
@@ -28,12 +30,14 @@ class CreditCard extends StatelessWidget {
       onTap: onTap,
       child: Slidable(
         key: ValueKey(index.toString()),
-        closeOnScroll: true,
+        groupTag: groupTag,
         endActionPane: ActionPane(
           motion: const BehindMotion(),
           children: [
             // SlidableAction(
             //   onPressed: (_) {},
+            //   autoClose: true,
+            //   key: ValueKey(index.toString()),
             //   borderRadius: BorderRadius.horizontal(
             //     left: context.locale.languageCode == 'ar'
             //         ? const Radius.circular(20)
@@ -51,6 +55,7 @@ class CreditCard extends StatelessWidget {
               child: InkWell(
                 onTap: () => onDelete(index),
                 child: Container(
+                  margin: const EdgeInsets.only(bottom: 8),
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.secondary,
                     borderRadius: BorderRadius.horizontal(
@@ -70,7 +75,7 @@ class CreditCard extends StatelessWidget {
                         'delete'.toSvg,
                         color: Theme.of(context).cardColor,
                       ),
-                      6.ph,
+                      2.ph,
                       Text(
                         tr('delete'),
                         style: Theme.of(context)
@@ -91,7 +96,16 @@ class CreditCard extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           margin: const EdgeInsets.only(bottom: 8),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.only(
+              topRight:
+                  Radius.circular(context.locale.languageCode == 'ar' ? 10 : 0),
+              topLeft:
+                  Radius.circular(context.locale.languageCode == 'en' ? 10 : 0),
+              bottomRight:
+                  Radius.circular(context.locale.languageCode == 'ar' ? 10 : 0),
+              bottomLeft:
+                  Radius.circular(context.locale.languageCode == 'en' ? 10 : 0),
+            ),
             color: Theme.of(context).scaffoldBackgroundColor,
             border: Border.all(
                 color: selected

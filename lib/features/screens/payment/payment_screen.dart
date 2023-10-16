@@ -2,6 +2,7 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
@@ -41,7 +42,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       return;
     }
     if (_selectedCard != null && isBlank(_savedCardCvv)) {
-      showCustomSnackBar(tr('enter_cvv'), context,bottomPadding: 100);
+      showCustomSnackBar(tr('enter_cvv'), context, bottomPadding: 100);
       return;
     }
     _formKey.currentState?.save();
@@ -65,6 +66,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           _savedCardCvv = null;
           setState(() {});
         },
+        groupTag: 'payment',
         onDelete: (index) {
           _creditCards
               .removeWhere((notification) => notification.index == index);
@@ -89,6 +91,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           _savedCardCvv = null;
           setState(() {});
         },
+        groupTag: 'payment',
         onDelete: (index) {
           _creditCards
               .removeWhere((notification) => notification.index == index);
@@ -109,6 +112,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           _savedCardCvv = null;
           setState(() {});
         },
+        groupTag: 'payment',
         onDelete: (index) {
           _creditCards
               .removeWhere((notification) => notification.index == index);
@@ -213,8 +217,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                       ),
                                     )
                                   else
-                                    ..._creditCards
-                                        .map((creditCard) => creditCard),
+                                    SlidableAutoCloseBehavior(
+                                      child: Column(
+                                        children: _creditCards
+                                            .map((creditCard) => creditCard)
+                                            .toList(),
+                                      ),
+                                    ),
                                 ],
                               ),
                             ),
