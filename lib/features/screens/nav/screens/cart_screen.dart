@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flrx_validator/flrx_validator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
@@ -131,7 +132,11 @@ class _CartScreenState extends State<CartScreen> {
                         fontWeight: FontWeight.w700),
                   ),
                   6.ph,
-                  ..._meals.map((meal) => meal),
+                  SlidableAutoCloseBehavior(
+                    child: Column(
+                      children: _meals.map((meal) => meal).toList(),
+                    ),
+                  ),
                   24.ph,
                   Text(
                     tr('receive_way'),

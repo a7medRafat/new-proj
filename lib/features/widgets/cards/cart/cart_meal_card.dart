@@ -24,39 +24,25 @@ class _CartMealCardState extends State<CartMealCard> {
   Widget build(BuildContext context) {
     return Slidable(
       key: ValueKey(widget.index.toString()),
-      closeOnScroll: true,
       endActionPane: ActionPane(
         motion: const BehindMotion(),
         children: [
-          // SlidableAction(
-          //   onPressed: (_) {},
-          //   borderRadius: BorderRadius.horizontal(
-          //     left: context.locale.languageCode == 'ar'
-          //         ? const Radius.circular(20)
-          //         : const Radius.circular(0),
-          //     right: context.locale.languageCode == 'en'
-          //         ? const Radius.circular(20)
-          //         : const Radius.circular(0),
-          //   ),
-          //   backgroundColor: Theme.of(context).colorScheme.secondary,
-          //   foregroundColor: Theme.of(context).cardColor,
-          //   icon: Icons.delete_outline,
-          //   label: tr('delete'),
-          // ),
           Expanded(
             child: InkWell(
               onTap: () => widget.onDelete(widget.index),
               child: Container(
+                margin: const EdgeInsets.only(bottom: 8),
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.secondary,
-                  borderRadius: BorderRadius.horizontal(
-                    left: context.locale.languageCode == 'ar'
-                        ? const Radius.circular(20)
-                        : const Radius.circular(0),
-                    right: context.locale.languageCode == 'en'
-                        ? const Radius.circular(20)
-                        : const Radius.circular(0),
-                  ),
+                  borderRadius: BorderRadius.circular(10),
+                  // borderRadius: BorderRadius.horizontal(
+                  //   left: context.locale.languageCode == 'ar'
+                  //       ? const Radius.circular(10)
+                  //       : const Radius.circular(0),
+                  //   right: context.locale.languageCode == 'en'
+                  //       ? const Radius.circular(10)
+                  //       : const Radius.circular(0),
+                  // ),
                 ),
                 alignment: Alignment.center,
                 child: Column(
@@ -94,6 +80,16 @@ class _CartMealCardState extends State<CartMealCard> {
             padding: const EdgeInsets.symmetric(vertical: 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
+              // borderRadius: BorderRadius.only(
+              //   topRight: Radius.circular(
+              //       context.locale.languageCode == 'ar' ? 10 : 0),
+              //   topLeft: Radius.circular(
+              //       context.locale.languageCode == 'en' ? 10 : 0),
+              //   bottomRight: Radius.circular(
+              //       context.locale.languageCode == 'ar' ? 10 : 0),
+              //   bottomLeft: Radius.circular(
+              //       context.locale.languageCode == 'en' ? 10 : 0),
+              // ),
               color: Theme.of(context).cardColor,
               boxShadow: [
                 BoxShadow(

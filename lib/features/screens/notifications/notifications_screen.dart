@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
@@ -114,11 +115,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               title: tr('notifications_empty'),
               assetPath: 'notification_empty'.toSvg,
             )
-          : ListView(
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-              children:
-                  _notifications.map((notification) => notification).toList()),
+          : SlidableAutoCloseBehavior(
+              child: ListView(
+                  physics: const BouncingScrollPhysics(),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+                  children: _notifications
+                      .map((notification) => notification)
+                      .toList()),
+            ),
     );
   }
 }
