@@ -101,7 +101,7 @@ class CreditCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                flex: 4,
+                flex: 5,
                 child: Text(
                   tr('card_ending_with', namedArgs: {'number': '8766'}),
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
@@ -112,10 +112,11 @@ class CreditCard extends StatelessWidget {
               if (selected) ...{
                 10.pw,
                 Expanded(
-                  flex: 1,
+                  flex: 2,
                   child: InputFormField(
                     onChanged: onCVVChanged,
                     hasConstraints: false,
+                    hintText: 'CVV',
                     maxLength: 3,
                     obscure: true,
                     keyboardType: TextInputType.number,
