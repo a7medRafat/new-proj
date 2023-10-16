@@ -39,12 +39,12 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.secondary,
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          SafeArea(
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 TextButton(
@@ -66,142 +66,138 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                 ),
               ],
             ),
-            Stack(
-              alignment: Alignment.topCenter,
-              children: [
-                Image.asset(
-                  'background_circles'.toImage,
-                  height: 450.h,
-                  width: double.infinity,
-                  color: Theme.of(context).cardColor,
-                  fit: BoxFit.cover,
-                ),
-                Column(
-                  children: [
-                    CarouselSlider.builder(
-                      carouselController: buttonCarouselController,
-                      options: CarouselOptions(
-                        aspectRatio: 16 / 9,
-                        viewportFraction: 1,
-                        enableInfiniteScroll: false,
-                        scrollDirection: Axis.horizontal,
-                        scrollPhysics: const NeverScrollableScrollPhysics(),
-                        // autoPlay: true,
-                        // autoPlayInterval: const Duration(seconds: 3),
-                        // autoPlayAnimationDuration: const Duration(milliseconds: 800),
-                        onPageChanged: (index, reason) {
-                          setState(() {
-                            indicatorIndex = index;
-                          });
-                        },
-                      ),
-                      itemCount: models.length,
-                      itemBuilder: (BuildContext context, int index, int i) {
-                        return Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Text(
-                              models[index].title,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(
-                                      fontSize: Dimensions.APP_NAME,
-                                      fontWeight: FontWeight.w700),
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              models[index].description,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(
-                                      fontSize:
-                                          Dimensions.FONT_SIZE_EXTRA_LARGE,
-                                      fontWeight: FontWeight.w400),
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        );
+          ),
+          Stack(
+            alignment: Alignment.topCenter,
+            children: [
+              Image.asset(
+                'background_circles'.toImage,
+                height: 450.h,
+                width: double.infinity,
+                color: Theme.of(context).cardColor,
+                fit: BoxFit.cover,
+              ),
+              Column(
+                children: [
+                  CarouselSlider.builder(
+                    carouselController: buttonCarouselController,
+                    options: CarouselOptions(
+                      aspectRatio: 16 / 9,
+                      viewportFraction: 1,
+                      enableInfiniteScroll: false,
+                      scrollDirection: Axis.horizontal,
+                      scrollPhysics: const NeverScrollableScrollPhysics(),
+                      // autoPlay: true,
+                      // autoPlayInterval: const Duration(seconds: 3),
+                      // autoPlayAnimationDuration: const Duration(milliseconds: 800),
+                      onPageChanged: (index, reason) {
+                        setState(() {
+                          indicatorIndex = index;
+                        });
                       },
                     ),
-                    DotsIndicator(
-                      dotsCount: models.length,
-                      position: indicatorIndex,
-                      decorator: DotsDecorator(
-                        activeSize: const Size(12, 12),
-                        size: const Size(12, 12),
-                        shape: RoundedRectangleBorder(
-                            side:
-                                BorderSide(color: Theme.of(context).cardColor),
-                            borderRadius: BorderRadius.circular(900)),
-                        activeShape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(900)),
-                        spacing: const EdgeInsets.symmetric(horizontal: 4),
-                        color: Colors.transparent,
-                        activeColor: Theme.of(context).cardColor,
-                      ),
-                    ),
-                    32.ph,
-                    InkWell(
-                      onTap: () {
-                        if (indicatorIndex == 2) {
-                          Navigator.pushAndRemoveUntil(
-                              context,
-                              CupertinoPageRoute(
-                                builder: (context) => const LoginScreen(),
-                              ),
-                              (route) => false);
-                        } else {
-                          buttonCarouselController.nextPage();
-                        }
-                      },
-                      child: Stack(
-                        alignment: Alignment.center,
+                    itemCount: models.length,
+                    itemBuilder: (BuildContext context, int index, int i) {
+                      return Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          Container(
-                            width: 48,
-                            height: 48,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Theme.of(context).cardColor,
-                            ),
-                            alignment: Alignment.center,
-                            child: Icon(
-                              Icons.arrow_forward,
-                              color: Theme.of(context).colorScheme.secondary,
-                            ),
+                          Text(
+                            models[index].title,
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(
+                                    fontSize: Dimensions.APP_NAME,
+                                    fontWeight: FontWeight.w700),
+                            textAlign: TextAlign.center,
                           ),
-                          SizedBox(
-                            width: 60,
-                            height: 60,
-                            child: TweenAnimationBuilder<double>(
-                              tween: Tween<double>(
-                                  begin: 0.0,
-                                  end: (models.length -
-                                          (models.length -
-                                              indicatorIndex -
-                                              1)) /
-                                      models.length),
-                              duration: const Duration(milliseconds: 800),
-                              builder: (context, value, _) =>
-                                  CircularProgressIndicator(
-                                color: Theme.of(context).cardColor,
-                                value: value,
-                              ),
-                            ),
+                          const SizedBox(height: 12),
+                          Text(
+                            models[index].description,
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                                    fontWeight: FontWeight.w400),
+                            textAlign: TextAlign.center,
                           ),
                         ],
-                      ),
+                      );
+                    },
+                  ),
+                  DotsIndicator(
+                    dotsCount: models.length,
+                    position: indicatorIndex,
+                    decorator: DotsDecorator(
+                      activeSize: const Size(12, 12),
+                      size: const Size(12, 12),
+                      shape: RoundedRectangleBorder(
+                          side: BorderSide(color: Theme.of(context).cardColor),
+                          borderRadius: BorderRadius.circular(900)),
+                      activeShape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(900)),
+                      spacing: const EdgeInsets.symmetric(horizontal: 4),
+                      color: Colors.transparent,
+                      activeColor: Theme.of(context).cardColor,
                     ),
-                  ],
-                ),
-              ],
-            ),
-          ],
-        ),
+                  ),
+                  32.ph,
+                  InkWell(
+                    onTap: () {
+                      if (indicatorIndex == 2) {
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            CupertinoPageRoute(
+                              builder: (context) => const LoginScreen(),
+                            ),
+                            (route) => false);
+                      } else {
+                        buttonCarouselController.nextPage();
+                      }
+                    },
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Theme.of(context).cardColor,
+                          ),
+                          alignment: Alignment.center,
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: Theme.of(context).colorScheme.secondary,
+                          ),
+                        ),
+                        SizedBox(
+                          width: 60,
+                          height: 60,
+                          child: TweenAnimationBuilder<double>(
+                            tween: Tween<double>(
+                                begin: 0.0,
+                                end: (models.length -
+                                        (models.length - indicatorIndex - 1)) /
+                                    models.length),
+                            duration: const Duration(milliseconds: 800),
+                            builder: (context, value, _) =>
+                                CircularProgressIndicator(
+                              color: Theme.of(context).cardColor,
+                              value: value,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
