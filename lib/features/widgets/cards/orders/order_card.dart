@@ -108,12 +108,12 @@ class OrderCard extends StatelessWidget {
                       ),
                       8.ph,
                     },
-                    if(!isCarReceiving)
-                    StatusCard(
-                      title: status,
-                      textStyle: statusTextStyle,
-                      color: statusBackgroundColor,
-                    ),
+                    if (isHistory)
+                      StatusCard(
+                        title: status,
+                        textStyle: statusTextStyle,
+                        color: statusBackgroundColor,
+                      ),
                   ],
                 ),
                 8.pw,
