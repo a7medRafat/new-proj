@@ -116,7 +116,7 @@ class CreditCard extends StatelessWidget {
                   child: InputFormField(
                     onChanged: onCVVChanged,
                     hasConstraints: false,
-                    hintText: 'CVV',
+                    hintText: tr('cvv'),
                     maxLength: 3,
                     obscure: true,
                     keyboardType: TextInputType.number,

@@ -106,7 +106,6 @@ class OrderCard extends StatelessWidget {
                           ),
                         ],
                       ),
-                      8.ph,
                     },
                     if (isHistory)
                       StatusCard(

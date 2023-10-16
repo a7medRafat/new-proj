@@ -222,5 +222,6 @@
   "enter_cvv": "أدخل كود cvv",
   "table_reserved_successfully": "تم حجز الطاولة بنجاح",
   "your_location": "موقعك",
-  "select_location": "حدد الموقع"
+  "select_location": "حدد الموقع",
+  "cvv": "كود cvv"
 }
