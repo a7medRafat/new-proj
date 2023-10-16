@@ -254,7 +254,7 @@ class _FavouriteDestinationsScreenState
                             ),
                           ),
                         ),
-                        if (_fromFocus) ...{
+                        // if (_fromFocus) ...{
                           TweenAnimation(
                             child: Column(
                               children: [
@@ -340,7 +340,7 @@ class _FavouriteDestinationsScreenState
                               ],
                             ),
                           ),
-                        },
+                        // },
                         24.ph,
                       ],
                     ),
