@@ -34,23 +34,6 @@ class CreditCard extends StatelessWidget {
         endActionPane: ActionPane(
           motion: const BehindMotion(),
           children: [
-            // SlidableAction(
-            //   onPressed: (_) {},
-            //   autoClose: true,
-            //   key: ValueKey(index.toString()),
-            //   borderRadius: BorderRadius.horizontal(
-            //     left: context.locale.languageCode == 'ar'
-            //         ? const Radius.circular(20)
-            //         : const Radius.circular(0),
-            //     right: context.locale.languageCode == 'en'
-            //         ? const Radius.circular(20)
-            //         : const Radius.circular(0),
-            //   ),
-            //   backgroundColor: Theme.of(context).colorScheme.secondary,
-            //   foregroundColor: Theme.of(context).cardColor,
-            //   icon: Icons.delete_outline,
-            //   label: tr('delete'),
-            // ),
             Expanded(
               child: InkWell(
                 onTap: () => onDelete(index),
