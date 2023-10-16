@@ -28,6 +28,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _autoValidate = false;
   bool _isLoading = false;
+  bool _hasBiometricLogin = true;
   String? _phone;
 
   _submit() async {
@@ -65,7 +66,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   _checkFingerprint() async {
     final LocalAuthentication auth = LocalAuthentication();
-    // ···
+
     final bool canAuthenticateWithBiometrics = await auth.canCheckBiometrics;
     final bool canAuthenticate =
         canAuthenticateWithBiometrics || await auth.isDeviceSupported();
@@ -73,58 +74,72 @@ class _LoginScreenState extends State<LoginScreen> {
     final List<BiometricType> availableBiometrics =
         await auth.getAvailableBiometrics();
 
-    if (canAuthenticate && availableBiometrics.isNotEmpty) {
-      // Some biometrics are enrolled.
-      // print('000000 $canAuthenticateWithBiometrics');
-      // print('111111 $canAuthenticate');
-      // print('typeeee ${availableBiometrics}');
-      // for (final type in availableBiometrics) {
-      //   print('typeeee ${type.name}');
-      // }
-
-      try {
-        final bool didAuthenticate = await auth.authenticate(
-            localizedReason: 'Please authenticate to show account balance',
-            options: const AuthenticationOptions(
-              // biometricOnly: true,
-              // sensitiveTransaction: true,
-              // stickyAuth: true,
-              useErrorDialogs: false,
-            ));
-        if (!didAuthenticate) {
-          if (!mounted) return;
-          // print('! didAuthenticate');
-          Navigator.pushAndRemoveUntil(
-              context,
-              CupertinoPageRoute(
-                builder: (_) => const NavScreen(),
-              ),
-              (route) => false);
-        }
-      } on PlatformException catch (e, s) {
-        if (e.code == auth_error.notEnrolled) {
-          // Add handling of no hardware here.
-        } else if (e.code == auth_error.lockedOut ||
-            e.code == auth_error.permanentlyLockedOut) {
-          // ...
-          print('sadkaljsdklajsdlksajdlk');
-        } else {
-          // ...
-        }
-        print(e);
-        print(s);
-        print(e.code);
-        exit(1);
-      }
-
-      // print('dsa;djkaslj ${didAuthenticate}');
-    }
+    _hasBiometricLogin = canAuthenticate && availableBiometrics.isNotEmpty;
+    setState(() {});
+    // if (canAuthenticate && availableBiometrics.isNotEmpty) {
+    //   // Some biometrics are enrolled.
+    //   // print('000000 $canAuthenticateWithBiometrics');
+    //   // print('111111 $canAuthenticate');
+    //   // print('typeeee ${availableBiometrics}');
+    //   // for (final type in availableBiometrics) {
+    //   //   print('typeeee ${type.name}');
+    //   // }
     //
-    // if (availableBiometrics.contains(BiometricType.strong) ||
-    //     availableBiometrics.contains(BiometricType.face)) {
-    //   // Specific types of biometrics are available.
-    //   // Use checks like this with caution!
+    //
+    //
+    //   // print('dsa;djkaslj ${didAuthenticate}');
     // }
+    // //
+    // // if (availableBiometrics.contains(BiometricType.strong) ||
+    // //     availableBiometrics.contains(BiometricType.face)) {
+    // //   // Specific types of biometrics are available.
+    // //   // Use checks like this with caution!
+    // // }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _checkFingerprint();
+  }
+
+  _loginFingerPrint() async {
+    try {
+      final LocalAuthentication auth = LocalAuthentication();
+      final bool didAuthenticate = await auth.authenticate(
+          localizedReason: 'Please authenticate to show account balance',
+          options: const AuthenticationOptions(
+            // biometricOnly: true,
+            // sensitiveTransaction: true,
+            // stickyAuth: true,
+            useErrorDialogs: false,
+          ));
+
+      if (didAuthenticate) {
+        if (!mounted) return;
+        // print('! didAuthenticate');
+        Navigator.pushAndRemoveUntil(
+            context,
+            CupertinoPageRoute(
+              builder: (_) => const NavScreen(),
+            ),
+            (route) => false);
+      }
+    } on PlatformException catch (e, s) {
+      if (e.code == auth_error.notEnrolled) {
+        // Add handling of no hardware here.
+      } else if (e.code == auth_error.lockedOut ||
+          e.code == auth_error.permanentlyLockedOut) {
+        // ...
+        print('sadkaljsdklajsdlksajdlk');
+      } else {
+        // ...
+      }
+      print(e);
+      print(s);
+      print(e.code);
+      exit(1);
+    }
   }
 
   @override
@@ -207,24 +222,28 @@ class _LoginScreenState extends State<LoginScreen> {
                                 title: tr('login'),
                               ),
                             ),
-                            10.pw,
-                            Expanded(
-                              flex: 1,
-                              child: InkWell(
-                                onTap: _checkFingerprint,
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      vertical: Dimensions.PADDING_SIZE_SMALL),
-                                  width: double.infinity,
-                                  decoration: BoxDecoration(
-                                    color: Theme.of(context).primaryColor,
-                                    borderRadius: BorderRadius.circular(30),
+                            if (_hasBiometricLogin) ...{
+                              10.pw,
+                              Expanded(
+                                flex: 1,
+                                child: InkWell(
+                                  onTap: _loginFingerPrint,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical:
+                                            Dimensions.PADDING_SIZE_SMALL),
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      color: Theme.of(context).primaryColor,
+                                      borderRadius: BorderRadius.circular(30),
+                                    ),
+                                    alignment: Alignment.center,
+                                    child:
+                                        SvgPicture.asset('fingerprint'.toSvg),
                                   ),
-                                  alignment: Alignment.center,
-                                  child: SvgPicture.asset('fingerprint'.toSvg),
                                 ),
                               ),
-                            ),
+                            },
                           ],
                         )
                       : Center(
