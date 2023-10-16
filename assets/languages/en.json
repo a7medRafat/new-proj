@@ -219,5 +219,7 @@
   "order_together": "Order together",
   "special_offer": "Special Offer",
   "enter_cvv": "Enter cvv code",
-  "table_reserved_successfully": "Table reserved successfully"
+  "table_reserved_successfully": "Table reserved successfully",
+  "your_location": "Your Location",
+  "select_location": "Select Location"
 }

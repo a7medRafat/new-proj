@@ -6,7 +6,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
-import 'package:jai/features/screens/map/map_screen.dart';
+import 'package:jai/features/screens/map/favourite_destinations_screen.dart';
 import 'package:jai/features/screens/more/change_name_or_phone/edit_data_screen.dart';
 import 'package:jai/features/screens/more/faqs/faqs_screen.dart';
 import 'package:jai/features/screens/more/favourites/favourites_screen.dart';
@@ -166,10 +166,16 @@ class _MoreScreenState extends State<MoreScreen> {
                   ),
                   MoreCard(
                     onTap: () async {
+                      // final location = await Navigator.push(
+                      //     context,
+                      //     CupertinoPageRoute(
+                      //         builder: (_) => const MapScreen()));
+
                       final location = await Navigator.push(
                           context,
                           CupertinoPageRoute(
-                              builder: (_) => const MapScreen()));
+                              builder: (_) =>
+                                  const FavouriteDestinationsScreen()));
 
                       if (!mounted) return;
 

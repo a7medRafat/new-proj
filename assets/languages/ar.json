@@ -220,5 +220,7 @@
   "order_together": "تطلب معاً",
   "special_offer": "عرض خاص",
   "enter_cvv": "أدخل كود cvv",
-  "table_reserved_successfully": "تم حجز الطاولة بنجاح"
+  "table_reserved_successfully": "تم حجز الطاولة بنجاح",
+  "your_location": "موقعك",
+  "select_location": "حدد الموقع"
 }
