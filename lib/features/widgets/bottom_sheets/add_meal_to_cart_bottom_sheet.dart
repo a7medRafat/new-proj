@@ -66,319 +66,320 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(16),
-          ),
-          color: Theme.of(context).cardColor,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(15),
-                        child: Image.asset(
-                          'food'.toImage,
-                          height: 80,
-                          width: 80,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      12.pw,
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'لوريم إيبسوم نص شكلي',
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelLarge
-                                ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                    fontWeight: FontWeight.w700),
-                          ),
-                          6.ph,
-                          Row(
-                            children: [
-                              RatingBar(
-                                initialRating: 4,
-                                direction: Axis.horizontal,
-                                allowHalfRating: true,
-                                itemSize: 10,
-                                itemCount: 5,
-                                ratingWidget: RatingWidget(
-                                  full: SvgPicture.asset('star_filled'.toSvg),
-                                  half: SvgPicture.asset('star_half'.toSvg),
-                                  empty: SvgPicture.asset('star'.toSvg),
-                                ),
-                                ignoreGestures: true,
-                                itemPadding:
-                                    const EdgeInsets.symmetric(horizontal: 1),
-                                onRatingUpdate: (rating) {},
-                              ),
-                              4.pw,
-                              Text(
-                                '(118)',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displayMedium
-                                    ?.copyWith(
-                                        fontSize:
-                                            Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                        fontWeight: FontWeight.w400),
-                              ),
-                            ],
-                          ),
-                          6.ph,
-                          Text(
-                            '100 ${tr('rs')}',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_SMALL,
-                                    fontWeight: FontWeight.w700),
-                          ),
-                          Row(
-                            children: [
-                              Text(
-                                tr('quantity'),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .labelLarge
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                        fontWeight: FontWeight.w700),
-                              ),
-                              IconButton(
-                                onPressed: () {
-                                  _quantity++;
-                                  setState(() {});
-                                },
-                                icon: SvgPicture.asset('add'.toSvg),
-                              ),
-                              Text(
-                                '$_quantity',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .labelLarge
-                                    ?.copyWith(
-                                        fontSize:
-                                            Dimensions.FONT_SIZE_EXTRA_LARGE,
-                                        fontWeight: FontWeight.w700),
-                              ),
-                              IconButton(
-                                onPressed: () {
-                                  if (_quantity == 1) return;
-                                  _quantity--;
-                                  setState(() {});
-                                },
-                                icon: SvgPicture.asset('minus'.toSvg),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Close(),
-                    IconButton(
-                      onPressed: () {
-                        _favourite = !_favourite;
-                        setState(() {});
-                      },
-                      icon: CustomAnimatedSwitcher(
-                        asset: _favourite
-                            ? SvgPicture.asset(
-                                'favourite_filled'.toSvg,
-                                height: 16,
-                                width: 16,
-                                key: const ValueKey('icon1'),
-                                fit: BoxFit.cover,
-                              )
-                            : SvgPicture.asset(
-                                'favourite'.toSvg,
-                                height: 16,
-                                width: 16,
-                                color: Theme.of(context).primaryColor,
-                                key: const ValueKey('icon2'),
-                                fit: BoxFit.cover,
-                              ),
-                      ),
-                    ),
-                    // IconButton(
-                    //   onPressed: () => setState(() => _favourite = !_favourite),
-                    //   icon: CustomAnimatedSwitcher(
-                    //     asset: _favourite
-                    //         ? SvgPicture.asset(
-                    //             'heart_filled'.toSvg,
-                    //             key: const ValueKey('icon1'),
-                    //             height: 26,
-                    //             width: 26,
-                    //           )
-                    //         : SvgPicture.asset(
-                    //             'heart'.toSvg,
-                    //             key: const ValueKey('icon2'),
-                    //             height: 26,
-                    //             width: 26,
-                    //           ),
-                    //   ),
-                    // ),
-                  ],
-                ),
-              ],
+    return SizedBox(
+      height: MediaQuery.of(context).size.height * 5 / 6,
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.vertical(
+              top: Radius.circular(16),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
+            color: Theme.of(context).cardColor,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // 20.ph,
+              // InkWell(
+              //   onTap: () => Navigator.pop(context),
+              //   child: SvgPicture.asset(
+              //     'circle_close'.toSvg,
+              //     height: 64,
+              //     width: 64,
+              //   ),
+              // ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // 24.ph,
-                  Text(
-                    tr('desc'),
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                        fontWeight: FontWeight.w700),
-                  ),
-                  8.ph,
-                  Text(
-                    'لوريم إيبسوم طريقة لكتابة النصوص في النشر والتصميم الجرافيكي تستخدم بشكل شائع لتوضيح الشكل المرئي',
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_SMALL,
-                        fontWeight: FontWeight.w400),
-                  ),
-                  30.ph,
-                  MealSizesWidget(
-                    title: tr('size'),
-                    onSelect: (size) {
-                      if (_size == size) return;
-                      _size = size;
-                      setState(() {});
-                    },
-                    selectedSize: _size,
-                  ),
-                  24.ph,
-                  MealExtrasWidget(
-                    title: tr('extra_options'),
-                    onSelect: (extra) {
-                      if (_extras.contains(extra)) {
-                        _extras.removeWhere((e) => e == extra);
-                      } else if (_extras.length == 2) {
-                        _extras.removeAt(0);
-                        _extras.add(extra);
-                      } else {
-                        _extras.add(extra);
-                      }
-                      setState(() {});
-                    },
-                    selectedExtras: _extras,
-                  ),
-                  24.ph,
-                  Text(
-                    tr('order_together'),
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                        fontWeight: FontWeight.w700),
-                  ),
-                  2.ph,
-                  SizedBox(
-                    height: 190,
-                    child: ListView(
-                      physics: const BouncingScrollPhysics(),
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
                       children: [
-                        OrderTogetherCard(
-                          imagePath: 'mayo'.toImage,
-                          price: 1,
-                          title: 'مايونيز',
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(15),
+                          child: Image.asset(
+                            'food'.toImage,
+                            height: 80,
+                            width: 80,
+                            fit: BoxFit.cover,
+                          ),
                         ),
-                        OrderTogetherCard(
-                          imagePath: 'katchup'.toImage,
-                          price: 1,
-                          title: 'كاتشب',
-                        ),
-                        OrderTogetherCard(
-                          imagePath: 'mayo'.toImage,
-                          price: 1,
-                          title: 'مايونيز',
-                        ),
-                        OrderTogetherCard(
-                          imagePath: 'katchup'.toImage,
-                          price: 1,
-                          title: 'كاتشب',
+                        12.pw,
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'لوريم إيبسوم نص شكلي',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelLarge
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                      fontWeight: FontWeight.w700),
+                            ),
+                            6.ph,
+                            Row(
+                              children: [
+                                RatingBar(
+                                  initialRating: 4,
+                                  direction: Axis.horizontal,
+                                  allowHalfRating: true,
+                                  itemSize: 10,
+                                  itemCount: 5,
+                                  ratingWidget: RatingWidget(
+                                    full: SvgPicture.asset('star_filled'.toSvg),
+                                    half: SvgPicture.asset('star_half'.toSvg),
+                                    empty: SvgPicture.asset('star'.toSvg),
+                                  ),
+                                  ignoreGestures: true,
+                                  itemPadding:
+                                      const EdgeInsets.symmetric(horizontal: 1),
+                                  onRatingUpdate: (rating) {},
+                                ),
+                                4.pw,
+                                Text(
+                                  '(118)',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayMedium
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                          fontWeight: FontWeight.w400),
+                                ),
+                              ],
+                            ),
+                            6.ph,
+                            Text(
+                              '100 ${tr('rs')}',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                                      fontWeight: FontWeight.w700),
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  tr('quantity'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelLarge
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w700),
+                                ),
+                                IconButton(
+                                  onPressed: () {
+                                    _quantity++;
+                                    setState(() {});
+                                  },
+                                  icon: SvgPicture.asset('add'.toSvg),
+                                ),
+                                Text(
+                                  '$_quantity',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelLarge
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_EXTRA_LARGE,
+                                          fontWeight: FontWeight.w700),
+                                ),
+                                IconButton(
+                                  onPressed: () {
+                                    if (_quantity == 1) return;
+                                    _quantity--;
+                                    setState(() {});
+                                  },
+                                  icon: SvgPicture.asset('minus'.toSvg),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
                       ],
                     ),
                   ),
-                  24.ph,
-                  InputFormField(
-                    above: true,
-                    readOnly: _isLoading,
-                    maxLines: 3,
-                    labelText: tr('notes'),
-                    hintText: tr('add_notes'),
-                    onChanged: (notes) => _notes = notes,
-                  ),
-                  24.ph,
-                ],
-              ),
-            ),
-            Container(
-              color: Theme.of(context).colorScheme.background.withOpacity(0.3),
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                children: [
-                  24.ph,
-                  Row(
+                  Column(
                     children: [
-                      Text(
-                        '${tr('total_price')}: ',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w700),
-                      ),
-                      Text(
-                        '103 ${tr('rs')}',
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w700),
+                      const Close(),
+                      IconButton(
+                        onPressed: () {
+                          _favourite = !_favourite;
+                          setState(() {});
+                        },
+                        icon: CustomAnimatedSwitcher(
+                          asset: _favourite
+                              ? SvgPicture.asset(
+                                  'favourite_filled'.toSvg,
+                                  height: 16,
+                                  width: 16,
+                                  key: const ValueKey('icon1'),
+                                  fit: BoxFit.cover,
+                                )
+                              : SvgPicture.asset(
+                                  'favourite'.toSvg,
+                                  height: 16,
+                                  width: 16,
+                                  color: Theme.of(context).primaryColor,
+                                  key: const ValueKey('icon2'),
+                                  fit: BoxFit.cover,
+                                ),
+                        ),
                       ),
                     ],
                   ),
-                  40.ph,
-                  !_isLoading
-                      ? CustomButton(
-                          onTap: _submit,
-                          title: tr('add_cart'),
-                          assetPath: 'add_to_cart'.toSvg,
-                        )
-                      : Center(
-                          child: CircularProgressIndicator(
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                              Theme.of(context).primaryColor),
-                        )),
-                  38.ph,
-                  MediaQuery.of(context).viewInsets.bottom.ph,
                 ],
               ),
-            ),
-          ],
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // 24.ph,
+                    Text(
+                      tr('desc'),
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          fontWeight: FontWeight.w700),
+                    ),
+                    8.ph,
+                    Text(
+                      'لوريم إيبسوم طريقة لكتابة النصوص في النشر والتصميم الجرافيكي تستخدم بشكل شائع لتوضيح الشكل المرئي',
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_SMALL,
+                          fontWeight: FontWeight.w400),
+                    ),
+                    30.ph,
+                    MealSizesWidget(
+                      title: tr('size'),
+                      onSelect: (size) {
+                        if (_size == size) return;
+                        _size = size;
+                        setState(() {});
+                      },
+                      selectedSize: _size,
+                    ),
+                    24.ph,
+                    MealExtrasWidget(
+                      title: tr('extra_options'),
+                      onSelect: (extra) {
+                        if (_extras.contains(extra)) {
+                          _extras.removeWhere((e) => e == extra);
+                        } else if (_extras.length == 2) {
+                          _extras.removeAt(0);
+                          _extras.add(extra);
+                        } else {
+                          _extras.add(extra);
+                        }
+                        setState(() {});
+                      },
+                      selectedExtras: _extras,
+                    ),
+                    24.ph,
+                    Text(
+                      tr('order_together'),
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          fontWeight: FontWeight.w700),
+                    ),
+                    2.ph,
+                    SizedBox(
+                      height: 190,
+                      child: ListView(
+                        physics: const BouncingScrollPhysics(),
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        children: [
+                          OrderTogetherCard(
+                            imagePath: 'mayo'.toImage,
+                            price: 1,
+                            title: 'مايونيز',
+                          ),
+                          OrderTogetherCard(
+                            imagePath: 'katchup'.toImage,
+                            price: 1,
+                            title: 'كاتشب',
+                          ),
+                          OrderTogetherCard(
+                            imagePath: 'mayo'.toImage,
+                            price: 1,
+                            title: 'مايونيز',
+                          ),
+                          OrderTogetherCard(
+                            imagePath: 'katchup'.toImage,
+                            price: 1,
+                            title: 'كاتشب',
+                          ),
+                        ],
+                      ),
+                    ),
+                    24.ph,
+                    InputFormField(
+                      above: true,
+                      readOnly: _isLoading,
+                      maxLines: 3,
+                      labelText: tr('notes'),
+                      hintText: tr('add_notes'),
+                      onChanged: (notes) => _notes = notes,
+                    ),
+                    24.ph,
+                  ],
+                ),
+              ),
+              Container(
+                color:
+                    Theme.of(context).colorScheme.background.withOpacity(0.3),
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Column(
+                  children: [
+                    24.ph,
+                    Row(
+                      children: [
+                        Text(
+                          '${tr('total_price')}: ',
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelLarge
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                  fontWeight: FontWeight.w700),
+                        ),
+                        Text(
+                          '103 ${tr('rs')}',
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                  fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    ),
+                    40.ph,
+                    !_isLoading
+                        ? CustomButton(
+                            onTap: _submit,
+                            title: tr('add_cart'),
+                            assetPath: 'add_to_cart'.toSvg,
+                          )
+                        : Center(
+                            child: CircularProgressIndicator(
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                Theme.of(context).primaryColor),
+                          )),
+                    38.ph,
+                    MediaQuery.of(context).viewInsets.bottom.ph,
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

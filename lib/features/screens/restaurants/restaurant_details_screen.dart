@@ -202,9 +202,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                               .withOpacity(_addedCart ? 1 : 0.5),
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: Theme.of(context)
-                                .scaffoldBackgroundColor
-                                .withOpacity(_addedCart ? 1 : 0.5),
+                            color: Theme.of(context).scaffoldBackgroundColor,
                             width: 6,
                           ),
                         ),
