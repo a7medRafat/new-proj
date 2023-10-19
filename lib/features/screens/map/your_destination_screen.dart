@@ -114,11 +114,22 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        title: Text(
-          tr('your_destination'),
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
-              fontWeight: FontWeight.w700),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              tr('your_destination'),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                  fontWeight: FontWeight.w700),
+            ),
+            Text(
+              tr('your_destination_desc'),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                  fontWeight: FontWeight.w700),
+            ),
+          ],
         ),
         leading: const Back(),
         elevation: 0,
