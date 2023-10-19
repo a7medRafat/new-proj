@@ -4,16 +4,23 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 
 class EmptyWidget extends StatelessWidget {
-  const EmptyWidget({super.key, required this.title, required this.assetPath});
+  const EmptyWidget(
+      {super.key,
+      required this.title,
+      required this.assetPath,
+      this.height,
+      this.width});
 
   final String title;
   final String assetPath;
+  final double? height;
+  final double? width;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: double.infinity,
-      width: double.infinity,
+      height: height ?? double.infinity,
+      width: width ?? double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 40),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,

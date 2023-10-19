@@ -85,6 +85,7 @@
   "notifications": "Notifications",
   "notifications_empty": "You have no notifications at the moment",
   "empty_cart": "You have no meals cart at the moment",
+  "empty_cars": "You have no cars at the moment",
   "delete": "Delete",
   "app_language": "Application language",
   "save": "Save",
@@ -225,5 +226,6 @@
   "table_reserved_successfully": "Table reserved successfully",
   "your_location": "Your Location",
   "select_location": "Select Location",
-  "cvv": "CVV"
+  "cvv": "CVV",
+  "edit": "Edit"
 }

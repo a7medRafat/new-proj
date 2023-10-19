@@ -85,6 +85,7 @@
   "notifications": "الإشعارات",
   "notifications_empty": "لا يوجد لديك إشعارات في الوقت الحالي",
   "empty_cart": "لا يوجد لديك وجبات في السلة في الوقت الحالي",
+  "empty_cars": "لا يوجد لديك سيارات في الوقت الحالي",
   "delete": "حذف",
   "app_language": "لغة التطبيق",
   "save": "حفظ",
@@ -226,5 +227,6 @@
   "table_reserved_successfully": "تم حجز الطاولة بنجاح",
   "your_location": "موقعك",
   "select_location": "حدد الموقع",
-  "cvv": "كود cvv"
+  "cvv": "كود cvv",
+  "edit": "تعديل"
 }

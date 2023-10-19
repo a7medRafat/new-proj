@@ -1,9 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/bottom_sheets/add_car_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
+import 'package:jai/features/widgets/cards/base/empty_widget.dart';
 import 'package:jai/features/widgets/cards/cars/car_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
@@ -19,8 +21,63 @@ class MyCarsScreen extends StatefulWidget {
 
 class _MyCarsScreenState extends State<MyCarsScreen> {
   int? _selectedIndex;
+  late List<CarCard> _cars;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.selector) _getCars();
+  }
+
+  _getCars() {
+    _cars = [
+      CarCard(
+        onTap: () {
+          _selectedIndex = 0;
+          setState(() {});
+        },
+        onUpdate: () => showModalBottomSheet(
+          context: context,
+          backgroundColor: Colors.transparent,
+          isScrollControlled: true,
+          useSafeArea: true,
+          builder: (builder) => const AddCarBottomSheet(updating: true),
+        ),
+        onDelete: (index) {
+          _cars.removeWhere((car) => car.index == index);
+          setState(() {});
+        },
+        index: 0,
+        selector: widget.selector,
+        selected: _selectedIndex == 0,
+      ),
+      CarCard(
+        onTap: () {
+          _selectedIndex = 1;
+          setState(() {});
+        },
+        onUpdate: () => showModalBottomSheet(
+          context: context,
+          backgroundColor: Colors.transparent,
+          isScrollControlled: true,
+          useSafeArea: true,
+          builder: (builder) => const AddCarBottomSheet(updating: true),
+        ),
+        onDelete: (index) {
+          _cars.removeWhere((car) => car.index == index);
+          setState(() {});
+        },
+        index: 1,
+        selector: widget.selector,
+        selected: _selectedIndex == 1,
+      ),
+    ];
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (widget.selector) _getCars();
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -45,44 +102,18 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Column(
-                    children: [
-                      CarCard(
-                        onTap: () {
-                          _selectedIndex = 0;
-                          setState(() {});
-                        },
-                        onUpdate: () => showModalBottomSheet(
-                          context: context,
-                          backgroundColor: Colors.transparent,
-                          isScrollControlled: true,
-                          useSafeArea: true,
-                          builder: (builder) =>
-                              const AddCarBottomSheet(updating: true),
+                  _cars.isEmpty
+                      ? EmptyWidget(
+                          height: 400,
+                          width: double.infinity,
+                          title: tr('empty_cars'),
+                          assetPath: 'empty_cars'.toSvg,
+                        )
+                      : SlidableAutoCloseBehavior(
+                          child: Column(
+                            children: _cars.map((car) => car).toList(),
+                          ),
                         ),
-                        onDelete: () {},
-                        selector: widget.selector,
-                        selected: _selectedIndex == 0,
-                      ),
-                      CarCard(
-                        onTap: () {
-                          _selectedIndex = 1;
-                          setState(() {});
-                        },
-                        onUpdate: () => showModalBottomSheet(
-                          context: context,
-                          backgroundColor: Colors.transparent,
-                          isScrollControlled: true,
-                          useSafeArea: true,
-                          builder: (builder) =>
-                              const AddCarBottomSheet(updating: true),
-                        ),
-                        onDelete: () {},
-                        selector: widget.selector,
-                        selected: _selectedIndex == 1,
-                      ),
-                    ],
-                  ),
                   Column(
                     children: [
                       CustomButton(
