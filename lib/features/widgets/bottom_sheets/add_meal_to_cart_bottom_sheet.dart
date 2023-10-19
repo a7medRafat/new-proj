@@ -290,7 +290,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                     ),
                     2.ph,
                     SizedBox(
-                      height: 190,
+                      height: 220,
                       child: ListView(
                         physics: const BouncingScrollPhysics(),
                         scrollDirection: Axis.horizontal,

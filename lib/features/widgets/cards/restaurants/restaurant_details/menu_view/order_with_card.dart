@@ -115,7 +115,11 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                     timer?.cancel();
                     setState(() {});
                   },
-                  child: SvgPicture.asset('add'.toSvg),
+                  child: SvgPicture.asset(
+                    'add'.toSvg,
+                    height: 24,
+                    width: 24,
+                  ),
                 ),
                 10.pw,
                 Text(
@@ -153,7 +157,11 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                     timer?.cancel();
                     setState(() {});
                   },
-                  child: SvgPicture.asset('minus'.toSvg),
+                  child: SvgPicture.asset(
+                    'minus'.toSvg,
+                    height: 24,
+                    width: 24,
+                  ),
                 ),
               ],
             ),
