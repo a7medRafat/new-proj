@@ -164,6 +164,8 @@
   "arrival_confirmed": "Your arrival has been confirmed",
   "cancel_reason": "Specify the reason for cancellation",
   "wrong_food": "I ordered the wrong food",
+  "not_able_attend": "Not able to attend",
+  "change_reservation_time": "Change reservation time",
   "too_much_time_deliver": "Delivery time is too much",
   "other_reasons": "Other reasons",
   "confirm": "Confirm",

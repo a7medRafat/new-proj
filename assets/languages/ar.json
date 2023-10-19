@@ -165,6 +165,8 @@
   "arrival_confirmed": "تم تأكيد وصولك",
   "cancel_reason": "حدد سبب الإلغاء",
   "wrong_food": "طلبت الطعام الخاطئ",
+  "not_able_attend": "عدم التمكن من الحضور",
+  "change_reservation_time": "تغيير وقت الحجز",
   "too_much_time_deliver": "وقت التسليم هو أكثر من اللازم",
   "other_reasons": "أسباب أخري",
   "confirm": "تأكيد",
