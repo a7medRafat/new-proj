@@ -45,7 +45,7 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
               children: [
                 4.ph,
                 Text(
-                  tr('rate_restaurant'),
+                  tr('rate_store'),
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
                       fontWeight: FontWeight.w700),

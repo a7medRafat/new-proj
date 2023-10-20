@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
@@ -44,7 +45,7 @@ class OrderDetailRestaurantWidget extends StatelessWidget {
                       builder: (builder) => const RateRestaurantBottomSheet(),
                     ),
                     child: Text(
-                      'قيم المطعم',
+                      tr('rate_store'),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontSize: Dimensions.FONT_SIZE_SMALL,
                           fontWeight: FontWeight.w400),

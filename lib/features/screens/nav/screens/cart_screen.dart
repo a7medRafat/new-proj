@@ -155,7 +155,7 @@ class _CartScreenState extends State<CartScreen> {
                             _carSelected = false;
                             setState(() {});
                           },
-                          title: tr('from_restaurant'),
+                          title: tr('from_store'),
                           selected: _selectedTab == 0,
                         ),
                       ),

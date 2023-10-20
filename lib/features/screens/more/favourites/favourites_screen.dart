@@ -22,7 +22,7 @@ class FavouritesScreen extends StatefulWidget {
 class _FavouritesScreenState extends State<FavouritesScreen> {
   final List<String> tabs = [
     tr('meals'),
-    tr('restaurants'),
+    tr('stores'),
   ];
 
   int _selectedTab = 0;

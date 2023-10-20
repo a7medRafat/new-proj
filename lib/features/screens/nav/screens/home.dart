@@ -222,7 +222,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     Expanded(
                       child: InputFormField(
                         fillColor: Theme.of(context).cardColor,
-                        hintText: tr('search_restaurant'),
+                        hintText: tr('search_store'),
                         prefixIcon: SvgPicture.asset(
                           'search'.toSvg,
                           matchTextDirection: true,
@@ -410,7 +410,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 context,
                                 CupertinoPageRoute(
                                     builder: (_) => const RestaurantsScreen())),
-                            title: tr('restaurants'),
+                            title: tr('stores'),
                           ),
                         ),
                         SizedBox(
