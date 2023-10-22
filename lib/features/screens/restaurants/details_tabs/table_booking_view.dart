@@ -13,6 +13,7 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_details/bookin
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/booking_table_view/time_widget.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
+import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
 
 class TableBookingView extends StatefulWidget {
   const TableBookingView({super.key, this.hasReservationFees = false});
@@ -56,8 +57,12 @@ class _TableBookingViewState extends State<TableBookingView> {
         Navigator.push(
             context, CupertinoPageRoute(builder: (_) => const PaymentScreen()));
       } else {
-        showCustomSnackBar(tr('table_reserved_successfully'), context,
-            isError: false);
+        // showCustomSnackBar(tr('table_reserved_successfully'), context,
+        //     isError: false);
+        showDialog(
+            context: context,
+            builder: (_) => ActionDonePopUp(
+                title: tr('table_reserved_successfully')));
         Navigator.pop(context);
       }
     } catch (e) {

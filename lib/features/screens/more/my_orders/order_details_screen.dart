@@ -15,6 +15,7 @@ import 'package:jai/features/widgets/cards/orders/order_details/car_details_widg
 import 'package:jai/features/widgets/cards/orders/order_details/order_details_widget.dart';
 import 'package:jai/features/widgets/cards/orders/order_details/price_details_widget.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
   const OrderDetailsScreen(
@@ -163,24 +164,29 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       onTap: () {
                         _arrived = true;
                         setState(() {});
-                        final snackBar = SnackBar(
-                          content: Center(
-                            child: Text(
-                              tr('arrival_confirmed'),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                                      fontWeight: FontWeight.w400),
-                            ),
-                          ),
-                          backgroundColor:
-                              Theme.of(context).textTheme.headlineMedium?.color,
-                          behavior: SnackBarBehavior.floating,
-                          shape: const StadiumBorder(),
-                        );
-                        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+                        showDialog(
+                            context: context,
+                            builder: (_) => ActionDonePopUp(
+                                title: tr('arrival_confirmed')));
+                        // final snackBar = SnackBar(
+                        //   content: Center(
+                        //     child: Text(
+                        //       tr('arrival_confirmed'),
+                        //       style: Theme.of(context)
+                        //           .textTheme
+                        //           .displaySmall
+                        //           ?.copyWith(
+                        //               fontSize: Dimensions.FONT_SIZE_LARGE,
+                        //               fontWeight: FontWeight.w400),
+                        //     ),
+                        //   ),
+                        //   backgroundColor:
+                        //       Theme.of(context).textTheme.headlineMedium?.color,
+                        //   behavior: SnackBarBehavior.floating,
+                        //   shape: const StadiumBorder(),
+                        // );
+                        // ScaffoldMessenger.of(context).showSnackBar(snackBar);
                       },
                       hasVibration: true,
                       title: tr('confirm_arrival'),

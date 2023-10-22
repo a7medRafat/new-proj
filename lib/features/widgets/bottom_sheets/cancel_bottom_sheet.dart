@@ -6,6 +6,7 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/radio_selector_widget.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
+import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
 import 'package:quiver/strings.dart';
 
 class CancelBottomSheet extends StatefulWidget {
@@ -134,30 +135,43 @@ class _CancelBottomSheetState extends State<CancelBottomSheet> {
                             return;
                           }
                           Navigator.pop(context, true);
-                          final snackBar = SnackBar(
-                            content: Center(
-                              child: Text(
-                                tr(
-                                  'canceled_successfully',
-                                  namedArgs: {
-                                    'type': widget.isReservation
-                                        ? tr('reservation')
-                                        : tr('order'),
-                                  },
-                                ),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_LARGE,
-                                        fontWeight: FontWeight.w400),
-                              ),
-                            ),
-                            backgroundColor: Theme.of(context).primaryColor,
-                            behavior: SnackBarBehavior.floating,
-                            shape: const StadiumBorder(),
-                          );
-                          ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+                          showDialog(
+                              context: context,
+                              builder: (_) => ActionDonePopUp(
+                                    title: tr(
+                                      'canceled_successfully',
+                                      namedArgs: {
+                                        'type': widget.isReservation
+                                            ? tr('reservation')
+                                            : tr('order'),
+                                      },
+                                    ),
+                                  ));
+                          // final snackBar = SnackBar(
+                          //   content: Center(
+                          //     child: Text(
+                          //       tr(
+                          //         'canceled_successfully',
+                          //         namedArgs: {
+                          //           'type': widget.isReservation
+                          //               ? tr('reservation')
+                          //               : tr('order'),
+                          //         },
+                          //       ),
+                          //       style: Theme.of(context)
+                          //           .textTheme
+                          //           .displaySmall
+                          //           ?.copyWith(
+                          //               fontSize: Dimensions.FONT_SIZE_LARGE,
+                          //               fontWeight: FontWeight.w400),
+                          //     ),
+                          //   ),
+                          //   backgroundColor: Theme.of(context).primaryColor,
+                          //   behavior: SnackBarBehavior.floating,
+                          //   shape: const StadiumBorder(),
+                          // );
+                          // ScaffoldMessenger.of(context).showSnackBar(snackBar);
                         },
                         hasVibration: true,
                         title: tr('confirm'),
