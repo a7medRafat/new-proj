@@ -18,7 +18,7 @@ class FilterTypeSelector extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
           color: selected
-              ? Theme.of(context).colorScheme.secondary
+              ? Theme.of(context).textTheme.headlineMedium?.color
               : Theme.of(context).cardColor,
           border: Border.all(
               color: selected
