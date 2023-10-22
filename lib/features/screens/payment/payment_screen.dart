@@ -277,6 +277,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       ),
                       CustomButton(
                         onTap: _submit,
+                        hasVibration: true,
                         title: tr('confirm_pay'),
                       ),
                     ],

@@ -19,6 +19,7 @@ import 'package:jai/features/widgets/bottom_sheets/rate_app_bottom_sheet.dart';
 import 'package:jai/features/widgets/cards/more/more_card.dart';
 import 'package:jai/features/widgets/cards/more/more_circle_card.dart';
 import 'package:jai/features/widgets/cards/more/more_group_widget.dart';
+import 'package:vibration/vibration.dart';
 
 class MoreScreen extends StatefulWidget {
   const MoreScreen({super.key});
@@ -230,12 +231,18 @@ class _MoreScreenState extends State<MoreScreen> {
                     title: 'rate_app',
                   ),
                   MoreCard(
-                    onTap: () => Navigator.pushAndRemoveUntil(
-                        context,
-                        CupertinoPageRoute(
-                          builder: (_) => const LoginScreen(),
-                        ),
-                        (route) => false),
+                    onTap: () async {
+                      if (await Vibration.hasVibrator() ?? false) {
+                        Vibration.vibrate(duration: 100);
+                      }
+                      if (!mounted) return;
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          CupertinoPageRoute(
+                            builder: (_) => const LoginScreen(),
+                          ),
+                          (route) => false);
+                    },
                     title: 'delete_account',
                     isRed: true,
                     withoutIcon: true,

@@ -182,6 +182,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         );
                         ScaffoldMessenger.of(context).showSnackBar(snackBar);
                       },
+                      hasVibration: true,
                       title: tr('confirm_arrival'),
                       color: Theme.of(context).textTheme.headlineMedium?.color,
                     ),
@@ -199,6 +200,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           false;
                       setState(() {});
                     },
+                    hasVibration: true,
                     title: tr('cancel_order'),
                     color: Theme.of(context).colorScheme.background,
                     textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(

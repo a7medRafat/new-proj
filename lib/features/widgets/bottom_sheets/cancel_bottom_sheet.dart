@@ -159,6 +159,7 @@ class _CancelBottomSheetState extends State<CancelBottomSheet> {
                           );
                           ScaffoldMessenger.of(context).showSnackBar(snackBar);
                         },
+                        hasVibration: true,
                         title: tr('confirm'),
                       ),
                     ),

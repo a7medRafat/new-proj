@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:quiver/strings.dart';
+import 'package:vibration/vibration.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton(
@@ -16,6 +17,7 @@ class CustomButton extends StatelessWidget {
       this.withArrow = false,
       this.onlyBorder = false,
       this.isDynamic = false,
+      this.hasVibration = false,
       this.isSmall = false,
       this.withShadow = false})
       : super(key: key);
@@ -27,6 +29,7 @@ class CustomButton extends StatelessWidget {
   final bool onlyBorder;
   final bool isDynamic;
   final bool isSmall;
+  final bool hasVibration;
   final Color? color;
   final Color? assetColor;
   final TextStyle? textStyle;
@@ -34,7 +37,14 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onTap,
+      onTap: hasVibration && onTap != null
+          ? () async {
+              if (await Vibration.hasVibrator() ?? false) {
+                Vibration.vibrate(duration: 100);
+              }
+              onTap!();
+            }
+          : onTap,
       child: Container(
         padding: EdgeInsets.symmetric(
             vertical: isSmall
