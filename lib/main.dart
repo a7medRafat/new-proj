@@ -16,7 +16,7 @@ void main() async {
     path: 'assets/languages',
     fallbackLocale: const Locale('en'),
     useOnlyLangCode: true,
-    startLocale: const Locale('ar'),
+    // startLocale: const Locale('ar'),
     child: MultiBlocProvider(providers: [
       BlocProvider(create: (BuildContext context) => LocationCubit()),
     ], child: const MyApp()),
