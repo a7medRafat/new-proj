@@ -4,6 +4,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:vibration/vibration.dart';
 
 class CartMealCard extends StatefulWidget {
   const CartMealCard(
@@ -29,7 +30,12 @@ class _CartMealCardState extends State<CartMealCard> {
         children: [
           Expanded(
             child: InkWell(
-              onTap: () => widget.onDelete(widget.index),
+              onTap: () async {
+                if (await Vibration.hasVibrator() ?? false) {
+                  Vibration.vibrate(duration: 100);
+                }
+                widget.onDelete(widget.index);
+              },
               child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
                 decoration: BoxDecoration(

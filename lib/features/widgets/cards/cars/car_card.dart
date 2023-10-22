@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/car/car_detail_widget.dart';
+import 'package:vibration/vibration.dart';
 
 class CarCard extends StatelessWidget {
   const CarCard(
@@ -36,7 +37,12 @@ class CarCard extends StatelessWidget {
           children: [
             Expanded(
               child: InkWell(
-                onTap: () => onDelete(index),
+                onTap: () async {
+                  if (await Vibration.hasVibrator() ?? false) {
+                    Vibration.vibrate(duration: 100);
+                  }
+                  onDelete(index);
+                },
                 child: Container(
                   margin: const EdgeInsets.only(bottom: 16),
                   decoration: BoxDecoration(
