@@ -156,6 +156,7 @@ class _CartScreenState extends State<CartScreen> {
                             setState(() {});
                           },
                           title: tr('from_store'),
+                          assetPath: 'type_receiving'.toSvg,
                           selected: _selectedTab == 0,
                         ),
                       ),
@@ -175,7 +176,8 @@ class _CartScreenState extends State<CartScreen> {
                             setState(() {});
                           },
                           title:
-                              '${tr('to_car')} ${_carSelected ? '(نيسان أكس تريل)' : ''}',
+                              _carSelected ? '(نيسان أكس تريل)' : tr('to_car'),
+                          assetPath: 'type_car'.toSvg,
                           selected: _selectedTab == 1,
                         ),
                       ),
