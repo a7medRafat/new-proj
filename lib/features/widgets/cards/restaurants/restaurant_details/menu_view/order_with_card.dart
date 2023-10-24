@@ -44,12 +44,19 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
             margin: const EdgeInsets.symmetric(horizontal: 4),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              border:
-                  Border.all(color: Theme.of(context).colorScheme.secondary),
-              color: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+              color: Theme.of(context).primaryColor.withOpacity(0.04),
+              border: Border.all(
+                color: Theme.of(context).primaryColor.withOpacity(0.02),
+              ),
+              // shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
-            child: Image.asset(widget.imagePath),
+            child: Image.asset(
+              widget.imagePath,
+              // width: 30,
+              // height: 65,
+              // fit: BoxFit.cover,
+            ),
           ),
           8.ph,
           Padding(
@@ -63,6 +70,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                       fontSize: Dimensions.FONT_SIZE_SMALL,
                       fontWeight: FontWeight.w400),
                 ),
+                // 10.pw,
                 Text(
                   '${widget.price} ${tr('rs')}',
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
