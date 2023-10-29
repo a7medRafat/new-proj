@@ -12,7 +12,6 @@ import 'package:jai/features/screens/auth/otp_screen.dart';
 import 'package:jai/features/screens/auth/signup_screen.dart';
 import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
-import 'package:jai/features/widgets/custom_packages/double_back_to_close/custom_double_back_to_close.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:local_auth/error_codes.dart' as auth_error;
 import 'package:local_auth/local_auth.dart';
@@ -145,10 +144,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.secondary,
-      body: CustomDoubleBackToClose(
-        child: Form(
+    return WillPopScope(
+      onWillPop: onWillPop,
+      child: Scaffold(
+        backgroundColor: Theme.of(context).colorScheme.secondary,
+        body: Form(
           key: _formKey,
           autovalidateMode: _autoValidate
               ? AutovalidateMode.always

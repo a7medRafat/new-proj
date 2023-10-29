@@ -10,7 +10,6 @@ import 'package:jai/features/screens/nav/screens/home.dart';
 import 'package:jai/features/screens/nav/screens/more.dart';
 import 'package:jai/features/screens/nav/screens/my_orders_screen.dart';
 import 'package:jai/features/screens/nav/screens/my_reservations_screen.dart';
-import 'package:jai/features/widgets/custom_packages/double_back_to_close/custom_double_back_to_close.dart';
 
 class NavScreen extends StatefulWidget {
   const NavScreen({Key? key, this.index}) : super(key: key);
@@ -48,99 +47,101 @@ class _NavScreenState extends State<NavScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      //body: IndexedStack(
-      //         index: _selectedIndex,
-      //         children: [
-      //           ..._widgetOptions.map((e) => e).toList(),
-      //         ],
-      //       ),
-      body: CustomDoubleBackToClose(
-          child: _widgetOptions.elementAt(_selectedIndex)),
-      extendBody: true,
-      bottomNavigationBar: CurvedNavigationBar(
-        backgroundColor: Colors.transparent,
-        color: Theme.of(context).cardColor,
-        onTap: (index) {
-          _selectedIndex = index;
-          setState(() {});
-        },
-        items: [
-          CurvedNavigationBarItem(
-              child: SvgPicture.asset(
-                'home'.toSvg,
-                color: _selectedIndex == 0
-                    ? Theme.of(context).primaryColor
-                    : Theme.of(context).textTheme.labelSmall!.color!,
-              ),
-              label: tr('home'),
-              labelStyle: (_selectedIndex == 0
-                      ? Theme.of(context).textTheme.labelLarge
-                      : Theme.of(context).textTheme.labelSmall)
-                  ?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                      fontWeight: FontWeight.w700)),
-          CurvedNavigationBarItem(
-              child: SvgPicture.asset(
-                'cart'.toSvg,
-                color: _selectedIndex == 1
-                    ? Theme.of(context).primaryColor
-                    : Theme.of(context).textTheme.labelSmall!.color!,
-              ),
-              label: tr('cart'),
-              labelStyle: (_selectedIndex == 1
-                      ? Theme.of(context).textTheme.labelLarge
-                      : Theme.of(context).textTheme.labelSmall)
-                  ?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                      fontWeight: FontWeight.w700)),
-          CurvedNavigationBarItem(
-              child: SvgPicture.asset(
-                'reservations'.toSvg,
-                height: 24,
-                width: 24,
-                color: _selectedIndex == 2
-                    ? Theme.of(context).primaryColor
-                    : Theme.of(context).textTheme.labelSmall!.color!,
-              ),
-              label: tr('reservations'),
-              labelStyle: (_selectedIndex == 2
-                      ? Theme.of(context).textTheme.labelLarge
-                      : Theme.of(context).textTheme.labelSmall)
-                  ?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                      fontWeight: FontWeight.w700)),
-          CurvedNavigationBarItem(
-              child: SvgPicture.asset(
-                'orders'.toSvg,
-                color: _selectedIndex == 3
-                    ? Theme.of(context).primaryColor
-                    : Theme.of(context).textTheme.labelSmall!.color!,
-              ),
-              label: tr('orders'),
-              labelStyle: (_selectedIndex == 3
-                      ? Theme.of(context).textTheme.labelLarge
-                      : Theme.of(context).textTheme.labelSmall)
-                  ?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                      fontWeight: FontWeight.w700)),
-          CurvedNavigationBarItem(
-              child: SvgPicture.asset(
-                'logo'.toSvg,
-                height: 18,
-                width: 18,
-                color: _selectedIndex == 4
-                    ? Theme.of(context).primaryColor
-                    : Theme.of(context).textTheme.labelSmall!.color!,
-              ),
-              label: tr('more'),
-              labelStyle: (_selectedIndex == 4
-                      ? Theme.of(context).textTheme.labelLarge
-                      : Theme.of(context).textTheme.labelSmall)
-                  ?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                      fontWeight: FontWeight.w700)),
-        ],
+    return WillPopScope(
+      onWillPop: onWillPop,
+      child: Scaffold(
+        //body: IndexedStack(
+        //         index: _selectedIndex,
+        //         children: [
+        //           ..._widgetOptions.map((e) => e).toList(),
+        //         ],
+        //       ),
+        body: _widgetOptions.elementAt(_selectedIndex),
+        extendBody: true,
+        bottomNavigationBar: CurvedNavigationBar(
+          backgroundColor: Colors.transparent,
+          color: Theme.of(context).cardColor,
+          onTap: (index) {
+            _selectedIndex = index;
+            setState(() {});
+          },
+          items: [
+            CurvedNavigationBarItem(
+                child: SvgPicture.asset(
+                  'home'.toSvg,
+                  color: _selectedIndex == 0
+                      ? Theme.of(context).primaryColor
+                      : Theme.of(context).textTheme.labelSmall!.color!,
+                ),
+                label: tr('home'),
+                labelStyle: (_selectedIndex == 0
+                        ? Theme.of(context).textTheme.labelLarge
+                        : Theme.of(context).textTheme.labelSmall)
+                    ?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w700)),
+            CurvedNavigationBarItem(
+                child: SvgPicture.asset(
+                  'cart'.toSvg,
+                  color: _selectedIndex == 1
+                      ? Theme.of(context).primaryColor
+                      : Theme.of(context).textTheme.labelSmall!.color!,
+                ),
+                label: tr('cart'),
+                labelStyle: (_selectedIndex == 1
+                        ? Theme.of(context).textTheme.labelLarge
+                        : Theme.of(context).textTheme.labelSmall)
+                    ?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w700)),
+            CurvedNavigationBarItem(
+                child: SvgPicture.asset(
+                  'reservations'.toSvg,
+                  height: 24,
+                  width: 24,
+                  color: _selectedIndex == 2
+                      ? Theme.of(context).primaryColor
+                      : Theme.of(context).textTheme.labelSmall!.color!,
+                ),
+                label: tr('reservations'),
+                labelStyle: (_selectedIndex == 2
+                        ? Theme.of(context).textTheme.labelLarge
+                        : Theme.of(context).textTheme.labelSmall)
+                    ?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w700)),
+            CurvedNavigationBarItem(
+                child: SvgPicture.asset(
+                  'orders'.toSvg,
+                  color: _selectedIndex == 3
+                      ? Theme.of(context).primaryColor
+                      : Theme.of(context).textTheme.labelSmall!.color!,
+                ),
+                label: tr('orders'),
+                labelStyle: (_selectedIndex == 3
+                        ? Theme.of(context).textTheme.labelLarge
+                        : Theme.of(context).textTheme.labelSmall)
+                    ?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w700)),
+            CurvedNavigationBarItem(
+                child: SvgPicture.asset(
+                  'logo'.toSvg,
+                  height: 18,
+                  width: 18,
+                  color: _selectedIndex == 4
+                      ? Theme.of(context).primaryColor
+                      : Theme.of(context).textTheme.labelSmall!.color!,
+                ),
+                label: tr('more'),
+                labelStyle: (_selectedIndex == 4
+                        ? Theme.of(context).textTheme.labelLarge
+                        : Theme.of(context).textTheme.labelSmall)
+                    ?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w700)),
+          ],
+        ),
       ),
     );
   }

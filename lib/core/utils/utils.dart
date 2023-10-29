@@ -1,4 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 class Utils {
   static num getSpacing(BuildContext context, num cardWidth,
@@ -35,4 +37,18 @@ class PhoneChecker {
   static bool isNotValid(String phone) {
     return !RegExp(r"^01[0125][0-9]{8}$").hasMatch(phone);
   }
+}
+
+DateTime? currentBackPressTime;
+
+Future<bool> onWillPop() {
+  DateTime now = DateTime.now();
+  if (currentBackPressTime == null ||
+      now.difference(currentBackPressTime ?? now) >
+          const Duration(seconds: 2)) {
+    currentBackPressTime = now;
+    Fluttertoast.showToast(msg: tr('tab_again_leave'));
+    return Future.value(false);
+  }
+  return Future.value(true);
 }
