@@ -66,7 +66,7 @@ class _EasyMonthSwitcherState extends State<EasyMonthSwitcher> {
         12.pw,
         IconButton(
           onPressed: () {
-            if (_isFirstMonth) {
+            if (_isFirstMonth && widget.selectedYear == DateTime.now().year) {
               return;
             }
             if (_currentMonth <= 0) {
@@ -80,7 +80,9 @@ class _EasyMonthSwitcherState extends State<EasyMonthSwitcher> {
           },
           icon: Icon(
             Icons.arrow_back_ios_rounded,
-            color: _isFirstMonth ? Colors.grey : null,
+            color: (_isFirstMonth && widget.selectedYear == DateTime.now().year)
+                ? Colors.grey
+                : null,
           ),
         ),
         Expanded(
