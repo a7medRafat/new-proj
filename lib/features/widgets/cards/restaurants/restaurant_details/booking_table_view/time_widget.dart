@@ -82,7 +82,8 @@ class _TimeWidgetState extends State<TimeWidget> {
                               if (_selectedTimes.contains(selectedTime)) {
                                 _selectedTimes
                                     .removeWhere((e) => e == selectedTime);
-                              } else if (_selectedTimes.length == 2) {
+                              } else if (_selectedTimes.length == 1) {
+                                //make it if wanted from and two
                                 _selectedTimes.removeAt(0);
                                 _selectedTimes.add(selectedTime);
                               } else {
