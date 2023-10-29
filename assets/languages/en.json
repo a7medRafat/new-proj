@@ -228,5 +228,6 @@
   "select_location": "Select Location",
   "cvv": "CVV",
   "edit": "Edit",
-  "okay": "Okay"
+  "okay": "Okay",
+  "tab_again_leave": "Tap back again to leave"
 }

@@ -12,6 +12,7 @@ import 'package:jai/features/screens/auth/otp_screen.dart';
 import 'package:jai/features/screens/auth/signup_screen.dart';
 import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
+import 'package:jai/features/widgets/custom_packages/double_back_to_close/custom_double_back_to_close.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:local_auth/error_codes.dart' as auth_error;
 import 'package:local_auth/local_auth.dart';
@@ -146,159 +147,167 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.secondary,
-      body: Form(
-        key: _formKey,
-        autovalidateMode:
-            _autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled,
-        child: ListView(
-          physics: const BouncingScrollPhysics(),
-          reverse: true,
-          padding: EdgeInsets.zero,
-          children: [
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(30)),
-              ),
-              child: Column(
-                children: [
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                            text: tr('welcome'),
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyLarge
-                                ?.copyWith(
-                                    fontSize:
-                                        Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
-                                    fontWeight: FontWeight.w700)),
-                        WidgetSpan(child: 4.pw),
-                        TextSpan(
-                            text: tr('sign_continue'),
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyLarge
-                                ?.copyWith(
-                                    fontSize:
-                                        Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
-                                    fontWeight: FontWeight.w400)),
-                      ],
+      body: CustomDoubleBackToClose(
+        child: Form(
+          key: _formKey,
+          autovalidateMode: _autoValidate
+              ? AutovalidateMode.always
+              : AutovalidateMode.disabled,
+          child: ListView(
+            physics: const BouncingScrollPhysics(),
+            reverse: true,
+            padding: EdgeInsets.zero,
+            children: [
+              Container(
+                width: double.infinity,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).cardColor,
+                  borderRadius:
+                      const BorderRadius.vertical(top: Radius.circular(30)),
+                ),
+                child: Column(
+                  children: [
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                              text: tr('welcome'),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge
+                                  ?.copyWith(
+                                      fontSize:
+                                          Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                                      fontWeight: FontWeight.w700)),
+                          WidgetSpan(child: 4.pw),
+                          TextSpan(
+                              text: tr('sign_continue'),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge
+                                  ?.copyWith(
+                                      fontSize:
+                                          Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                                      fontWeight: FontWeight.w400)),
+                        ],
+                      ),
                     ),
-                  ),
-                  28.ph,
-                  InputFormField(
-                    above: true,
-                    isPhone: true,
-                    readOnly: _isLoading,
-                    labelText: tr('phone'),
-                    hintText: '543543543',
-                    isValidating: isBlank(_phone),
-                    keyboardType: TextInputType.phone,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    onChanged: (phone) {
-                      setState(() {
-                        _phone = phone;
-                      });
-                    },
-                    validator: Validator(
-                      rules: [
-                        RequiredRule(validationMessage: tr('phone_validation')),
-                      ],
+                    28.ph,
+                    InputFormField(
+                      above: true,
+                      isPhone: true,
+                      readOnly: _isLoading,
+                      labelText: tr('phone'),
+                      hintText: '543543543',
+                      isValidating: isBlank(_phone),
+                      keyboardType: TextInputType.phone,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      onChanged: (phone) {
+                        setState(() {
+                          _phone = phone;
+                        });
+                      },
+                      validator: Validator(
+                        rules: [
+                          RequiredRule(
+                              validationMessage: tr('phone_validation')),
+                        ],
+                      ),
                     ),
-                  ),
-                  16.ph,
-                  !_isLoading
-                      ? Row(
-                          children: [
-                            Expanded(
-                              flex: 2,
-                              child: CustomButton(
-                                onTap: _submit,
-                                title: tr('login'),
-                              ),
-                            ),
-                            if (_hasBiometricLogin) ...{
-                              10.pw,
+                    16.ph,
+                    !_isLoading
+                        ? Row(
+                            children: [
                               Expanded(
-                                flex: 1,
-                                child: InkWell(
-                                  onTap: _loginFingerPrint,
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical:
-                                            Dimensions.PADDING_SIZE_SMALL),
-                                    width: double.infinity,
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context).primaryColor,
-                                      borderRadius: BorderRadius.circular(30),
-                                    ),
-                                    alignment: Alignment.center,
-                                    child:
-                                        SvgPicture.asset('fingerprint'.toSvg),
-                                  ),
+                                flex: 2,
+                                child: CustomButton(
+                                  onTap: _submit,
+                                  title: tr('login'),
                                 ),
                               ),
-                            },
-                          ],
-                        )
-                      : Center(
-                          child: CircularProgressIndicator(
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                              Theme.of(context).primaryColor),
-                        )),
-                  60.ph,
-                  Center(
-                    child: TextButton(
-                      onPressed: () => Navigator.push(
-                        context,
-                        CupertinoPageRoute(
-                          fullscreenDialog: true,
-                          builder: (_) => const SignupScreen(),
+                              if (_hasBiometricLogin) ...{
+                                10.pw,
+                                Expanded(
+                                  flex: 1,
+                                  child: InkWell(
+                                    onTap: _loginFingerPrint,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical:
+                                              Dimensions.PADDING_SIZE_SMALL),
+                                      width: double.infinity,
+                                      decoration: BoxDecoration(
+                                        color: Theme.of(context).primaryColor,
+                                        borderRadius: BorderRadius.circular(30),
+                                      ),
+                                      alignment: Alignment.center,
+                                      child:
+                                          SvgPicture.asset('fingerprint'.toSvg),
+                                    ),
+                                  ),
+                                ),
+                              },
+                            ],
+                          )
+                        : Center(
+                            child: CircularProgressIndicator(
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                Theme.of(context).primaryColor),
+                          )),
+                    60.ph,
+                    Center(
+                      child: TextButton(
+                        onPressed: () => Navigator.push(
+                          context,
+                          CupertinoPageRoute(
+                            fullscreenDialog: true,
+                            builder: (_) => const SignupScreen(),
+                          ),
                         ),
-                      ),
-                      child: Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(
-                                text: tr('no_account'),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                        fontWeight: FontWeight.w400)),
-                            WidgetSpan(child: 4.pw),
-                            TextSpan(
-                                text: tr('create_account'),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .labelMedium
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                        fontWeight: FontWeight.w400,
-                                        decoration: TextDecoration.underline)),
-                          ],
+                        child: Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                  text: tr('no_account'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w400)),
+                              WidgetSpan(child: 4.pw),
+                              TextSpan(
+                                  text: tr('create_account'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelMedium
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w400,
+                                          decoration:
+                                              TextDecoration.underline)),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            50.ph,
-            Center(
-              child: SvgPicture.asset(
-                'logo'.toSvg,
-                height: 100,
-                width: 65,
+              50.ph,
+              Center(
+                child: SvgPicture.asset(
+                  'logo'.toSvg,
+                  height: 100,
+                  width: 65,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

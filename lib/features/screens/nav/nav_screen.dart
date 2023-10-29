@@ -10,6 +10,7 @@ import 'package:jai/features/screens/nav/screens/home.dart';
 import 'package:jai/features/screens/nav/screens/more.dart';
 import 'package:jai/features/screens/nav/screens/my_orders_screen.dart';
 import 'package:jai/features/screens/nav/screens/my_reservations_screen.dart';
+import 'package:jai/features/widgets/custom_packages/double_back_to_close/custom_double_back_to_close.dart';
 
 class NavScreen extends StatefulWidget {
   const NavScreen({Key? key, this.index}) : super(key: key);
@@ -54,7 +55,8 @@ class _NavScreenState extends State<NavScreen> {
       //           ..._widgetOptions.map((e) => e).toList(),
       //         ],
       //       ),
-      body: _widgetOptions.elementAt(_selectedIndex),
+      body: CustomDoubleBackToClose(
+          child: _widgetOptions.elementAt(_selectedIndex)),
       extendBody: true,
       bottomNavigationBar: CurvedNavigationBar(
         backgroundColor: Colors.transparent,
@@ -140,56 +142,6 @@ class _NavScreenState extends State<NavScreen> {
                       fontWeight: FontWeight.w700)),
         ],
       ),
-
-      // bottomNavigationBar: AnimatedNotchBottomBar(
-      //   onTap: (index) {
-      //     _selectedIndex = index;
-      //     print(_selectedIndex);
-      //     setState(() {});
-      //   },
-      //   notchBottomBarController: _notchBottomBarController,
-      //   bottomBarItems: [
-      //     BottomBarItem(
-      //       inActiveItem: SvgPicture.asset(
-      //         'home'.toSvg,
-      //         color: Theme.of(context).textTheme.labelSmall!.color!,
-      //       ),
-      //       activeItem: SvgPicture.asset(
-      //         'home'.toSvg,
-      //         color: Theme.of(context).primaryColor,
-      //       ),
-      //       // activeItem: Icon(
-      //       //   Icons.home_filled,
-      //       //   color: Colors.blueAccent,
-      //       // ),
-      //       itemLabel: tr('home'),
-      //     ),
-      //     const BottomBarItem(
-      //       inActiveItem: Icon(
-      //         Icons.star,
-      //         color: Colors.blueGrey,
-      //       ),
-      //       activeItem: Icon(
-      //         Icons.star,
-      //         color: Colors.blueAccent,
-      //       ),
-      //       itemLabel: 'Page 2',
-      //     ),
-      //
-      //     ///svg item
-      //     BottomBarItem(
-      //       inActiveItem: SvgPicture.asset(
-      //         'assets/search_icon.svg',
-      //         color: Colors.blueGrey,
-      //       ),
-      //       activeItem: SvgPicture.asset(
-      //         'assets/search_icon.svg',
-      //         color: Colors.black,
-      //       ),
-      //       itemLabel: 'Page 3',
-      //     ),
-      //   ],
-      // ),
     );
   }
 }

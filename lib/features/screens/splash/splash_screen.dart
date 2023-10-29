@@ -40,10 +40,13 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.secondary,
-      body: Center(
-        child: SvgPicture.asset('splash'.toSvg),
+    return WillPopScope(
+      onWillPop: () async => false,
+      child: Scaffold(
+        backgroundColor: Theme.of(context).colorScheme.secondary,
+        body: Center(
+          child: SvgPicture.asset('splash'.toSvg),
+        ),
       ),
     );
   }
