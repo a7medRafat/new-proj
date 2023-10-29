@@ -11,6 +11,7 @@ class CustomDoubleBackToClose extends StatelessWidget {
   Widget build(BuildContext context) {
     return DoubleBackToCloseApp(
       snackBar: SnackBar(
+        backgroundColor: Theme.of(context).primaryColor,
         behavior: SnackBarBehavior.floating,
         shape: const StadiumBorder(),
         width: 200,
