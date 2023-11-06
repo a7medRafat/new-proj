@@ -114,6 +114,7 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
             ],
           ),
           38.ph,
+          MediaQuery.of(context).viewInsets.bottom.ph,
         ],
       ),
     );
