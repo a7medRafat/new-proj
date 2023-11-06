@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:jai/features/widgets/cards/base/details_row.dart';
 
 class PriceDetailsWidget extends StatelessWidget {
-  const PriceDetailsWidget({super.key});
+  const PriceDetailsWidget({super.key, this.languageCode});
+
+  final String? languageCode;
 
   @override
   Widget build(BuildContext context) {
@@ -13,18 +15,22 @@ class PriceDetailsWidget extends StatelessWidget {
         DetailsRow(
           title: tr('product_price'),
           data: '400 ${tr('rs')}',
+          languageCode: languageCode,
         ),
         DetailsRow(
           title: tr('discounts'),
           data: '0.0 ${tr('rs')}',
+          languageCode: languageCode,
         ),
         DetailsRow(
           title: tr('extras'),
           data: '4.0 ${tr('rs')}',
+          languageCode: languageCode,
         ),
         DetailsRow(
           title: tr('tax'),
           data: '0.0 ${tr('rs')}',
+          languageCode: languageCode,
         ),
         const Divider(),
         DetailsRow(
@@ -32,6 +38,7 @@ class PriceDetailsWidget extends StatelessWidget {
           data: '404 ${tr('rs')}',
           isSecondaryColor: true,
           withBackground: true,
+          languageCode: languageCode,
         ),
       ],
     );

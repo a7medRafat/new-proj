@@ -4,12 +4,13 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/bottom_sheets/rate_restaurant_bottom_sheet.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
-import 'package:share_plus/share_plus.dart';
 
 class OrderDetailRestaurantWidget extends StatelessWidget {
-  const OrderDetailRestaurantWidget({super.key, this.isHistory = false});
+  const OrderDetailRestaurantWidget(
+      {super.key, this.isHistory = false, this.onShare});
 
   final bool isHistory;
+  final VoidCallback? onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +57,8 @@ class OrderDetailRestaurantWidget extends StatelessWidget {
           ],
         ),
         IconContainer(
-          onTap: () => Share.share('check out my website https://example.com'),
+          // onTap: () => Share.share('check out my website https://example.com'),
+          onTap: onShare,
           iconPath: 'share'.toSvg,
           height: 32,
           width: 32,

@@ -1,6 +1,11 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:screenshot/screenshot.dart';
+import 'package:share_plus/share_plus.dart';
 
 class Utils {
   static num getSpacing(BuildContext context, num cardWidth,
@@ -51,4 +56,59 @@ Future<bool> onWillPop() {
     return Future.value(false);
   }
   return Future.value(true);
+}
+
+Future<void> takeAndShareScreenshot(
+    {required BuildContext context,
+    required Widget child,
+    required ScreenshotController screenshotController}) async {
+  try {
+    ///
+    /// Step 1: Create Long widget using Column.
+    ///
+
+    var myLongWidget = Builder(builder: (context) {
+      return MediaQuery(
+        data: const MediaQueryData(),
+        child: child,
+      );
+    });
+
+    ///
+    /// Step 2:
+    ///    Use `captureFromLongWidget` function for taking screenshot.
+    ///
+    screenshotController
+        .captureFromLongWidget(
+            InheritedTheme.captureAll(
+              context,
+              Material(
+                child: myLongWidget,
+              ),
+            ),
+            pixelRatio: 2,
+            delay: const Duration(milliseconds: 100),
+            context: context,
+
+            ///
+            /// Additionally you can define constraint for your image.
+            ///
+            constraints: const BoxConstraints(
+              // maxHeight: 1000,
+              maxWidth: 600,
+            ))
+        .then((capturedImage) async {
+      final directory = await getApplicationDocumentsDirectory();
+      final imagePath = await File('${directory.path}/image.png').create();
+      await imagePath.writeAsBytes(capturedImage);
+
+      //     /// Share Plugin
+      await Share.shareXFiles([XFile(imagePath.path)]);
+    }).onError((error, stackTrace) {
+      print('$error $stackTrace');
+    });
+  } catch (e, s) {
+    print(e);
+    print(s);
+  }
 }

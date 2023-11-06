@@ -21,6 +21,8 @@
     </array>
     <key>CFBundleName</key>
     <string>Jai</string>
+    <key>NSFaceIDUsageDescription</key>
+    <string>Authenticate using face id to login immediately</string>
     <key>NSCameraUsageDescription</key>
     <string>This app need camera access for taking photo for user profile picture.</string>
     <key>NSPhotoLibraryUsageDescription</key>

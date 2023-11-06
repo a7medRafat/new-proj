@@ -5,7 +5,9 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/orders/order_details/order_meal_card.dart';
 
 class OrderDetailsWidget extends StatelessWidget {
-  const OrderDetailsWidget({super.key});
+  const OrderDetailsWidget({super.key, this.languageCode});
+
+  final String? languageCode;
 
   @override
   Widget build(BuildContext context) {
@@ -19,9 +21,9 @@ class OrderDetailsWidget extends StatelessWidget {
               fontWeight: FontWeight.w700),
         ),
         12.ph,
-        const OrderMealCard(),
-        const OrderMealCard(),
-        const OrderMealCard(),
+        OrderMealCard(languageCode: languageCode),
+        OrderMealCard(languageCode: languageCode),
+        OrderMealCard(languageCode: languageCode),
       ],
     );
   }

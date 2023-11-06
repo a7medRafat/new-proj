@@ -4,19 +4,23 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 
 class OrderMealCard extends StatelessWidget {
-  const OrderMealCard({super.key});
+  const OrderMealCard({super.key, this.languageCode});
+
+  final String? languageCode;
 
   @override
   Widget build(BuildContext context) {
     return Stack(
-      alignment: context.locale.languageCode == 'ar'
+      alignment: (languageCode ?? context.locale.languageCode) == 'ar'
           ? Alignment.centerRight
           : Alignment.centerLeft,
       children: [
         Container(
           margin: EdgeInsets.only(
-            right: context.locale.languageCode == 'ar' ? 32 : 0,
-            left: context.locale.languageCode == 'en' ? 32 : 0,
+            right:
+                (languageCode ?? context.locale.languageCode) == 'ar' ? 32 : 0,
+            left:
+                (languageCode ?? context.locale.languageCode) == 'en' ? 32 : 0,
             bottom: 8,
           ),
           padding: const EdgeInsets.symmetric(vertical: 8),
@@ -31,70 +35,9 @@ class OrderMealCard extends StatelessWidget {
               ),
             ],
           ),
-          child: Row(
-            children: [
-              64.pw,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'لوريم إيبسوم نص شكلي',
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          fontSize: Dimensions.FONT_SIZE_SMALL,
-                          fontWeight: FontWeight.w400),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    4.ph,
-                    Text(
-                      '${tr('quantity')}: 2',
-                      style: Theme.of(context)
-                          .textTheme
-                          .displayMedium
-                          ?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                              fontWeight: FontWeight.w400),
-                    ),
-                    4.ph,
-                    Text(
-                      tr('extra_chicken'),
-                      style: Theme.of(context)
-                          .textTheme
-                          .displayMedium
-                          ?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                              fontWeight: FontWeight.w400),
-                    ),
-                    Text(
-                      tr('extra_cheese'),
-                      style: Theme.of(context)
-                          .textTheme
-                          .displayMedium
-                          ?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                              fontWeight: FontWeight.w400),
-                    ),
-                    Text(
-                      tr('extra_meat'),
-                      style: Theme.of(context)
-                          .textTheme
-                          .displayMedium
-                          ?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                              fontWeight: FontWeight.w400),
-                    ),
-                  ],
-                ),
-              ),
-              Text(
-                '100 ${tr('rs')}',
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    fontSize: Dimensions.FONT_SIZE_SMALL,
-                    fontWeight: FontWeight.w400),
-              ),
-              14.pw,
-            ],
-          ),
+          child: languageCode == null
+              ? const MealDesc()
+              : const MealDescScreenshot(),
         ),
         SizedBox(
           height: 64,
@@ -114,6 +57,185 @@ class OrderMealCard extends StatelessWidget {
               ),
             ),
           ),
+        ),
+      ],
+    );
+  }
+}
+
+class MealDesc extends StatelessWidget {
+  const MealDesc({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        64.pw,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'لوريم إيبسوم نص شكلي',
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_SMALL,
+                    fontWeight: FontWeight.w400),
+                overflow: TextOverflow.ellipsis,
+              ),
+              4.ph,
+              Text(
+                '${tr('quantity')}: 2',
+                style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                    fontWeight: FontWeight.w400),
+              ),
+              4.ph,
+              Text(
+                tr('extra_chicken'),
+                style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                    fontWeight: FontWeight.w400),
+              ),
+              Text(
+                tr('extra_cheese'),
+                style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                    fontWeight: FontWeight.w400),
+              ),
+              Text(
+                tr('extra_meat'),
+                style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                    fontWeight: FontWeight.w400),
+              ),
+            ],
+          ),
+        ),
+        Text(
+          '100 ${tr('rs')}',
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              fontSize: Dimensions.FONT_SIZE_SMALL,
+              fontWeight: FontWeight.w400),
+        ),
+        14.pw,
+      ],
+    );
+  }
+}
+
+class MealDescScreenshot extends StatelessWidget {
+  const MealDescScreenshot({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            64.pw,
+            // Expanded(
+            //   child: Column(
+            //     crossAxisAlignment: CrossAxisAlignment.start,
+            //     children: [
+            //       Text(
+            //         'لوريم إيبسوم نص شكلي',
+            //         style: Theme.of(context).textTheme.labelLarge?.copyWith(
+            //             fontSize: Dimensions.FONT_SIZE_SMALL,
+            //             fontWeight: FontWeight.w400),
+            //         overflow: TextOverflow.ellipsis,
+            //       ),
+            //       4.ph,
+            //       Text(
+            //         '${tr('quantity')}: 2',
+            //         style: Theme.of(context)
+            //             .textTheme
+            //             .displayMedium
+            //             ?.copyWith(
+            //                 fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+            //                 fontWeight: FontWeight.w400),
+            //       ),
+            //       4.ph,
+            //       Text(
+            //         tr('extra_chicken'),
+            //         style: Theme.of(context)
+            //             .textTheme
+            //             .displayMedium
+            //             ?.copyWith(
+            //                 fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+            //                 fontWeight: FontWeight.w400),
+            //       ),
+            //       Text(
+            //         tr('extra_cheese'),
+            //         style: Theme.of(context)
+            //             .textTheme
+            //             .displayMedium
+            //             ?.copyWith(
+            //                 fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+            //                 fontWeight: FontWeight.w400),
+            //       ),
+            //       Text(
+            //         tr('extra_meat'),
+            //         style: Theme.of(context)
+            //             .textTheme
+            //             .displayMedium
+            //             ?.copyWith(
+            //                 fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+            //                 fontWeight: FontWeight.w400),
+            //       ),
+            //     ],
+            //   ),
+            // ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'لوريم إيبسوم نص شكلي',
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      fontWeight: FontWeight.w400),
+                  overflow: TextOverflow.ellipsis,
+                ),
+                4.ph,
+                Text(
+                  '${tr('quantity')}: 2',
+                  style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                      fontWeight: FontWeight.w400),
+                ),
+                4.ph,
+                Text(
+                  tr('extra_chicken'),
+                  style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                      fontWeight: FontWeight.w400),
+                ),
+                Text(
+                  tr('extra_cheese'),
+                  style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                      fontWeight: FontWeight.w400),
+                ),
+                Text(
+                  tr('extra_meat'),
+                  style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                      fontWeight: FontWeight.w400),
+                ),
+              ],
+            ),
+          ],
+        ),
+        Row(
+          children: [
+            Text(
+              '100 ${tr('rs')}',
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_SMALL,
+                  fontWeight: FontWeight.w400),
+            ),
+            14.pw,
+          ],
         ),
       ],
     );

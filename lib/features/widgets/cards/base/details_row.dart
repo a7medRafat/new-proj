@@ -11,18 +11,22 @@ class DetailsRow extends StatelessWidget {
       required this.title,
       required this.data,
       this.dataStyle,
+      this.languageCode,
       this.isSecondaryColor = false,
       this.withBackground = false,
       this.isClickableLauncher = false,
+      this.isScreenshot = false,
       this.dataAssetPath});
 
   final String title;
   final String data;
+  final String? languageCode;
   final TextStyle? dataStyle;
   final String? dataAssetPath;
   final bool isSecondaryColor;
   final bool withBackground;
   final bool isClickableLauncher;
+  final bool isScreenshot;
 
   _launch() async {
     launchUrl(Uri.tryParse('tel://$data')!);
@@ -55,7 +59,7 @@ class DetailsRow extends StatelessWidget {
                 Directionality(
                   textDirection: data.contains('+') || data.contains('#')
                       ? TextDirection.ltr
-                      : context.locale.languageCode == 'en'
+                      : (languageCode ?? context.locale.languageCode) == 'en'
                           ? TextDirection.ltr
                           : TextDirection.rtl,
                   child: Text(
