@@ -5,6 +5,7 @@ import 'package:jai/core/const.dart';
 import 'package:jai/core/theme/light_theme.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
+import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/splash/splash_screen.dart';
 
@@ -23,6 +24,8 @@ void main() async {
         BlocProvider<LocationCubit>(
             create: (BuildContext context) => LocationCubit()),
         BlocProvider<AuthCubit>(create: (BuildContext context) => AuthCubit()),
+        BlocProvider<GeneralCubit>(
+            create: (BuildContext context) => GeneralCubit()),
       ],
       child: const MyApp(),
     ),

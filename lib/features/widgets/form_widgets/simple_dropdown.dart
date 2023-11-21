@@ -77,7 +77,7 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               fontWeight: FontWeight.w400,
               fontSize: Dimensions.FONT_SIZE_LARGE),
-          icon: widget.list!.isNotEmpty
+          icon: (widget.list?.isNotEmpty ?? false)
               ? SvgPicture.asset(
                   'arrow_down'.toSvg,
                   color: Theme.of(context).primaryColor,
@@ -86,31 +86,36 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
                   'arrow_down'.toSvg,
                   color: Colors.grey,
                 ),
-          selectedItemBuilder: (context) => widget.list!
-              .map(
-                (e) => widget.small
-                    ? SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.22,
-                        child: Text(
-                          '$e',
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: Dimensions.FONT_SIZE_LARGE),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      )
-                    : Text(
-                        '$e',
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontWeight: FontWeight.w400,
-                            fontSize: Dimensions.FONT_SIZE_LARGE),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-              )
-              .toList(),
+          selectedItemBuilder: (context) =>
+              widget.list
+                  ?.map(
+                    (e) => widget.small
+                        ? SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.22,
+                            child: Text(
+                              '$e',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge
+                                  ?.copyWith(
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: Dimensions.FONT_SIZE_LARGE),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          )
+                        : Text(
+                            '$e',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: Dimensions.FONT_SIZE_LARGE),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                  )
+                  .toList() ??
+              [],
           items: widget.list
               ?.map((T e) => DropdownMenuItem<T>(
                   value: e,

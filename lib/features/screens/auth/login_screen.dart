@@ -55,7 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     final AuthCubit cubit = AuthCubit.get(context);
 
-    cubit.login(phone: _phoneController.text);
+    cubit.login(phone: _phoneController.text, isRegistration: false);
   }
 
   _checkFingerprint() async {

@@ -30,7 +30,7 @@ class AuthCubit extends Cubit<AuthStates> {
     await _api.postData(
       ApiNames.login,
       body: {
-        'phone': phone,
+        'phone': '966$phone',
         if (isRegistration) ...{
           'name': name,
           'birth_date': birthDate,

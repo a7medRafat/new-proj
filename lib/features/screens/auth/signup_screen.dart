@@ -4,12 +4,20 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/auth/auth_cubit.dart';
+import 'package:jai/cubit/auth/auth_states.dart';
+import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/features/screens/auth/otp_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/form_widgets/simple_dropdown.dart';
+import 'package:jai/models/general_model.dart';
+
+import '../../../cubit/general/general_states.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({Key? key}) : super(key: key);
@@ -22,11 +30,11 @@ class _SignupScreenState extends State<SignupScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _birthdateController = TextEditingController();
   bool _autoValidate = false;
-  bool _isLoading = false;
+  // bool _isLoading = false;
   final TextEditingController _phoneController = TextEditingController();
   // String? _phone;
   String? _name;
-  String? _gender;
+  GeneralModel? _gender;
 
   _submit() async {
     if (!_formKey.currentState!.validate()) {
@@ -36,28 +44,23 @@ class _SignupScreenState extends State<SignupScreen> {
 
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
-    try {
-      _isLoading = true;
-      setState(() {});
-      // final fcmToken = await context.read<AppProvider>().getFCMToken();
-      // if (!mounted) return;
-      // await context.read<AuthProvider>().login(_phone!, _password!, fcmToken!);
-      // if (!mounted) return;
-      // _isLoading = false;
-      // setState(() {});
-      Navigator.push(
-        context,
-        CupertinoPageRoute(
-          builder: (_) => OTPScreen(phone: _phoneController.text),
-        ),
-      );
-      _isLoading = false;
-      setState(() {});
-    } catch (e) {
-      _isLoading = false;
-      setState(() {});
-      // showCustomSnackBar(readableError(e), context, isError: true);
-    }
+
+    final AuthCubit cubit = AuthCubit.get(context);
+
+    cubit.login(
+        phone: _phoneController.text,
+        isRegistration: true,
+        name: _name,
+        gender: _gender?.id,
+        birthDate: _birthdateController.text);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    final GeneralCubit cubit = GeneralCubit.get(context);
+
+    cubit.getGeneralData(endpoint: ApiNames.genders);
   }
 
   @override
@@ -120,7 +123,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     above: true,
                     isPhone: true,
                     controller: _phoneController,
-                    readOnly: _isLoading,
+                    // readOnly: _isLoading,
                     labelText: tr('phone'),
                     hintText: '543543543',
                     keyboardType: TextInputType.phone,
@@ -137,7 +140,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   12.ph,
                   InputFormField(
                     above: true,
-                    readOnly: _isLoading,
+                    // readOnly: _isLoading,
                     labelText: tr('full_name'),
                     hintText: tr('enter_full_name'),
                     suffixIcon: SvgPicture.asset('user'.toSvg),
@@ -166,7 +169,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
                       if (date != null) {
                         _birthdateController.text =
-                            DateFormat('dd-MM-y').format(date);
+                            DateFormat('y-MM-dd').format(date);
                         setState(() {});
                       }
                     },
@@ -182,32 +185,74 @@ class _SignupScreenState extends State<SignupScreen> {
                     // ),
                   ),
                   12.ph,
-                  SimpleDropDown<String>(
-                    list: [tr('male'), tr('female')],
-                    above: true,
-                    labelText: tr('gender'),
-                    hintText: tr('select_gender'),
-                    onChanged: (v) {},
-                    onSaved: (gender) => _gender = gender,
-                    validator: null,
-                    // validator: Validator(
-                    //   rules: [
-                    //     RequiredRule(
-                    //         validationMessage: tr('gender_validation')),
-                    //   ],
-                    // ),
-                  ),
-                  16.ph,
-                  !_isLoading
-                      ? CustomButton(
-                          onTap: _submit,
-                          title: tr('signup'),
-                        )
-                      : Center(
+                  BlocConsumer<GeneralCubit, GeneralStates>(
+                      listener: (context, state) {
+                    if (state is GetDataErrorState) {
+                      showCustomSnackBar(state.error, context, isError: true);
+                    }
+                  }, builder: (context, state) {
+                    if (state is GetDataLoadingState) {
+                      return Center(
                           child: CircularProgressIndicator(
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                              Theme.of(context).primaryColor),
-                        )),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                            Theme.of(context).primaryColor),
+                      ));
+                    }
+                    return SimpleDropDown<GeneralModel>(
+                      list: context.read<GeneralCubit>().generalsData,
+                      above: true,
+                      labelText: tr('gender'),
+                      hintText: tr('select_gender'),
+                      onChanged: (v) {},
+                      onSaved: (gender) => _gender = gender,
+                      validator: null,
+                      // validator: Validator(
+                      //   rules: [
+                      //     RequiredRule(
+                      //         validationMessage: tr('gender_validation')),
+                      //   ],
+                      // ),
+                    );
+                  }),
+                  16.ph,
+                  BlocConsumer<AuthCubit, AuthStates>(
+                      listener: (context, state) {
+                    if (state is LoginSuccessState) {
+                      showCustomSnackBar(state.message, context,
+                          isError: false);
+                      Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (_) =>
+                              OTPScreen(phone: _phoneController.text),
+                        ),
+                      );
+                    } else if (state is LoginErrorState) {
+                      showCustomSnackBar(state.error, context, isError: true);
+                    }
+                  }, builder: (context, state) {
+                    if (state is LoginLoadingState) {
+                      return Center(
+                          child: CircularProgressIndicator(
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                            Theme.of(context).primaryColor),
+                      ));
+                    }
+                    return CustomButton(
+                      onTap: _submit,
+                      title: tr('signup'),
+                    );
+                  }),
+                  // !_isLoading
+                  //     ? CustomButton(
+                  //         onTap: _submit,
+                  //         title: tr('signup'),
+                  //       )
+                  //     : Center(
+                  //         child: CircularProgressIndicator(
+                  //         valueColor: AlwaysStoppedAnimation<Color>(
+                  //             Theme.of(context).primaryColor),
+                  //       )),
                   20.ph,
                   Center(
                     child: TextButton(
