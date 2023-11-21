@@ -230,5 +230,6 @@
   "wrong_food": "I ordered the wrong food",
   "your_destination": "On My Way",
   "your_destination_desc": "Discover stores on your way",
-  "your_location": "Your Location"
+  "your_location": "Your Location",
+  "fingerprint_login": "Put your fingerprint to login immediately"
 }

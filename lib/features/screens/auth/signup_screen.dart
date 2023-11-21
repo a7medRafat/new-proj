@@ -10,7 +10,6 @@ import 'package:jai/features/screens/auth/otp_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/form_widgets/simple_dropdown.dart';
-import 'package:quiver/strings.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({Key? key}) : super(key: key);
@@ -24,7 +23,8 @@ class _SignupScreenState extends State<SignupScreen> {
   final TextEditingController _birthdateController = TextEditingController();
   bool _autoValidate = false;
   bool _isLoading = false;
-  String? _phone;
+  final TextEditingController _phoneController = TextEditingController();
+  // String? _phone;
   String? _name;
   String? _gender;
 
@@ -48,7 +48,7 @@ class _SignupScreenState extends State<SignupScreen> {
       Navigator.push(
         context,
         CupertinoPageRoute(
-          builder: (_) => OTPScreen(phone: _phone ?? ''),
+          builder: (_) => OTPScreen(phone: _phoneController.text),
         ),
       );
       _isLoading = false;
@@ -119,14 +119,13 @@ class _SignupScreenState extends State<SignupScreen> {
                   InputFormField(
                     above: true,
                     isPhone: true,
+                    controller: _phoneController,
                     readOnly: _isLoading,
                     labelText: tr('phone'),
                     hintText: '543543543',
-                    isValidating: isBlank(_phone),
                     keyboardType: TextInputType.phone,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     onChanged: (phone) {
-                      _phone = phone;
                       setState(() {});
                     },
                     validator: Validator(

@@ -9,7 +9,6 @@ import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/form_widgets/simple_dropdown.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
-import 'package:quiver/strings.dart';
 
 class EditDataScreen extends StatefulWidget {
   const EditDataScreen({Key? key}) : super(key: key);
@@ -24,7 +23,9 @@ class _EditDataScreenState extends State<EditDataScreen> {
       TextEditingController(text: '24-09-2023');
   bool _autoValidate = false;
   bool _isLoading = false;
-  String? _phone = '594876332';
+  final TextEditingController _phoneController =
+      TextEditingController(text: '594876332');
+  // String? _phone = '594876332';
   String? _name;
   String? _gender = tr('male');
 
@@ -101,17 +102,18 @@ class _EditDataScreenState extends State<EditDataScreen> {
                           InputFormField(
                             above: true,
                             isPhone: true,
+                            controller: _phoneController,
                             readOnly: _isLoading,
                             labelText: tr('phone'),
                             initialValue: '594876332',
                             hintText: '543543543',
-                            isValidating: isBlank(_phone),
+                            // isValidating: isBlank(_phone),
                             keyboardType: TextInputType.phone,
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly
                             ],
                             onChanged: (phone) {
-                              _phone = phone;
+                              // _phone = phone;
                               setState(() {});
                             },
                             validator: Validator(

@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flrx_validator/flrx_validator.dart';
 import 'package:flutter/cupertino.dart';
@@ -8,14 +6,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/auth/auth_cubit.dart';
+import 'package:jai/cubit/auth/auth_states.dart';
 import 'package:jai/features/screens/auth/otp_screen.dart';
 import 'package:jai/features/screens/auth/signup_screen.dart';
 import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:local_auth/error_codes.dart' as auth_error;
 import 'package:local_auth/local_auth.dart';
 import 'package:quiver/strings.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -27,9 +29,20 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _autoValidate = false;
-  bool _isLoading = false;
   bool _hasBiometricLogin = true;
-  String? _phone;
+
+  final TextEditingController _phoneController = TextEditingController();
+
+  SharedPreferences? _prefs;
+
+  // String? _phone;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkFingerprint();
+    _initialSharedPrefs();
+  }
 
   _submit() async {
     if (!_formKey.currentState!.validate()) {
@@ -39,29 +52,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
-    try {
-      _isLoading = true;
-      setState(() {});
-      // final fcmToken = await context.read<AppProvider>().getFCMToken();
-      // if (!mounted) return;
-      // await context.read<AuthProvider>().login(_phone!, _password!, fcmToken!);
-      // if (!mounted) return;
-      // _isLoading = false;
-      // setState(() {});
-      Navigator.push(
-        context,
-        CupertinoPageRoute(
-          builder: (_) => OTPScreen(phone: _phone ?? ''),
-        ),
-        // CustomRouterAnimation(OTPScreen(phone: _phone ?? '')),
-      );
-      _isLoading = false;
-      setState(() {});
-    } catch (e) {
-      _isLoading = false;
-      setState(() {});
-      // showCustomSnackBar(readableError(e), context, isError: true);
-    }
+
+    final AuthCubit cubit = AuthCubit.get(context);
+
+    cubit.login(phone: _phoneController.text);
   }
 
   _checkFingerprint() async {
@@ -76,38 +70,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
     _hasBiometricLogin = canAuthenticate && availableBiometrics.isNotEmpty;
     setState(() {});
-    // if (canAuthenticate && availableBiometrics.isNotEmpty) {
-    //   // Some biometrics are enrolled.
-    //   // print('000000 $canAuthenticateWithBiometrics');
-    //   // print('111111 $canAuthenticate');
-    //   // print('typeeee ${availableBiometrics}');
-    //   // for (final type in availableBiometrics) {
-    //   //   print('typeeee ${type.name}');
-    //   // }
-    //
-    //
-    //
-    //   // print('dsa;djkaslj ${didAuthenticate}');
-    // }
-    // //
-    // // if (availableBiometrics.contains(BiometricType.strong) ||
-    // //     availableBiometrics.contains(BiometricType.face)) {
-    // //   // Specific types of biometrics are available.
-    // //   // Use checks like this with caution!
-    // // }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _checkFingerprint();
   }
 
   _loginFingerPrint() async {
     try {
+      final AuthCubit cubit = AuthCubit.get(context);
+
       final LocalAuthentication auth = LocalAuthentication();
       final bool didAuthenticate = await auth.authenticate(
-          localizedReason: 'Please authenticate to show account balance',
+          localizedReason: tr('fingerprint_login'),
           options: const AuthenticationOptions(
             // biometricOnly: true,
             // sensitiveTransaction: true,
@@ -116,30 +87,21 @@ class _LoginScreenState extends State<LoginScreen> {
           ));
 
       if (didAuthenticate) {
-        if (!mounted) return;
-        // print('! didAuthenticate');
-        Navigator.pushAndRemoveUntil(
-            context,
-            CupertinoPageRoute(
-              builder: (_) => const NavScreen(),
-            ),
-            (route) => false);
+        cubit.getProfile();
       }
-    } on PlatformException catch (e, s) {
+    } on PlatformException catch (e) {
       if (e.code == auth_error.notEnrolled) {
         // Add handling of no hardware here.
       } else if (e.code == auth_error.lockedOut ||
           e.code == auth_error.permanentlyLockedOut) {
         // ...
-        print('sadkaljsdklajsdlksajdlk');
-      } else {
-        // ...
-      }
-      print(e);
-      print(s);
-      print(e.code);
-      exit(1);
+      } else {}
     }
+  }
+
+  _initialSharedPrefs() async {
+    _prefs = await SharedPreferences.getInstance();
+    setState(() {});
   }
 
   @override
@@ -198,16 +160,16 @@ class _LoginScreenState extends State<LoginScreen> {
                     InputFormField(
                       above: true,
                       isPhone: true,
-                      readOnly: _isLoading,
+                      controller: _phoneController,
+                      // readOnly: _isLoading,
                       labelText: tr('phone'),
                       hintText: '543543543',
-                      isValidating: isBlank(_phone),
+                      // isValidating: isBlank(_phone),
                       keyboardType: TextInputType.phone,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       onChanged: (phone) {
-                        setState(() {
-                          _phone = phone;
-                        });
+                        // _phone = phone;
+                        setState(() {});
                       },
                       validator: Validator(
                         rules: [
@@ -217,45 +179,75 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     16.ph,
-                    !_isLoading
-                        ? Row(
-                            children: [
-                              Expanded(
-                                flex: 2,
-                                child: CustomButton(
-                                  onTap: _submit,
-                                  title: tr('login'),
-                                ),
+                    BlocConsumer<AuthCubit, AuthStates>(
+                      listener: (context, state) {
+                        if (state is LoginSuccessState) {
+                          showCustomSnackBar(state.message, context,
+                              isError: false);
+                          Navigator.push(
+                            context,
+                            CupertinoPageRoute(
+                              builder: (_) =>
+                                  OTPScreen(phone: _phoneController.text),
+                            ),
+                          );
+                        } else if (state is GetProfileSuccessState) {
+                          Navigator.pushAndRemoveUntil(
+                              context,
+                              CupertinoPageRoute(
+                                builder: (_) => const NavScreen(),
                               ),
-                              if (_hasBiometricLogin) ...{
-                                10.pw,
-                                Expanded(
-                                  flex: 1,
-                                  child: InkWell(
-                                    onTap: _loginFingerPrint,
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical:
-                                              Dimensions.PADDING_SIZE_SMALL),
-                                      width: double.infinity,
-                                      decoration: BoxDecoration(
-                                        color: Theme.of(context).primaryColor,
-                                        borderRadius: BorderRadius.circular(30),
-                                      ),
-                                      alignment: Alignment.center,
-                                      child:
-                                          SvgPicture.asset('fingerprint'.toSvg),
-                                    ),
-                                  ),
-                                ),
-                              },
-                            ],
-                          )
-                        : Center(
-                            child: CircularProgressIndicator(
+                              (route) => false);
+                        } else if (state is LoginErrorState) {
+                          showCustomSnackBar(state.error, context,
+                              isError: true);
+                        }
+                      },
+                      builder: (context, state) {
+                        if (state is LoginLoadingState ||
+                            state is GetProfileLoadingState) {
+                          return Center(
+                              child: CircularProgressIndicator(
                             valueColor: AlwaysStoppedAnimation<Color>(
                                 Theme.of(context).primaryColor),
-                          )),
+                          ));
+                        }
+                        return Row(
+                          children: [
+                            Expanded(
+                              flex: 2,
+                              child: CustomButton(
+                                onTap: _submit,
+                                title: tr('login'),
+                              ),
+                            ),
+                            if (_hasBiometricLogin &&
+                                isNotBlank(_prefs?.getString('token'))) ...{
+                              10.pw,
+                              Expanded(
+                                flex: 1,
+                                child: InkWell(
+                                  onTap: _loginFingerPrint,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical:
+                                            Dimensions.PADDING_SIZE_SMALL),
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      color: Theme.of(context).primaryColor,
+                                      borderRadius: BorderRadius.circular(30),
+                                    ),
+                                    alignment: Alignment.center,
+                                    child:
+                                        SvgPicture.asset('fingerprint'.toSvg),
+                                  ),
+                                ),
+                              ),
+                            },
+                          ],
+                        );
+                      },
+                    ),
                     60.ph,
                     Center(
                       child: TextButton(

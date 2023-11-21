@@ -7,8 +7,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/auth/auth_cubit.dart';
+import 'package:jai/cubit/auth/auth_states.dart';
 import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
 
 class OTPScreen extends StatefulWidget {
@@ -49,6 +52,36 @@ class _OTPScreenState extends State<OTPScreen> {
     _timer?.cancel();
     super.dispose();
   }
+
+  // _resendOTP() async {
+  //   try {
+  //
+  //     // _isLoading = true;
+  //     // setState(() {});
+  //     // final fcmToken = await context.read<AppProvider>().getFCMToken();
+  //     // if (!mounted) return;
+  //     // await context.read<AuthCubit>().login(phone: _phone!);
+  //     // if (!mounted) return;
+  //     // _isLoading = false;
+  //     // setState(() {});
+  //     // if (!mounted) return;
+  //     // Navigator.push(
+  //     //   context,
+  //     //   CupertinoPageRoute(
+  //     //     builder: (_) => OTPScreen(phone: _phone ?? ''),
+  //     //   ),
+  //     //   CustomRouterAnimation(OTPScreen(phone: _phone ?? '')),
+  //     // );
+  //     // _isLoading = false;
+  //     // setState(() {});
+  //   } catch (e, s) {
+  //     // _isLoading = false;
+  //     // setState(() {});
+  //     print(e);
+  //     print(s);
+  //     // showCustomSnackBar(readableError(e), context, isError: true);
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -122,7 +155,9 @@ class _OTPScreenState extends State<OTPScreen> {
                   });
                   _smsCode = text;
                 },
-                onDone: (text) {},
+                onDone: (text) {
+                  // cubit.verifyOtp(otp: text);
+                },
                 pinBoxWidth: 60.w,
                 pinBoxHeight: 60.h,
                 wrapAlignment: WrapAlignment.spaceBetween,
@@ -137,63 +172,124 @@ class _OTPScreenState extends State<OTPScreen> {
               ),
             ),
             16.ph,
-            CustomButton(
-              onTap: () => Navigator.pushAndRemoveUntil(
-                  context,
-                  CupertinoPageRoute(
-                    builder: (_) => const NavScreen(),
-                  ),
-                  (route) => false),
-              title: tr('activate'),
-            ),
-            16.ph,
-            InkWell(
-              onTap: () {},
-              child: Container(
-                padding: const EdgeInsets.all(2),
-                decoration: BoxDecoration(
-                  color: _counter == 0
-                      ? Theme.of(context).primaryColor.withOpacity(0.5)
-                      : Theme.of(context).scaffoldBackgroundColor,
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
+            BlocConsumer<AuthCubit, AuthStates>(
+              listener: (context, state) {
+                if (state is VerifyOtpSuccessState) {
+                  Navigator.pushAndRemoveUntil(
+                      context,
+                      CupertinoPageRoute(
+                        builder: (_) => const NavScreen(),
+                      ),
+                      (route) => false);
+                } else if (state is VerifyOtpErrorState) {
+                  showCustomSnackBar(state.error, context, isError: true);
+                }
+              },
+              builder: (context, state) {
+                AuthCubit cubit = AuthCubit.get(context);
+
+                if (state is VerifyOtpLoadingState) {
+                  return Center(
+                      child: CircularProgressIndicator(
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                        Theme.of(context).primaryColor),
+                  ));
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Container(
-                      width: 32,
-                      height: 32,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: _counter == 0
-                            ? Theme.of(context).primaryColor
-                            : Theme.of(context).colorScheme.background,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Text(
-                        _counter.toString(),
-                        style: (_counter == 0
-                                ? Theme.of(context).textTheme.displaySmall
-                                : Theme.of(context).textTheme.bodyLarge)
-                            ?.copyWith(
-                                fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                fontWeight: FontWeight.w400),
-                      ),
+                    CustomButton(
+                      onTap: () => cubit.verifyOtp(otp: _controller.text),
+                      title: tr('activate'),
                     ),
-                    5.pw,
-                    Text(
-                      tr('resend_otp'),
-                      style: (_counter == 0
-                              ? Theme.of(context).textTheme.displaySmall
-                              : Theme.of(context).textTheme.bodyLarge)
-                          ?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_SMALL,
-                              fontWeight: FontWeight.w400),
+                    16.ph,
+                    BlocConsumer<AuthCubit, AuthStates>(
+                      listener: (context, state) {
+                        if (state is ResendOtpSuccessState) {
+                          showCustomSnackBar(state.message, context,
+                              isError: false);
+                          _setTimer();
+                        } else if (state is ResendOtpErrorState) {
+                          showCustomSnackBar(state.error, context,
+                              isError: true);
+                        }
+                      },
+                      builder: (context, state) {
+                        if (state is ResendOtpLoadingState) {
+                          return Center(
+                              child: CircularProgressIndicator(
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                                Theme.of(context).primaryColor),
+                          ));
+                        }
+                        return InkWell(
+                          onTap: _counter == 0
+                              ? () => cubit.resendOtp(phone: widget.phone)
+                              : null,
+                          child: Container(
+                            padding: const EdgeInsets.all(2),
+                            decoration: BoxDecoration(
+                              color: _counter == 0
+                                  ? Theme.of(context)
+                                      .primaryColor
+                                      .withOpacity(0.5)
+                                  : Theme.of(context).scaffoldBackgroundColor,
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 32,
+                                  height: 32,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: _counter == 0
+                                        ? Theme.of(context).primaryColor
+                                        : Theme.of(context)
+                                            .colorScheme
+                                            .background,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Text(
+                                    _counter.toString(),
+                                    style: (_counter == 0
+                                            ? Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                            : Theme.of(context)
+                                                .textTheme
+                                                .bodyLarge)
+                                        ?.copyWith(
+                                            fontSize:
+                                                Dimensions.FONT_SIZE_DEFAULT,
+                                            fontWeight: FontWeight.w400),
+                                  ),
+                                ),
+                                5.pw,
+                                Text(
+                                  tr('resend_otp'),
+                                  style: (_counter == 0
+                                          ? Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                          : Theme.of(context)
+                                              .textTheme
+                                              .bodyLarge)
+                                      ?.copyWith(
+                                          fontSize: Dimensions.FONT_SIZE_SMALL,
+                                          fontWeight: FontWeight.w400),
+                                ),
+                                12.pw,
+                              ],
+                            ),
+                          ),
+                        );
+                      },
                     ),
-                    12.pw,
                   ],
-                ),
-              ),
+                );
+              },
             ),
           ],
         ),

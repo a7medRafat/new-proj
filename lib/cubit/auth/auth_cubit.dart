@@ -1,10 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:jai/core/service/dio_helper.dart';
+import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/models/user_model.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-// import 'package:home_kitchen/core/const.dart';
-
-import '../../core/service/dio_helper.dart';
-// import '../../res/res_api_names.dart';
 import 'auth_states.dart';
+
+export 'package:flutter_bloc/flutter_bloc.dart';
 
 class AuthCubit extends Cubit<AuthStates> {
   AuthCubit() : super(AuthInitState());
@@ -13,86 +15,183 @@ class AuthCubit extends Cubit<AuthStates> {
 
   static AuthCubit get(context) => BlocProvider.of(context);
 
-  // Future<void> login({
-  //   required String email,
-  //   required String password,
-  // }) async {
-  //   emit(LoginLoadingState());
-  //   _api.postData(
-  //     ApiNames.login,
-  //     body: {'email': email, 'password': password},
-  //   ).then((value) async {
-  //     final data = value.data;
-  //
-  //     if (value.statusCode == 200) {
-  //       token = data['data']['token'];
-  //       emit(LoginSuccessState(
-  //         message: data['message'],
-  //         token: data['data']['token'],
-  //       ));
-  //     } else if (value.statusCode == 404) {
-  //       emit(LoginErrorState(data['message']['errors'][0]));
-  //     } else if (value.statusCode == 442) {
-  //       emit(LoginErrorState(data['data']['message']));
-  //     } else {
-  //       emit(LoginErrorState('Server Error'));
-  //     }
-  //   }).catchError((e) {
-  //     emit(LoginErrorState(e.toString()));
-  //   });
-  // }
-  //
-  // Future<void> signUp({
-  //   required String fname,
-  //   required String lname,
-  //   required String email,
-  //   required String pass,
-  //   required String passRe,
-  // }) async {
-  //   emit(SignUpLoadingState());
-  //   _api.postData(
-  //     ApiNames.register,
-  //     body: {
-  //       'fname': fname,
-  //       'lname': lname,
-  //       'email': email,
-  //       'password': pass,
-  //       'password_confirmation': passRe,
-  //     },
-  //   ).then((value) async {
-  //     final data = value.data;
-  //
-  //     if (value.statusCode == 200) {
-  //       emit(SignUpSuccessState(data['message']));
-  //     } else if (value.statusCode == 404) {
-  //       emit(SignUpErrorState(data['data'][0]));
-  //     } else if (value.statusCode == 442) {
-  //       emit(SignUpErrorState(data['data']['message']));
-  //     } else {
-  //       emit(SignUpErrorState('Server Error'));
-  //     }
-  //   }).catchError((e) {
-  //     emit(SignUpErrorState(e.toString()));
-  //   });
-  // }
-  //
-  // Future<void> resetPass({required String email}) async {
-  //   emit(RestPassLoadingState());
-  //   _api.postData(
-  //     ApiNames.resetPassword,
-  //     body: {'email': email},
-  //   ).then((value) {
-  //     final data = value.data;
-  //
-  //     if (value.statusCode == 200) {
-  //       emit(RestPassSuccessState(data['data']['status']));
-  //     } else if (value.statusCode == 404) {
-  //       emit(LoginErrorState(data['message']['errors'][0]));
-  //     } else {
-  //       emit(RestPassErrorState('Server Error'));
-  //     }
-  //   }).catchError((e) {
-  //     emit(RestPassErrorState(e.toString()));
-  //   });
-  // }
+  String? token;
+
+  UserModel? currentUser;
+
+  Future<void> login({
+    required String phone,
+    String? name,
+    String? birthDate,
+    int? gender,
+    bool isRegistration = false,
+  }) async {
+    emit(LoginLoadingState());
+    await _api.postData(
+      ApiNames.login,
+      body: {
+        'phone': phone,
+        if (isRegistration) ...{
+          'name': name,
+          'birth_date': birthDate,
+          'gender': gender,
+        },
+        'is_registration': isRegistration,
+      },
+    ).then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        token = data['token'];
+        emit(LoginSuccessState(
+          message: data['message'] ?? "",
+        ));
+      } else if (value.statusCode == 404) {
+        emit(LoginErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(LoginErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(LoginErrorState('${data['message']}'));
+        } else {
+          emit(LoginErrorState('Server Error'));
+        }
+      }
+    }).catchError((e) {
+      emit(LoginErrorState(e.toString()));
+    });
+  }
+
+  Future<void> verifyOtp({
+    required String otp,
+  }) async {
+    emit(VerifyOtpLoadingState());
+    await _api.postData(
+      ApiNames.verifyOTP,
+      body: {
+        'otp': otp,
+      },
+    ).then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        currentUser = UserModel.fromJson(data['client'], token: data['token']);
+        emit(VerifyOtpSuccessState());
+      } else if (value.statusCode == 404) {
+        emit(VerifyOtpErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(VerifyOtpErrorState(data['message']));
+      } else {
+        if (data['message'] != null &&
+            data['message'] is Map<String, dynamic>) {
+          emit(VerifyOtpErrorState('${data['message'].values.first.first}'));
+        } else {
+          emit(VerifyOtpErrorState('Server Error'));
+        }
+      }
+    }).catchError((e) {
+      emit(VerifyOtpErrorState(e.toString()));
+    });
+  }
+
+  Future<void> resendOtp({
+    required String phone,
+  }) async {
+    emit(ResendOtpLoadingState());
+    await _api.postData(
+      ApiNames.resendOTP,
+      body: {
+        'phone': phone,
+      },
+    ).then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        emit(ResendOtpSuccessState(data['message']));
+      } else if (value.statusCode == 404) {
+        emit(ResendOtpErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(ResendOtpErrorState(data['message']));
+      } else {
+        if (data['message'] != null &&
+            data['message'] is Map<String, dynamic>) {
+          emit(ResendOtpErrorState('${data['message'].values.first.first}'));
+        } else {
+          emit(ResendOtpErrorState('Server Error'));
+        }
+      }
+    }).catchError((e) {
+      emit(ResendOtpErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getProfile() async {
+    emit(GetProfileLoadingState());
+    final token = await getToken();
+
+    await _api
+        .getData(
+      ApiNames.getProfile,
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200) {
+        currentUser = UserModel.fromJson(data['client']);
+
+        emit(GetProfileSuccessState());
+      } else if (value.statusCode == 404) {
+        emit(GetProfileErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(GetProfileErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetProfileErrorState('${data['message']}'));
+        } else {
+          emit(GetProfileErrorState('Server Error'));
+        }
+      }
+    }).catchError((e) {
+      emit(GetProfileErrorState(e.toString()));
+    });
+  }
+
+  Future<void> logout() async {
+    emit(LogoutLoadingState());
+    final token = await getToken();
+
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    currentUser = null;
+    prefs.remove('token');
+
+    await _api.postData(
+      ApiNames.logout,
+      token: token,
+      body: {},
+    ).then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        emit(LogoutSuccessState(data['message']));
+      } else if (value.statusCode == 404) {
+        emit(LogoutErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(LogoutErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(LogoutErrorState('${data['message']}'));
+        } else {
+          emit(LogoutErrorState('Server Error'));
+        }
+      }
+    }).catchError((e) {
+      emit(LogoutErrorState(e.toString()));
+    });
+  }
+
+  getToken() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getString('token');
+  }
 }

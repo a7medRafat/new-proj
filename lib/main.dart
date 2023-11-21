@@ -1,9 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jai/core/const.dart';
 import 'package:jai/core/theme/light_theme.dart';
+import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/splash/splash_screen.dart';
 
@@ -17,9 +18,14 @@ void main() async {
     fallbackLocale: const Locale('en'),
     useOnlyLangCode: true,
     // startLocale: const Locale('ar'),
-    child: MultiBlocProvider(providers: [
-      BlocProvider(create: (BuildContext context) => LocationCubit()),
-    ], child: const MyApp()),
+    child: MultiBlocProvider(
+      providers: [
+        BlocProvider<LocationCubit>(
+            create: (BuildContext context) => LocationCubit()),
+        BlocProvider<AuthCubit>(create: (BuildContext context) => AuthCubit()),
+      ],
+      child: const MyApp(),
+    ),
   ));
 }
 
@@ -45,6 +51,7 @@ class _MyAppState extends State<MyApp> {
         builder: (BuildContext context, Widget? child) {
           return MaterialApp(
             // darkTheme: darkTheme(),
+            title: AppConstants.APP_NAME,
             localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,
             locale: context.locale,

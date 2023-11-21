@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:quiver/strings.dart';
 
 class InputFormField extends StatelessWidget {
   final Widget? prefixIcon;
@@ -13,7 +14,6 @@ class InputFormField extends StatelessWidget {
   final TextInputType? keyboardType;
   final List<TextInputFormatter>? inputFormatters;
   final String? Function(String?)? validator;
-  final bool isValidating;
   final int? maxLength;
   final int? minLines;
   final int? maxLines;
@@ -45,7 +45,6 @@ class InputFormField extends StatelessWidget {
     this.fontSize,
     this.isSearch = false,
     this.isPhone = false,
-    this.isValidating = false,
     this.textDirection,
     this.labelText,
     this.onTap,
@@ -103,7 +102,7 @@ class InputFormField extends StatelessWidget {
                         fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE),
                     cursorColor: Theme.of(context).primaryColor,
                     validator: (_) {
-                      if (isValidating) {
+                      if (isBlank(controller?.text ?? '')) {
                         return '';
                       }
                       return null;

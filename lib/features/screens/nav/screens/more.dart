@@ -1,9 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/auth/auth_cubit.dart';
+import 'package:jai/cubit/auth/auth_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/favourite_destinations_screen.dart';
@@ -19,6 +20,7 @@ import 'package:jai/features/widgets/bottom_sheets/rate_app_bottom_sheet.dart';
 import 'package:jai/features/widgets/cards/more/more_card.dart';
 import 'package:jai/features/widgets/cards/more/more_circle_card.dart';
 import 'package:jai/features/widgets/cards/more/more_group_widget.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:vibration/vibration.dart';
 
 class MoreScreen extends StatefulWidget {
@@ -251,20 +253,33 @@ class _MoreScreenState extends State<MoreScreen> {
                 ],
               ),
               16.ph,
-              MoreGroupWidget(
-                cards: [
-                  MoreCard(
-                    onTap: () => Navigator.pushAndRemoveUntil(
+              BlocConsumer<AuthCubit, AuthStates>(
+                listener: (context, state) {
+                  if (state is LogoutLoadingState) {
+                    Navigator.pushAndRemoveUntil(
                         context,
                         CupertinoPageRoute(
                           builder: (_) => const LoginScreen(),
                         ),
-                        (route) => false),
-                    title: 'logout',
-                    assetPath: 'logout',
-                    isLast: true,
-                  ),
-                ],
+                        (route) => false);
+                  } else if (state is LogoutSuccessState) {
+                    showCustomSnackBar(state.message, context, isError: false);
+                  }
+                },
+                builder: (context, state) {
+                  final cubit = AuthCubit.get(context);
+
+                  return MoreGroupWidget(
+                    cards: [
+                      MoreCard(
+                        onTap: () => cubit.logout(),
+                        title: 'logout',
+                        assetPath: 'logout',
+                        isLast: true,
+                      ),
+                    ],
+                  );
+                },
               ),
             ],
           ),

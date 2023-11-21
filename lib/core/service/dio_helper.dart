@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:jai/res/res_api_names.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 class MyHttpOverrides extends HttpOverrides {
@@ -19,9 +19,11 @@ class DioHelper {
 
   static Dio dio = Dio(
     BaseOptions(
-      baseUrl: baseUrl,
+      baseUrl: Connection.apiURL,
       headers: {
         'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Apipassword': Connection.apiPassword,
       },
       receiveDataWhenStatusError: true,
     ),
@@ -41,18 +43,6 @@ class DioHelper {
     error: true,
   );
 
-  static init() {
-    dio = Dio(
-      BaseOptions(
-        baseUrl: baseUrl,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        receiveDataWhenStatusError: true,
-      ),
-    );
-  }
-
   Future<Response> getData(String url,
           {Map<String, dynamic>? query, String? token}) async =>
       await dio.get(
@@ -61,6 +51,7 @@ class DioHelper {
         options: Options(
           headers: {
             if (token != null) 'Authorization': 'Bearer $token',
+            'lang': AppConstants.LANGUAGE,
           },
         ),
       );
@@ -79,6 +70,7 @@ class DioHelper {
         options: Options(
           headers: {
             if (token != null) 'Authorization': 'Bearer $token',
+            'lang': AppConstants.LANGUAGE,
           },
         ),
       );
@@ -92,64 +84,5 @@ class DioHelper {
         url,
         queryParameters: query,
         data: data,
-      );
-}
-
-class DioHelperStripe {
-  static final instance = DioHelperStripe._();
-
-  static Dio dio = Dio(
-    BaseOptions(
-      baseUrl: baseUrlStripe,
-      headers: {
-        'Authorization': 'Bearer """"stripeSecretKey""""',
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
-      receiveDataWhenStatusError: true,
-    ),
-  );
-
-  //Singleton
-  DioHelperStripe._() {
-    // Attach Logger
-    if (kDebugMode) dio.interceptors.add(_logger);
-  }
-
-  // Logger
-  static final PrettyDioLogger _logger = PrettyDioLogger(
-    requestBody: true,
-    responseBody: true,
-    requestHeader: true,
-    error: true,
-  );
-
-  static init() {
-    dio = Dio(
-      BaseOptions(
-        baseUrl: baseUrlStripe,
-        headers: {
-          'Authorization': 'Bearer """"stripeSecretKey""""',
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        receiveDataWhenStatusError: true,
-      ),
-    );
-  }
-
-  Future<Response> postData(
-    String url, {
-    Map<String, dynamic>? query,
-    required Map<String, dynamic> body,
-  }) async =>
-      await dio.post(
-        url,
-        queryParameters: query,
-        data: body,
-        // options: Options(
-        //   headers: {
-        //     'Authorization': 'Bearer $stripeSecretKey',
-        //     'Content-Type': 'application/x-www-form-urlencoded',
-        //   },
-        // ),
       );
 }

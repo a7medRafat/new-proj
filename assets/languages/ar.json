@@ -230,5 +230,6 @@
   "wrong_food": "طلبت الطعام الخاطئ",
   "your_destination": "على طريقي",
   "your_destination_desc": "اكتشف المحلات التي على طريقك",
-  "your_location": "موقعك"
+  "your_location": "موقعك",
+  "fingerprint_login": "ضع بصمتك لتسجيل الدخول فوراً"
 }

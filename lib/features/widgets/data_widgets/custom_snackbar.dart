@@ -7,7 +7,10 @@ void showCustomSnackBar(String message, BuildContext context,
     behavior: SnackBarBehavior.floating,
     shape: const StadiumBorder(),
     margin: EdgeInsets.only(right: 10, left: 10, bottom: bottomPadding),
-    content: Text(message),
+    content: Text(
+      message,
+      style: const TextStyle(fontSize: 12),
+    ),
     duration: const Duration(seconds: 2),
   ));
 }

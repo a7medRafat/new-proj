@@ -3,9 +3,8 @@ abstract class AuthStates {}
 class AuthInitState extends AuthStates {}
 
 class LoginSuccessState extends AuthStates {
-  LoginSuccessState({required this.message, required this.token});
+  LoginSuccessState({required this.message});
   String message;
-  String token;
 }
 
 class LoginErrorState extends AuthStates {
@@ -15,26 +14,44 @@ class LoginErrorState extends AuthStates {
 
 class LoginLoadingState extends AuthStates {}
 
-class SignUpSuccessState extends AuthStates {
-  SignUpSuccessState(this.message);
+class ResendOtpSuccessState extends AuthStates {
+  ResendOtpSuccessState(this.message);
   String message;
 }
 
-class SignUpErrorState extends AuthStates {
-  SignUpErrorState(this.error);
+class ResendOtpErrorState extends AuthStates {
+  ResendOtpErrorState(this.error);
   String error;
 }
 
-class SignUpLoadingState extends AuthStates {}
+class ResendOtpLoadingState extends AuthStates {}
 
-class RestPassSuccessState extends AuthStates {
-  RestPassSuccessState(this.message);
+class VerifyOtpSuccessState extends AuthStates {}
+
+class VerifyOtpErrorState extends AuthStates {
+  VerifyOtpErrorState(this.error);
+  String error;
+}
+
+class VerifyOtpLoadingState extends AuthStates {}
+
+class LogoutSuccessState extends AuthStates {
+  LogoutSuccessState(this.message);
   String message;
 }
 
-class RestPassErrorState extends AuthStates {
-  RestPassErrorState(this.error);
+class LogoutErrorState extends AuthStates {
+  LogoutErrorState(this.error);
   String error;
 }
 
-class RestPassLoadingState extends AuthStates {}
+class LogoutLoadingState extends AuthStates {}
+
+class GetProfileSuccessState extends AuthStates {}
+
+class GetProfileErrorState extends AuthStates {
+  GetProfileErrorState(this.error);
+  String error;
+}
+
+class GetProfileLoadingState extends AuthStates {}
