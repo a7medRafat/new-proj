@@ -216,33 +216,35 @@ class _SignupScreenState extends State<SignupScreen> {
                   }),
                   16.ph,
                   BlocConsumer<AuthCubit, AuthStates>(
-                      listener: (context, state) {
-                    if (state is LoginSuccessState) {
-                      showCustomSnackBar(state.message, context,
-                          isError: false);
-                      Navigator.push(
-                        context,
-                        CupertinoPageRoute(
-                          builder: (_) =>
-                              OTPScreen(phone: _phoneController.text),
-                        ),
+                    listener: (context, state) {
+                      if (state is LoginSuccessState) {
+                        showCustomSnackBar(state.message, context,
+                            isError: false);
+                        Navigator.push(
+                          context,
+                          CupertinoPageRoute(
+                            builder: (_) =>
+                                OTPScreen(phone: _phoneController.text),
+                          ),
+                        );
+                      } else if (state is LoginErrorState) {
+                        showCustomSnackBar(state.error, context, isError: true);
+                      }
+                    },
+                    builder: (context, state) {
+                      if (state is LoginLoadingState) {
+                        return Center(
+                            child: CircularProgressIndicator(
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                              Theme.of(context).primaryColor),
+                        ));
+                      }
+                      return CustomButton(
+                        onTap: _submit,
+                        title: tr('signup'),
                       );
-                    } else if (state is LoginErrorState) {
-                      showCustomSnackBar(state.error, context, isError: true);
-                    }
-                  }, builder: (context, state) {
-                    if (state is LoginLoadingState) {
-                      return Center(
-                          child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                            Theme.of(context).primaryColor),
-                      ));
-                    }
-                    return CustomButton(
-                      onTap: _submit,
-                      title: tr('signup'),
-                    );
-                  }),
+                    },
+                  ),
                   // !_isLoading
                   //     ? CustomButton(
                   //         onTap: _submit,

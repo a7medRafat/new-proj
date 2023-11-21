@@ -156,7 +156,8 @@ class _OTPScreenState extends State<OTPScreen> {
                   _smsCode = text;
                 },
                 onDone: (text) {
-                  // cubit.verifyOtp(otp: text);
+                  AuthCubit cubit = AuthCubit.get(context);
+                  cubit.verifyOtp(otp: text);
                 },
                 pinBoxWidth: 60.w,
                 pinBoxHeight: 60.h,
