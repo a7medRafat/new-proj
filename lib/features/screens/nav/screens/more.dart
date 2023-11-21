@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -33,6 +34,7 @@ class MoreScreen extends StatefulWidget {
 class _MoreScreenState extends State<MoreScreen> {
   @override
   Widget build(BuildContext context) {
+    final AuthCubit cubit = context.watch<AuthCubit>();
     return Stack(
       children: [
         Image.asset(
@@ -72,7 +74,7 @@ class _MoreScreenState extends State<MoreScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'هلا , لوريم',
+                            '${tr('welcome')} ${cubit.currentUser?.name?.split(' ').firstOrNull}',
                             style: Theme.of(context)
                                 .textTheme
                                 .displaySmall
@@ -82,7 +84,7 @@ class _MoreScreenState extends State<MoreScreen> {
                           ),
                           10.ph,
                           Text(
-                            '+966 000 000 000',
+                            '+${cubit.currentUser?.phone}',
                             textDirection: TextDirection.ltr,
                             style: Theme.of(context)
                                 .textTheme

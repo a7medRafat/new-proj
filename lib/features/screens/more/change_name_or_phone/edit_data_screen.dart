@@ -29,7 +29,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
   final TextEditingController _birthdateController =
       TextEditingController(text: '24-09-2023');
   bool _autoValidate = false;
-  bool _isLoading = false;
+  // bool _isLoading = false;
   final TextEditingController _phoneController = TextEditingController();
   // String? _phone = '594876332';
   String? _name;
@@ -162,7 +162,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                               above: true,
                               isPhone: true,
                               controller: _phoneController,
-                              readOnly: _isLoading,
+                              // readOnly: _isLoading,
                               labelText: tr('phone'),
                               // initialValue: '594876332',
                               hintText: '543543543',
@@ -186,7 +186,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                             12.ph,
                             InputFormField(
                               above: true,
-                              readOnly: _isLoading,
+                              // readOnly: _isLoading,
                               labelText: tr('full_name'),
                               hintText: tr('enter_full_name'),
                               initialValue: _name,
