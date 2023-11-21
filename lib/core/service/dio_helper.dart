@@ -44,8 +44,9 @@ class DioHelper {
   );
 
   Future<Response> getData(String url,
-          {Map<String, dynamic>? query, String? token}) async =>
-      await dio.get(
+      {Map<String, dynamic>? query, String? token}) async {
+    try {
+      return await dio.get(
         url,
         queryParameters: query,
         options: Options(
@@ -55,6 +56,10 @@ class DioHelper {
           },
         ),
       );
+    } on DioError catch (e) {
+      return e.response!;
+    }
+  }
 
   Future<Response> postData(
     String url, {
@@ -62,8 +67,9 @@ class DioHelper {
     String? token,
     required Map<String, dynamic> body,
     FormData? multiPartBody,
-  }) async =>
-      await dio.post(
+  }) async {
+    try {
+      return await dio.post(
         url,
         queryParameters: query,
         data: multiPartBody ?? body,
@@ -74,15 +80,24 @@ class DioHelper {
           },
         ),
       );
+    } on DioError catch (e) {
+      return e.response!;
+    }
+  }
 
   Future<Response> putData({
     required String url,
     required Map<String, dynamic> data,
     Map<String, dynamic>? query,
-  }) async =>
-      dio.put(
+  }) async {
+    try {
+      return dio.put(
         url,
         queryParameters: query,
         data: data,
       );
+    } on DioError catch (e) {
+      return e.response!;
+    }
+  }
 }

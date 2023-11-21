@@ -12,6 +12,8 @@ class UserModel {
   String? address;
   String? lat;
   String? lng;
+  int? gender;
+  String? birthDate;
   String? verifyPhone;
 
   UserModel(
@@ -25,6 +27,8 @@ class UserModel {
       this.address,
       this.lat,
       this.lng,
+      this.gender,
+      this.birthDate,
       this.verifyPhone});
 
   UserModel.fromJson(Map<String, dynamic> json, {String? token}) {
@@ -38,6 +42,10 @@ class UserModel {
     address = json['address'];
     lat = json['lat'];
     lng = json['lng'];
+    gender = json['gender'].runtimeType == String
+        ? int.parse(json['gender'])
+        : json['gender'];
+    birthDate = json['birth_date'];
     verifyPhone = json['verify_phone'];
 
     if (isNotBlank(token)) saveToken('Bearer $token');

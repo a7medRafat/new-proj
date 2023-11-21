@@ -15,8 +15,6 @@ class AuthCubit extends Cubit<AuthStates> {
 
   static AuthCubit get(context) => BlocProvider.of(context);
 
-  String? token;
-
   UserModel? currentUser;
 
   Future<void> login({
@@ -42,7 +40,6 @@ class AuthCubit extends Cubit<AuthStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        token = data['token'];
         emit(LoginSuccessState(
           message: data['message'] ?? "",
         ));
@@ -154,6 +151,46 @@ class AuthCubit extends Cubit<AuthStates> {
       }
     }).catchError((e) {
       emit(GetProfileErrorState(e.toString()));
+    });
+  }
+
+  Future<void> updateProfile(
+      {required String phone,
+      String? name,
+      String? birthDate,
+      int? gender}) async {
+    emit(UpdateProfileLoadingState());
+    final token = await getToken();
+
+    await _api
+        .postData(ApiNames.updateProfile,
+            body: {
+              'phone': '966$phone',
+              'name': name,
+              'birth_date': birthDate,
+              'gender': gender,
+            },
+            token: token)
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        currentUser = UserModel.fromJson(data['client']);
+
+        emit(UpdateProfileSuccessState());
+      } else if (value.statusCode == 404) {
+        emit(UpdateProfileErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(UpdateProfileErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(UpdateProfileErrorState('${data['message']}'));
+        } else {
+          emit(UpdateProfileErrorState('Server Error'));
+        }
+      }
+    }).catchError((e) {
+      emit(UpdateProfileErrorState(e.toString()));
     });
   }
 

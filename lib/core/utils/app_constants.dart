@@ -25,6 +25,7 @@ class ApiNames {
   static const String verifyOTP = 'client/verifyAccount';
   static const String resendOTP = 'client/resendVerifiyOtp';
   static const String getProfile = 'client/getProfile';
+  static const String updateProfile = 'client/updateProfile';
 
   ///======================= Payment =======================///
   static const String stripe = 'payment_intents';

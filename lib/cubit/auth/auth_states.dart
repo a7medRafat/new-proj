@@ -55,3 +55,12 @@ class GetProfileErrorState extends AuthStates {
 }
 
 class GetProfileLoadingState extends AuthStates {}
+
+class UpdateProfileSuccessState extends AuthStates {}
+
+class UpdateProfileErrorState extends AuthStates {
+  UpdateProfileErrorState(this.error);
+  String error;
+}
+
+class UpdateProfileLoadingState extends AuthStates {}
