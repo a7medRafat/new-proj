@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
+import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/models/faq_model.dart';
 import 'package:jai/models/general_model.dart';
 
 import 'general_states.dart';
@@ -16,6 +18,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
   String? token;
 
   List<GeneralModel>? generalsData;
+  List<FaqModel>? faqs;
 
   Future<void> getGeneralData({required String endpoint}) async {
     emit(GetDataLoadingState());
@@ -52,6 +55,38 @@ class GeneralCubit extends Cubit<GeneralStates> {
       }
     }).catchError((e) {
       emit(GetDataErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getFaqs() async {
+    emit(GetFaqLoadingState());
+    faqs = null;
+    await _api.getData(ApiNames.faqs).then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        faqs = [];
+
+        for (final faq in data['data']) {
+          faqs?.add(FaqModel.fromJson(faq));
+        }
+
+        emit(GetFaqSuccessState(
+          message: data['message'] ?? "",
+        ));
+      } else if (value.statusCode == 404) {
+        emit(GetFaqErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(GetFaqErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetFaqErrorState('${data['message']}'));
+        } else {
+          emit(GetFaqErrorState('Server Error'));
+        }
+      }
+    }).catchError((e) {
+      emit(GetFaqErrorState(e.toString()));
     });
   }
 }

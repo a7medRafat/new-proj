@@ -34,7 +34,7 @@ class MoreScreen extends StatefulWidget {
 class _MoreScreenState extends State<MoreScreen> {
   @override
   Widget build(BuildContext context) {
-    final AuthCubit cubit = context.watch<AuthCubit>();
+    final AuthCubit cubit = AuthCubit.get(context);
     return Stack(
       children: [
         Image.asset(

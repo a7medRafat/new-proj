@@ -16,6 +16,7 @@ class AppConstants {
 class ApiNames {
   ///======================== General ========================///
   static const String genders = 'general/genders';
+  static const String faqs = 'general/faqs';
 
   ///======================== Auth ========================///
   static const String login = 'client/login';

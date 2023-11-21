@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/language/language_card.dart';
@@ -49,6 +50,7 @@ class ChangeLanguageBottomSheet extends StatelessWidget {
                       Navigator.pop(context);
                       return;
                     }
+                    AppConstants.LANGUAGE = 'ar';
                     context.setLocale(const Locale('ar'));
                     Navigator.pop(context);
                   },
@@ -62,6 +64,7 @@ class ChangeLanguageBottomSheet extends StatelessWidget {
                       Navigator.pop(context);
                       return;
                     }
+                    AppConstants.LANGUAGE = 'en';
                     context.setLocale(const Locale('en'));
                     Navigator.pop(context);
                   },

@@ -1,7 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/cubit/general/general_cubit.dart';
+import 'package:jai/cubit/general/general_states.dart';
 import 'package:jai/features/widgets/cards/faq/faq_card.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 
 class FaqsScreen extends StatefulWidget {
@@ -12,6 +15,17 @@ class FaqsScreen extends StatefulWidget {
 }
 
 class _FaqsScreenState extends State<FaqsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    _getData();
+  }
+
+  _getData() async {
+    final GeneralCubit generalCubit = GeneralCubit.get(context);
+    generalCubit.getFaqs();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,16 +40,40 @@ class _FaqsScreenState extends State<FaqsScreen> {
         leading: const Back(),
         elevation: 0,
       ),
-      body: ListView(
-        physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-        children: const [
-          FaqCard(opened: true),
-          FaqCard(),
-          FaqCard(),
-          FaqCard(),
-          FaqCard(),
-        ],
+      body: BlocConsumer<GeneralCubit, GeneralStates>(
+        listener: (context, state) {
+          if (state is GetFaqErrorState) {
+            showCustomSnackBar(state.error, context, isError: true);
+          }
+        },
+        builder: (context, state) {
+          final GeneralCubit cubit = GeneralCubit.get(context);
+          if (state is GetFaqLoadingState) {
+            return Center(
+                child: CircularProgressIndicator(
+              valueColor:
+                  AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
+            ));
+          }
+          return ListView.builder(
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+              itemCount: cubit.faqs?.length,
+              itemBuilder: (BuildContext context, int index) => FaqCard(
+                    opened: index == 0,
+                    faq: cubit.faqs![index],
+                  )
+              // children:
+              //     cubit.faqs?.map((faq) => FaqCard(opened: true)).toList() ?? [],
+              // children: const [
+              //   FaqCard(opened: true),
+              //   FaqCard(),
+              //   FaqCard(),
+              //   FaqCard(),
+              //   FaqCard(),
+              // ],
+              );
+        },
       ),
     );
   }

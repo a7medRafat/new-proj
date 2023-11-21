@@ -13,3 +13,15 @@ class GetDataErrorState extends GeneralStates {
 }
 
 class GetDataLoadingState extends GeneralStates {}
+
+class GetFaqSuccessState extends GeneralStates {
+  GetFaqSuccessState({required this.message});
+  String message;
+}
+
+class GetFaqErrorState extends GeneralStates {
+  GetFaqErrorState(this.error);
+  String error;
+}
+
+class GetFaqLoadingState extends GeneralStates {}

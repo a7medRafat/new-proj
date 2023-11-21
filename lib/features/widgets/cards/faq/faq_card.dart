@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/models/faq_model.dart';
 
 class FaqCard extends StatefulWidget {
-  const FaqCard({super.key, this.opened = false});
+  const FaqCard({super.key, required this.faq, this.opened = false});
   final bool opened;
+  final FaqModel faq;
 
   @override
   State<FaqCard> createState() => _FaqCardState();
@@ -51,7 +53,7 @@ class _FaqCardState extends State<FaqCard> {
                       ),
                       12.pw,
                       Text(
-                        'كيف يمكنني حجز موعد ؟',
+                        widget.faq.question ?? '',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_DEFAULT,
                             fontWeight: FontWeight.w700),
@@ -98,8 +100,7 @@ class _FaqCardState extends State<FaqCard> {
                       child: AnimatedTextKit(
                         isRepeatingAnimation: false,
                         animatedTexts: [
-                          TypewriterAnimatedText(
-                              'لوريم ايبسوم هو نموذج افتراضي يوضع في التصاميم لتعرض على العميل ليتصور طريقه وضع النصوص بالتصاميم سواء كانت تصاميم مطبوعه وريم ايبسوم هو نموذج افتراضي يوضع في التصاميم لتعرض على العميل ليتصور طريقه وضع النصوص بالتصاميم سواء كانت تصاميم مطبوعه وريم ايبسوم هو نموذج افتراضي يوضع في التصاميم لتعرض على العميل ليتصور طريقه وضع النصوص بالتصاميم سواء كانت تصاميم مطبوعه'),
+                          TypewriterAnimatedText(widget.faq.answer ?? ''),
                         ],
                         onTap: () {
                           print("Tap Event");
