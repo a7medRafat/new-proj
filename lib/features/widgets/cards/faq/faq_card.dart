@@ -84,6 +84,7 @@ class _FaqCardState extends State<FaqCard> {
             ),
             if (!_closed) ...{
               Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Divider(
                     color: Theme.of(context).dividerColor.withOpacity(0.5),
@@ -102,9 +103,9 @@ class _FaqCardState extends State<FaqCard> {
                         animatedTexts: [
                           TypewriterAnimatedText(widget.faq.answer ?? ''),
                         ],
-                        onTap: () {
-                          print("Tap Event");
-                        },
+                        // onTap: () {
+                        //   print("Tap Event");
+                        // },
                       ),
                     ),
 

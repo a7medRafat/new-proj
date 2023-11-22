@@ -55,6 +55,16 @@ class _FaqsScreenState extends State<FaqsScreen> {
                   AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
             ));
           }
+          if (cubit.faqs?.isEmpty ?? true) {
+            return Center(
+              child: Text(
+                tr('no_data'),
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                    fontWeight: FontWeight.w700),
+              ),
+            );
+          }
           return ListView.builder(
               physics: const BouncingScrollPhysics(),
               padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
