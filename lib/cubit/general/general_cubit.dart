@@ -3,6 +3,7 @@ import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/faq_model.dart';
 import 'package:jai/models/general_model.dart';
+import 'package:jai/models/slider_model.dart';
 
 import 'general_states.dart';
 
@@ -19,6 +20,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
 
   List<GeneralModel>? generalsData;
   List<FaqModel>? faqs;
+  List<SliderModel>? sliders;
 
   Future<void> getGeneralData({required String endpoint}) async {
     emit(GetDataLoadingState());
@@ -87,6 +89,38 @@ class GeneralCubit extends Cubit<GeneralStates> {
       }
     }).catchError((e) {
       emit(GetFaqErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getSliders() async {
+    emit(GetSlidersLoadingState());
+    sliders = null;
+    await _api.getData(ApiNames.sliders).then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        sliders = [];
+
+        for (final slider in data['data']) {
+          sliders?.add(SliderModel.fromJson(slider));
+        }
+
+        emit(GetSlidersSuccessState(
+          message: data['message'] ?? "",
+        ));
+      } else if (value.statusCode == 404) {
+        emit(GetSlidersErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(GetSlidersErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetSlidersErrorState('${data['message']}'));
+        } else {
+          emit(GetSlidersErrorState('Server Error'));
+        }
+      }
+    }).catchError((e) {
+      emit(GetSlidersErrorState(e.toString()));
     });
   }
 }

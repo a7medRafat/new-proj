@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
@@ -191,10 +192,10 @@ class _OTPScreenState extends State<OTPScreen> {
 
                 if (state is VerifyOtpLoadingState) {
                   return Center(
-                      child: CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                        Theme.of(context).primaryColor),
-                  ));
+                    child: Platform.isAndroid
+                        ? const CircularProgressIndicator()
+                        : const CupertinoActivityIndicator(),
+                  );
                 }
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -218,10 +219,10 @@ class _OTPScreenState extends State<OTPScreen> {
                       builder: (context, state) {
                         if (state is ResendOtpLoadingState) {
                           return Center(
-                              child: CircularProgressIndicator(
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                                Theme.of(context).primaryColor),
-                          ));
+                            child: Platform.isAndroid
+                                ? const CircularProgressIndicator()
+                                : const CupertinoActivityIndicator(),
+                          );
                         }
                         return InkWell(
                           onTap: _counter == 0

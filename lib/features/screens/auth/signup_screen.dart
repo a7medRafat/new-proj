@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flrx_validator/flrx_validator.dart';
 import 'package:flutter/cupertino.dart';
@@ -193,10 +195,10 @@ class _SignupScreenState extends State<SignupScreen> {
                   }, builder: (context, state) {
                     if (state is GetDataLoadingState) {
                       return Center(
-                          child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                            Theme.of(context).primaryColor),
-                      ));
+                        child: Platform.isAndroid
+                            ? const CircularProgressIndicator()
+                            : const CupertinoActivityIndicator(),
+                      );
                     }
                     return SimpleDropDown<GeneralModel>(
                       list: context.read<GeneralCubit>().generalsData,
@@ -234,10 +236,10 @@ class _SignupScreenState extends State<SignupScreen> {
                     builder: (context, state) {
                       if (state is LoginLoadingState) {
                         return Center(
-                            child: CircularProgressIndicator(
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                              Theme.of(context).primaryColor),
-                        ));
+                          child: Platform.isAndroid
+                              ? const CircularProgressIndicator()
+                              : const CupertinoActivityIndicator(),
+                        );
                       }
                       return CustomButton(
                         onTap: _submit,

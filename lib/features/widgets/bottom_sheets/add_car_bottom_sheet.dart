@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flrx_validator/flrx_validator.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -384,10 +385,10 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                 title: tr('save'),
                               )
                             : Center(
-                                child: CircularProgressIndicator(
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                    Theme.of(context).primaryColor),
-                              )),
+                                child: Platform.isAndroid
+                                    ? const CircularProgressIndicator()
+                                    : const CupertinoActivityIndicator(),
+                              ),
                         8.ph,
                         CustomButton(
                           onTap: () => Navigator.pop(context),

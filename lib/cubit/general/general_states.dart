@@ -25,3 +25,15 @@ class GetFaqErrorState extends GeneralStates {
 }
 
 class GetFaqLoadingState extends GeneralStates {}
+
+class GetSlidersSuccessState extends GeneralStates {
+  GetSlidersSuccessState({required this.message});
+  String message;
+}
+
+class GetSlidersErrorState extends GeneralStates {
+  GetSlidersErrorState(this.error);
+  String error;
+}
+
+class GetSlidersLoadingState extends GeneralStates {}

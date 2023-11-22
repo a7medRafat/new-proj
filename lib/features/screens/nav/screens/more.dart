@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -238,10 +240,10 @@ class _MoreScreenState extends State<MoreScreen> {
                   16.ph,
                   state is DeleteAccountLoadingState
                       ? Center(
-                          child: CircularProgressIndicator(
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                              Theme.of(context).primaryColor),
-                        ))
+                          child: Platform.isAndroid
+                              ? const CircularProgressIndicator()
+                              : const CupertinoActivityIndicator(),
+                        )
                       : MoreGroupWidget(
                           title: 'help',
                           assetPath: 'help',

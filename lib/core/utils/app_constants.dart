@@ -17,6 +17,7 @@ class ApiNames {
   ///======================== General ========================///
   static const String genders = 'general/genders';
   static const String faqs = 'general/faqs';
+  static const String sliders = 'general/sliders';
 
   ///======================== Auth ========================///
   static const String login = 'client/login';

@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
@@ -369,10 +372,10 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                             assetPath: 'add_to_cart'.toSvg,
                           )
                         : Center(
-                            child: CircularProgressIndicator(
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                                Theme.of(context).primaryColor),
-                          )),
+                            child: Platform.isAndroid
+                                ? const CircularProgressIndicator()
+                                : const CupertinoActivityIndicator(),
+                          ),
                     38.ph,
                     MediaQuery.of(context).viewInsets.bottom.ph,
                   ],

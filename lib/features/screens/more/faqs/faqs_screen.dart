@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
@@ -50,10 +53,10 @@ class _FaqsScreenState extends State<FaqsScreen> {
           final GeneralCubit cubit = GeneralCubit.get(context);
           if (state is GetFaqLoadingState) {
             return Center(
-                child: CircularProgressIndicator(
-              valueColor:
-                  AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
-            ));
+              child: Platform.isAndroid
+                  ? const CircularProgressIndicator()
+                  : const CupertinoActivityIndicator(),
+            );
           }
           if (cubit.faqs?.isEmpty ?? true) {
             return Center(

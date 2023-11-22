@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flrx_validator/flrx_validator.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -124,10 +127,10 @@ class _EditDataScreenState extends State<EditDataScreen> {
       }, builder: (context, state) {
         if (state is GetProfileLoadingState) {
           return Center(
-              child: CircularProgressIndicator(
-            valueColor:
-                AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
-          ));
+            child: Platform.isAndroid
+                ? const CircularProgressIndicator()
+                : const CupertinoActivityIndicator(),
+          );
         }
         return LayoutBuilder(
           builder: (context, constraints) {
@@ -245,10 +248,10 @@ class _EditDataScreenState extends State<EditDataScreen> {
                               if (state is GetDataLoadingState ||
                                   state is GetProfileLoadingState) {
                                 return Center(
-                                    child: CircularProgressIndicator(
-                                  valueColor: AlwaysStoppedAnimation<Color>(
-                                      Theme.of(context).primaryColor),
-                                ));
+                                  child: Platform.isAndroid
+                                      ? const CircularProgressIndicator()
+                                      : const CupertinoActivityIndicator(),
+                                );
                               }
                               return SimpleDropDown<GeneralModel>(
                                 list: context.read<GeneralCubit>().generalsData,
@@ -285,10 +288,10 @@ class _EditDataScreenState extends State<EditDataScreen> {
                       }, builder: (context, state) {
                         if (state is UpdateProfileLoadingState) {
                           return Center(
-                              child: CircularProgressIndicator(
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                                Theme.of(context).primaryColor),
-                          ));
+                            child: Platform.isAndroid
+                                ? const CircularProgressIndicator()
+                                : const CupertinoActivityIndicator(),
+                          );
                         }
                         return CustomButton(
                           onTap: _submit,
