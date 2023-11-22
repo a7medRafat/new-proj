@@ -4,8 +4,11 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 
-class ConfirmCancelPopUp extends StatelessWidget {
-  const ConfirmCancelPopUp({super.key});
+class ConfirmPopUp extends StatelessWidget {
+  const ConfirmPopUp({super.key, required this.title, this.onConfirm});
+
+  final String title;
+  final VoidCallback? onConfirm;
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +18,7 @@ class ConfirmCancelPopUp extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            tr('sure_cancel'),
+            title,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 fontSize: Dimensions.FONT_SIZE_DEFAULT,
@@ -26,8 +29,9 @@ class ConfirmCancelPopUp extends StatelessWidget {
             children: [
               Expanded(
                 child: CustomButton(
-                  onTap: () => Navigator.pop(context),
+                  onTap: onConfirm,
                   title: tr('yes'),
+                  isDynamic: true,
                 ),
               ),
               10.pw,
@@ -36,6 +40,7 @@ class ConfirmCancelPopUp extends StatelessWidget {
                   onTap: () => Navigator.pop(context),
                   title: tr('cancel'),
                   onlyBorder: true,
+                  isDynamic: true,
                 ),
               ),
             ],

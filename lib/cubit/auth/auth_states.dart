@@ -47,6 +47,18 @@ class LogoutErrorState extends AuthStates {
 
 class LogoutLoadingState extends AuthStates {}
 
+class DeleteAccountSuccessState extends AuthStates {
+  DeleteAccountSuccessState(this.message);
+  String message;
+}
+
+class DeleteAccountErrorState extends AuthStates {
+  DeleteAccountErrorState(this.error);
+  String error;
+}
+
+class DeleteAccountLoadingState extends AuthStates {}
+
 class GetProfileSuccessState extends AuthStates {}
 
 class GetProfileErrorState extends AuthStates {

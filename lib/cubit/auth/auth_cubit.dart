@@ -227,6 +227,40 @@ class AuthCubit extends Cubit<AuthStates> {
     });
   }
 
+  Future<void> deleteAccount() async {
+    emit(DeleteAccountLoadingState());
+    final token = await getToken();
+
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    currentUser = null;
+    prefs.remove('token');
+
+    await _api
+        .getData(
+      ApiNames.deleteAccount,
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        emit(DeleteAccountSuccessState(data['message']));
+      } else if (value.statusCode == 404) {
+        emit(DeleteAccountErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(DeleteAccountErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(DeleteAccountErrorState('${data['message']}'));
+        } else {
+          emit(DeleteAccountErrorState('Server Error'));
+        }
+      }
+    }).catchError((e) {
+      emit(DeleteAccountErrorState(e.toString()));
+    });
+  }
+
   getToken() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.getString('token');

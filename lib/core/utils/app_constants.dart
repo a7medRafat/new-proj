@@ -27,6 +27,7 @@ class ApiNames {
   static const String resendOTP = 'client/resendVerifiyOtp';
   static const String getProfile = 'client/getProfile';
   static const String updateProfile = 'client/updateProfile';
+  static const String deleteAccount = 'client/delete-account';
 
   ///======================= Payment =======================///
   static const String stripe = 'payment_intents';

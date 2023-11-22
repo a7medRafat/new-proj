@@ -42,9 +42,7 @@ class UserModel {
     address = json['address'];
     lat = json['lat'];
     lng = json['lng'];
-    gender = json['gender'].runtimeType == String
-        ? int.parse(json['gender'])
-        : json['gender'];
+    gender = json['gender'];
     birthDate = json['birth_date'];
     verifyPhone = json['verify_phone'];
 
