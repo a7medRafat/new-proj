@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -6,15 +7,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
 import 'package:jai/features/widgets/cards/home/status_card.dart';
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
+import 'package:jai/models/branches_model.dart';
 
 class RestaurantCard extends StatefulWidget {
-  const RestaurantCard({super.key, required this.status, this.isOffer = false});
+  const RestaurantCard({super.key, required this.branch, this.isOffer = false});
 
-  final int status;
   final bool isOffer;
+  final BranchModel branch;
 
   @override
   State<RestaurantCard> createState() => _RestaurantCardState();
@@ -36,6 +39,15 @@ class _RestaurantCardState extends State<RestaurantCard>
   void dispose() {
     _favoriteController.dispose();
     super.dispose();
+  }
+
+  _addFavBranch() {
+    final BranchesCubit branchesCubit = BranchesCubit.get(context);
+
+    branchesCubit.addFavBranch(widget.branch.id);
+
+    _favourite = !_favourite;
+    setState(() {});
   }
 
   @override
@@ -63,14 +75,26 @@ class _RestaurantCardState extends State<RestaurantCard>
               alignment: Alignment.topCenter,
               children: [
                 ClipRRect(
-                    borderRadius:
-                        const BorderRadius.vertical(top: Radius.circular(10)),
-                    child: Image.asset(
-                      'restaurant'.toImage,
-                      width: 200.w,
-                      height: 100.h,
-                      fit: BoxFit.cover,
-                    )),
+                  borderRadius:
+                      const BorderRadius.vertical(top: Radius.circular(10)),
+                  child: CachedNetworkImage(
+                    imageUrl: widget.branch.logo ?? '',
+                    width: 200.w,
+                    height: 100.h,
+                    fit: BoxFit.cover,
+                    progressIndicatorBuilder:
+                        (context, url, downloadProgress) =>
+                            const CupertinoActivityIndicator(),
+                    errorWidget: (context, url, error) =>
+                        const Icon(Icons.error),
+                  ),
+                  // child: Image.asset(
+                  //   'restaurant'.toImage,
+                  //   width: 200.w,
+                  //   height: 100.h,
+                  //   fit: BoxFit.cover,
+                  // ),
+                ),
 
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -105,8 +129,7 @@ class _RestaurantCardState extends State<RestaurantCard>
                         // } else {
                         //   _favoriteController.reverse();
                         // }
-                        _favourite = !_favourite;
-                        setState(() {});
+                        _addFavBranch();
                       },
                       icon: CustomAnimatedSwitcher(
                         asset: _favourite
@@ -158,7 +181,7 @@ class _RestaurantCardState extends State<RestaurantCard>
                     children: [
                       Expanded(
                         child: Text(
-                          'لوريم إيبسوم نص شكلي',
+                          widget.branch.name ?? '',
                           style: Theme.of(context)
                               .textTheme
                               .labelLarge
@@ -168,7 +191,8 @@ class _RestaurantCardState extends State<RestaurantCard>
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      StatusCard(status: widget.status),
+                      StatusCard(
+                          status: int.parse(widget.branch.status ?? '1')),
                     ],
                   ),
                   8.ph,
@@ -237,9 +261,12 @@ class _RestaurantCardState extends State<RestaurantCard>
                         children: [
                           SvgPicture.asset('restaurant'.toSvg),
                           6.pw,
-                          SvgPicture.asset('booking'.toSvg),
-                          6.pw,
-                          SvgPicture.asset('car'.toSvg),
+                          if (widget.branch.tableBooking == '1') ...{
+                            SvgPicture.asset('booking'.toSvg),
+                            6.pw,
+                          },
+                          if (widget.branch.carDelivering == '1')
+                            SvgPicture.asset('car'.toSvg),
                         ],
                       ),
                     ],

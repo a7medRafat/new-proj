@@ -1,24 +1,29 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
+import 'package:jai/models/branches_model.dart';
 
 class RestaurantCard extends StatefulWidget {
   const RestaurantCard(
       {super.key,
       this.isFavourite = false,
-      this.hasReservations = true,
-      this.hasReservationFees = false,
-      this.specialOffer = false});
+      // this.hasReservations = true,
+      // this.reservationFees,
+      this.specialOffer = false,
+      required this.branch});
   final bool isFavourite;
-  final bool hasReservations;
+  // final bool hasReservations;
   final bool specialOffer;
-  final bool hasReservationFees;
+  // final num? reservationFees;
+  final BranchModel branch;
 
   @override
   State<RestaurantCard> createState() => _RestaurantCardState();
@@ -40,8 +45,8 @@ class _RestaurantCardState extends State<RestaurantCard> {
           context,
           CupertinoPageRoute(
               builder: (_) => RestaurantDetailsScreen(
-                  hasReservationFees: widget.hasReservationFees,
-                  hasReservations: widget.hasReservations))),
+                  hasReservationFees: widget.branch.bookingFees != null,
+                  hasReservations: widget.branch.tableBooking == '1'))),
       child: Container(
         padding: const EdgeInsets.all(8),
         margin: const EdgeInsets.only(bottom: 8),
@@ -55,16 +60,36 @@ class _RestaurantCardState extends State<RestaurantCard> {
             Expanded(
               child: Row(
                 children: [
-                  Image.asset(
-                    'restaurant_circle'.toImage,
+                  CachedNetworkImage(
+                    imageUrl: widget.branch.logo ?? '',
+                    width: 80.w,
+                    height: 80.h,
                     fit: BoxFit.cover,
+                    imageBuilder: (context, imageProvider) => Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        image: DecorationImage(
+                          image: imageProvider,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    progressIndicatorBuilder:
+                        (context, url, downloadProgress) =>
+                            const CupertinoActivityIndicator(),
+                    errorWidget: (context, url, error) =>
+                        const Icon(Icons.error),
                   ),
+                  // Image.asset(
+                  //   'restaurant_circle'.toImage,
+                  //   fit: BoxFit.cover,
+                  // ),
                   12.pw,
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'لوريم إيبسوم نص شكلي',
+                        widget.branch.name ?? '',
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_SMALL,
                             fontWeight: FontWeight.w400),
@@ -132,11 +157,12 @@ class _RestaurantCardState extends State<RestaurantCard> {
                             children: [
                               SvgPicture.asset('restaurant'.toSvg),
                               6.pw,
-                              if (widget.hasReservations) ...{
+                              if (widget.branch.tableBooking == '1') ...{
                                 SvgPicture.asset('booking'.toSvg),
                                 6.pw,
                               },
-                              SvgPicture.asset('car'.toSvg),
+                              if (widget.branch.carDelivering == '1')
+                                SvgPicture.asset('car'.toSvg),
                             ],
                           ),
                         ],

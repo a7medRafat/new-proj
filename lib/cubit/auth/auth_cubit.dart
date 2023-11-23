@@ -124,7 +124,7 @@ class AuthCubit extends Cubit<AuthStates> {
 
   Future<void> getProfile() async {
     emit(GetProfileLoadingState());
-    final token = await getToken();
+    final token = await UserModel.getToken;
 
     await _api
         .getData(
@@ -160,7 +160,7 @@ class AuthCubit extends Cubit<AuthStates> {
       String? birthDate,
       int? gender}) async {
     emit(UpdateProfileLoadingState());
-    final token = await getToken();
+    final token = await UserModel.getToken;
 
     await _api
         .postData(ApiNames.updateProfile,
@@ -196,7 +196,7 @@ class AuthCubit extends Cubit<AuthStates> {
 
   Future<void> logout() async {
     emit(LogoutLoadingState());
-    final token = await getToken();
+    final token = await UserModel.getToken;
 
     SharedPreferences prefs = await SharedPreferences.getInstance();
     currentUser = null;
@@ -229,7 +229,7 @@ class AuthCubit extends Cubit<AuthStates> {
 
   Future<void> deleteAccount() async {
     emit(DeleteAccountLoadingState());
-    final token = await getToken();
+    final token = await UserModel.getToken;
 
     SharedPreferences prefs = await SharedPreferences.getInstance();
     currentUser = null;
@@ -259,10 +259,5 @@ class AuthCubit extends Cubit<AuthStates> {
     }).catchError((e) {
       emit(DeleteAccountErrorState(e.toString()));
     });
-  }
-
-  getToken() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    return prefs.getString('token');
   }
 }

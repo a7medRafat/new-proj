@@ -30,6 +30,11 @@ class ApiNames {
   static const String updateProfile = 'client/updateProfile';
   static const String deleteAccount = 'client/delete-account';
 
+  ///======================= Branches =======================///
+  static const String getBranches = 'client/branches';
+  static const String addFavBranch = 'client/branches/favourite';
+  static const String getFavBranches = 'client/branches/favourites';
+
   ///======================= Payment =======================///
   static const String stripe = 'payment_intents';
 }

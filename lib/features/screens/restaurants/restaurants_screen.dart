@@ -6,7 +6,6 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
-import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/features/widgets/icon_buttons/floating_button.dart';
@@ -82,21 +81,21 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                   physics: const BouncingScrollPhysics(),
                   padding: const EdgeInsets.symmetric(vertical: 20),
                   children: [
-                    RestaurantCard(
-                        specialOffer: widget.specialOffers,
-                        hasReservations: false),
-                    RestaurantCard(
-                        specialOffer: widget.specialOffers,
-                        hasReservationFees: true),
-                    RestaurantCard(
-                      specialOffer: widget.specialOffers,
-                    ),
-                    RestaurantCard(
-                      specialOffer: widget.specialOffers,
-                    ),
-                    RestaurantCard(
-                      specialOffer: widget.specialOffers,
-                    ),
+                    // RestaurantCard(
+                    //     specialOffer: widget.specialOffers,
+                    //     hasReservations: false),
+                    // RestaurantCard(
+                    //     specialOffer: widget.specialOffers,
+                    //     hasReservationFees: true),
+                    // RestaurantCard(
+                    //   specialOffer: widget.specialOffers,
+                    // ),
+                    // RestaurantCard(
+                    //   specialOffer: widget.specialOffers,
+                    // ),
+                    // RestaurantCard(
+                    //   specialOffer: widget.specialOffers,
+                    // ),
                   ],
                 ),
               ),

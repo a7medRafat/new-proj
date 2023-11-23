@@ -16,8 +16,6 @@ class GeneralCubit extends Cubit<GeneralStates> {
 
   static GeneralCubit get(context) => BlocProvider.of(context);
 
-  String? token;
-
   List<GeneralModel>? generalsData;
   List<FaqModel>? faqs;
   List<SliderModel>? sliders;
