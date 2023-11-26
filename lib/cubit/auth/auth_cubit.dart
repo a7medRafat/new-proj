@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
@@ -51,7 +52,7 @@ class AuthCubit extends Cubit<AuthStates> {
         if (data['message'] != null) {
           emit(LoginErrorState('${data['message']}'));
         } else {
-          emit(LoginErrorState('Server Error'));
+          emit(LoginErrorState(tr('server_error')));
         }
       }
     }).catchError((e) {
@@ -83,7 +84,7 @@ class AuthCubit extends Cubit<AuthStates> {
             data['message'] is Map<String, dynamic>) {
           emit(VerifyOtpErrorState('${data['message'].values.first.first}'));
         } else {
-          emit(VerifyOtpErrorState('Server Error'));
+          emit(VerifyOtpErrorState(tr('server_error')));
         }
       }
     }).catchError((e) {
@@ -114,7 +115,7 @@ class AuthCubit extends Cubit<AuthStates> {
             data['message'] is Map<String, dynamic>) {
           emit(ResendOtpErrorState('${data['message'].values.first.first}'));
         } else {
-          emit(ResendOtpErrorState('Server Error'));
+          emit(ResendOtpErrorState(tr('server_error')));
         }
       }
     }).catchError((e) {
@@ -146,7 +147,7 @@ class AuthCubit extends Cubit<AuthStates> {
         if (data['message'] != null) {
           emit(GetProfileErrorState('${data['message']}'));
         } else {
-          emit(GetProfileErrorState('Server Error'));
+          emit(GetProfileErrorState(tr('server_error')));
         }
       }
     }).catchError((e) {
@@ -186,7 +187,7 @@ class AuthCubit extends Cubit<AuthStates> {
         if (data['message'] != null) {
           emit(UpdateProfileErrorState('${data['message']}'));
         } else {
-          emit(UpdateProfileErrorState('Server Error'));
+          emit(UpdateProfileErrorState(tr('server_error')));
         }
       }
     }).catchError((e) {
@@ -219,7 +220,7 @@ class AuthCubit extends Cubit<AuthStates> {
         if (data['message'] != null) {
           emit(LogoutErrorState('${data['message']}'));
         } else {
-          emit(LogoutErrorState('Server Error'));
+          emit(LogoutErrorState(tr('server_error')));
         }
       }
     }).catchError((e) {
@@ -253,7 +254,7 @@ class AuthCubit extends Cubit<AuthStates> {
         if (data['message'] != null) {
           emit(DeleteAccountErrorState('${data['message']}'));
         } else {
-          emit(DeleteAccountErrorState('Server Error'));
+          emit(DeleteAccountErrorState(tr('server_error')));
         }
       }
     }).catchError((e) {

@@ -53,8 +53,10 @@ class _RestaurantCardState extends State<RestaurantCard>
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => Navigator.push(context,
-          CupertinoPageRoute(builder: (_) => const RestaurantDetailsScreen())),
+      onTap: () => Navigator.push(
+          context,
+          CupertinoPageRoute(
+              builder: (_) => RestaurantDetailsScreen(branch: widget.branch))),
       child: Container(
         width: 200.w,
         margin: const EdgeInsets.symmetric(horizontal: 8),

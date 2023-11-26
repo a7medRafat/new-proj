@@ -8,6 +8,7 @@ import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
+import 'package:jai/cubit/meals/meals_cubit.dart';
 import 'package:jai/features/screens/splash/splash_screen.dart';
 
 void main() async {
@@ -29,6 +30,8 @@ void main() async {
             create: (BuildContext context) => GeneralCubit()),
         BlocProvider<BranchesCubit>(
             create: (BuildContext context) => BranchesCubit()),
+        BlocProvider<MealsCubit>(
+            create: (BuildContext context) => MealsCubit()),
       ],
       child: const MyApp(),
     ),

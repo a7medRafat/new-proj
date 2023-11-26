@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/service/dio_helper.dart';
@@ -10,7 +11,7 @@ import 'branches_states.dart';
 export 'package:flutter_bloc/flutter_bloc.dart';
 
 class BranchesCubit extends Cubit<BranchesStates> {
-  BranchesCubit() : super(GeneralInitState());
+  BranchesCubit() : super(BranchesInitState());
 
   final _api = DioHelper.instance;
 
@@ -54,7 +55,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         if (data['message'] != null) {
           emit(GetBranchesErrorState('${data['message']}'));
         } else {
-          emit(GetBranchesErrorState('Server Error'));
+          emit(GetBranchesErrorState(tr('server_error')));
         }
       }
     }).catchError((e) {
@@ -93,7 +94,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         if (data['message'] != null) {
           emit(AddFavBranchErrorState('${data['message']}'));
         } else {
-          emit(AddFavBranchErrorState('Server Error'));
+          emit(AddFavBranchErrorState(tr('server_error')));
         }
       }
     }).catchError((e) {
@@ -132,7 +133,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         if (data['message'] != null) {
           emit(GetFavBranchesErrorState('${data['message']}'));
         } else {
-          emit(GetFavBranchesErrorState('Server Error'));
+          emit(GetFavBranchesErrorState(tr('server_error')));
         }
       }
     }).catchError((e) {

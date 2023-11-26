@@ -35,6 +35,10 @@ class ApiNames {
   static const String addFavBranch = 'client/branches/favourite';
   static const String getFavBranches = 'client/branches/favourites';
 
+  ///======================= Meals =======================///
+  static const String getBranchMealCategories = 'client/branches/categories';
+  static const String geMeals = 'client/branches/meals';
+
   ///======================= Payment =======================///
   static const String stripe = 'payment_intents';
 }

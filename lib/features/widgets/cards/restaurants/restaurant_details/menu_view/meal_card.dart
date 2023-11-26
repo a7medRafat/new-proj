@@ -5,12 +5,14 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/bottom_sheets/add_meal_to_cart_bottom_sheet.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
+import 'package:jai/models/meal_model.dart';
 
 class MealCard extends StatelessWidget {
-  const MealCard({super.key, this.onTap, this.onCartAdded});
+  const MealCard({super.key, required this.meal, this.onTap, this.onCartAdded});
 
   final Function(bool)? onCartAdded;
   final VoidCallback? onTap;
+  final MealModel meal;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +58,7 @@ class MealCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'لوريم إيبسوم نص شكلي',
+                        meal.name ?? '',
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_SMALL,
                             fontWeight: FontWeight.w400),
@@ -80,7 +82,7 @@ class MealCard extends StatelessWidget {
                       ),
                       4.ph,
                       Text(
-                        '100 ${tr('rs')}',
+                        '${meal.price} ${tr('rs')}',
                         style: Theme.of(context)
                             .textTheme
                             .labelMedium

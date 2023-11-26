@@ -1,6 +1,6 @@
 abstract class BranchesStates {}
 
-class GeneralInitState extends BranchesStates {}
+class BranchesInitState extends BranchesStates {}
 
 class GetBranchesSuccessState extends BranchesStates {
   GetBranchesSuccessState({required this.message});

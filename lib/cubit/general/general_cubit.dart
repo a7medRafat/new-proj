@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
@@ -50,7 +51,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
         if (data['message'] != null) {
           emit(GetDataErrorState('${data['message']}'));
         } else {
-          emit(GetDataErrorState('Server Error'));
+          emit(GetDataErrorState(tr('server_error')));
         }
       }
     }).catchError((e) {
@@ -82,7 +83,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
         if (data['message'] != null) {
           emit(GetFaqErrorState('${data['message']}'));
         } else {
-          emit(GetFaqErrorState('Server Error'));
+          emit(GetFaqErrorState(tr('server_error')));
         }
       }
     }).catchError((e) {
@@ -114,7 +115,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
         if (data['message'] != null) {
           emit(GetSlidersErrorState('${data['message']}'));
         } else {
-          emit(GetSlidersErrorState('Server Error'));
+          emit(GetSlidersErrorState(tr('server_error')));
         }
       }
     }).catchError((e) {

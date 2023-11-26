@@ -11,15 +11,17 @@ import 'package:jai/features/screens/restaurants/details_tabs/table_booking_view
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restaurant_details_card.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restaurant_images_carousel_sliders_widget.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
+import 'package:jai/models/branches_model.dart';
 
 class RestaurantDetailsScreen extends StatefulWidget {
-  const RestaurantDetailsScreen(
-      {super.key,
-      this.hasReservations = true,
-      this.hasReservationFees = false});
+  const RestaurantDetailsScreen({
+    super.key,
+    this.hasReservationFees = false,
+    required this.branch,
+  });
 
   final bool hasReservationFees;
-  final bool hasReservations;
+  final BranchModel branch;
 
   @override
   State<RestaurantDetailsScreen> createState() =>
@@ -43,7 +45,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
     super.initState();
     tabs = [
       tr('menu'),
-      if (widget.hasReservations) tr('table_booking'),
+      if (widget.branch.tableBooking == '1') tr('table_booking'),
     ];
   }
 
@@ -93,7 +95,8 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                           children: [
                             16.ph,
                             RestaurantDetailsCard(
-                                hasReservations: widget.hasReservations),
+                                hasReservations:
+                                    widget.branch.tableBooking == '1'),
                             16.ph,
                             if (tabs.length > 1)
                               CustomTabBar(
@@ -112,6 +115,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                 _addedCart = added;
                                 setState(() {});
                               },
+                              branchId: widget.branch.id ?? 0,
                             )
                           : TableBookingView(
                               hasReservationFees: widget.hasReservationFees),

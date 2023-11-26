@@ -1,13 +1,22 @@
+import 'dart:io';
+
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/meals/meals_cubit.dart';
+import 'package:jai/cubit/meals/meals_states.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_card.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
+import 'package:jai/models/branch_meal_category_model.dart';
 
 class MenuView extends StatefulWidget {
-  const MenuView({super.key, required this.onCartAdded});
+  const MenuView(
+      {super.key, required this.onCartAdded, required this.branchId});
 
   final Function(bool) onCartAdded;
+  final int branchId;
 
   @override
   State<MenuView> createState() => _MenuViewState();
@@ -16,68 +25,124 @@ class MenuView extends StatefulWidget {
 class _MenuViewState extends State<MenuView> {
   int _selectedTab = 0;
 
-  final List<String> tabs = [
-    'الأكثر طلبا',
-    'اطباق متنوعة',
-    'الشوربة',
-    'السلطات',
-    'وجبات الأطفال',
-  ];
+  late List<BranchMealCategoryModel> tabs;
+  // = [
+  // 'الأكثر طلبا',
+  // 'اطباق متنوعة',
+  // 'الشوربة',
+  // 'السلطات',
+  // 'وجبات الأطفال',
+  // ];
+
+  @override
+  void initState() {
+    super.initState();
+    _getData();
+  }
+
+  _getData() async {
+    final MealsCubit cubit = MealsCubit.get(context);
+
+    cubit.getBranchMealCategories(widget.branchId);
+    // cubit.getBranchMeals(widget.branchId);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: tabs.length,
-      child: Column(
-        children: [
-          Row(
+    final MealsCubit cubit = MealsCubit.get(context);
+
+    return BlocConsumer<MealsCubit, MealsStates>(
+      listener: (context, state) {
+        if (state is GetBranchMealCategoriesSuccessState) {
+          tabs = cubit.mealCategories ?? [];
+          setState(() {});
+
+          cubit.getMeals(widget.branchId, tabs[_selectedTab].id ?? 0);
+        } else if (state is GetBranchMealCategoriesErrorState) {
+          showCustomSnackBar(state.error, context, isError: true);
+        }
+
+        if (state is GetMealsErrorState) {
+          showCustomSnackBar(state.error, context, isError: true);
+        }
+      },
+      builder: (context, state) {
+        if (state is GetBranchMealCategoriesLoadingState ||
+            state is GetMealsLoadingState) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 20),
+            child: Center(
+              child: Platform.isAndroid
+                  ? const CircularProgressIndicator()
+                  : const CupertinoActivityIndicator(),
+            ),
+          );
+        }
+        return DefaultTabController(
+          length: tabs.length,
+          child: Column(
             children: [
-              16.pw,
-              SvgPicture.asset('menu_circle'.toSvg),
-              Expanded(
-                child: TabBar(
-                  isScrollable: true,
-                  indicatorPadding: EdgeInsets.zero,
-                  indicatorSize: TabBarIndicatorSize.label,
-                  padding: EdgeInsets.zero,
-                  indicatorColor:
-                      Theme.of(context).textTheme.headlineSmall?.color,
-                  onTap: (value) {
-                    _selectedTab = value;
-                    setState(() {});
-                  },
-                  tabs: tabs
-                      .map((tab) => Tab(
-                              child: Text(
-                            tab,
-                            style: (tabs[_selectedTab] == tab
-                                    ? Theme.of(context).textTheme.headlineSmall
-                                    : Theme.of(context).textTheme.bodyLarge)
-                                ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_SMALL,
-                                    fontWeight: FontWeight.w700),
-                          )))
-                      .toList(),
+              Row(
+                children: [
+                  16.pw,
+                  SvgPicture.asset('menu_circle'.toSvg),
+                  Expanded(
+                    child: TabBar(
+                      isScrollable: true,
+                      indicatorPadding: EdgeInsets.zero,
+                      indicatorSize: TabBarIndicatorSize.label,
+                      padding: EdgeInsets.zero,
+                      indicatorColor:
+                          Theme.of(context).textTheme.headlineSmall?.color,
+                      onTap: (value) {
+                        _selectedTab = value;
+                        setState(() {});
+                        cubit.getMeals(
+                            widget.branchId, tabs[_selectedTab].id ?? 0);
+                      },
+                      tabs: tabs
+                          .map((tab) => Tab(
+                                  child: Text(
+                                tab.name ?? '',
+                                style: (tabs[_selectedTab] == tab
+                                        ? Theme.of(context)
+                                            .textTheme
+                                            .headlineSmall
+                                        : Theme.of(context).textTheme.bodyLarge)
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                                        fontWeight: FontWeight.w700),
+                              )))
+                          .toList(),
+                    ),
+                  ),
+                ],
+              ),
+              22.ph,
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  children: cubit.meals
+                          ?.map(
+                            (meal) => MealCard(
+                                meal: meal, onCartAdded: widget.onCartAdded),
+                          )
+                          .toList() ??
+                      [],
+                  // children: [
+                  //   MealCard(onCartAdded: widget.onCartAdded),
+                  //   MealCard(onCartAdded: widget.onCartAdded),
+                  //   MealCard(onCartAdded: widget.onCartAdded),
+                  //   MealCard(onCartAdded: widget.onCartAdded),
+                  //   MealCard(onCartAdded: widget.onCartAdded),
+                  //   MealCard(onCartAdded: widget.onCartAdded),
+                  // ],
                 ),
               ),
             ],
           ),
-          22.ph,
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              children: [
-                MealCard(onCartAdded: widget.onCartAdded),
-                MealCard(onCartAdded: widget.onCartAdded),
-                MealCard(onCartAdded: widget.onCartAdded),
-                MealCard(onCartAdded: widget.onCartAdded),
-                MealCard(onCartAdded: widget.onCartAdded),
-                MealCard(onCartAdded: widget.onCartAdded),
-              ],
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

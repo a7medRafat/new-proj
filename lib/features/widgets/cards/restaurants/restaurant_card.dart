@@ -46,7 +46,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
           CupertinoPageRoute(
               builder: (_) => RestaurantDetailsScreen(
                   hasReservationFees: widget.branch.bookingFees != null,
-                  hasReservations: widget.branch.tableBooking == '1'))),
+                  branch: widget.branch))),
       child: Container(
         padding: const EdgeInsets.all(8),
         margin: const EdgeInsets.only(bottom: 8),
