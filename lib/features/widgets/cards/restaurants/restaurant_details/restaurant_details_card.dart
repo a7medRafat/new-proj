@@ -1,14 +1,20 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
+import 'package:jai/models/branches_model.dart';
 
 class RestaurantDetailsCard extends StatefulWidget {
-  const RestaurantDetailsCard({super.key, this.hasReservations = false});
+  const RestaurantDetailsCard(
+      {super.key, required this.branch, this.hasReservations = false});
 
   final bool hasReservations;
+  final BranchModel branch;
 
   @override
   State<RestaurantDetailsCard> createState() => _RestaurantDetailsCardState();
@@ -25,9 +31,23 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
         Expanded(
           child: Row(
             children: [
-              Image.asset(
-                'restaurant_circle'.toImage,
+              CachedNetworkImage(
+                imageUrl: widget.branch.logo ?? '',
+                width: 80.w,
+                height: 80.h,
                 fit: BoxFit.cover,
+                imageBuilder: (context, imageProvider) => Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                      image: imageProvider,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                progressIndicatorBuilder: (context, url, downloadProgress) =>
+                    const CupertinoActivityIndicator(),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
               ),
               12.pw,
               Expanded(
@@ -35,7 +55,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'لوريم إيبسوم نص شكلي',
+                      widget.branch.name ?? '',
                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
                           fontSize: Dimensions.FONT_SIZE_SMALL,
                           fontWeight: FontWeight.w400),

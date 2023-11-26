@@ -95,6 +95,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                           children: [
                             16.ph,
                             RestaurantDetailsCard(
+                                branch: widget.branch,
                                 hasReservations:
                                     widget.branch.tableBooking == '1'),
                             16.ph,

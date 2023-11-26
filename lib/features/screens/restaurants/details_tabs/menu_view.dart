@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -57,7 +58,9 @@ class _MenuViewState extends State<MenuView> {
           tabs = cubit.mealCategories ?? [];
           setState(() {});
 
-          cubit.getMeals(widget.branchId, tabs[_selectedTab].id ?? 0);
+          if (tabs.isNotEmpty) {
+            cubit.getMeals(widget.branchId, tabs[_selectedTab].id ?? 0);
+          }
         } else if (state is GetBranchMealCategoriesErrorState) {
           showCustomSnackBar(state.error, context, isError: true);
         }
@@ -75,6 +78,18 @@ class _MenuViewState extends State<MenuView> {
               child: Platform.isAndroid
                   ? const CircularProgressIndicator()
                   : const CupertinoActivityIndicator(),
+            ),
+          );
+        } else if (tabs.isEmpty) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 20),
+            child: Center(
+              child: Text(
+                tr('no_data'),
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                    fontWeight: FontWeight.w700),
+              ),
             ),
           );
         }
