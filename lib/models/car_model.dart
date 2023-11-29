@@ -1,0 +1,32 @@
+import 'package:jai/models/image_model.dart';
+
+class CarModel {
+  int? id;
+  int? clientId;
+  String? type;
+  String? color;
+  String? plate;
+  List<ImageModel>? images;
+
+  CarModel({
+    this.id,
+    this.clientId,
+    this.type,
+    this.color,
+    this.plate,
+    this.images,
+  });
+
+  CarModel.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    clientId = json['client_id'];
+    type = json['type'];
+    color = json['color'];
+    plate = json['plate'];
+    if (json['images'] != null) {
+      images = [];
+      json['images']
+          .forEach((image) => images!.add(ImageModel.fromJson(image)));
+    }
+  }
+}

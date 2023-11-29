@@ -39,6 +39,13 @@ class ApiNames {
   static const String getFavLocations = 'client/locations/favourites';
   static const String addFavLocations = 'client/locations/favourite';
 
+  ///======================= Cars =======================///
+  static const String getCars = 'client/cars';
+  static const String addCar = 'client/cars/add';
+  static const String editCar = 'client/cars/edit';
+  static const String deleteCarImage = 'client/cars/image/delete';
+  static const String deleteCar = 'client/cars/delete';
+
   ///======================= Meals =======================///
   static const String getBranchMealCategories = 'client/branches/categories';
   static const String geMeals = 'client/branches/meals';

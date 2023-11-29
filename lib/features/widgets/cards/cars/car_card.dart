@@ -1,10 +1,13 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/car/car_detail_widget.dart';
+import 'package:jai/models/car_model.dart';
 import 'package:vibration/vibration.dart';
 
 class CarCard extends StatelessWidget {
@@ -14,7 +17,7 @@ class CarCard extends StatelessWidget {
       this.selected = false,
       this.onTap,
       this.onUpdate,
-      required this.index,
+      required this.car,
       required this.onDelete});
 
   final bool selector;
@@ -22,7 +25,7 @@ class CarCard extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onUpdate;
   // final VoidCallback? onDelete;
-  final int index;
+  final CarModel car;
   final Function(int) onDelete;
 
   @override
@@ -31,7 +34,7 @@ class CarCard extends StatelessWidget {
       onTap: onTap,
       child: Slidable(
         enabled: !selector,
-        key: ValueKey(index.toString()),
+        key: ValueKey(car.id!.toString()),
         endActionPane: ActionPane(
           motion: const BehindMotion(),
           children: [
@@ -41,7 +44,7 @@ class CarCard extends StatelessWidget {
                   if (await Vibration.hasVibrator() ?? false) {
                     Vibration.vibrate(duration: 100);
                   }
-                  onDelete(index);
+                  onDelete(car.id!);
                 },
                 child: Container(
                   margin: const EdgeInsets.only(bottom: 16),
@@ -101,14 +104,25 @@ class CarCard extends StatelessWidget {
           ),
           child: Row(
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.asset(
-                  'car'.toImage,
+              CachedNetworkImage(
+                imageUrl: car.images?.first.imagePath ?? '',
+                height: 108,
+                width: 108,
+                fit: BoxFit.cover,
+                imageBuilder: (context, imageProvider) => Container(
                   height: 108,
                   width: 108,
-                  fit: BoxFit.cover,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    image: DecorationImage(
+                      image: imageProvider,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
                 ),
+                progressIndicatorBuilder: (context, url, downloadProgress) =>
+                    const CupertinoActivityIndicator(),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
               ),
               16.pw,
               Expanded(
@@ -119,11 +133,11 @@ class CarCard extends StatelessWidget {
                       children: [
                         CarDetailWidget(
                           title: tr('car_type'),
-                          data: 'نيسان أكس تريل',
+                          data: car.type ?? '',
                         ),
                         CarDetailWidget(
                           title: tr('car_color'),
-                          data: 'أبيض',
+                          data: car.color ?? '',
                         ),
                       ],
                     ),
@@ -134,7 +148,7 @@ class CarCard extends StatelessWidget {
                       children: [
                         CarDetailWidget(
                           title: tr('car_plate'),
-                          data: 'ف ث ر 1345',
+                          data: car.plate ?? '',
                         ),
                         if (!selector)
                           TextButton(

@@ -37,6 +37,7 @@
   "car_deliver": "Car Deliver",
   "car_images": "Car images",
   "car_images_validation": "Please add images of the car",
+  "delete_car_images_validation": "You can't delete all car images",
   "car_plate": "Car plate",
   "car_plate_characters_validation": "Please enter car letters",
   "car_plate_numbers_validation": "Please enter car numbers",

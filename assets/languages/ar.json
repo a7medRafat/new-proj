@@ -37,6 +37,7 @@
   "car_deliver": "التوصيل للسيارة",
   "car_images": "صور السيارة",
   "car_images_validation": "برجاء إدخال صور للسيارة",
+  "delete_car_images_validation": "لا يمكنك حذف جميع صور السيارة",
   "car_plate": "لوحة السيارة",
   "car_plate_characters_validation": "برجاء إدخال حروف السيارة",
   "car_plate_numbers_validation": "برجاء إدخال أرقام السيارة",
