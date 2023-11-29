@@ -8,7 +8,7 @@ class UserModel {
   String? country;
   String? phone;
   String? image;
-  String? status;
+  int? status;
   String? address;
   String? lat;
   String? lng;

@@ -14,12 +14,15 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_v
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
+import 'package:jai/models/meal_model.dart';
 
 class AddMealToCartBottomSheet extends StatefulWidget {
-  const AddMealToCartBottomSheet({Key? key, required this.context})
+  const AddMealToCartBottomSheet(
+      {Key? key, required this.context, required this.meal})
       : super(key: key);
 
   final BuildContext context;
+  final MealModel meal;
 
   @override
   State<AddMealToCartBottomSheet> createState() =>
@@ -114,7 +117,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'لوريم إيبسوم نص شكلي',
+                              widget.meal.name ?? '',
                               style: Theme.of(context)
                                   .textTheme
                                   .labelLarge
@@ -156,7 +159,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                             ),
                             6.ph,
                             Text(
-                              '100 ${tr('rs')}',
+                              '${widget.meal.price} ${tr('rs')}',
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall
@@ -253,7 +256,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                     ),
                     8.ph,
                     Text(
-                      'لوريم إيبسوم طريقة لكتابة النصوص في النشر والتصميم الجرافيكي تستخدم بشكل شائع لتوضيح الشكل المرئي',
+                      widget.meal.note ?? '',
                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
                           fontSize: Dimensions.FONT_SIZE_SMALL,
                           fontWeight: FontWeight.w400),

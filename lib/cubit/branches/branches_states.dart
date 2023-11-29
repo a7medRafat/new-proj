@@ -8,11 +8,25 @@ class GetBranchesSuccessState extends BranchesStates {
 }
 
 class GetBranchesErrorState extends BranchesStates {
-  GetBranchesErrorState(this.error);
+  GetBranchesErrorState(this.error, {this.statusCode});
   String error;
+  int? statusCode;
 }
 
 class GetBranchesLoadingState extends BranchesStates {}
+
+class GetSpecialOfferBranchesSuccessState extends BranchesStates {
+  GetSpecialOfferBranchesSuccessState({required this.message});
+  String message;
+}
+
+class GetSpecialOfferBranchesErrorState extends BranchesStates {
+  GetSpecialOfferBranchesErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class GetSpecialOfferBranchesLoadingState extends BranchesStates {}
 
 class AddFavBranchSuccessState extends BranchesStates {
   AddFavBranchSuccessState({required this.message});
@@ -20,8 +34,9 @@ class AddFavBranchSuccessState extends BranchesStates {
 }
 
 class AddFavBranchErrorState extends BranchesStates {
-  AddFavBranchErrorState(this.error);
+  AddFavBranchErrorState(this.error, {this.statusCode});
   String error;
+  int? statusCode;
 }
 
 class AddFavBranchLoadingState extends BranchesStates {}
@@ -32,8 +47,9 @@ class GetFavBranchesSuccessState extends BranchesStates {
 }
 
 class GetFavBranchesErrorState extends BranchesStates {
-  GetFavBranchesErrorState(this.error);
+  GetFavBranchesErrorState(this.error, {this.statusCode});
   String error;
+  int? statusCode;
 }
 
 class GetFavBranchesLoadingState extends BranchesStates {}

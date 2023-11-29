@@ -45,7 +45,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
     super.initState();
     tabs = [
       tr('menu'),
-      if (widget.branch.tableBooking == '1') tr('table_booking'),
+      if (widget.branch.tableBooking ?? false) tr('table_booking'),
     ];
   }
 
@@ -97,7 +97,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                             RestaurantDetailsCard(
                                 branch: widget.branch,
                                 hasReservations:
-                                    widget.branch.tableBooking == '1'),
+                                    widget.branch.tableBooking ?? false),
                             16.ph,
                             if (tabs.length > 1)
                               CustomTabBar(

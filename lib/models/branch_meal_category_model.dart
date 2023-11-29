@@ -1,7 +1,7 @@
 class BranchMealCategoryModel {
   int? id;
   String? name;
-  String? branchId;
+  int? branchId;
 
   BranchMealCategoryModel({
     this.id,

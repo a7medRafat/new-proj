@@ -1,7 +1,7 @@
 abstract class Connection {
   Connection._();
   static const base = 'kabret.info/jai/public';
-  static const baseURL = 'http://$base/';
+  static const baseURL = 'https://$base/';
   static const storage = '${baseURL}uploads/labs/';
   static const apiURL = '${baseURL}api/v1/';
   static const apiPassword = '#as@\$#\$@as#';
@@ -21,7 +21,6 @@ class ApiNames {
 
   ///======================== Auth ========================///
   static const String login = 'client/login';
-  static const String register = 'client/register';
   static const String resetPassword = 'client/reset-password';
   static const String logout = 'client/logout';
   static const String verifyOTP = 'client/verifyAccount';
@@ -32,6 +31,7 @@ class ApiNames {
 
   ///======================= Branches =======================///
   static const String getBranches = 'client/branches';
+  static const String getSpecialOfferBranches = 'client/branches/special';
   static const String addFavBranch = 'client/branches/favourite';
   static const String getFavBranches = 'client/branches/favourites';
 

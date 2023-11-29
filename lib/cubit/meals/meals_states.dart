@@ -8,8 +8,9 @@ class GetBranchMealCategoriesSuccessState extends MealsStates {
 }
 
 class GetBranchMealCategoriesErrorState extends MealsStates {
-  GetBranchMealCategoriesErrorState(this.error);
+  GetBranchMealCategoriesErrorState(this.error, {this.statusCode});
   String error;
+  int? statusCode;
 }
 
 class GetBranchMealCategoriesLoadingState extends MealsStates {}
@@ -20,8 +21,9 @@ class GetMealsSuccessState extends MealsStates {
 }
 
 class GetMealsErrorState extends MealsStates {
-  GetMealsErrorState(this.error);
+  GetMealsErrorState(this.error, {this.statusCode});
   String error;
+  int? statusCode;
 }
 
 class GetMealsLoadingState extends MealsStates {}

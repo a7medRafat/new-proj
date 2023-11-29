@@ -55,7 +55,9 @@ class AuthCubit extends Cubit<AuthStates> {
           emit(LoginErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(LoginErrorState(e.toString()));
     });
   }
@@ -87,7 +89,9 @@ class AuthCubit extends Cubit<AuthStates> {
           emit(VerifyOtpErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(VerifyOtpErrorState(e.toString()));
     });
   }
@@ -118,7 +122,9 @@ class AuthCubit extends Cubit<AuthStates> {
           emit(ResendOtpErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(ResendOtpErrorState(e.toString()));
     });
   }
@@ -139,6 +145,9 @@ class AuthCubit extends Cubit<AuthStates> {
         currentUser = UserModel.fromJson(data['client']);
 
         emit(GetProfileSuccessState());
+      } else if (value.statusCode == 401) {
+        emit(GetProfileErrorState(data['message'],
+            statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(GetProfileErrorState(data['message']));
       } else if (value.statusCode == 442) {
@@ -150,7 +159,9 @@ class AuthCubit extends Cubit<AuthStates> {
           emit(GetProfileErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(GetProfileErrorState(e.toString()));
     });
   }
@@ -179,6 +190,9 @@ class AuthCubit extends Cubit<AuthStates> {
         currentUser = UserModel.fromJson(data['client']);
 
         emit(UpdateProfileSuccessState());
+      } else if (value.statusCode == 401) {
+        emit(UpdateProfileErrorState(data['message'],
+            statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(UpdateProfileErrorState(data['message']['errors'][0]));
       } else if (value.statusCode == 442) {
@@ -190,7 +204,9 @@ class AuthCubit extends Cubit<AuthStates> {
           emit(UpdateProfileErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(UpdateProfileErrorState(e.toString()));
     });
   }
@@ -212,6 +228,8 @@ class AuthCubit extends Cubit<AuthStates> {
 
       if (value.statusCode == 200 && data['status']) {
         emit(LogoutSuccessState(data['message']));
+      } else if (value.statusCode == 401) {
+        emit(LogoutErrorState(data['message'], statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(LogoutErrorState(data['message']));
       } else if (value.statusCode == 442) {
@@ -223,7 +241,9 @@ class AuthCubit extends Cubit<AuthStates> {
           emit(LogoutErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(LogoutErrorState(e.toString()));
     });
   }
@@ -246,6 +266,9 @@ class AuthCubit extends Cubit<AuthStates> {
 
       if (value.statusCode == 200 && data['status']) {
         emit(DeleteAccountSuccessState(data['message']));
+      } else if (value.statusCode == 401) {
+        emit(DeleteAccountErrorState(data['message'],
+            statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(DeleteAccountErrorState(data['message']));
       } else if (value.statusCode == 442) {
@@ -257,7 +280,9 @@ class AuthCubit extends Cubit<AuthStates> {
           emit(DeleteAccountErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(DeleteAccountErrorState(e.toString()));
     });
   }

@@ -194,7 +194,8 @@ class _RestaurantCardState extends State<RestaurantCard>
                         ),
                       ),
                       StatusCard(
-                          status: int.parse(widget.branch.status ?? '1')),
+                        status: widget.branch.status ?? 1,
+                      ),
                     ],
                   ),
                   8.ph,
@@ -263,11 +264,11 @@ class _RestaurantCardState extends State<RestaurantCard>
                         children: [
                           SvgPicture.asset('restaurant'.toSvg),
                           6.pw,
-                          if (widget.branch.tableBooking == '1') ...{
+                          if (widget.branch.tableBooking ?? false) ...{
                             SvgPicture.asset('booking'.toSvg),
                             6.pw,
                           },
-                          if (widget.branch.carDelivering == '1')
+                          if (widget.branch.carDelivering ?? false)
                             SvgPicture.asset('car'.toSvg),
                         ],
                       ),

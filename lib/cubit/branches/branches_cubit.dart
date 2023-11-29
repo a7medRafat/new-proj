@@ -18,6 +18,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
   static BranchesCubit get(context) => BlocProvider.of(context);
 
   List<BranchModel>? branches;
+  List<BranchModel>? specialOfferBranches;
   List<BranchModel>? favBranches;
 
   Future<void> getBranches({LatLng? location}) async {
@@ -47,6 +48,9 @@ class BranchesCubit extends Cubit<BranchesStates> {
         emit(GetBranchesSuccessState(
           message: data['message'] ?? "",
         ));
+      } else if (value.statusCode == 401) {
+        emit(GetBranchesErrorState(data['message'],
+            statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(GetBranchesErrorState(data['message']['errors'][0]));
       } else if (value.statusCode == 442) {
@@ -58,8 +62,58 @@ class BranchesCubit extends Cubit<BranchesStates> {
           emit(GetBranchesErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(GetBranchesErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getSpecialOfferBranches({LatLng? location}) async {
+    emit(GetSpecialOfferBranchesLoadingState());
+    final token = await UserModel.getToken;
+
+    specialOfferBranches = null;
+    await _api
+        .getData(
+      ApiNames.getSpecialOfferBranches,
+      query: {
+        'address_lat': location?.latitude ?? '',
+        'address_long': location?.longitude ?? '',
+      },
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        specialOfferBranches = [];
+
+        for (final faq in data['data']) {
+          specialOfferBranches?.add(BranchModel.fromJson(faq));
+        }
+
+        emit(GetSpecialOfferBranchesSuccessState(
+          message: data['message'] ?? "",
+        ));
+      } else if (value.statusCode == 401) {
+        emit(GetSpecialOfferBranchesErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(GetSpecialOfferBranchesErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(GetSpecialOfferBranchesErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetSpecialOfferBranchesErrorState('${data['message']}'));
+        } else {
+          emit(GetSpecialOfferBranchesErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(GetSpecialOfferBranchesErrorState(e.toString()));
     });
   }
 
@@ -86,6 +140,9 @@ class BranchesCubit extends Cubit<BranchesStates> {
         // }
 
         emit(AddFavBranchSuccessState(message: data['message']));
+      } else if (value.statusCode == 401) {
+        emit(AddFavBranchErrorState(data['message'],
+            statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(AddFavBranchErrorState(data['message']['errors'][0]));
       } else if (value.statusCode == 442) {
@@ -97,7 +154,9 @@ class BranchesCubit extends Cubit<BranchesStates> {
           emit(AddFavBranchErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(AddFavBranchErrorState(e.toString()));
     });
   }
@@ -125,6 +184,9 @@ class BranchesCubit extends Cubit<BranchesStates> {
         emit(GetFavBranchesSuccessState(
           message: data['message'] ?? "",
         ));
+      } else if (value.statusCode == 401) {
+        emit(GetFavBranchesErrorState(data['message'],
+            statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(GetFavBranchesErrorState(data['message']['errors'][0]));
       } else if (value.statusCode == 442) {
@@ -136,7 +198,9 @@ class BranchesCubit extends Cubit<BranchesStates> {
           emit(GetFavBranchesErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(GetFavBranchesErrorState(e.toString()));
     });
   }

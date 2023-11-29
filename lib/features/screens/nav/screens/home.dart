@@ -61,6 +61,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
     generalCubit.getSliders();
     branchesCubit.getBranches(location: locationCubit.selectedLocation);
+    branchesCubit.getSpecialOfferBranches(
+        location: locationCubit.selectedLocation);
   }
 
   Future<void> _getLocation({LatLng? searchedLocation}) async {
@@ -276,7 +278,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   if (_isLoading ||
-                      generalState is general_state.GetSlidersLoadingState)
+                      generalState is general_state.GetSlidersLoadingState ||
+                      branchState is branches_state.GetBranchesLoadingState ||
+                      branchState
+                          is branches_state.GetSpecialOfferBranchesLoadingState)
                     Expanded(
                       child: Center(
                         child: Platform.isAndroid
@@ -321,7 +326,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                       horizontal: 16),
                                   child: Column(
                                     children: [
-                                      if (generalCubit.sliders != null)
+                                      if (generalCubit.sliders?.isNotEmpty ??
+                                          false)
                                         CarouselSlider.builder(
                                           options: CarouselOptions(
                                             height: 140,

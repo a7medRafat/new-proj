@@ -23,7 +23,8 @@ class MealCard extends StatelessWidget {
           backgroundColor: Colors.transparent,
           isScrollControlled: true,
           useSafeArea: true,
-          builder: (builder) => AddMealToCartBottomSheet(context: context),
+          builder: (builder) =>
+              AddMealToCartBottomSheet(context: context, meal: meal),
         );
         if (onCartAdded != null) onCartAdded!(added ?? false);
       },
@@ -70,7 +71,7 @@ class MealCard extends StatelessWidget {
                           SvgPicture.asset('clock'.toSvg),
                           4.pw,
                           Text(
-                            '20 ${tr('minute')}',
+                            '${meal.processingTime?.minute} ${tr('minute')}',
                             style: Theme.of(context)
                                 .textTheme
                                 .displayMedium

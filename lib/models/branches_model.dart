@@ -6,11 +6,11 @@ class BranchModel {
   String? logo;
   String? addressLat;
   String? addressLong;
-  String? status;
-  String? receiving;
-  String? carDelivering;
-  String? tableBooking;
-  String? bookingFees;
+  int? status;
+  bool? receiving;
+  bool? carDelivering;
+  bool? tableBooking;
+  int? bookingFees;
   String? verifiedEmail;
 
   BranchModel(

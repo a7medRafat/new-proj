@@ -40,6 +40,9 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
         favouriteLocations?.add(FavouriteLocationModel.fromJson(data['data']));
 
         emit(AddFavLocationSuccessState(message: data['message']));
+      } else if (value.statusCode == 401) {
+        emit(AddFavLocationErrorState(data['message'],
+            statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(AddFavLocationErrorState(data['message']['errors'][0]));
       } else if (value.statusCode == 442) {
@@ -51,7 +54,9 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
           emit(AddFavLocationErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(AddFavLocationErrorState(e.toString()));
     });
   }
@@ -77,6 +82,9 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
         }
 
         emit(GetFavLocationSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        emit(GetFavLocationErrorState(data['message'],
+            statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(GetFavLocationErrorState(data['message']['errors'][0]));
       } else if (value.statusCode == 442) {
@@ -88,7 +96,9 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
           emit(GetFavLocationErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(GetFavLocationErrorState(e.toString()));
     });
   }

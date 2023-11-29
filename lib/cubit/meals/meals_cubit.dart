@@ -43,6 +43,9 @@ class MealsCubit extends Cubit<MealsStates> {
 
         emit(GetBranchMealCategoriesSuccessState(
             message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        emit(GetBranchMealCategoriesErrorState(data['message'],
+            statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(GetBranchMealCategoriesErrorState(data['message']['errors'][0]));
       } else if (value.statusCode == 442) {
@@ -54,7 +57,9 @@ class MealsCubit extends Cubit<MealsStates> {
           emit(GetBranchMealCategoriesErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(GetBranchMealCategoriesErrorState(e.toString()));
     });
   }
@@ -84,6 +89,8 @@ class MealsCubit extends Cubit<MealsStates> {
         }
 
         emit(GetMealsSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        emit(GetMealsErrorState(data['message'], statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(GetMealsErrorState(data['message']['errors'][0]));
       } else if (value.statusCode == 442) {
@@ -95,7 +102,9 @@ class MealsCubit extends Cubit<MealsStates> {
           emit(GetMealsErrorState(tr('server_error')));
         }
       }
-    }).catchError((e) {
+    }).catchError((e, s) {
+      print(e);
+      print(s);
       emit(GetMealsErrorState(e.toString()));
     });
   }
