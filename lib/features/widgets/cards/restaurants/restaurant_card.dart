@@ -13,7 +13,7 @@ import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
-import 'package:jai/models/branches_model.dart';
+import 'package:jai/models/branch_model.dart';
 
 class RestaurantCard extends StatefulWidget {
   const RestaurantCard({super.key, required this.branch});
@@ -63,9 +63,8 @@ class _RestaurantCardState extends State<RestaurantCard> {
           onTap: () => Navigator.push(
               context,
               CupertinoPageRoute(
-                  builder: (_) => RestaurantDetailsScreen(
-                      hasReservationFees: widget.branch.bookingFees != null,
-                      branch: widget.branch))),
+                  builder: (_) =>
+                      RestaurantDetailsScreen(branch: widget.branch))),
           child: Container(
             padding: const EdgeInsets.all(8),
             margin: const EdgeInsets.only(bottom: 8),

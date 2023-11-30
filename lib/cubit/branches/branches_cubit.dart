@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
-import 'package:jai/models/branches_model.dart';
+import 'package:jai/models/branch_model.dart';
 import 'package:jai/models/user_model.dart';
 
 import 'branches_states.dart';

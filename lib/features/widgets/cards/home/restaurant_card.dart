@@ -8,11 +8,13 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
+import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
 import 'package:jai/features/widgets/cards/home/status_card.dart';
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
-import 'package:jai/models/branches_model.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
+import 'package:jai/models/branch_model.dart';
 
 class RestaurantCard extends StatefulWidget {
   const RestaurantCard({super.key, required this.branch});
@@ -48,218 +50,227 @@ class _RestaurantCardState extends State<RestaurantCard> {
     setState(() {});
   }
 
-  _addFavBranch() {
-    final BranchesCubit branchesCubit = BranchesCubit.get(context);
-
-    branchesCubit.addFavBranch(widget.branch.id);
-
-    _favourite = !_favourite;
-    setState(() {});
-  }
-
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () => Navigator.push(
-          context,
-          CupertinoPageRoute(
-              builder: (_) => RestaurantDetailsScreen(branch: widget.branch))),
-      child: Container(
-        width: 200.w,
-        margin: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: Theme.of(context).cardColor,
-          boxShadow: [
-            BoxShadow(
-              color: Theme.of(context).shadowColor.withOpacity(0.05),
-              offset: const Offset(0, 0),
-              blurRadius: 5,
-            ),
-          ],
-        ),
-        child: Column(
-          children: [
-            Stack(
-              alignment: Alignment.topCenter,
-              children: [
-                ClipRRect(
-                  borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(10)),
-                  child: CachedNetworkImage(
-                    imageUrl: widget.branch.logo ?? '',
-                    width: 200.w,
-                    height: 100.h,
-                    fit: BoxFit.cover,
-                    progressIndicatorBuilder:
-                        (context, url, downloadProgress) =>
-                            const CupertinoActivityIndicator(),
-                    errorWidget: (context, url, error) =>
-                        const Icon(Icons.error),
-                  ),
-                  // child: Image.asset(
-                  //   'restaurant'.toImage,
-                  //   width: 200.w,
-                  //   height: 100.h,
-                  //   fit: BoxFit.cover,
-                  // ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    if (widget.branch.hasSpecialOffer ?? false)
-                      Container(
-                        margin: const EdgeInsets.all(10),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).primaryColor,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          tr('special_offer'),
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                  fontWeight: FontWeight.w400),
-                        ),
-                      )
-                    else
-                      1.pw,
-                    IconButton(
-                      iconSize: 24,
-                      onPressed: _addFavBranch,
-                      icon: CustomAnimatedSwitcher(
-                        asset: _favourite
-                            ? SvgPicture.asset(
-                                'favourite_filled'.toSvg,
-                                height: 16,
-                                width: 16,
-                                key: const ValueKey('icon1'),
-                                fit: BoxFit.cover,
-                              )
-                            : SvgPicture.asset(
-                                'favourite'.toSvg,
-                                height: 16,
-                                width: 16,
-                                key: const ValueKey('icon2'),
-                                fit: BoxFit.cover,
-                              ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            8.ph,
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Column(
+    return BlocConsumer<BranchesCubit, BranchesStates>(
+        listener: (context, state) {
+      if (state is AddFavBranchErrorState) {
+        showCustomSnackBar(state.error, context);
+        _favourite = !_favourite;
+        setState(() {});
+      }
+    }, builder: (context, state) {
+      final BranchesCubit cubit = BranchesCubit.get(context);
+      return InkWell(
+        onTap: () => Navigator.push(
+            context,
+            CupertinoPageRoute(
+                builder: (_) =>
+                    RestaurantDetailsScreen(branch: widget.branch))),
+        child: Container(
+          width: 200.w,
+          margin: const EdgeInsets.symmetric(horizontal: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: Theme.of(context).cardColor,
+            boxShadow: [
+              BoxShadow(
+                color: Theme.of(context).shadowColor.withOpacity(0.05),
+                offset: const Offset(0, 0),
+                blurRadius: 5,
+              ),
+            ],
+          ),
+          child: Column(
+            children: [
+              Stack(
+                alignment: Alignment.topCenter,
                 children: [
+                  ClipRRect(
+                    borderRadius:
+                        const BorderRadius.vertical(top: Radius.circular(10)),
+                    child: CachedNetworkImage(
+                      imageUrl: widget.branch.logo ?? '',
+                      width: 200.w,
+                      height: 100.h,
+                      fit: BoxFit.cover,
+                      progressIndicatorBuilder:
+                          (context, url, downloadProgress) =>
+                              const CupertinoActivityIndicator(),
+                      errorWidget: (context, url, error) =>
+                          const Icon(Icons.error),
+                    ),
+                    // child: Image.asset(
+                    //   'restaurant'.toImage,
+                    //   width: 200.w,
+                    //   height: 100.h,
+                    //   fit: BoxFit.cover,
+                    // ),
+                  ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Expanded(
-                        child: Text(
-                          widget.branch.name ?? '',
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelLarge
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_SMALL,
-                                  fontWeight: FontWeight.w400),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      StatusCard(
-                        status: widget.branch.status ?? 1,
-                      ),
-                    ],
-                  ),
-                  8.ph,
-                  Row(
-                    children: [
-                      SvgPicture.asset('clock'.toSvg),
-                      4.pw,
-                      Text(
-                        '${widget.branch.processingTime} ${tr('minute')}',
-                        style: Theme.of(context)
-                            .textTheme
-                            .displayMedium
-                            ?.copyWith(
-                                fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                fontWeight: FontWeight.w400),
-                      ),
-                      14.pw,
-                      SvgPicture.asset('location'.toSvg),
-                      4.pw,
-                      Text(
-                        '${_distance.toStringAsFixed(2)} ${tr('km')}',
-                        style: Theme.of(context)
-                            .textTheme
-                            .displayMedium
-                            ?.copyWith(
-                                fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                fontWeight: FontWeight.w400),
-                      ),
-                    ],
-                  ),
-                  6.ph,
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          RatingBar(
-                            initialRating: widget.branch.rates?.toDouble() ?? 0,
-                            direction: Axis.horizontal,
-                            allowHalfRating: true,
-                            itemSize: 10,
-                            itemCount: 5,
-                            ratingWidget: RatingWidget(
-                              full: SvgPicture.asset('star_filled'.toSvg),
-                              half: SvgPicture.asset('star_half'.toSvg),
-                              empty: SvgPicture.asset('star'.toSvg),
-                            ),
-                            ignoreGestures: true,
-                            itemPadding:
-                                const EdgeInsets.symmetric(horizontal: 1),
-                            onRatingUpdate: (rating) {},
+                      if (widget.branch.hasSpecialOffer ?? false)
+                        Container(
+                          margin: const EdgeInsets.all(10),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).primaryColor,
+                            borderRadius: BorderRadius.circular(4),
                           ),
-                          4.pw,
-                          Text(
-                            '(${widget.branch.ratesCount})',
+                          child: Text(
+                            tr('special_offer'),
                             style: Theme.of(context)
                                 .textTheme
-                                .displayMedium
+                                .displaySmall
                                 ?.copyWith(
                                     fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
                                     fontWeight: FontWeight.w400),
                           ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          SvgPicture.asset('restaurant'.toSvg),
-                          6.pw,
-                          if (widget.branch.tableBooking ?? false) ...{
-                            SvgPicture.asset('booking'.toSvg),
-                            6.pw,
-                          },
-                          if (widget.branch.carDelivering ?? false)
-                            SvgPicture.asset('car'.toSvg),
-                        ],
+                        )
+                      else
+                        1.pw,
+                      IconButton(
+                        iconSize: 24,
+                        onPressed: () {
+                          cubit.addFavBranch(widget.branch.id);
+
+                          _favourite = !_favourite;
+                          setState(() {});
+                        },
+                        icon: CustomAnimatedSwitcher(
+                          asset: _favourite
+                              ? SvgPicture.asset(
+                                  'favourite_filled'.toSvg,
+                                  height: 16,
+                                  width: 16,
+                                  key: const ValueKey('icon1'),
+                                  fit: BoxFit.cover,
+                                )
+                              : SvgPicture.asset(
+                                  'favourite'.toSvg,
+                                  height: 16,
+                                  width: 16,
+                                  key: const ValueKey('icon2'),
+                                  fit: BoxFit.cover,
+                                ),
+                        ),
                       ),
                     ],
                   ),
                 ],
               ),
-            ),
-          ],
+              8.ph,
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            widget.branch.name ?? '',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelLarge
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_SMALL,
+                                    fontWeight: FontWeight.w400),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        StatusCard(
+                          status: widget.branch.status ?? 1,
+                        ),
+                      ],
+                    ),
+                    8.ph,
+                    Row(
+                      children: [
+                        SvgPicture.asset('clock'.toSvg),
+                        4.pw,
+                        Text(
+                          '${widget.branch.processingTime} ${tr('minute')}',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayMedium
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                  fontWeight: FontWeight.w400),
+                        ),
+                        14.pw,
+                        SvgPicture.asset('location'.toSvg),
+                        4.pw,
+                        Text(
+                          '${_distance.toStringAsFixed(2)} ${tr('km')}',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayMedium
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                  fontWeight: FontWeight.w400),
+                        ),
+                      ],
+                    ),
+                    6.ph,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          children: [
+                            RatingBar(
+                              initialRating:
+                                  widget.branch.rates?.toDouble() ?? 0,
+                              direction: Axis.horizontal,
+                              allowHalfRating: true,
+                              itemSize: 10,
+                              itemCount: 5,
+                              ratingWidget: RatingWidget(
+                                full: SvgPicture.asset('star_filled'.toSvg),
+                                half: SvgPicture.asset('star_half'.toSvg),
+                                empty: SvgPicture.asset('star'.toSvg),
+                              ),
+                              ignoreGestures: true,
+                              itemPadding:
+                                  const EdgeInsets.symmetric(horizontal: 1),
+                              onRatingUpdate: (rating) {},
+                            ),
+                            4.pw,
+                            Text(
+                              '(${widget.branch.ratesCount})',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displayMedium
+                                  ?.copyWith(
+                                      fontSize:
+                                          Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                      fontWeight: FontWeight.w400),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            SvgPicture.asset('restaurant'.toSvg),
+                            6.pw,
+                            if (widget.branch.tableBooking ?? false) ...{
+                              SvgPicture.asset('booking'.toSvg),
+                              6.pw,
+                            },
+                            if (widget.branch.carDelivering ?? false)
+                              SvgPicture.asset('car'.toSvg),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

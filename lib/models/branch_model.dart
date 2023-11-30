@@ -1,22 +1,26 @@
+import 'package:jai/models/image_model.dart';
+
 class BranchModel {
   int? id;
   String? name;
   String? email;
   String? phone;
   String? logo;
+  String? description;
   String? addressLat;
   String? addressLong;
   int? status;
   bool? receiving;
   bool? carDelivering;
   bool? tableBooking;
+  int? bookingFees;
+  String? verifiedEmail;
   bool? favourite;
   bool? hasSpecialOffer;
-  int? bookingFees;
   num? rates;
   int? ratesCount;
   int? processingTime;
-  String? verifiedEmail;
+  List<ImageModel>? coverImages;
 
   BranchModel(
       {this.id,
@@ -24,19 +28,20 @@ class BranchModel {
       this.email,
       this.phone,
       this.logo,
+      this.description,
       this.addressLat,
       this.addressLong,
       this.status,
       this.receiving,
       this.carDelivering,
       this.tableBooking,
+      this.bookingFees,
+      this.verifiedEmail,
       this.favourite,
       this.rates,
-      this.hasSpecialOffer,
       this.ratesCount,
       this.processingTime,
-      this.bookingFees,
-      this.verifiedEmail});
+      this.coverImages});
 
   BranchModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -44,6 +49,7 @@ class BranchModel {
     email = json['email'];
     phone = json['phone'];
     logo = json['logo'];
+    description = json['description'];
     addressLat = json['address_lat'];
     addressLong = json['address_long'];
     status = json['status'];
@@ -51,11 +57,16 @@ class BranchModel {
     carDelivering = json['car_delivering'];
     tableBooking = json['table_booking'];
     bookingFees = json['booking_fees'];
-    hasSpecialOffer = json['has_special_offer'];
     verifiedEmail = json['verified_email'];
     favourite = json['favourite'];
     rates = json['rates'];
     ratesCount = json['rates_count'];
     processingTime = json['processing_time'];
+    if (json['cover_images'] != null) {
+      coverImages = <ImageModel>[];
+      json['cover_images'].forEach((v) {
+        coverImages!.add(ImageModel.fromJson(v));
+      });
+    }
   }
 }

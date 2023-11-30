@@ -16,16 +16,14 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restau
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restaurant_images_carousel_sliders_widget.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
-import 'package:jai/models/branches_model.dart';
+import 'package:jai/models/branch_model.dart';
 
 class RestaurantDetailsScreen extends StatefulWidget {
   const RestaurantDetailsScreen({
     super.key,
-    this.hasReservationFees = false,
     required this.branch,
   });
 
-  final bool hasReservationFees;
   final BranchModel branch;
 
   @override
@@ -123,9 +121,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                               children: [
                                 16.ph,
                                 RestaurantDetailsCard(
-                                    branch: cubit.branch ?? widget.branch,
-                                    hasReservations:
-                                        widget.branch.tableBooking ?? false),
+                                    branch: cubit.branch ?? widget.branch),
                                 16.ph,
                                 if (_tabs.length > 1)
                                   CustomTabBar(
@@ -148,7 +144,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                 )
                               : TableBookingView(
                                   hasReservationFees:
-                                      widget.hasReservationFees),
+                                      widget.branch.bookingFees != null),
                           80.ph,
                         ],
                       ),
