@@ -1,11 +1,17 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/branches/branches_cubit.dart';
+import 'package:jai/cubit/branches/branches_states.dart';
+import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
+import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/features/widgets/icon_buttons/floating_button.dart';
@@ -22,7 +28,9 @@ class RestaurantsScreen extends StatefulWidget {
 }
 
 class _RestaurantsScreenState extends State<RestaurantsScreen> {
-  final List<String> tabs = [
+  int? _selectedTab;
+
+  final List<String> _tabs = [
     tr('all'),
     tr('receiving'),
     tr('car_deliver'),
@@ -30,9 +38,23 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    _getData();
+  }
+
+  _getData() async {
+    final BranchesCubit branchesCubit = BranchesCubit.get(context);
+    final LocationCubit locationCubit = LocationCubit.get(context);
+
+    _selectedTab = widget.selectedTab ?? 0;
+    branchesCubit.getBranches(location: locationCubit.selectedLocation);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: tabs.length,
+      length: _tabs.length,
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -67,40 +89,72 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
           ],
         ),
         floatingActionButton: const FloatingButton(),
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          child: Column(
-            children: [
-              CustomTabBar(
-                onTap: (value) {},
-                tabs: tabs,
-                selectedTab: widget.selectedTab,
+        body: BlocConsumer<BranchesCubit, BranchesStates>(
+          listener: (context, state) {
+            // if (state is GetFaqErrorState) {
+            //   showCustomSnackBar(state.error, context, isError: true);
+            // }
+          },
+          builder: (context, state) {
+            final BranchesCubit cubit = BranchesCubit.get(context);
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              child: Column(
+                children: [
+                  CustomTabBar(
+                    onTap: (value) {
+                      _selectedTab = value;
+                      setState(() {});
+                    },
+                    tabs: _tabs,
+                    selectedTab: widget.selectedTab,
+                  ),
+                  Expanded(
+                    child: state is GetBranchesLoadingState
+                        ? Center(
+                            child: Platform.isAndroid
+                                ? const CircularProgressIndicator()
+                                : const CupertinoActivityIndicator(),
+                          )
+                        : ListView(
+                            physics: const BouncingScrollPhysics(),
+                            padding: const EdgeInsets.symmetric(vertical: 20),
+                            children: cubit.branches?.map((branch) {
+                                  if (_selectedTab == 0 ||
+                                      (_selectedTab == 1 &&
+                                          (branch.receiving ?? false)) ||
+                                      _selectedTab == 2 &&
+                                          (branch.carDelivering ?? false) ||
+                                      _selectedTab == 3 &&
+                                          (branch.tableBooking ?? false)) {
+                                    return RestaurantCard(branch: branch);
+                                  }
+                                  return const SizedBox();
+                                }).toList() ??
+                                [],
+                            // children: [
+                            // RestaurantCard(
+                            //     specialOffer: widget.specialOffers,
+                            //     hasReservations: false),
+                            // RestaurantCard(
+                            //     specialOffer: widget.specialOffers,
+                            //     hasReservationFees: true),
+                            // RestaurantCard(
+                            //   specialOffer: widget.specialOffers,
+                            // ),
+                            // RestaurantCard(
+                            //   specialOffer: widget.specialOffers,
+                            // ),
+                            // RestaurantCard(
+                            //   specialOffer: widget.specialOffers,
+                            // ),
+                            // ],
+                          ),
+                  ),
+                ],
               ),
-              Expanded(
-                child: ListView(
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(vertical: 20),
-                  children: [
-                    // RestaurantCard(
-                    //     specialOffer: widget.specialOffers,
-                    //     hasReservations: false),
-                    // RestaurantCard(
-                    //     specialOffer: widget.specialOffers,
-                    //     hasReservationFees: true),
-                    // RestaurantCard(
-                    //   specialOffer: widget.specialOffers,
-                    // ),
-                    // RestaurantCard(
-                    //   specialOffer: widget.specialOffers,
-                    // ),
-                    // RestaurantCard(
-                    //   specialOffer: widget.specialOffers,
-                    // ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );

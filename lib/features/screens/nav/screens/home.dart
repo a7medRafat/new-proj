@@ -47,9 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      _getData();
-    });
+    _getData();
   }
 
   _getData() async {
@@ -57,9 +55,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final BranchesCubit branchesCubit = BranchesCubit.get(context);
     final LocationCubit locationCubit = LocationCubit.get(context);
 
+    generalCubit.getSliders();
     await _getLocation(searchedLocation: locationCubit.selectedLocation);
 
-    generalCubit.getSliders();
     branchesCubit.getBranches(location: locationCubit.selectedLocation);
     branchesCubit.getSpecialOfferBranches(
         location: locationCubit.selectedLocation);
