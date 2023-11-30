@@ -8,6 +8,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
+import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 import 'package:jai/models/branches_model.dart';
@@ -33,11 +34,24 @@ class RestaurantCard extends StatefulWidget {
 class _RestaurantCardState extends State<RestaurantCard> {
   bool _favourite = false;
 
+  num _distance = 0;
+
   @override
   void initState() {
     super.initState();
 
     _favourite = widget.branch.favourite ?? false;
+    final LocationCubit cubit = LocationCubit.get(context);
+    if (cubit.selectedLocation != null &&
+        cubit.selectedLocation != null &&
+        widget.branch.addressLat != null &&
+        widget.branch.addressLong != null) {
+      _distance = Utils.calculateDistance(
+          myLat: cubit.selectedLocation!.latitude.toString(),
+          myLng: cubit.selectedLocation!.longitude.toString(),
+          branchLat: widget.branch.addressLat!,
+          branchLng: widget.branch.addressLong!);
+    }
     setState(() {});
   }
 
@@ -125,7 +139,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                           SvgPicture.asset('location'.toSvg),
                           4.pw,
                           Text(
-                            '2 ${tr('km')}',
+                            '${_distance.toStringAsFixed(2)} ${tr('km')}',
                             style: Theme.of(context)
                                 .textTheme
                                 .displayMedium

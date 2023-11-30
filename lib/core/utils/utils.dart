@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +17,24 @@ class Utils {
     final decimal = ((width / cardWidth) - numberOfCards) * 100;
     final spacing = decimal / (numberOfCards);
     return spacing;
+  }
+
+  static num calculateDistance(
+      {required String myLat,
+      required String myLng,
+      required String branchLat,
+      required String branchLng}) {
+    final lat1 = num.parse(myLat);
+    final lat2 = num.parse(branchLat);
+    final lng1 = num.parse(myLng);
+    final lng2 = num.parse(branchLng);
+
+    var p = 0.017453292519943295;
+    var c = cos;
+    var a = 0.5 -
+        c((lat2 - lat1) * p) / 2 +
+        c(lat1 * p) * c(lat2 * p) * (1 - c((lng2 - lng1) * p)) / 2;
+    return 12742 * asin(sqrt(a));
   }
 }
 
