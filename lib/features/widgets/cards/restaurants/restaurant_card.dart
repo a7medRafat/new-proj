@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 import 'package:jai/models/branches_model.dart';
@@ -35,7 +36,18 @@ class _RestaurantCardState extends State<RestaurantCard> {
   @override
   void initState() {
     super.initState();
-    _favourite = widget.isFavourite;
+
+    _favourite = widget.branch.favourite ?? false;
+    setState(() {});
+  }
+
+  _addFavBranch() {
+    final BranchesCubit branchesCubit = BranchesCubit.get(context);
+
+    branchesCubit.addFavBranch(widget.branch.id);
+
+    _favourite = !_favourite;
+    setState(() {});
   }
 
   @override
@@ -101,7 +113,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                           SvgPicture.asset('clock'.toSvg),
                           4.pw,
                           Text(
-                            '20 ${tr('minute')}',
+                            '${widget.branch.processingTime} ${tr('minute')}',
                             style: Theme.of(context)
                                 .textTheme
                                 .displayMedium
@@ -127,7 +139,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                       Row(
                         children: [
                           RatingBar(
-                            initialRating: 4,
+                            initialRating: widget.branch.rates?.toDouble() ?? 0,
                             direction: Axis.horizontal,
                             allowHalfRating: true,
                             itemSize: 10,
@@ -144,7 +156,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                           ),
                           4.pw,
                           Text(
-                            '(118)',
+                            '(${widget.branch.ratesCount})',
                             style: Theme.of(context)
                                 .textTheme
                                 .displayMedium
@@ -192,8 +204,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                   ),
                 IconButton(
                   onPressed: () {
-                    _favourite = !_favourite;
-                    setState(() {});
+                    _addFavBranch();
                   },
                   icon: CustomAnimatedSwitcher(
                     asset: _favourite
