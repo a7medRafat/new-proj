@@ -33,6 +33,9 @@ class _RestaurantCardState extends State<RestaurantCard>
     super.initState();
     _favoriteController =
         AnimationController(vsync: this, duration: const Duration(seconds: 1));
+
+    _favourite = widget.branch.favourite ?? false;
+    setState(() {});
   }
 
   @override
@@ -204,7 +207,7 @@ class _RestaurantCardState extends State<RestaurantCard>
                       SvgPicture.asset('clock'.toSvg),
                       4.pw,
                       Text(
-                        '20 ${tr('minute')}',
+                        '${widget.branch.processingTime} ${tr('minute')}',
                         style: Theme.of(context)
                             .textTheme
                             .displayMedium
@@ -233,7 +236,7 @@ class _RestaurantCardState extends State<RestaurantCard>
                       Row(
                         children: [
                           RatingBar(
-                            initialRating: 4,
+                            initialRating: widget.branch.rates?.toDouble() ?? 0,
                             direction: Axis.horizontal,
                             allowHalfRating: true,
                             itemSize: 10,
@@ -250,7 +253,7 @@ class _RestaurantCardState extends State<RestaurantCard>
                           ),
                           4.pw,
                           Text(
-                            '(118)',
+                            '(${widget.branch.ratesCount})',
                             style: Theme.of(context)
                                 .textTheme
                                 .displayMedium

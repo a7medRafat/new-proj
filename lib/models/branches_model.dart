@@ -10,7 +10,11 @@ class BranchModel {
   bool? receiving;
   bool? carDelivering;
   bool? tableBooking;
+  bool? favourite;
   int? bookingFees;
+  num? rates;
+  int? ratesCount;
+  int? processingTime;
   String? verifiedEmail;
 
   BranchModel(
@@ -25,6 +29,10 @@ class BranchModel {
       this.receiving,
       this.carDelivering,
       this.tableBooking,
+      this.favourite,
+      this.rates,
+      this.ratesCount,
+      this.processingTime,
       this.bookingFees,
       this.verifiedEmail});
 
@@ -42,5 +50,9 @@ class BranchModel {
     tableBooking = json['table_booking'];
     bookingFees = json['booking_fees'];
     verifiedEmail = json['verified_email'];
+    favourite = json['favourite'];
+    rates = json['rates'];
+    ratesCount = json['rates_count'];
+    processingTime = json['processing_time'];
   }
 }
