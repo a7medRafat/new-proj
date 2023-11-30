@@ -41,8 +41,7 @@ class FavouriteRestaurantsView extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.symmetric(vertical: 20),
         children: branchesCubit.favBranches
-                ?.map((branch) =>
-                    RestaurantCard(branch: branch, isFavourite: true))
+                ?.map((branch) => RestaurantCard(branch: branch))
                 .toList() ??
             [],
       );

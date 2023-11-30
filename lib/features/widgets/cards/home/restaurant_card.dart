@@ -15,18 +15,15 @@ import 'package:jai/features/widgets/custom_packages/animations/custom_animated_
 import 'package:jai/models/branches_model.dart';
 
 class RestaurantCard extends StatefulWidget {
-  const RestaurantCard({super.key, required this.branch, this.isOffer = false});
+  const RestaurantCard({super.key, required this.branch});
 
-  final bool isOffer;
   final BranchModel branch;
 
   @override
   State<RestaurantCard> createState() => _RestaurantCardState();
 }
 
-class _RestaurantCardState extends State<RestaurantCard>
-    with TickerProviderStateMixin {
-  late AnimationController _favoriteController;
+class _RestaurantCardState extends State<RestaurantCard> {
   bool _favourite = false;
 
   num _distance = 0;
@@ -34,9 +31,6 @@ class _RestaurantCardState extends State<RestaurantCard>
   @override
   void initState() {
     super.initState();
-    _favoriteController =
-        AnimationController(vsync: this, duration: const Duration(seconds: 1));
-
     _favourite = widget.branch.favourite ?? false;
 
     final LocationCubit cubit = LocationCubit.get(context);
@@ -52,12 +46,6 @@ class _RestaurantCardState extends State<RestaurantCard>
     }
 
     setState(() {});
-  }
-
-  @override
-  void dispose() {
-    _favoriteController.dispose();
-    super.dispose();
   }
 
   _addFavBranch() {
@@ -116,11 +104,10 @@ class _RestaurantCardState extends State<RestaurantCard>
                   //   fit: BoxFit.cover,
                   // ),
                 ),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    if (widget.isOffer)
+                    if (widget.branch.hasSpecialOffer ?? false)
                       Container(
                         margin: const EdgeInsets.all(10),
                         padding: const EdgeInsets.symmetric(
@@ -143,15 +130,7 @@ class _RestaurantCardState extends State<RestaurantCard>
                       1.pw,
                     IconButton(
                       iconSize: 24,
-                      onPressed: () {
-                        // if (_favoriteController.status == AnimationStatus.dismissed) {
-                        //   _favoriteController.reset();
-                        //   _favoriteController.animateTo(0.6);
-                        // } else {
-                        //   _favoriteController.reverse();
-                        // }
-                        _addFavBranch();
-                      },
+                      onPressed: _addFavBranch,
                       icon: CustomAnimatedSwitcher(
                         asset: _favourite
                             ? SvgPicture.asset(
@@ -169,27 +148,9 @@ class _RestaurantCardState extends State<RestaurantCard>
                                 fit: BoxFit.cover,
                               ),
                       ),
-                      // icon: AnimatedIcon(
-                      //   icon: AnimatedIcons.,
-                      //   progress: _animationController,
-                      // ),
-                      // icon: Lottie.asset(Icons8.heart_color,
-                      //     height: 24, width: 24, controller: _favoriteController),
                     ),
                   ],
                 ),
-                // IconButton(
-                //   onPressed: () {
-                //     _favourite = !_favourite;
-                //     setState(() {});
-                //   },
-                //   icon: SvgPicture.asset(
-                //               (!_favourite?'favourite':'favourite_filled').toSvg,
-                //               color: _favourite
-                //                   ? Theme.of(context).colorScheme.secondary
-                //                   : null,
-                //             ),
-                // ),
               ],
             ),
             8.ph,

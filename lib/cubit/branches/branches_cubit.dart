@@ -17,6 +17,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
 
   static BranchesCubit get(context) => BlocProvider.of(context);
 
+  BranchModel? branch;
   List<BranchModel>? branches;
   List<BranchModel>? specialOfferBranches;
   List<BranchModel>? favBranches;
@@ -41,8 +42,8 @@ class BranchesCubit extends Cubit<BranchesStates> {
       if (value.statusCode == 200 && data['status']) {
         branches = [];
 
-        for (final faq in data['data']) {
-          branches?.add(BranchModel.fromJson(faq));
+        for (final branch in data['data']) {
+          branches?.add(BranchModel.fromJson(branch));
         }
 
         emit(GetBranchesSuccessState(
@@ -89,8 +90,8 @@ class BranchesCubit extends Cubit<BranchesStates> {
       if (value.statusCode == 200 && data['status']) {
         specialOfferBranches = [];
 
-        for (final faq in data['data']) {
-          specialOfferBranches?.add(BranchModel.fromJson(faq));
+        for (final branch in data['data']) {
+          specialOfferBranches?.add(BranchModel.fromJson(branch));
         }
 
         emit(GetSpecialOfferBranchesSuccessState(
@@ -114,6 +115,43 @@ class BranchesCubit extends Cubit<BranchesStates> {
       print(e);
       print(s);
       emit(GetSpecialOfferBranchesErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getBranchDetails(int id) async {
+    emit(GetBranchDetailsLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .getData(
+      '${ApiNames.getBranches}/$id',
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        branch = BranchModel.fromJson(data['data']);
+
+        emit(GetBranchDetailsSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        emit(GetBranchDetailsErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(GetBranchDetailsErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(GetBranchDetailsErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetBranchDetailsErrorState('${data['message']}'));
+        } else {
+          emit(GetBranchDetailsErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(GetBranchDetailsErrorState(e.toString()));
     });
   }
 
@@ -177,8 +215,8 @@ class BranchesCubit extends Cubit<BranchesStates> {
       if (value.statusCode == 200 && data['status']) {
         favBranches = [];
 
-        for (final faq in data['data']) {
-          favBranches?.add(BranchModel.fromJson(faq));
+        for (final branch in data['data']) {
+          favBranches?.add(BranchModel.fromJson(branch));
         }
 
         emit(GetFavBranchesSuccessState(

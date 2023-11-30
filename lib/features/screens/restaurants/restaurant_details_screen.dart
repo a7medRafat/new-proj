@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -5,12 +7,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/branches/branches_cubit.dart';
+import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/features/screens/nav/screens/cart_screen.dart';
 import 'package:jai/features/screens/restaurants/details_tabs/menu_view.dart';
 import 'package:jai/features/screens/restaurants/details_tabs/table_booking_view.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restaurant_details_card.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restaurant_images_carousel_sliders_widget.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/branches_model.dart';
 
 class RestaurantDetailsScreen extends StatefulWidget {
@@ -32,7 +37,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
   int _selectedTab = 0;
   bool _addedCart = false;
 
-  late List<String> tabs;
+  late List<String> _tabs;
 
   final List<String> _data = [
     'restaurant_cover'.toImage,
@@ -43,190 +48,221 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    tabs = [
+    _tabs = [
       tr('menu'),
       if (widget.branch.tableBooking ?? false) tr('table_booking'),
     ];
+    _getData();
+  }
+
+  _getData() {
+    BranchesCubit cubit = BranchesCubit.get(context);
+
+    cubit.getBranchDetails(widget.branch.id!);
   }
 
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: tabs.length,
+      length: _tabs.length,
       child: Scaffold(
-        body: Stack(
-          alignment: Alignment.bottomCenter,
-          children: [
-            CustomScrollView(
-              physics: const BouncingScrollPhysics(),
-              slivers: <Widget>[
-                SliverAppBar(
-                  pinned: true,
-                  snap: false,
-                  floating: false,
-                  backgroundColor: Theme.of(context).cardColor,
-                  expandedHeight: 275.h,
-                  leading: IconButton(
-                    onPressed: () => Navigator.pop(context),
-                    icon: SvgPicture.asset(
-                      'arrow_back'.toSvg,
-                      matchTextDirection: true,
-                      height: 24,
-                      width: 24,
+        body: BlocConsumer<BranchesCubit, BranchesStates>(
+          listener: (context, state) {
+            if (state is GetBranchDetailsErrorState) {
+              showCustomSnackBar(state.error, context);
+            }
+          },
+          builder: (context, state) {
+            if (state is GetBranchDetailsLoadingState) {
+              return Center(
+                child: Platform.isAndroid
+                    ? const CircularProgressIndicator()
+                    : const CupertinoActivityIndicator(),
+              );
+            }
+
+            final BranchesCubit cubit = BranchesCubit.get(context);
+            return Stack(
+              alignment: Alignment.bottomCenter,
+              children: [
+                CustomScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  slivers: <Widget>[
+                    SliverAppBar(
+                      pinned: true,
+                      snap: false,
+                      floating: false,
+                      backgroundColor: Theme.of(context).cardColor,
+                      expandedHeight: 275.h,
+                      leading: IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: SvgPicture.asset(
+                          'arrow_back'.toSvg,
+                          matchTextDirection: true,
+                          height: 24,
+                          width: 24,
+                        ),
+                      ),
+                      flexibleSpace: FlexibleSpaceBar(
+                        background:
+                            RestaurantImagesCarouselSlidersWidget(data: _data),
+                        // background: Image.asset(
+                        //   'restaurant_cover'.toImage,
+                        //   width: double.infinity,
+                        //   height: 275.h,
+                        //   fit: BoxFit.cover,
+                        // ),
+                      ),
                     ),
-                  ),
-                  flexibleSpace: FlexibleSpaceBar(
-                    background:
-                        RestaurantImagesCarouselSlidersWidget(data: _data),
-                    // background: Image.asset(
-                    //   'restaurant_cover'.toImage,
-                    //   width: double.infinity,
-                    //   height: 275.h,
-                    //   fit: BoxFit.cover,
-                    // ),
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Column(
-                          children: [
-                            16.ph,
-                            RestaurantDetailsCard(
-                                branch: widget.branch,
-                                hasReservations:
-                                    widget.branch.tableBooking ?? false),
-                            16.ph,
-                            if (tabs.length > 1)
-                              CustomTabBar(
-                                  onTap: (value) {
-                                    _selectedTab = value;
+                    SliverToBoxAdapter(
+                      child: Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Column(
+                              children: [
+                                16.ph,
+                                RestaurantDetailsCard(
+                                    branch: cubit.branch ?? widget.branch,
+                                    hasReservations:
+                                        widget.branch.tableBooking ?? false),
+                                16.ph,
+                                if (_tabs.length > 1)
+                                  CustomTabBar(
+                                      onTap: (value) {
+                                        _selectedTab = value;
+                                        setState(() {});
+                                      },
+                                      takeFullSize: true,
+                                      tabs: _tabs),
+                              ],
+                            ),
+                          ),
+                          _selectedTab == 0
+                              ? MenuView(
+                                  onCartAdded: (added) {
+                                    _addedCart = added;
                                     setState(() {});
                                   },
-                                  takeFullSize: true,
-                                  tabs: tabs),
-                          ],
-                        ),
+                                  branchId: widget.branch.id ?? 0,
+                                )
+                              : TableBookingView(
+                                  hasReservationFees:
+                                      widget.hasReservationFees),
+                          80.ph,
+                        ],
                       ),
-                      _selectedTab == 0
-                          ? MenuView(
-                              onCartAdded: (added) {
-                                _addedCart = added;
-                                setState(() {});
-                              },
-                              branchId: widget.branch.id ?? 0,
-                            )
-                          : TableBookingView(
-                              hasReservationFees: widget.hasReservationFees),
-                      80.ph,
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            if (_selectedTab == 0)
-              InkWell(
-                onTap: _addedCart
-                    ? () => Navigator.push(context,
-                        CupertinoPageRoute(builder: (_) => const CartScreen()))
-                    : null,
-                child: Container(
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                  child: Stack(
-                    children: [
-                      Container(
-                        margin: EdgeInsets.only(
-                          right: context.locale.languageCode == 'ar' ? 32 : 0,
-                          left: context.locale.languageCode == 'en' ? 32 : 0,
-                        ),
-                        height: 50,
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: Theme.of(context)
-                              .primaryColor
-                              .withOpacity(_addedCart ? 1 : 0.5),
-                          boxShadow: [
-                            BoxShadow(
+                if (_selectedTab == 0)
+                  InkWell(
+                    onTap: _addedCart
+                        ? () => Navigator.push(
+                            context,
+                            CupertinoPageRoute(
+                                builder: (_) => const CartScreen()))
+                        : null,
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 10),
+                      child: Stack(
+                        children: [
+                          Container(
+                            margin: EdgeInsets.only(
+                              right:
+                                  context.locale.languageCode == 'ar' ? 32 : 0,
+                              left:
+                                  context.locale.languageCode == 'en' ? 32 : 0,
+                            ),
+                            height: 50,
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
                               color: Theme.of(context)
-                                  .shadowColor
-                                  .withOpacity(0.02),
-                              offset: const Offset(0, 0),
-                              blurRadius: 5,
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
-                              children: [
-                                40.pw,
-                                Text(
-                                  tr('cart_orders'),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(
-                                          fontSize:
-                                              Dimensions.FONT_SIZE_DEFAULT,
-                                          fontWeight: FontWeight.w700),
-                                  overflow: TextOverflow.ellipsis,
+                                  .primaryColor
+                                  .withOpacity(_addedCart ? 1 : 0.5),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Theme.of(context)
+                                      .shadowColor
+                                      .withOpacity(0.02),
+                                  offset: const Offset(0, 0),
+                                  blurRadius: 5,
                                 ),
                               ],
                             ),
-                            Row(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
-                                  '100 ${tr('rs')}',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(
-                                          fontSize:
-                                              Dimensions.FONT_SIZE_DEFAULT,
-                                          fontWeight: FontWeight.w700),
-                                  overflow: TextOverflow.ellipsis,
+                                Row(
+                                  children: [
+                                    40.pw,
+                                    Text(
+                                      tr('cart_orders'),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(
+                                              fontSize:
+                                                  Dimensions.FONT_SIZE_DEFAULT,
+                                              fontWeight: FontWeight.w700),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ],
                                 ),
-                                12.pw,
+                                Row(
+                                  children: [
+                                    Text(
+                                      '100 ${tr('rs')}',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .displaySmall
+                                          ?.copyWith(
+                                              fontSize:
+                                                  Dimensions.FONT_SIZE_DEFAULT,
+                                              fontWeight: FontWeight.w700),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    12.pw,
+                                  ],
+                                ),
                               ],
                             ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        height: 50,
-                        width: 50,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .secondary
-                              .withOpacity(_addedCart ? 1 : 0.5),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Theme.of(context).scaffoldBackgroundColor,
-                            width: 6,
                           ),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          _addedCart ? '1' : '0',
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                  fontWeight: FontWeight.w700),
-                        ),
+                          Container(
+                            height: 50,
+                            width: 50,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .secondary
+                                  .withOpacity(_addedCart ? 1 : 0.5),
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color:
+                                    Theme.of(context).scaffoldBackgroundColor,
+                                width: 6,
+                              ),
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              _addedCart ? '1' : '0',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                      fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-          ],
+              ],
+            );
+          },
         ),
       ),
     );
