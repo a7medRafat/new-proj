@@ -59,7 +59,7 @@ class _MenuViewState extends State<MenuView> {
           setState(() {});
 
           if (tabs.isNotEmpty) {
-            cubit.getMeals(widget.branchId, tabs[_selectedTab].id ?? 0);
+            cubit.getMeals(widget.branchId, tabs[_selectedTab].id ?? 0, 0);
           }
         } else if (state is GetBranchMealCategoriesErrorState) {
           showCustomSnackBar(state.error, context, isError: true);
@@ -114,7 +114,7 @@ class _MenuViewState extends State<MenuView> {
                         _selectedTab = value;
                         setState(() {});
                         cubit.getMeals(
-                            widget.branchId, tabs[_selectedTab].id ?? 0);
+                            widget.branchId, tabs[_selectedTab].id ?? 0, 0);
                       },
                       tabs: tabs
                           .map((tab) => Tab(

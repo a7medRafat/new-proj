@@ -37,6 +37,7 @@ class BranchModel {
       this.tableBooking,
       this.bookingFees,
       this.verifiedEmail,
+      this.hasSpecialOffer,
       this.favourite,
       this.rates,
       this.ratesCount,
@@ -62,6 +63,7 @@ class BranchModel {
     rates = json['rates'];
     ratesCount = json['rates_count'];
     processingTime = json['processing_time'];
+    hasSpecialOffer = json['has_special_offer'];
     if (json['cover_images'] != null) {
       coverImages = <ImageModel>[];
       json['cover_images'].forEach((v) {

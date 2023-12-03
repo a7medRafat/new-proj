@@ -19,6 +19,8 @@ class MealsCubit extends Cubit<MealsStates> {
 
   List<BranchMealCategoryModel>? mealCategories;
   List<MealModel>? meals;
+  List<MealModel>? orderTogetherMeals;
+  MealModel? meal;
 
   Future<void> getBranchMealCategories(int branchId) async {
     emit(GetBranchMealCategoriesLoadingState());
@@ -64,17 +66,18 @@ class MealsCubit extends Cubit<MealsStates> {
     });
   }
 
-  Future<void> getMeals(int branchId, int categoryId) async {
+  Future<void> getMeals(int branchId, int categoryId, int orderTogether) async {
     emit(GetMealsLoadingState());
     final token = await UserModel.getToken;
 
-    meals = null;
+    orderTogether == 0 ? meals = null : orderTogetherMeals = null;
     await _api
         .getData(
-      ApiNames.geMeals,
+      ApiNames.getMeals,
       query: {
         'branch_id': branchId,
         'meal_category_id': categoryId,
+        'order_together': orderTogether,
       },
       token: token,
     )
@@ -82,10 +85,18 @@ class MealsCubit extends Cubit<MealsStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        meals = [];
+        if (orderTogether == 1) {
+          orderTogetherMeals = [];
 
-        for (final faq in data['data']) {
-          meals?.add(MealModel.fromJson(faq));
+          for (final faq in data['data']) {
+            orderTogetherMeals?.add(MealModel.fromJson(faq));
+          }
+        } else {
+          meals = [];
+
+          for (final faq in data['data']) {
+            meals?.add(MealModel.fromJson(faq));
+          }
         }
 
         emit(GetMealsSuccessState(message: data['message'] ?? ""));
@@ -106,6 +117,43 @@ class MealsCubit extends Cubit<MealsStates> {
       print(e);
       print(s);
       emit(GetMealsErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getMealDetails(int id) async {
+    emit(GetMealDetailsLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .getData(
+      '${ApiNames.getMeals}/$id',
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        meal = MealModel.fromJson(data['data']);
+
+        emit(GetMealDetailsSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        emit(GetMealDetailsErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(GetMealDetailsErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(GetMealDetailsErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetMealDetailsErrorState('${data['message']}'));
+        } else {
+          emit(GetMealDetailsErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(GetMealDetailsErrorState(e.toString()));
     });
   }
 }

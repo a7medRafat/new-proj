@@ -27,3 +27,16 @@ class GetMealsErrorState extends MealsStates {
 }
 
 class GetMealsLoadingState extends MealsStates {}
+
+class GetMealDetailsSuccessState extends MealsStates {
+  GetMealDetailsSuccessState({required this.message});
+  String message;
+}
+
+class GetMealDetailsErrorState extends MealsStates {
+  GetMealDetailsErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class GetMealDetailsLoadingState extends MealsStates {}

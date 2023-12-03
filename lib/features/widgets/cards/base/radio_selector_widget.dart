@@ -10,27 +10,29 @@ class RadioSelectorWidget extends StatelessWidget {
       {super.key,
       this.onTap,
       this.price,
+      required this.id,
       required this.title,
       this.selected = false,
       this.isCheckbox = false});
 
+  final int id;
   final String title;
   final bool selected;
-  final Function(String)? onTap;
+  final Function(int)? onTap;
   final bool isCheckbox;
   final num? price;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => onTap!(title),
+      onTap: () => onTap!(id),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           isCheckbox
               ? Expanded(
                   child: CheckboxTitled(
-                    onTap: () => onTap!(title),
+                    onTap: () => onTap!(id),
                     title: title,
                     selected: selected,
                   ),
@@ -44,7 +46,7 @@ class RadioSelectorWidget extends StatelessWidget {
                             : null),
                     8.pw,
                     Text(
-                      tr(title),
+                      title,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           fontSize: Dimensions.FONT_SIZE_DEFAULT,
                           fontWeight: FontWeight.w400),

@@ -48,7 +48,8 @@ class ApiNames {
 
   ///======================= Meals =======================///
   static const String getBranchMealCategories = 'client/branches/categories';
-  static const String geMeals = 'client/branches/meals';
+  static const String getMeals = 'client/branches/meals';
+  static const String getMealDetails = 'client/branches/meals';
 
   ///======================= Payment =======================///
   static const String stripe = 'payment_intents';

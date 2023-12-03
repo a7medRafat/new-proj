@@ -119,19 +119,19 @@ class _RestaurantCardState extends State<RestaurantCard> {
                           8.ph,
                           Row(
                             children: [
-                              SvgPicture.asset('clock'.toSvg),
-                              4.pw,
-                              Text(
-                                '${widget.branch.processingTime} ${tr('minute')}',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displayMedium
-                                    ?.copyWith(
-                                        fontSize:
-                                            Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                        fontWeight: FontWeight.w400),
-                              ),
-                              14.pw,
+                              // SvgPicture.asset('clock'.toSvg),
+                              // 4.pw,
+                              // Text(
+                              //   '${widget.branch.processingTime} ${tr('minute')}',
+                              //   style: Theme.of(context)
+                              //       .textTheme
+                              //       .displayMedium
+                              //       ?.copyWith(
+                              //           fontSize:
+                              //               Dimensions.FONT_SIZE_EXTRA_SMALL,
+                              //           fontWeight: FontWeight.w400),
+                              // ),
+                              // 14.pw,
                               SvgPicture.asset('location'.toSvg),
                               4.pw,
                               Text(

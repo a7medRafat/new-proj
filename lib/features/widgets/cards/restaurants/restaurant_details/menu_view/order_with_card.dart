@@ -1,7 +1,10 @@
 import 'dart:async';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
@@ -51,31 +54,47 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
               // shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
-            child: Image.asset(
-              widget.imagePath,
-              // width: 30,
-              // height: 65,
-              // fit: BoxFit.cover,
+            child: CachedNetworkImage(
+              imageUrl: widget.imagePath,
+              width: 60.w,
+              height: 95.h,
+              fit: BoxFit.cover,
+              progressIndicatorBuilder: (context, url, downloadProgress) =>
+                  const CupertinoActivityIndicator(),
+              errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
+            // child: Image.asset(
+            //   widget.imagePath,
+            //   width: 30,
+            //   height: 65,
+            //   // fit: BoxFit.cover,
+            // ),
           ),
           8.ph,
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  widget.title,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                      fontWeight: FontWeight.w400),
+                Expanded(
+                  child: Text(
+                    widget.title,
+                    textAlign: TextAlign.start,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w400),
+                  ),
                 ),
-                // 10.pw,
-                Text(
-                  '${widget.price} ${tr('rs')}',
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                      fontWeight: FontWeight.w400),
+                4.pw,
+                Expanded(
+                  child: Text(
+                    '${widget.price} ${tr('rs')}',
+                    textAlign: TextAlign.end,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w400),
+                  ),
                 ),
               ],
             ),

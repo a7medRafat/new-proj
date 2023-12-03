@@ -1,3 +1,6 @@
+import 'package:jai/models/extra_model.dart';
+import 'package:jai/models/meal_size_model.dart';
+
 class MealModel {
   int? id;
   String? name;
@@ -9,8 +12,11 @@ class MealModel {
   int? mealCategoryId;
   int? branchId;
   bool? orderTogether;
+  bool? favourite;
   num? processingTime;
   String? imagePath;
+  List<MealSizeModel>? sizes;
+  List<ExtraModel>? extras;
 
   MealModel({
     this.id,
@@ -22,9 +28,12 @@ class MealModel {
     this.status,
     this.mealCategoryId,
     this.branchId,
+    this.favourite,
     this.orderTogether,
     this.processingTime,
     this.imagePath,
+    this.sizes,
+    this.extras,
   });
 
   MealModel.fromJson(Map<String, dynamic> json) {
@@ -35,9 +44,19 @@ class MealModel {
     offerPrice = json['offer_price'];
     statusId = json['status_id'];
     processingTime = json['processing_time'];
+    favourite = json['favourite'];
     mealCategoryId = json['meal_category_id'];
     branchId = json['branch_id'];
     orderTogether = json['order_together'];
     imagePath = json['image_path'];
+    if (json['sizes'] != null) {
+      sizes = [];
+      json['sizes'].forEach((size) => sizes!.add(MealSizeModel.fromJson(size)));
+    }
+    if (json['extras'] != null) {
+      extras = [];
+      json['extras']
+          .forEach((extra) => extras!.add(ExtraModel.fromJson(extra)));
+    }
   }
 }

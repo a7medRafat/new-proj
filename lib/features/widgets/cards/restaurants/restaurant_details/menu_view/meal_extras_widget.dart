@@ -3,17 +3,20 @@ import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/base/radio_selector_widget.dart';
+import 'package:jai/models/extra_model.dart';
 
 class MealExtrasWidget extends StatelessWidget {
   const MealExtrasWidget(
       {super.key,
       required this.title,
       required this.onSelect,
+      required this.extras,
       required this.selectedExtras});
 
   final String title;
-  final Function(String) onSelect;
-  final List<String> selectedExtras;
+  final Function(int) onSelect;
+  final List<ExtraModel> selectedExtras;
+  final List<ExtraModel> extras;
 
   @override
   Widget build(BuildContext context) {
@@ -45,29 +48,37 @@ class MealExtrasWidget extends StatelessWidget {
               fontWeight: FontWeight.w400),
         ),
         12.ph,
-        RadioSelectorWidget(
-          onTap: onSelect,
-          title: tr('extra_cheese'),
-          price: 3,
-          isCheckbox: true,
-          selected: selectedExtras.contains(tr('extra_cheese')),
+        ...extras.map(
+          (extra) => Column(
+            children: [
+              RadioSelectorWidget(
+                onTap: onSelect,
+                title: extra.name ?? '',
+                price: extra.price,
+                isCheckbox: true,
+                selected: selectedExtras.contains(extra),
+                id: extra.id!,
+              ),
+              10.ph,
+            ],
+          ),
         ),
-        10.ph,
-        RadioSelectorWidget(
-          onTap: onSelect,
-          title: tr('extra_chicken'),
-          price: 7,
-          isCheckbox: true,
-          selected: selectedExtras.contains(tr('extra_chicken')),
-        ),
-        10.ph,
-        RadioSelectorWidget(
-          onTap: onSelect,
-          title: tr('extra_meat'),
-          price: 10,
-          isCheckbox: true,
-          selected: selectedExtras.contains(tr('extra_meat')),
-        ),
+        // 10.ph,
+        // RadioSelectorWidget(
+        //   onTap: onSelect,
+        //   title: tr('extra_chicken'),
+        //   price: 7,
+        //   isCheckbox: true,
+        //   selected: selectedExtras.contains(tr('extra_chicken')),
+        // ),
+        // 10.ph,
+        // RadioSelectorWidget(
+        //   onTap: onSelect,
+        //   title: tr('extra_meat'),
+        //   price: 10,
+        //   isCheckbox: true,
+        //   selected: selectedExtras.contains(tr('extra_meat')),
+        // ),
       ],
     );
   }

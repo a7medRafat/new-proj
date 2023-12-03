@@ -4,7 +4,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
-import 'package:jai/features/widgets/cards/base/radio_selector_widget.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
 import 'package:quiver/strings.dart';
@@ -62,57 +61,57 @@ class _CancelBottomSheetState extends State<CancelBottomSheet> {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               children: [
-                if (widget.isReservation) ...{
-                  RadioSelectorWidget(
-                    onTap: (value) {
-                      _validation = false;
-                      _selectedOption = value;
-                      setState(() {});
-                    },
-                    title: 'not_able_attend',
-                    selected: _selectedOption == 'not_able_attend',
-                  ),
-                  10.ph,
-                  RadioSelectorWidget(
-                    onTap: (value) {
-                      _validation = false;
-                      _selectedOption = value;
-                      setState(() {});
-                    },
-                    title: 'change_reservation_time',
-                    selected: _selectedOption == 'change_reservation_time',
-                  ),
-                } else ...{
-                  RadioSelectorWidget(
-                    onTap: (value) {
-                      _validation = false;
-                      _selectedOption = value;
-                      setState(() {});
-                    },
-                    title: 'wrong_food',
-                    selected: _selectedOption == 'wrong_food',
-                  ),
-                  10.ph,
-                  RadioSelectorWidget(
-                    onTap: (value) {
-                      _validation = false;
-                      _selectedOption = value;
-                      setState(() {});
-                    },
-                    title: 'too_much_time_deliver',
-                    selected: _selectedOption == 'too_much_time_deliver',
-                  ),
-                },
-                10.ph,
-                RadioSelectorWidget(
-                  onTap: (value) {
-                    _validation = false;
-                    _selectedOption = value;
-                    setState(() {});
-                  },
-                  title: 'other_reasons',
-                  selected: _selectedOption == 'other_reasons',
-                ),
+                // if (widget.isReservation) ...{
+                //   RadioSelectorWidget(
+                //     onTap: (value) {
+                //       _validation = false;
+                //       _selectedOption = value;
+                //       setState(() {});
+                //     },
+                //     title: 'not_able_attend',
+                //     selected: _selectedOption == 'not_able_attend',
+                //   ),
+                //   10.ph,
+                //   RadioSelectorWidget(
+                //     onTap: (value) {
+                //       _validation = false;
+                //       _selectedOption = value;
+                //       setState(() {});
+                //     },
+                //     title: 'change_reservation_time',
+                //     selected: _selectedOption == 'change_reservation_time',
+                //   ),
+                // } else ...{
+                //   RadioSelectorWidget(
+                //     onTap: (value) {
+                //       _validation = false;
+                //       _selectedOption = value;
+                //       setState(() {});
+                //     },
+                //     title: 'wrong_food',
+                //     selected: _selectedOption == 'wrong_food',
+                //   ),
+                //   10.ph,
+                //   RadioSelectorWidget(
+                //     onTap: (value) {
+                //       _validation = false;
+                //       _selectedOption = value;
+                //       setState(() {});
+                //     },
+                //     title: 'too_much_time_deliver',
+                //     selected: _selectedOption == 'too_much_time_deliver',
+                //   ),
+                // },
+                // 10.ph,
+                // RadioSelectorWidget(
+                //   onTap: (value) {
+                //     _validation = false;
+                //     _selectedOption = value;
+                //     setState(() {});
+                //   },
+                //   title: 'other_reasons',
+                //   selected: _selectedOption == 'other_reasons',
+                // ),
                 if (_validation) ...{
                   12.ph,
                   Text(
