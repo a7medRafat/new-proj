@@ -110,6 +110,7 @@ class _MenuViewState extends State<MenuView> {
                       indicatorColor:
                           Theme.of(context).textTheme.headlineSmall?.color,
                       onTap: (value) {
+                        if (_selectedTab == value) return;
                         _selectedTab = value;
                         setState(() {});
                         cubit.getMeals(

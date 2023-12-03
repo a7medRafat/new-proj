@@ -171,10 +171,12 @@ class BranchesCubit extends Cubit<BranchesStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        // branches = [];
-        //
-        // for (final faq in data['data']) {
-        //   branches?.add(BranchModel.fromJson(faq));
+        // final tmpBranch =
+        //     branches?.firstWhere((branch) => branch.id == branchId);
+        // if (tmpBranch != null) {
+        //   tmpBranch.favourite = !(tmpBranch.favourite ?? false);
+        //   branches?.removeWhere((branch) => branch.id == branchId);
+        //   branches?.add(tmpBranch);
         // }
 
         emit(AddFavBranchSuccessState(message: data['message']));
