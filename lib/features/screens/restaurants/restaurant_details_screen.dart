@@ -92,18 +92,25 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                       floating: false,
                       backgroundColor: Theme.of(context).cardColor,
                       expandedHeight: 275.h,
-                      leading: IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: SvgPicture.asset(
-                          'arrow_back'.toSvg,
-                          matchTextDirection: true,
-                          height: 24,
-                          width: 24,
+                      leading: Container(
+                        margin: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor.withOpacity(0.5),
+                          shape: BoxShape.circle,
+                        ),
+                        child: IconButton(
+                          onPressed: () => Navigator.pop(context),
+                          icon: SvgPicture.asset(
+                            'arrow_back'.toSvg,
+                            matchTextDirection: true,
+                            height: 24,
+                            width: 24,
+                          ),
                         ),
                       ),
                       flexibleSpace: FlexibleSpaceBar(
-                        background:
-                            RestaurantImagesCarouselSlidersWidget(data: _data),
+                        background: RestaurantImagesCarouselSlidersWidget(
+                            data: cubit.branch?.coverImages ?? []),
                         // background: Image.asset(
                         //   'restaurant_cover'.toImage,
                         //   width: double.infinity,

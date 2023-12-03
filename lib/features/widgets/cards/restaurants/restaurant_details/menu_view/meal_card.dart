@@ -1,5 +1,8 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
@@ -71,7 +74,7 @@ class MealCard extends StatelessWidget {
                           SvgPicture.asset('clock'.toSvg),
                           4.pw,
                           Text(
-                            '${meal.processingTime?.minute} ${tr('minute')}',
+                            '${meal.processingTime} ${tr('minute')}',
                             style: Theme.of(context)
                                 .textTheme
                                 .displayMedium
@@ -105,25 +108,48 @@ class MealCard extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(
-            height: 84,
-            width: 84,
-            child: CircleAvatar(
+          CachedNetworkImage(
+            imageUrl: meal.imagePath ?? '',
+            width: 88.w,
+            height: 88.h,
+            fit: BoxFit.cover,
+            imageBuilder: (context, imageProvider) => CircleAvatar(
               radius: 56,
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-              child: Padding(
-                padding: const EdgeInsets.all(8), // Border radius
-                child: ClipOval(
-                  child: Image.asset(
-                    'food'.toImage,
-                    height: 84,
-                    width: 84,
-                    fit: BoxFit.fill,
+              child: Container(
+                margin: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  image: DecorationImage(
+                    image: imageProvider,
+                    fit: BoxFit.cover,
                   ),
                 ),
               ),
             ),
+            progressIndicatorBuilder: (context, url, downloadProgress) =>
+                const CupertinoActivityIndicator(),
+            errorWidget: (context, url, error) => const Icon(Icons.error),
           ),
+          // SizedBox(
+          //   height: 84,
+          //   width: 84,
+          //   child: CircleAvatar(
+          //     radius: 56,
+          //     backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          //     child: Padding(
+          //       padding: const EdgeInsets.all(8), // Border radius
+          //       child: ClipOval(
+          //         child: Image.asset(
+          //           'food'.toImage,
+          //           height: 84,
+          //           width: 84,
+          //           fit: BoxFit.fill,
+          //         ),
+          //       ),
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

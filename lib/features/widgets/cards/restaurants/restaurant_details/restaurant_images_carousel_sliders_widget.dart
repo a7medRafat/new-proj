@@ -1,11 +1,14 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:jai/models/image_model.dart';
 
 class RestaurantImagesCarouselSlidersWidget extends StatefulWidget {
   const RestaurantImagesCarouselSlidersWidget({super.key, required this.data});
 
-  final List<String> data;
+  final List<ImageModel> data;
 
   @override
   State<RestaurantImagesCarouselSlidersWidget> createState() =>
@@ -36,18 +39,24 @@ class _RestaurantImagesCarouselSlidersWidgetState
             },
           ),
           itemCount: widget.data.length,
-          itemBuilder: (BuildContext context, int index, int i) {
-            return ClipRRect(
-              borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(10)),
-              child: Image.asset(
-                widget.data[index],
-                width: double.maxFinite,
-                height: double.maxFinite,
-                fit: BoxFit.cover,
+          itemBuilder: (BuildContext context, int index, int i) =>
+              CachedNetworkImage(
+            imageUrl: widget.data[index].imagePath ?? '',
+            width: double.maxFinite,
+            height: double.maxFinite,
+            fit: BoxFit.cover,
+            imageBuilder: (context, imageProvider) => Container(
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: imageProvider,
+                  fit: BoxFit.cover,
+                ),
               ),
-            );
-          },
+            ),
+            progressIndicatorBuilder: (context, url, downloadProgress) =>
+                const CupertinoActivityIndicator(),
+            errorWidget: (context, url, error) => const Icon(Icons.error),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.all(24),
