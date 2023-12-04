@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flrx_validator/flrx_validator.dart';
 import 'package:flutter/cupertino.dart';
@@ -6,6 +8,8 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/cart/cart_cubit.dart';
+import 'package:jai/cubit/cart/cart_states.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/more/my_cars/my_cars_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
@@ -15,8 +19,10 @@ import 'package:jai/features/widgets/cards/base/empty_widget.dart';
 import 'package:jai/features/widgets/cards/cart/cart_meal_card.dart';
 import 'package:jai/features/widgets/cards/cart/cart_price_details_widget.dart';
 import 'package:jai/features/widgets/cards/cart/receive_type_selector.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:jai/models/cart_details_model.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key, this.fromNav = false});
@@ -29,40 +35,48 @@ class CartScreen extends StatefulWidget {
 
 class _CartScreenState extends State<CartScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController _couponController = TextEditingController();
   bool _autoValidate = false;
 
   int _selectedTab = 0;
   bool _carSelected = false;
-  String? _coupon;
+  // String? _coupon;
 
-  late List<CartMealCard> _meals;
+  late List<CartDetails> _meals;
 
   @override
   void initState() {
     super.initState();
-    _meals = [
-      CartMealCard(
-        onDelete: (index) {
-          _meals.removeWhere((notification) => notification.index == index);
-          setState(() {});
-        },
-        index: 0,
-      ),
-      CartMealCard(
-        onDelete: (index) {
-          _meals.removeWhere((notification) => notification.index == index);
-          setState(() {});
-        },
-        index: 1,
-      ),
-      CartMealCard(
-        onDelete: (index) {
-          _meals.removeWhere((notification) => notification.index == index);
-          setState(() {});
-        },
-        index: 2,
-      ),
-    ];
+    _getData();
+    // _meals = [
+    //   CartMealCard(
+    //     onDelete: (index) {
+    //       _meals.removeWhere((notification) => notification.index == index);
+    //       setState(() {});
+    //     },
+    //     index: 0,
+    //   ),
+    //   CartMealCard(
+    //     onDelete: (index) {
+    //       _meals.removeWhere((notification) => notification.index == index);
+    //       setState(() {});
+    //     },
+    //     index: 1,
+    //   ),
+    //   CartMealCard(
+    //     onDelete: (index) {
+    //       _meals.removeWhere((notification) => notification.index == index);
+    //       setState(() {});
+    //     },
+    //     index: 2,
+    //   ),
+    // ];
+  }
+
+  _getData() {
+    final CartCubit cubit = CartCubit.get(context);
+
+    cubit.getCart();
   }
 
   _submitCoupon() {
@@ -73,6 +87,14 @@ class _CartScreenState extends State<CartScreen> {
 
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
+
+    CartCubit cubit = CartCubit.get(context);
+
+    if (_couponController.text == cubit.appliedCoupon?.code) {
+      showCustomSnackBar(tr('using_existing_coupon'), context);
+      return;
+    }
+    cubit.applyCoupon(coupon: _couponController.text);
   }
 
   @override
@@ -110,117 +132,217 @@ class _CartScreenState extends State<CartScreen> {
           8.pw,
         ],
       ),
-      body: _meals.isEmpty
-          ? EmptyWidget(
-              title: tr('empty_cart'),
-              assetPath: 'empty_cart'.toSvg,
-            )
-          : Form(
-              key: _formKey,
-              autovalidateMode: _autoValidate
-                  ? AutovalidateMode.always
-                  : AutovalidateMode.disabled,
-              child: ListView(
-                physics: const BouncingScrollPhysics(),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                children: [
-                  Text(
-                    tr('orders'),
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                        fontWeight: FontWeight.w700),
-                  ),
-                  6.ph,
-                  SlidableAutoCloseBehavior(
-                    child: Column(
-                      children: _meals.map((meal) => meal).toList(),
-                    ),
-                  ),
-                  24.ph,
-                  Text(
-                    tr('receive_way'),
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                        fontWeight: FontWeight.w700),
-                  ),
-                  6.ph,
-                  Row(
+      body: BlocConsumer<CartCubit, CartStates>(
+        listener: (context, state) async {
+          if (state is GetCartErrorState) {
+            showCustomSnackBar(state.error, context,
+                isError: true, isToast: true);
+          } else if (state is GetCartSuccessState) {
+            CartCubit cubit = CartCubit.get(context);
+            _meals = List.of(cubit.cart?.details ?? []);
+            _selectedTab = cubit.cart?.deliveryTypeId == 1 ? 0 : 1;
+          }
+          if (state is ApplyCouponSuccessState) {
+            _couponController.text = '';
+            _autoValidate = false;
+          }
+        },
+        builder: (context, state) {
+          CartCubit cubit = CartCubit.get(context);
+          if (state is GetCartLoadingState) {
+            return Center(
+              child: Platform.isAndroid
+                  ? const CircularProgressIndicator()
+                  : const CupertinoActivityIndicator(),
+            );
+          }
+          return _meals.isEmpty
+              ? EmptyWidget(
+                  title: tr('empty_cart'),
+                  assetPath: 'empty_cart'.toSvg,
+                )
+              : Form(
+                  key: _formKey,
+                  autovalidateMode: _autoValidate
+                      ? AutovalidateMode.always
+                      : AutovalidateMode.disabled,
+                  child: ListView(
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 10),
                     children: [
-                      Expanded(
-                        child: ReceiveTypeSelector(
-                          onTap: () {
-                            if (_selectedTab == 0) return;
-                            _selectedTab = 0;
-                            _carSelected = false;
-                            setState(() {});
-                          },
-                          title: tr('from_store'),
-                          assetPath: 'type_receiving'.toSvg,
-                          selected: _selectedTab == 0,
+                      Text(
+                        tr('orders'),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w700),
+                      ),
+                      6.ph,
+                      SlidableAutoCloseBehavior(
+                        child: Column(
+                          children: _meals
+                              .map(
+                                (meal) => CartMealCard(
+                                  onDelete: (id) {
+                                    _meals.removeWhere((meal) => meal.id == id);
+                                    setState(() {});
+                                  },
+                                  cartDetails: meal,
+                                ),
+                              )
+                              .toList(),
                         ),
                       ),
-                      10.pw,
-                      Expanded(
-                        child: ReceiveTypeSelector(
-                          onTap: () async {
-                            if (_selectedTab == 1) return;
-                            _selectedTab = 1;
-                            _carSelected = await Navigator.push(
-                                    context,
-                                    CupertinoPageRoute(
-                                        builder: (_) => const MyCarsScreen(
-                                            selector: true))) !=
-                                null;
-                            if (!_carSelected) _selectedTab = 0;
-                            setState(() {});
-                          },
-                          title:
-                              _carSelected ? '(نيسان أكس تريل)' : tr('to_car'),
-                          assetPath: 'type_car'.toSvg,
-                          selected: _selectedTab == 1,
+                      24.ph,
+                      Text(
+                        tr('receive_way'),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w700),
+                      ),
+                      6.ph,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: ReceiveTypeSelector(
+                              onTap: () {
+                                if (_selectedTab == 0) return;
+                                _selectedTab = 0;
+                                _carSelected = false;
+                                setState(() {});
+                              },
+                              title: tr('from_store'),
+                              assetPath: 'type_receiving'.toSvg,
+                              selected: _selectedTab == 0,
+                            ),
+                          ),
+                          10.pw,
+                          Expanded(
+                            child: ReceiveTypeSelector(
+                              onTap: () async {
+                                if (_selectedTab == 1) return;
+                                _selectedTab = 1;
+                                _carSelected = await Navigator.push(
+                                        context,
+                                        CupertinoPageRoute(
+                                            builder: (_) => const MyCarsScreen(
+                                                selector: true))) !=
+                                    null;
+                                if (!_carSelected) _selectedTab = 0;
+                                setState(() {});
+                              },
+                              title: _carSelected
+                                  ? '(نيسان أكس تريل)'
+                                  : tr('to_car'),
+                              assetPath: 'type_car'.toSvg,
+                              selected: _selectedTab == 1,
+                            ),
+                          ),
+                        ],
+                      ),
+                      24.ph,
+                      InputFormField(
+                        controller: _couponController,
+                        above: true,
+                        labelText: tr('coupon'),
+                        hintText: tr('enter_coupon_code'),
+                        fillColor: Theme.of(context).cardColor,
+                        prefixIcon: SvgPicture.asset('coupon'.toSvg),
+                        suffixIcon: state is ApplyCouponLoadingState
+                            ? SizedBox(
+                                height: 24,
+                                width: 24,
+                                child: Platform.isAndroid
+                                    ? const CircularProgressIndicator()
+                                    : const CupertinoActivityIndicator(),
+                              )
+                            : InkWell(
+                                onTap: _submitCoupon,
+                                child: Text(
+                                  tr('add'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w400),
+                                ),
+                              ),
+                        // onSaved: (coupon) => _coupon = coupon,
+                        validator: Validator(
+                          rules: [
+                            RequiredRule(
+                                validationMessage: tr('coupon_validation')),
+                          ],
                         ),
                       ),
+                      8.ph,
+                      if (cubit.appliedCoupon == null) ...{
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.close,
+                              color: Theme.of(context).colorScheme.secondary,
+                              size: 16,
+                            ),
+                            4.pw,
+                            Text(
+                              tr('wrong_code'),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelMedium
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                      fontWeight: FontWeight.w700),
+                            ),
+                          ],
+                        ),
+                      } else ...{
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.check,
+                              color: Theme.of(context)
+                                  .textTheme
+                                  .headlineMedium!
+                                  .color,
+                              size: 16,
+                            ),
+                            4.pw,
+                            Text(
+                              cubit.appliedCoupon?.code ?? '',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headlineMedium
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                      fontWeight: FontWeight.w700),
+                            ),
+                          ],
+                        ),
+                      },
+                      24.ph,
+                      CartPriceDetailsWidget(
+                        cart: cubit.cart!,
+                        coupon: cubit.appliedCoupon,
+                      ),
+                      24.ph,
+                      CustomButton(
+                        onTap: () => Navigator.push(
+                            context,
+                            CupertinoPageRoute(
+                                builder: (_) => const PaymentScreen())),
+                        title: tr('pay'),
+                      ),
+                      100.ph,
                     ],
                   ),
-                  24.ph,
-                  InputFormField(
-                    above: true,
-                    labelText: tr('coupon'),
-                    hintText: tr('enter_coupon_code'),
-                    fillColor: Theme.of(context).cardColor,
-                    prefixIcon: SvgPicture.asset('coupon'.toSvg),
-                    suffixIcon: InkWell(
-                      onTap: _submitCoupon,
-                      child: Text(
-                        tr('add'),
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w400),
-                      ),
-                    ),
-                    onSaved: (coupon) => _coupon = coupon,
-                    validator: Validator(
-                      rules: [
-                        RequiredRule(
-                            validationMessage: tr('coupon_validation')),
-                      ],
-                    ),
-                  ),
-                  24.ph,
-                  const CartPriceDetailsWidget(),
-                  24.ph,
-                  CustomButton(
-                    onTap: () => Navigator.push(
-                        context,
-                        CupertinoPageRoute(
-                            builder: (_) => const PaymentScreen())),
-                    title: tr('pay'),
-                  ),
-                  100.ph,
-                ],
-              ),
-            ),
+                );
+        },
+      ),
     );
   }
 }

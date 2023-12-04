@@ -3,9 +3,29 @@ import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/base/details_row.dart';
+import 'package:jai/models/cart_model.dart';
+import 'package:jai/models/coupon_model.dart';
 
 class CartPriceDetailsWidget extends StatelessWidget {
-  const CartPriceDetailsWidget({super.key});
+  const CartPriceDetailsWidget({super.key, required this.cart, this.coupon});
+
+  final CartModel cart;
+  final CouponModel? coupon;
+
+  _calculateTotal() {
+    if (coupon?.couponType?.id == 1) {
+      return (cart.amount ?? 0) -
+          ((cart.amount ?? 0) * ((coupon?.value ?? 0) / 100));
+    }
+    return (cart.amount ?? 0) - (coupon?.value ?? 0);
+  }
+
+  _calculateCouponAmount() {
+    if (coupon?.couponType?.id == 1) {
+      return (cart.amount ?? 0) * ((coupon?.value ?? 0) / 100);
+    }
+    return coupon?.value ?? 0;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -21,24 +41,27 @@ class CartPriceDetailsWidget extends StatelessWidget {
         6.ph,
         DetailsRow(
           title: tr('product_price'),
-          data: '200 ${tr('rs')}',
+          data: '${cart.amount} ${tr('rs')}',
         ),
         DetailsRow(
           title: tr('discounts'),
-          data: '0.0 ${tr('rs')}',
+          data: '- ${_calculateCouponAmount()} ${tr('rs')}',
+          isGreenColor: true,
         ),
         DetailsRow(
           title: tr('extras'),
-          data: '6.0 ${tr('rs')}',
-        ),
-        DetailsRow(
-          title: tr('tax'),
           data: '0.0 ${tr('rs')}',
         ),
+
+        /// TODO: Tax add when come from api
+        // DetailsRow(
+        //   title: tr('tax'),
+        //   data: '0.0 ${tr('rs')}',
+        // ),
         const Divider(),
         DetailsRow(
           title: tr('total'),
-          data: '206 ${tr('rs')}',
+          data: '${_calculateTotal()} ${tr('rs')}',
           isSecondaryColor: true,
           withBackground: true,
         ),

@@ -1,17 +1,20 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/models/cart_details_model.dart';
 import 'package:vibration/vibration.dart';
 
 class CartMealCard extends StatefulWidget {
   const CartMealCard(
-      {super.key, this.onTap, required this.index, required this.onDelete});
+      {super.key, required this.cartDetails, required this.onDelete});
 
-  final VoidCallback? onTap;
-  final int index;
+  final CartDetails cartDetails;
   final Function(int) onDelete;
 
   @override
@@ -22,9 +25,15 @@ class _CartMealCardState extends State<CartMealCard> {
   num _quantity = 1;
 
   @override
+  void initState() {
+    super.initState();
+    _quantity = widget.cartDetails.quantity ?? 1;
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Slidable(
-      key: ValueKey(widget.index.toString()),
+      key: ValueKey(widget.cartDetails.id.toString()),
       endActionPane: ActionPane(
         motion: const BehindMotion(),
         children: [
@@ -34,21 +43,13 @@ class _CartMealCardState extends State<CartMealCard> {
                 if (await Vibration.hasVibrator() ?? false) {
                   Vibration.vibrate(duration: 100);
                 }
-                widget.onDelete(widget.index);
+                widget.onDelete(widget.cartDetails.id!);
               },
               child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.secondary,
                   borderRadius: BorderRadius.circular(10),
-                  // borderRadius: BorderRadius.horizontal(
-                  //   left: context.locale.languageCode == 'ar'
-                  //       ? const Radius.circular(10)
-                  //       : const Radius.circular(0),
-                  //   right: context.locale.languageCode == 'en'
-                  //       ? const Radius.circular(10)
-                  //       : const Radius.circular(0),
-                  // ),
                 ),
                 alignment: Alignment.center,
                 child: Column(
@@ -86,16 +87,6 @@ class _CartMealCardState extends State<CartMealCard> {
             padding: const EdgeInsets.symmetric(vertical: 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              // borderRadius: BorderRadius.only(
-              //   topRight: Radius.circular(
-              //       context.locale.languageCode == 'ar' ? 10 : 0),
-              //   topLeft: Radius.circular(
-              //       context.locale.languageCode == 'en' ? 10 : 0),
-              //   bottomRight: Radius.circular(
-              //       context.locale.languageCode == 'ar' ? 10 : 0),
-              //   bottomLeft: Radius.circular(
-              //       context.locale.languageCode == 'en' ? 10 : 0),
-              // ),
               color: Theme.of(context).cardColor,
               boxShadow: [
                 BoxShadow(
@@ -110,7 +101,7 @@ class _CartMealCardState extends State<CartMealCard> {
                 64.pw,
                 Expanded(
                   child: Text(
-                    'لوريم إيبسوم نص شكلي',
+                    widget.cartDetails.meal?.name ?? '',
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         fontSize: Dimensions.FONT_SIZE_SMALL,
                         fontWeight: FontWeight.w400),
@@ -147,24 +138,28 @@ class _CartMealCardState extends State<CartMealCard> {
               ],
             ),
           ),
-          SizedBox(
-            height: 68,
-            width: 68,
-            child: CircleAvatar(
+          CachedNetworkImage(
+            imageUrl: widget.cartDetails.meal?.imagePath ?? '',
+            width: 78.w,
+            height: 78.h,
+            fit: BoxFit.cover,
+            imageBuilder: (context, imageProvider) => CircleAvatar(
               radius: 56,
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-              child: Padding(
-                padding: const EdgeInsets.all(8), // Border radius
-                child: ClipOval(
-                  child: Image.asset(
-                    'food'.toImage,
-                    height: 68,
-                    width: 68,
-                    fit: BoxFit.fill,
+              child: Container(
+                margin: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  image: DecorationImage(
+                    image: imageProvider,
+                    fit: BoxFit.cover,
                   ),
                 ),
               ),
             ),
+            progressIndicatorBuilder: (context, url, downloadProgress) =>
+                const CupertinoActivityIndicator(),
+            errorWidget: (context, url, error) => const Icon(Icons.error),
           ),
         ],
       ),

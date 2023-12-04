@@ -13,6 +13,7 @@ class DetailsRow extends StatelessWidget {
       this.dataStyle,
       this.languageCode,
       this.isSecondaryColor = false,
+      this.isGreenColor = false,
       this.withBackground = false,
       this.isClickableLauncher = false,
       this.isScreenshot = false,
@@ -24,6 +25,7 @@ class DetailsRow extends StatelessWidget {
   final TextStyle? dataStyle;
   final String? dataAssetPath;
   final bool isSecondaryColor;
+  final bool isGreenColor;
   final bool withBackground;
   final bool isClickableLauncher;
   final bool isScreenshot;
@@ -65,9 +67,11 @@ class DetailsRow extends StatelessWidget {
                   child: Text(
                     data,
                     style: dataStyle ??
-                        (isSecondaryColor
-                                ? Theme.of(context).textTheme.labelMedium
-                                : Theme.of(context).textTheme.bodyLarge)
+                        (isGreenColor
+                                ? Theme.of(context).textTheme.headlineMedium
+                                : isSecondaryColor
+                                    ? Theme.of(context).textTheme.labelMedium
+                                    : Theme.of(context).textTheme.bodyLarge)
                             ?.copyWith(
                                 fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                 fontWeight: FontWeight.w700),

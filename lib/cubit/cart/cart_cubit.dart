@@ -4,6 +4,8 @@ import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/add_meal_to_cart_params.dart';
 import 'package:jai/models/cart_counts_model.dart';
+import 'package:jai/models/cart_model.dart';
+import 'package:jai/models/coupon_model.dart';
 import 'package:jai/models/user_model.dart';
 
 import 'cart_states.dart';
@@ -18,6 +20,8 @@ class CartCubit extends Cubit<CartStates> {
   static CartCubit get(context) => BlocProvider.of(context);
 
   CartCountsModel? cartCounts;
+  CartModel? cart;
+  CouponModel? appliedCoupon;
 
   Future<void> addToCart({
     required int branchId,
@@ -73,6 +77,50 @@ class CartCubit extends Cubit<CartStates> {
     });
   }
 
+  Future<void> applyCoupon({required String coupon}) async {
+    emit(ApplyCouponLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .getData(
+      ApiNames.applyCoupon,
+      query: {
+        'code': coupon,
+      },
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        appliedCoupon = CouponModel.fromJson(data['data']);
+        emit(ApplyCouponSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        appliedCoupon = null;
+        emit(ApplyCouponErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        appliedCoupon = null;
+        emit(ApplyCouponErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        appliedCoupon = null;
+        emit(ApplyCouponErrorState(data['message']));
+      } else {
+        appliedCoupon = null;
+        if (data['message'] != null) {
+          emit(ApplyCouponErrorState('${data['message']}'));
+        } else {
+          emit(ApplyCouponErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      appliedCoupon = null;
+      print(e);
+      print(s);
+      emit(ApplyCouponErrorState(e.toString()));
+    });
+  }
+
   Future<void> getCartCounts() async {
     emit(GetCartCountsLoadingState());
     final token = await UserModel.getToken;
@@ -109,6 +157,44 @@ class CartCubit extends Cubit<CartStates> {
       print(e);
       print(s);
       emit(GetCartCountsErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getCart() async {
+    emit(GetCartLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .getData(
+      ApiNames.getCart,
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        cart = CartModel.fromJson(data['data']);
+
+        emit(GetCartSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        emit(GetCartErrorState(data['message'], statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(GetCartErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(GetCartErrorState(data['message']));
+      } else if (value.statusCode == 402) {
+        emit(GetCartErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetCartErrorState('${data['message']}'));
+        } else {
+          emit(GetCartErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(GetCartErrorState(e.toString()));
     });
   }
 }

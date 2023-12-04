@@ -53,6 +53,8 @@ class ApiNames {
 
   ///======================= Cart =======================///
   static const String addToCart = 'client/cart/add';
+  static const String applyCoupon = 'client/cart/check-coupon';
+  static const String getCart = 'client/cart';
   static const String getCartCounts = 'client/cart/simpleCartTotal';
 
   ///======================= Payment =======================///

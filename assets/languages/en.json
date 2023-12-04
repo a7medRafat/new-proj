@@ -235,5 +235,7 @@
   "fingerprint_login": "Put your fingerprint to login immediately",
   "sure_delete": "Are you sure you want delete your account?",
   "no_data": "There is no data to show",
-  "server_error": "An error occurred, please try again"
+  "server_error": "An error occurred, please try again",
+  "wrong_code": "Wrong Coupon Code",
+  "using_existing_coupon": "Your are using existing coupon"
 }
