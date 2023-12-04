@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dotted_border/dotted_border.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
@@ -6,6 +8,8 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/orders/orders_cubit.dart';
+import 'package:jai/cubit/orders/orders_states.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/payment/add_new_card_screen.dart';
@@ -47,8 +51,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
     }
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
-    Navigator.push(context,
-        CupertinoPageRoute(builder: (_) => const SuccessfullyOrderedScreen()));
+
+    OrdersCubit cubit = OrdersCubit.get(context);
+    cubit.applyOrder();
   }
 
   @override
@@ -97,6 +102,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
               .removeWhere((notification) => notification.index == index);
           setState(() {});
         },
+        onCVVChanged: (cvv) {
+          _savedCardCvv = cvv;
+          setState(() {});
+        },
         index: 1,
         selected: _selectedCard == 1,
       ),
@@ -116,6 +125,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
         onDelete: (index) {
           _creditCards
               .removeWhere((notification) => notification.index == index);
+          setState(() {});
+        },
+        onCVVChanged: (cvv) {
+          _savedCardCvv = cvv;
           setState(() {});
         },
         index: 2,
@@ -275,10 +288,33 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           24.ph,
                         ],
                       ),
-                      CustomButton(
-                        onTap: _submit,
-                        hasVibration: true,
-                        title: tr('confirm_pay'),
+                      BlocConsumer<OrdersCubit, OrdersStates>(
+                        listener: (context, state) async {
+                          if (state is ApplyOrderErrorState) {
+                            showCustomSnackBar(state.error, context,
+                                isError: true, isToast: true);
+                          } else if (state is ApplyOrderSuccessState) {
+                            Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) =>
+                                        const SuccessfullyOrderedScreen()));
+                          }
+                        },
+                        builder: (context, state) {
+                          if (state is ApplyOrderLoadingState) {
+                            return Center(
+                              child: Platform.isAndroid
+                                  ? const CircularProgressIndicator()
+                                  : const CupertinoActivityIndicator(),
+                            );
+                          }
+                          return CustomButton(
+                            onTap: _submit,
+                            hasVibration: true,
+                            title: tr('confirm_pay'),
+                          );
+                        },
                       ),
                     ],
                   ),

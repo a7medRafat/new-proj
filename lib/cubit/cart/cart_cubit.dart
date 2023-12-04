@@ -21,7 +21,7 @@ class CartCubit extends Cubit<CartStates> {
 
   CartCountsModel? cartCounts;
   CartModel? cart;
-  CouponModel? appliedCoupon;
+  CouponModel? appliedCoupon = CouponModel();
 
   Future<void> addToCart({
     required int branchId,
@@ -164,6 +164,7 @@ class CartCubit extends Cubit<CartStates> {
     emit(GetCartLoadingState());
     final token = await UserModel.getToken;
 
+    cart = null;
     await _api
         .getData(
       ApiNames.getCart,
@@ -173,8 +174,10 @@ class CartCubit extends Cubit<CartStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        cart = CartModel.fromJson(data['data']);
-
+        if (data['cart'] != null) {
+        } else {
+          cart = CartModel.fromJson(data['data']);
+        }
         emit(GetCartSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
         emit(GetCartErrorState(data['message'], statusCode: value.statusCode));

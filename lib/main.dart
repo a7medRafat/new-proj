@@ -12,6 +12,7 @@ import 'package:jai/cubit/favourite_locations/favourite_locations_cubit.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/cubit/meals/meals_cubit.dart';
+import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/features/screens/splash/splash_screen.dart';
 
 void main() async {
@@ -39,6 +40,8 @@ void main() async {
             create: (BuildContext context) => FavouriteLocationsCubit()),
         BlocProvider<CarsCubit>(create: (BuildContext context) => CarsCubit()),
         BlocProvider<CartCubit>(create: (BuildContext context) => CartCubit()),
+        BlocProvider<OrdersCubit>(
+            create: (BuildContext context) => OrdersCubit()),
       ],
       child: const MyApp(),
     ),

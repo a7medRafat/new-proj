@@ -299,7 +299,7 @@ class _CartScreenState extends State<CartScreen> {
                             ),
                           ],
                         ),
-                      } else ...{
+                      } else if (cubit.appliedCoupon?.id != null) ...{
                         Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
