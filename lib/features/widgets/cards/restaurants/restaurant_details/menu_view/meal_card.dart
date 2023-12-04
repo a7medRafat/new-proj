@@ -10,26 +10,29 @@ import 'package:jai/features/widgets/bottom_sheets/add_meal_to_cart_bottom_sheet
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 import 'package:jai/models/meal_model.dart';
 
-class MealCard extends StatelessWidget {
-  const MealCard({super.key, required this.meal, this.onTap, this.onCartAdded});
+class MealCard extends StatefulWidget {
+  const MealCard({super.key, required this.meal, this.onTap});
 
-  final Function(bool)? onCartAdded;
   final VoidCallback? onTap;
   final MealModel meal;
 
   @override
+  State<MealCard> createState() => _MealCardState();
+}
+
+class _MealCardState extends State<MealCard> {
+  @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () async {
-        final added = await showModalBottomSheet(
+        showModalBottomSheet(
           context: context,
           backgroundColor: Colors.transparent,
           isScrollControlled: true,
           useSafeArea: true,
           builder: (builder) =>
-              AddMealToCartBottomSheet(context: context, meal: meal),
+              AddMealToCartBottomSheet(context: context, meal: widget.meal),
         );
-        if (onCartAdded != null) onCartAdded!(added ?? false);
       },
       child: Stack(
         alignment: context.locale.languageCode == 'ar'
@@ -62,7 +65,7 @@ class MealCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        meal.name ?? '',
+                        widget.meal.name ?? '',
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_SMALL,
                             fontWeight: FontWeight.w400),
@@ -74,7 +77,7 @@ class MealCard extends StatelessWidget {
                           SvgPicture.asset('clock'.toSvg),
                           4.pw,
                           Text(
-                            '${meal.processingTime} ${tr('minute')}',
+                            '${widget.meal.processingTime} ${tr('minute')}',
                             style: Theme.of(context)
                                 .textTheme
                                 .displayMedium
@@ -86,7 +89,7 @@ class MealCard extends StatelessWidget {
                       ),
                       4.ph,
                       Text(
-                        '${meal.price} ${tr('rs')}',
+                        '${widget.meal.price} ${tr('rs')}',
                         style: Theme.of(context)
                             .textTheme
                             .labelMedium
@@ -109,7 +112,7 @@ class MealCard extends StatelessWidget {
             ),
           ),
           CachedNetworkImage(
-            imageUrl: meal.imagePath ?? '',
+            imageUrl: widget.meal.imagePath ?? '',
             width: 88.w,
             height: 88.h,
             fit: BoxFit.cover,

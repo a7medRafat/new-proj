@@ -51,6 +51,10 @@ class ApiNames {
   static const String getMeals = 'client/branches/meals';
   static const String getMealDetails = 'client/branches/meals';
 
+  ///======================= Cart =======================///
+  static const String addToCart = 'client/cart/add';
+  static const String getCartCounts = 'client/cart/simpleCartTotal';
+
   ///======================= Payment =======================///
   static const String stripe = 'payment_intents';
 }

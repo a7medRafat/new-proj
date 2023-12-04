@@ -13,10 +13,8 @@ import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/branch_meal_category_model.dart';
 
 class MenuView extends StatefulWidget {
-  const MenuView(
-      {super.key, required this.onCartAdded, required this.branchId});
+  const MenuView({super.key, required this.branchId});
 
-  final Function(bool) onCartAdded;
   final int branchId;
 
   @override
@@ -140,8 +138,7 @@ class _MenuViewState extends State<MenuView> {
                 child: Column(
                   children: cubit.meals
                           ?.map(
-                            (meal) => MealCard(
-                                meal: meal, onCartAdded: widget.onCartAdded),
+                            (meal) => MealCard(meal: meal),
                           )
                           .toList() ??
                       [],

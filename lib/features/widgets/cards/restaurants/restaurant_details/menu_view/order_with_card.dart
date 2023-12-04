@@ -8,17 +8,22 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/models/add_meal_to_cart_params.dart';
 
 class OrderTogetherCard extends StatefulWidget {
   const OrderTogetherCard(
       {super.key,
+      required this.id,
       required this.title,
       required this.price,
+      required this.onSelected,
       required this.imagePath});
 
   final String imagePath;
   final String title;
+  final int id;
   final num price;
+  final Function(AddMealToCartParams) onSelected;
 
   @override
   State<OrderTogetherCard> createState() => _OrderTogetherCardState();
@@ -105,6 +110,11 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
               onTap: () {
                 _added = true;
                 setState(() {});
+                widget.onSelected(AddMealToCartParams(
+                  id: widget.id,
+                  quantity: _quantity,
+                  price: widget.price,
+                ));
               },
               child: Container(
                 padding:
@@ -129,19 +139,28 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                   onTap: () {
                     _quantity++;
                     setState(() {});
+                    widget.onSelected(AddMealToCartParams(
+                      id: widget.id,
+                      quantity: _quantity,
+                      price: widget.price,
+                    ));
                   },
-                  onLongPress: () {
-                    timer = Timer.periodic(const Duration(milliseconds: 50),
-                        (timer) {
-                      _quantity++;
-                      setState(() {});
-                    });
-                    setState(() {});
-                  },
-                  onLongPressEnd: (_) {
-                    timer?.cancel();
-                    setState(() {});
-                  },
+                  // onLongPress: () {
+                  //   timer = Timer.periodic(const Duration(milliseconds: 50),
+                  //       (timer) {
+                  //     _quantity++;
+                  //     setState(() {});
+                  //     widget.onSelected(AddMealToCartParams(
+                  //       id: widget.id,
+                  //       quantity: _quantity,
+                  //     ));
+                  //   });
+                  //   setState(() {});
+                  // },
+                  // onLongPressEnd: (_) {
+                  //   timer?.cancel();
+                  //   setState(() {});
+                  // },
                   child: SvgPicture.asset(
                     'add'.toSvg,
                     height: 24,
@@ -161,29 +180,39 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                     if (_quantity == 1) {
                       _added = false;
                       setState(() {});
+                      widget.onSelected(AddMealToCartParams(
+                        id: widget.id,
+                        quantity: 0,
+                        price: widget.price,
+                      ));
                       return;
                     }
                     _quantity--;
                     setState(() {});
+                    widget.onSelected(AddMealToCartParams(
+                      id: widget.id,
+                      quantity: _quantity,
+                      price: widget.price,
+                    ));
                   },
-                  onLongPress: () {
-                    timer = Timer.periodic(const Duration(milliseconds: 50),
-                        (timer) {
-                      if (_quantity == 1) {
-                        _added = false;
-                        this.timer?.cancel();
-                        setState(() {});
-                        return;
-                      }
-                      _quantity--;
-                      setState(() {});
-                    });
-                    setState(() {});
-                  },
-                  onLongPressEnd: (_) {
-                    timer?.cancel();
-                    setState(() {});
-                  },
+                  // onLongPress: () {
+                  //   timer = Timer.periodic(const Duration(milliseconds: 50),
+                  //       (timer) {
+                  //     if (_quantity == 1) {
+                  //       _added = false;
+                  //       this.timer?.cancel();
+                  //       setState(() {});
+                  //       return;
+                  //     }
+                  //     _quantity--;
+                  //     setState(() {});
+                  //   });
+                  //   setState(() {});
+                  // },
+                  // onLongPressEnd: (_) {
+                  //   timer?.cancel();
+                  //   setState(() {});
+                  // },
                   child: SvgPicture.asset(
                     'minus'.toSvg,
                     height: 24,

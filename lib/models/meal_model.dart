@@ -59,4 +59,12 @@ class MealModel {
           .forEach((extra) => extras!.add(ExtraModel.fromJson(extra)));
     }
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is MealModel && runtimeType == other.runtimeType && id == other.id;
+
+  @override
+  int get hashCode => id.hashCode;
 }
