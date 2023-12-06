@@ -1,28 +1,46 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/features/widgets/cards/orders/order_card.dart';
 import 'package:jai/models/order_model.dart';
 
-class HistoryOrdersView extends StatelessWidget {
+class HistoryOrdersView extends StatefulWidget {
   const HistoryOrdersView({super.key, required this.orders});
 
   final List<OrderModel> orders;
+
+  @override
+  State<HistoryOrdersView> createState() => _HistoryOrdersViewState();
+}
+
+class _HistoryOrdersViewState extends State<HistoryOrdersView> {
+  int _counter = 0;
 
   @override
   Widget build(BuildContext context) {
     return ListView(
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.symmetric(vertical: 20),
-      children: orders.map((order) {
-        if (order.statusId == 1 || order.statusId == 2) return const SizedBox();
+      children: widget.orders.map((order) {
+        if (order.statusId == 1 || order.statusId == 2) {
+          _counter++;
+          if (_counter == widget.orders.length) {
+            return Center(
+              child: Text(
+                tr('no_data'),
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                    fontWeight: FontWeight.w700),
+              ),
+            );
+          } else {
+            return const SizedBox();
+          }
+        }
         return BlocProvider<OrderCubit>(
           create: (_) => OrderCubit(order),
           child: OrderCard(
-            // onTap: () => Navigator.push(
-            //     context,
-            //     CupertinoPageRoute(
-            //         builder: (_) => OrderDetailsScreen(order: order))),
             statusTextStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 fontSize: Dimensions.FONT_SIZE_SMALL,
                 fontWeight: FontWeight.w400),
@@ -31,34 +49,6 @@ class HistoryOrdersView extends StatelessWidget {
           ),
         );
       }).toList(),
-      // children: [
-      //   OrderCard(
-      //     onTap: () => Navigator.push(
-      //         context,
-      //         CupertinoPageRoute(
-      //             builder: (_) => const OrderDetailsScreen(isHistory: true))),
-      //     status: tr('details'),
-      //     statusTextStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-      //         fontSize: Dimensions.FONT_SIZE_SMALL,
-      //         fontWeight: FontWeight.w400),
-      //     statusBackgroundColor:
-      //         Theme.of(context).textTheme.labelLarge!.color!.withOpacity(0.1),
-      //     isHistory: true,
-      //   ),
-      //   OrderCard(
-      //     onTap: () => Navigator.push(
-      //         context,
-      //         CupertinoPageRoute(
-      //             builder: (_) => const OrderDetailsScreen(isHistory: true))),
-      //     status: tr('details'),
-      //     statusTextStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-      //         fontSize: Dimensions.FONT_SIZE_SMALL,
-      //         fontWeight: FontWeight.w400),
-      //     statusBackgroundColor:
-      //         Theme.of(context).textTheme.labelLarge!.color!.withOpacity(0.1),
-      //     isHistory: true,
-      //   ),
-      // ],
     );
   }
 }
