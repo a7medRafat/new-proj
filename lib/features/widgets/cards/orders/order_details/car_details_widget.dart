@@ -1,9 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/features/widgets/cards/car/car_detail_widget.dart';
+import 'package:jai/models/car_model.dart';
 
 class CarDetailsWidget extends StatelessWidget {
-  const CarDetailsWidget({super.key});
+  const CarDetailsWidget({super.key, required this.car});
+
+  final CarModel car;
 
   @override
   Widget build(BuildContext context) {
@@ -12,17 +15,17 @@ class CarDetailsWidget extends StatelessWidget {
       children: [
         CarDetailWidget(
           title: tr('car_type'),
-          data: 'نيسان أكس تريل',
+          data: car.type ?? '',
         ),
         const SizedBox(height: 40, child: VerticalDivider()),
         CarDetailWidget(
           title: tr('car_color'),
-          data: 'أبيض',
+          data: car.color ?? '',
         ),
         const SizedBox(height: 40, child: VerticalDivider()),
         CarDetailWidget(
           title: tr('car_plate'),
-          data: 'ف ث ر 1345',
+          data: car.plate ?? '',
         ),
       ],
     );

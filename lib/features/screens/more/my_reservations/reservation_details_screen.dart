@@ -8,7 +8,6 @@ import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/cancel_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
-import 'package:jai/features/widgets/cards/base/order_details_restaurant_widget.dart';
 import 'package:jai/features/widgets/cards/reservations/reservation_details/reservation_details_widget.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:screenshot/screenshot.dart';
@@ -77,7 +76,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
             ),
           ),
           24.ph,
-          OrderDetailRestaurantWidget(isHistory: widget.isHistory),
+          // OrderDetailRestaurantWidget(isHistory: widget.isHistory),
           24.ph,
           ReservationDetailsWidget(languageCode: languageCode),
         ],
@@ -173,8 +172,8 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
               ),
             ),
             24.ph,
-            OrderDetailRestaurantWidget(
-                isHistory: widget.isHistory, onShare: _takeAndShareScreenshot),
+            // OrderDetailRestaurantWidget(
+            //     isHistory: widget.isHistory, onShare: _takeAndShareScreenshot),
             24.ph,
             const ReservationDetailsWidget(),
             12.ph,

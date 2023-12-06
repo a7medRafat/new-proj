@@ -37,3 +37,16 @@ class GetSlidersErrorState extends GeneralStates {
 }
 
 class GetSlidersLoadingState extends GeneralStates {}
+
+class GetCancelReasonsSuccessState extends GeneralStates {
+  GetCancelReasonsSuccessState({required this.message});
+  String message;
+}
+
+class GetCancelReasonsErrorState extends GeneralStates {
+  GetCancelReasonsErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class GetCancelReasonsLoadingState extends GeneralStates {}

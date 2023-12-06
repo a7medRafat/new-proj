@@ -1,6 +1,7 @@
 import 'package:jai/models/branch_model.dart';
 import 'package:jai/models/cancel_reason_model.dart';
 import 'package:jai/models/car_model.dart';
+import 'package:jai/models/cart_details_model.dart';
 import 'package:jai/models/payment_summary_model.dart';
 
 class OrderModel {
@@ -9,7 +10,7 @@ class OrderModel {
   int? deliveryTypeId;
   String? deliveryType;
   String? processingTime;
-  int? amount;
+  num? amount;
   int? statusId;
   String? status;
   String? date;
@@ -17,6 +18,8 @@ class OrderModel {
   bool? arrived;
   CarModel? car;
   PaymentSummaryModel? paymentSummary;
+  String? paid;
+  List<CartDetails>? details;
 
   OrderModel(
       {this.id,
@@ -45,12 +48,19 @@ class OrderModel {
     statusId = json['status_id'];
     status = json['status'];
     arrived = json['arrived'];
-    car = json['car'];
+    paid = json['paid'];
+    car = json['car'] != null ? CarModel.fromJson(json['car']) : null;
     cancelReason = json['cancel_reason'] != null
         ? CancelReasonModel.fromJson(json['cancel_reason'])
         : null;
     paymentSummary = json['payment_summary'] != null
         ? PaymentSummaryModel.fromJson(json['payment_summary'])
         : null;
+    if (json['details'] != null) {
+      details = <CartDetails>[];
+      json['details'].forEach((detail) {
+        details!.add(CartDetails.fromJson(detail));
+      });
+    }
   }
 }

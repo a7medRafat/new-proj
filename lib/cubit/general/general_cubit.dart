@@ -2,9 +2,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/models/cancel_reason_model.dart';
 import 'package:jai/models/faq_model.dart';
 import 'package:jai/models/general_model.dart';
 import 'package:jai/models/slider_model.dart';
+import 'package:jai/models/user_model.dart';
 
 import 'general_states.dart';
 
@@ -20,6 +22,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
   List<GeneralModel>? generalsData;
   List<FaqModel>? faqs;
   List<SliderModel>? sliders;
+  List<CancelReasonModel>? cancelReasons;
 
   Future<void> getGeneralData({required String endpoint}) async {
     emit(GetDataLoadingState());
@@ -126,6 +129,50 @@ class GeneralCubit extends Cubit<GeneralStates> {
       print(e);
       print(s);
       emit(GetSlidersErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getCancelReasons(int type) async {
+    emit(GetCancelReasonsLoadingState());
+    final token = await UserModel.getToken;
+
+    cancelReasons = null;
+    await _api
+        .getData(
+      ApiNames.getCancelReasons,
+      query: {'type': type},
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        cancelReasons = [];
+
+        for (final branch in data['data']) {
+          cancelReasons?.add(CancelReasonModel.fromJson(branch));
+        }
+        emit(GetCancelReasonsSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        emit(GetCancelReasonsErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(GetCancelReasonsErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(GetCancelReasonsErrorState(data['message']));
+      } else if (value.statusCode == 402) {
+        emit(GetCancelReasonsErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetCancelReasonsErrorState('${data['message']}'));
+        } else {
+          emit(GetCancelReasonsErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(GetCancelReasonsErrorState(e.toString()));
     });
   }
 }

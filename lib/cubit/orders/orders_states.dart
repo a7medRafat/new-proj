@@ -27,3 +27,42 @@ class GetOrdersErrorState extends OrdersStates {
 }
 
 class GetOrdersLoadingState extends OrdersStates {}
+
+class GetOrderDetailsSuccessState extends OrdersStates {
+  GetOrderDetailsSuccessState({required this.message});
+  String message;
+}
+
+class GetOrderDetailsErrorState extends OrdersStates {
+  GetOrderDetailsErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class GetOrderDetailsLoadingState extends OrdersStates {}
+
+class CancelOrderSuccessState extends OrdersStates {
+  CancelOrderSuccessState({required this.message});
+  String message;
+}
+
+class CancelOrderErrorState extends OrdersStates {
+  CancelOrderErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class CancelOrderLoadingState extends OrdersStates {}
+
+class ConfirmArrivalSuccessState extends OrdersStates {
+  ConfirmArrivalSuccessState({required this.message});
+  String message;
+}
+
+class ConfirmArrivalErrorState extends OrdersStates {
+  ConfirmArrivalErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class ConfirmArrivalLoadingState extends OrdersStates {}

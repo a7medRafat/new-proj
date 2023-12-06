@@ -6,14 +6,22 @@ class CartDetails {
   MealModel? meal;
   int? quantity;
   int? sizeId;
+  num? price;
   List<ExtraModel>? extras;
 
-  CartDetails({this.id, this.meal, this.quantity, this.sizeId, this.extras});
+  CartDetails(
+      {this.id,
+      this.meal,
+      this.price,
+      this.quantity,
+      this.sizeId,
+      this.extras});
 
   CartDetails.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     meal = json['meal'] != null ? MealModel.fromJson(json['meal']) : null;
     quantity = json['quantity'];
+    price = json['price'];
     sizeId = json['size_id'];
     if (json['extras'] != null) {
       extras = <ExtraModel>[];

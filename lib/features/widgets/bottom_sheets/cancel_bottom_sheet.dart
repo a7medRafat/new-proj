@@ -1,12 +1,21 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/general/general_cubit.dart';
+import 'package:jai/cubit/general/general_states.dart';
+import 'package:jai/cubit/orders/order_cubit.dart';
+import 'package:jai/cubit/orders/orders_cubit.dart';
+import 'package:jai/cubit/orders/orders_states.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
+import 'package:jai/features/widgets/cards/base/radio_selector_widget.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
-import 'package:quiver/strings.dart';
 
 class CancelBottomSheet extends StatefulWidget {
   const CancelBottomSheet({super.key, this.isReservation = false});
@@ -17,11 +26,26 @@ class CancelBottomSheet extends StatefulWidget {
 }
 
 class _CancelBottomSheetState extends State<CancelBottomSheet> {
-  String? _selectedOption;
+  int? _selectedOption;
   bool _validation = false;
 
   @override
+  void initState() {
+    super.initState();
+    _getData();
+  }
+
+  _getData() async {
+    final GeneralCubit cubit = GeneralCubit.get(context);
+
+    cubit.getCancelReasons(widget.isReservation ? 2 : 1);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final ordersCubit = OrdersCubit.get(context);
+    final orderCubit = OrderCubit.get(context);
+    final generalCubit = GeneralCubit.get(context);
     return Container(
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.vertical(
@@ -61,6 +85,59 @@ class _CancelBottomSheetState extends State<CancelBottomSheet> {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               children: [
+                BlocConsumer<GeneralCubit, GeneralStates>(
+                  listener: (context, state) {
+                    if (state is GetCancelReasonsErrorState) {
+                      showCustomSnackBar(state.error, context);
+                    }
+                  },
+                  builder: (context, state) {
+                    if (state is GetCancelReasonsLoadingState) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 20),
+                        child: Center(
+                          child: Platform.isAndroid
+                              ? const CircularProgressIndicator()
+                              : const CupertinoActivityIndicator(),
+                        ),
+                      );
+                    } else if (generalCubit.cancelReasons?.isEmpty ?? true) {
+                      return Center(
+                        child: Text(
+                          tr('no_data'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyLarge
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                                  fontWeight: FontWeight.w700),
+                        ),
+                      );
+                    }
+
+                    return Column(
+                      children: generalCubit.cancelReasons!
+                          .map(
+                            (reason) => Column(
+                              children: [
+                                RadioSelectorWidget(
+                                  onTap: (value) {
+                                    _validation = false;
+                                    _selectedOption = value;
+                                    setState(() {});
+                                  },
+                                  title: reason.reason ?? '',
+                                  selected: _selectedOption == reason.id,
+                                  id: reason.id!,
+                                ),
+                                10.ph,
+                              ],
+                            ),
+                          )
+                          .toList(),
+                    );
+                  },
+                ),
                 // if (widget.isReservation) ...{
                 //   RadioSelectorWidget(
                 //     onTap: (value) {
@@ -122,75 +199,72 @@ class _CancelBottomSheetState extends State<CancelBottomSheet> {
                   ),
                 },
                 34.ph,
-                Row(
-                  children: [
-                    Expanded(
-                      child: CustomButton(
-                        onTap: () {
-                          if (isBlank(_selectedOption)) {
-                            if (_validation) return;
-                            _validation = true;
-                            setState(() {});
-                            return;
-                          }
-                          Navigator.pop(context, true);
-
-                          showDialog(
-                              context: context,
-                              builder: (_) => ActionDonePopUp(
-                                    title: tr(
-                                      'canceled_successfully',
-                                      namedArgs: {
-                                        'type': widget.isReservation
-                                            ? tr('reservation')
-                                            : tr('order'),
-                                      },
-                                    ),
-                                  ));
-                          // final snackBar = SnackBar(
-                          //   content: Center(
-                          //     child: Text(
-                          //       tr(
-                          //         'canceled_successfully',
-                          //         namedArgs: {
-                          //           'type': widget.isReservation
-                          //               ? tr('reservation')
-                          //               : tr('order'),
-                          //         },
-                          //       ),
-                          //       style: Theme.of(context)
-                          //           .textTheme
-                          //           .displaySmall
-                          //           ?.copyWith(
-                          //               fontSize: Dimensions.FONT_SIZE_LARGE,
-                          //               fontWeight: FontWeight.w400),
-                          //     ),
-                          //   ),
-                          //   backgroundColor: Theme.of(context).primaryColor,
-                          //   behavior: SnackBarBehavior.floating,
-                          //   shape: const StadiumBorder(),
-                          // );
-                          // ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                        },
-                        hasVibration: true,
-                        title: tr('confirm'),
-                      ),
-                    ),
-                    12.pw,
-                    Expanded(
-                      child: CustomButton(
-                        onTap: () => Navigator.pop(context),
-                        title: tr('back'),
-                        color: Theme.of(context).colorScheme.background,
-                        textStyle: Theme.of(context)
-                            .textTheme
-                            .bodyLarge
-                            ?.copyWith(
-                                fontSize: Dimensions.FONT_SIZE_LARGE,
-                                fontWeight: FontWeight.w700),
-                      ),
-                    ),
-                  ],
+                BlocConsumer<OrderCubit, OrdersStates>(
+                  listener: (context, state) {
+                    if (state is CancelOrderErrorState) {
+                      showCustomSnackBar(state.error, context);
+                    } else if (state is CancelOrderSuccessState) {
+                      ordersCubit.getOrders();
+                      Navigator.pop(context, true);
+                      showDialog(
+                          context: context,
+                          builder: (_) => ActionDonePopUp(
+                                title: tr(
+                                  'canceled_successfully',
+                                  namedArgs: {
+                                    'type': widget.isReservation
+                                        ? tr('reservation')
+                                        : tr('order'),
+                                  },
+                                ),
+                              ));
+                    }
+                  },
+                  builder: (context, state) {
+                    if (state is CancelOrderLoadingState) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 20),
+                        child: Center(
+                          child: Platform.isAndroid
+                              ? const CircularProgressIndicator()
+                              : const CupertinoActivityIndicator(),
+                        ),
+                      );
+                    }
+                    return Row(
+                      children: [
+                        Expanded(
+                          child: CustomButton(
+                            onTap: () async {
+                              if (_selectedOption == null) {
+                                if (_validation) return;
+                                _validation = true;
+                                setState(() {});
+                                return;
+                              }
+                              orderCubit.cancelOrder(_selectedOption!);
+                            },
+                            hasVibration: true,
+                            title: tr('confirm'),
+                          ),
+                        ),
+                        12.pw,
+                        Expanded(
+                          child: CustomButton(
+                            onTap: () => Navigator.pop(context, false),
+                            title: tr('back'),
+                            color: Theme.of(context).colorScheme.background,
+                            textStyle: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                                    fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
                 34.ph,
               ],

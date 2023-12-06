@@ -1,9 +1,14 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/orders/order_cubit.dart';
+import 'package:jai/cubit/orders/orders_cubit.dart';
+import 'package:jai/cubit/orders/orders_states.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/cancel_bottom_sheet.dart';
@@ -14,16 +19,17 @@ import 'package:jai/features/widgets/cards/base/status_card.dart';
 import 'package:jai/features/widgets/cards/orders/order_details/car_details_widget.dart';
 import 'package:jai/features/widgets/cards/orders/order_details/order_details_widget.dart';
 import 'package:jai/features/widgets/cards/orders/order_details/price_details_widget.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
 import 'package:screenshot/screenshot.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
-  const OrderDetailsScreen(
-      {super.key, this.isCarReceiving = false, this.isHistory = false});
+  const OrderDetailsScreen({super.key});
 
-  final bool isCarReceiving;
-  final bool isHistory;
+  // final OrderModel order;
+  // final bool isCarReceiving;
+  // final bool isHistory;
 
   @override
   State<OrderDetailsScreen> createState() => _OrderDetailsScreenState();
@@ -37,6 +43,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
   _takeAndShareScreenshot() {
     final String languageCode = context.locale.languageCode;
+    final cubit = OrderCubit.get(context);
+    final order = cubit.order;
 
     final Widget child = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -61,7 +69,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ),
                 4.pw,
                 Text(
-                  '100097',
+                  '#${order.id}',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                       fontWeight: FontWeight.w700),
@@ -75,7 +83,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ),
                 4.pw,
                 Text(
-                  '06/11/2023 9.00 ${tr('am')}',
+                  order.date ?? '',
+                  // '06/11/2023 9.00 ${tr('am')}',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                       fontWeight: FontWeight.w400),
@@ -84,12 +93,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             ),
           ),
           24.ph,
-          OrderDetailRestaurantWidget(isHistory: widget.isHistory),
+          OrderDetailRestaurantWidget(
+              branch: order.branch!,
+              isHistory: order.statusId != 1 && order.statusId != 2),
           24.ph,
           CustomDataRow(
             title: tr('status'),
             tileWidget: StatusCard(
-              title: tr('processing'),
+              title: order.status ?? '',
               color: Theme.of(context)
                   .textTheme
                   .headlineMedium!
@@ -103,14 +114,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           CustomDataRow(
             title: tr('receive_way'),
             tileWidget: StatusCard(
-              title: widget.isCarReceiving ? tr('car_deliver') : tr('receive'),
-              textStyle: (widget.isCarReceiving
+              title: order.deliveryType ?? '',
+              textStyle: (order.deliveryTypeId == 2
                       ? Theme.of(context).textTheme.bodyLarge
                       : Theme.of(context).textTheme.bodySmall)
                   ?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_SMALL,
                       fontWeight: FontWeight.w400),
-              color: (widget.isCarReceiving
+              color: (order.deliveryTypeId == 2
                       ? Theme.of(context).textTheme.bodyLarge!.color!
                       : Theme.of(context).colorScheme.secondary)
                   .withOpacity(0.2),
@@ -118,13 +129,19 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             isLast: true,
           ),
           12.ph,
-          if (widget.isCarReceiving) ...{
-            const CarDetailsWidget(),
+          if (order.deliveryTypeId == 2 && order.car != null) ...{
+            CarDetailsWidget(car: order.car!),
             24.ph,
           },
-          OrderDetailsWidget(languageCode: languageCode),
+          BlocProvider<OrderCubit>.value(
+            value: cubit,
+            child: OrderDetailsWidget(languageCode: languageCode),
+          ),
           24.ph,
-          PriceDetailsWidget(languageCode: languageCode),
+          BlocProvider<OrderCubit>.value(
+            value: cubit,
+            child: PriceDetailsWidget(languageCode: languageCode),
+          ),
         ],
       ),
     );
@@ -136,7 +153,23 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    _getData();
+  }
+
+  _getData() async {
+    final cubit = OrderCubit.get(context);
+
+    cubit.getOrderDetails();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final cubit = OrderCubit.get(context);
+    final ordersCubit = OrdersCubit.get(context);
+    final order = cubit.order;
+
     return Screenshot(
       controller: _screenshotController,
       child: Scaffold(
@@ -172,163 +205,201 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             8.pw,
           ],
         ),
-        body: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          physics: const BouncingScrollPhysics(),
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              alignment: Alignment.center,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    '${tr('order_number')}:',
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                        fontWeight: FontWeight.w400),
+        body: BlocConsumer<OrderCubit, OrdersStates>(
+          listener: (context, state) {
+            if (state is GetOrderDetailsErrorState) {
+              showCustomSnackBar(state.error, context, isError: true);
+            }
+          },
+          builder: (context, state) {
+            return ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              physics: const BouncingScrollPhysics(),
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    borderRadius: BorderRadius.circular(20),
                   ),
-                  4.pw,
-                  Text(
-                    '100097',
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                        fontWeight: FontWeight.w700),
+                  alignment: Alignment.center,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        '${tr('order_number')}:',
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w400),
+                      ),
+                      4.pw,
+                      Text(
+                        '${order.id}',
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w700),
+                      ),
+                      12.pw,
+                      SvgPicture.asset(
+                        'clock'.toSvg,
+                        color: Theme.of(context).colorScheme.secondary,
+                        height: 16,
+                        width: 16,
+                      ),
+                      4.pw,
+                      Text(
+                        order.date ?? '',
+                        // '06/11/2023 9.00 ${tr('am')}',
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w400),
+                      ),
+                    ],
                   ),
-                  12.pw,
-                  SvgPicture.asset(
-                    'clock'.toSvg,
-                    color: Theme.of(context).colorScheme.secondary,
-                    height: 16,
-                    width: 16,
+                ),
+                24.ph,
+                OrderDetailRestaurantWidget(
+                    branch: order.branch!,
+                    isHistory: order.statusId != 1 && order.statusId != 2,
+                    onShare: _takeAndShareScreenshot),
+                24.ph,
+                CustomDataRow(
+                  title: tr('status'),
+                  tileWidget: StatusCard(
+                    title: order.status ?? '',
+                    color: Theme.of(context)
+                        .textTheme
+                        .headlineMedium!
+                        .color!
+                        .withOpacity(0.1),
+                    textStyle: Theme.of(context)
+                        .textTheme
+                        .headlineMedium
+                        ?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                            fontWeight: FontWeight.w400),
                   ),
-                  4.pw,
-                  Text(
-                    '06/11/2023 9.00 ${tr('am')}',
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                        fontWeight: FontWeight.w400),
+                ),
+                CustomDataRow(
+                  title: tr('receive_way'),
+                  tileWidget: StatusCard(
+                    title: order.deliveryType ?? '',
+                    textStyle: (order.deliveryTypeId == 2
+                            ? Theme.of(context).textTheme.bodyLarge
+                            : Theme.of(context).textTheme.bodySmall)
+                        ?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_SMALL,
+                            fontWeight: FontWeight.w400),
+                    color: (order.deliveryTypeId == 2
+                            ? Theme.of(context).textTheme.bodyLarge!.color!
+                            : Theme.of(context).colorScheme.secondary)
+                        .withOpacity(0.2),
                   ),
-                ],
-              ),
-            ),
-            24.ph,
-            OrderDetailRestaurantWidget(
-                isHistory: widget.isHistory, onShare: _takeAndShareScreenshot),
-            24.ph,
-            CustomDataRow(
-              title: tr('status'),
-              tileWidget: StatusCard(
-                title: tr('processing'),
-                color: Theme.of(context)
-                    .textTheme
-                    .headlineMedium!
-                    .color!
-                    .withOpacity(0.1),
-                textStyle: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                    fontWeight: FontWeight.w400),
-              ),
-            ),
-            CustomDataRow(
-              title: tr('receive_way'),
-              tileWidget: StatusCard(
-                title:
-                    widget.isCarReceiving ? tr('car_deliver') : tr('receive'),
-                textStyle: (widget.isCarReceiving
-                        ? Theme.of(context).textTheme.bodyLarge
-                        : Theme.of(context).textTheme.bodySmall)
-                    ?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_SMALL,
-                        fontWeight: FontWeight.w400),
-                color: (widget.isCarReceiving
-                        ? Theme.of(context).textTheme.bodyLarge!.color!
-                        : Theme.of(context).colorScheme.secondary)
-                    .withOpacity(0.2),
-              ),
-              isLast: true,
-            ),
-            12.ph,
-            if (widget.isCarReceiving) ...{
-              const CarDetailsWidget(),
-              24.ph,
-            },
-            const OrderDetailsWidget(),
-            24.ph,
-            const PriceDetailsWidget(),
-            if (!widget.isHistory && !_canceled && !_arrived) ...{
-              48.ph,
-              Row(
-                children: [
-                  if (widget.isCarReceiving && !_arrived)
-                    Expanded(
-                      child: CustomButton(
-                        onTap: () {
-                          _arrived = true;
-                          setState(() {});
-
+                  isLast: true,
+                ),
+                12.ph,
+                if (order.deliveryTypeId == 2 && order.car != null) ...{
+                  CarDetailsWidget(car: order.car!),
+                  24.ph,
+                },
+                if (state is GetOrderDetailsLoadingState) ...{
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    child: Center(
+                      child: Platform.isAndroid
+                          ? const CircularProgressIndicator()
+                          : const CupertinoActivityIndicator(),
+                    ),
+                  ),
+                } else ...{
+                  BlocProvider<OrderCubit>.value(
+                    value: cubit,
+                    child: const OrderDetailsWidget(),
+                  ),
+                  24.ph,
+                  BlocProvider<OrderCubit>.value(
+                    value: cubit,
+                    child: const PriceDetailsWidget(),
+                  ),
+                  if ((order.statusId == 1 || order.statusId == 2) &&
+                      !_canceled &&
+                      !(order.arrived ?? false)) ...{
+                    48.ph,
+                    BlocConsumer<OrderCubit, OrdersStates>(
+                      listener: (context, state) {
+                        if (state is ConfirmArrivalErrorState) {
+                          showCustomSnackBar(state.error, context);
+                        } else if (state is ConfirmArrivalSuccessState) {
+                          order.arrived = true;
+                          ordersCubit.getOrders();
                           showDialog(
                               context: context,
                               builder: (_) => ActionDonePopUp(
                                   title: tr('arrival_confirmed')));
-                          // final snackBar = SnackBar(
-                          //   content: Center(
-                          //     child: Text(
-                          //       tr('arrival_confirmed'),
-                          //       style: Theme.of(context)
-                          //           .textTheme
-                          //           .displaySmall
-                          //           ?.copyWith(
-                          //               fontSize: Dimensions.FONT_SIZE_LARGE,
-                          //               fontWeight: FontWeight.w400),
-                          //     ),
-                          //   ),
-                          //   backgroundColor:
-                          //       Theme.of(context).textTheme.headlineMedium?.color,
-                          //   behavior: SnackBarBehavior.floating,
-                          //   shape: const StadiumBorder(),
-                          // );
-                          // ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                        },
-                        hasVibration: true,
-                        title: tr('confirm_arrival'),
-                        color:
-                            Theme.of(context).textTheme.headlineMedium?.color,
-                      ),
-                    ),
-                  if (widget.isCarReceiving && !_arrived) 10.pw,
-                  Expanded(
-                    child: CustomButton(
-                      onTap: () async {
-                        _canceled = await showModalBottomSheet(
-                              context: context,
-                              backgroundColor: Colors.transparent,
-                              isScrollControlled: true,
-                              builder: (builder) => const CancelBottomSheet(),
-                            ) ??
-                            false;
-                        setState(() {});
+                        }
                       },
-                      hasVibration: true,
-                      title: tr('cancel_order'),
-                      color: Theme.of(context).colorScheme.background,
-                      textStyle: Theme.of(context)
-                          .textTheme
-                          .bodyLarge
-                          ?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_LARGE,
-                              fontWeight: FontWeight.w700),
+                      builder: (context, state) {
+                        if (state is ConfirmArrivalLoadingState) {
+                          return Center(
+                            child: Platform.isAndroid
+                                ? const CircularProgressIndicator()
+                                : const CupertinoActivityIndicator(),
+                          );
+                        }
+                        return Row(
+                          children: [
+                            if (order.deliveryTypeId == 2 && !_arrived)
+                              Expanded(
+                                child: CustomButton(
+                                  onTap: cubit.confirmArrival,
+                                  hasVibration: true,
+                                  title: tr('confirm_arrival'),
+                                  color: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium
+                                      ?.color,
+                                ),
+                              ),
+                            if (order.deliveryTypeId == 2 &&
+                                !(order.arrived ?? false))
+                              10.pw,
+                            Expanded(
+                              child: CustomButton(
+                                onTap: () async {
+                                  _canceled = await showModalBottomSheet(
+                                        context: context,
+                                        backgroundColor: Colors.transparent,
+                                        isScrollControlled: true,
+                                        builder: (builder) =>
+                                            BlocProvider<OrderCubit>.value(
+                                                value: cubit,
+                                                child:
+                                                    const CancelBottomSheet()),
+                                      ) ??
+                                      false;
+                                  setState(() {});
+                                },
+                                hasVibration: true,
+                                title: tr('cancel_order'),
+                                color: Theme.of(context).colorScheme.background,
+                                textStyle: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                                        fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     ),
-                  ),
-                ],
-              ),
-            },
-          ],
+                  },
+                },
+              ],
+            );
+          },
         ),
       ),
     );

@@ -1,8 +1,8 @@
 class PaymentSummaryModel {
-  int? price;
-  int? discount;
-  int? extras;
-  int? tax;
+  num? price;
+  num? discount;
+  num? extras;
+  num? tax;
 
   PaymentSummaryModel({this.price, this.discount, this.extras, this.tax});
 

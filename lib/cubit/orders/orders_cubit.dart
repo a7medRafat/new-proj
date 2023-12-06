@@ -17,6 +17,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
   static OrdersCubit get(context) => BlocProvider.of(context);
 
   List<OrderModel>? orders;
+  OrderModel? order;
 
   Future<void> applyOrder() async {
     emit(ApplyOrderLoadingState());
@@ -95,6 +96,45 @@ class OrdersCubit extends Cubit<OrdersStates> {
       print(e);
       print(s);
       emit(GetOrdersErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getOrderDetails(int id) async {
+    emit(GetOrderDetailsLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .getData(
+      '${ApiNames.getOrders}/$id/details',
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        order = OrderModel.fromJson(data['data']);
+
+        emit(GetOrderDetailsSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        emit(GetOrderDetailsErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(GetOrderDetailsErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(GetOrderDetailsErrorState(data['message']));
+      } else if (value.statusCode == 402) {
+        emit(GetOrderDetailsErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetOrderDetailsErrorState('${data['message']}'));
+        } else {
+          emit(GetOrderDetailsErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(GetOrderDetailsErrorState(e.toString()));
     });
   }
 }

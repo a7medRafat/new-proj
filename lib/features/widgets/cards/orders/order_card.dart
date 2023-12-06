@@ -6,32 +6,37 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/orders/order_cubit.dart';
+import 'package:jai/features/screens/more/my_orders/order_details_screen.dart';
 import 'package:jai/features/widgets/cards/base/status_card.dart';
-import 'package:jai/models/order_model.dart';
 
 class OrderCard extends StatelessWidget {
   const OrderCard(
       {super.key,
-      this.onTap,
+      // this.onTap,
       // required this.status,
-      required this.order,
       required this.statusBackgroundColor,
       // this.isHistory = false,
       // this.isCarReceiving = false,
       this.statusTextStyle});
 
-  final VoidCallback? onTap;
+  // final VoidCallback? onTap;
   // final String status;
   final TextStyle? statusTextStyle;
   final Color statusBackgroundColor;
   // final bool isHistory;
   // final bool isCarReceiving;
-  final OrderModel order;
 
   @override
   Widget build(BuildContext context) {
+    final cubit = OrderCubit.get(context);
+    final order = cubit.order;
     return InkWell(
-      onTap: onTap,
+      onTap: () => Navigator.push(
+          context,
+          CupertinoPageRoute(
+              builder: (_) => BlocProvider<OrderCubit>.value(
+                  value: cubit, child: const OrderDetailsScreen()))),
       child: Stack(
         alignment: context.locale.languageCode == 'ar'
             ? Alignment.centerRight
