@@ -1,26 +1,32 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/base/status_card.dart';
+import 'package:jai/models/order_model.dart';
 
 class OrderCard extends StatelessWidget {
   const OrderCard(
       {super.key,
       this.onTap,
-      required this.status,
+      // required this.status,
+      required this.order,
       required this.statusBackgroundColor,
-      this.isHistory = false,
-      this.isCarReceiving = false,
+      // this.isHistory = false,
+      // this.isCarReceiving = false,
       this.statusTextStyle});
 
   final VoidCallback? onTap;
-  final String status;
+  // final String status;
   final TextStyle? statusTextStyle;
   final Color statusBackgroundColor;
-  final bool isHistory;
-  final bool isCarReceiving;
+  // final bool isHistory;
+  // final bool isCarReceiving;
+  final OrderModel order;
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +63,7 @@ class OrderCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'لوريم إيبسوم نص شكلي',
+                        order.branch?.name ?? '',
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_SMALL,
                             fontWeight: FontWeight.w400),
@@ -65,7 +71,7 @@ class OrderCard extends StatelessWidget {
                       ),
                       4.ph,
                       Text(
-                        '${tr('order_number')}: #100097',
+                        '${tr('order_number')}: #${order.id}',
                         style: Theme.of(context)
                             .textTheme
                             .displayMedium
@@ -75,7 +81,7 @@ class OrderCard extends StatelessWidget {
                       ),
                       4.ph,
                       Text(
-                        '06/11/2023 9.00 ${tr('am')}',
+                        order.date ?? '',
                         style: Theme.of(context)
                             .textTheme
                             .displayMedium
@@ -90,13 +96,13 @@ class OrderCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    if (!isHistory) ...{
+                    if (order.statusId == 1 || order.statusId == 2) ...{
                       Row(
                         children: [
                           SvgPicture.asset('green_dot'.toSvg),
                           4.pw,
                           Text(
-                            tr('processing'),
+                            order.status ?? '',
                             style: Theme.of(context)
                                 .textTheme
                                 .labelLarge
@@ -107,9 +113,9 @@ class OrderCard extends StatelessWidget {
                         ],
                       ),
                     },
-                    if (isHistory)
+                    if (order.statusId != 1 && order.statusId != 2)
                       StatusCard(
-                        title: status,
+                        title: order.status ?? '',
                         textStyle: statusTextStyle,
                         color: statusBackgroundColor,
                       ),
@@ -124,26 +130,30 @@ class OrderCard extends StatelessWidget {
                 ? Alignment.topRight
                 : Alignment.topLeft,
             children: [
-              SizedBox(
-                height: 84,
-                width: 84,
-                child: CircleAvatar(
+              CachedNetworkImage(
+                imageUrl: order.branch?.logo ?? '',
+                width: 88.w,
+                height: 88.h,
+                fit: BoxFit.cover,
+                imageBuilder: (context, imageProvider) => CircleAvatar(
                   radius: 56,
                   backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-                  child: Padding(
-                    padding: const EdgeInsets.all(8), // Border radius
-                    child: ClipOval(
-                      child: Image.asset(
-                        'food'.toImage,
-                        height: 84,
-                        width: 84,
-                        fit: BoxFit.fill,
+                  child: Container(
+                    margin: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      image: DecorationImage(
+                        image: imageProvider,
+                        fit: BoxFit.cover,
                       ),
                     ),
                   ),
                 ),
+                progressIndicatorBuilder: (context, url, downloadProgress) =>
+                    const CupertinoActivityIndicator(),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
               ),
-              if (isCarReceiving)
+              if (order.car != null)
                 Container(
                   padding: const EdgeInsets.all(4),
                   margin: const EdgeInsets.all(8),

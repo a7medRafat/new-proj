@@ -63,6 +63,7 @@ class ApiNames {
 
   ///======================= Orders =======================///
   static const String applyOrder = 'client/orders/add';
+  static const String getOrders = 'client/orders';
 
   ///======================= Payment =======================///
   static const String stripe = 'payment_intents';

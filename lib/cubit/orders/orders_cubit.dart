@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/models/order_model.dart';
 import 'package:jai/models/user_model.dart';
 
 import 'orders_states.dart';
@@ -9,11 +10,13 @@ import 'orders_states.dart';
 export 'package:flutter_bloc/flutter_bloc.dart';
 
 class OrdersCubit extends Cubit<OrdersStates> {
-  OrdersCubit() : super(CartInitState());
+  OrdersCubit() : super(OrdersInitState());
 
   final _api = DioHelper.instance;
 
   static OrdersCubit get(context) => BlocProvider.of(context);
+
+  List<OrderModel>? orders;
 
   Future<void> applyOrder() async {
     emit(ApplyOrderLoadingState());
@@ -48,6 +51,50 @@ class OrdersCubit extends Cubit<OrdersStates> {
       print(e);
       print(s);
       emit(ApplyOrderErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getOrders() async {
+    emit(GetOrdersLoadingState());
+    final token = await UserModel.getToken;
+
+    orders = null;
+    await _api
+        .getData(
+      ApiNames.getOrders,
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        orders = [];
+
+        for (final order in data['data']) {
+          orders?.add(OrderModel.fromJson(order));
+        }
+
+        emit(GetOrdersSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        emit(
+            GetOrdersErrorState(data['message'], statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(GetOrdersErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(GetOrdersErrorState(data['message']));
+      } else if (value.statusCode == 402) {
+        emit(GetOrdersErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetOrdersErrorState('${data['message']}'));
+        } else {
+          emit(GetOrdersErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(GetOrdersErrorState(e.toString()));
     });
   }
 }
