@@ -40,3 +40,29 @@ class GetMealDetailsErrorState extends MealsStates {
 }
 
 class GetMealDetailsLoadingState extends MealsStates {}
+
+class AddFavMealSuccessState extends MealsStates {
+  AddFavMealSuccessState({required this.message});
+  String message;
+}
+
+class AddFavMealErrorState extends MealsStates {
+  AddFavMealErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class AddFavMealLoadingState extends MealsStates {}
+
+class GetFavMealsSuccessState extends MealsStates {
+  GetFavMealsSuccessState({required this.message});
+  String message;
+}
+
+class GetFavMealsErrorState extends MealsStates {
+  GetFavMealsErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class GetFavMealsLoadingState extends MealsStates {}

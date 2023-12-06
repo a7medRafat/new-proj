@@ -21,6 +21,7 @@ class MealsCubit extends Cubit<MealsStates> {
   List<MealModel>? meals;
   List<MealModel>? orderTogetherMeals;
   MealModel? meal;
+  List<MealModel>? favMeals;
 
   Future<void> getBranchMealCategories(int branchId) async {
     emit(GetBranchMealCategoriesLoadingState());
@@ -154,6 +155,88 @@ class MealsCubit extends Cubit<MealsStates> {
       print(e);
       print(s);
       emit(GetMealDetailsErrorState(e.toString()));
+    });
+  }
+
+  Future<void> addFavMeal(int? mealId) async {
+    emit(AddFavMealLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .postData(
+      ApiNames.addFavMeal,
+      body: {
+        'meal_id': mealId,
+      },
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        emit(AddFavMealSuccessState(message: data['message']));
+      } else if (value.statusCode == 401) {
+        emit(AddFavMealErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(AddFavMealErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(AddFavMealErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(AddFavMealErrorState('${data['message']}'));
+        } else {
+          emit(AddFavMealErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(AddFavMealErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getFavMeals() async {
+    emit(GetFavMealsLoadingState());
+    final token = await UserModel.getToken;
+
+    favMeals = null;
+    await _api
+        .getData(
+      ApiNames.getFavMeals,
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        favMeals = [];
+
+        for (final branch in data['data']) {
+          favMeals?.add(MealModel.fromJson(branch));
+        }
+
+        emit(GetFavMealsSuccessState(
+          message: data['message'] ?? "",
+        ));
+      } else if (value.statusCode == 401) {
+        emit(GetFavMealsErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(GetFavMealsErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(GetFavMealsErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetFavMealsErrorState('${data['message']}'));
+        } else {
+          emit(GetFavMealsErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(GetFavMealsErrorState(e.toString()));
     });
   }
 }

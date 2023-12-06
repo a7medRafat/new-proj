@@ -70,6 +70,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   @override
   void initState() {
     super.initState();
+    _favourite = widget.meal.favourite ?? false;
     _getData();
   }
 
@@ -115,6 +116,11 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
         if (mealState is meal_state.GetMealsErrorState) {
           showCustomSnackBar(mealState.error, context,
               isError: true, isToast: true);
+        }
+        if (mealState is meal_state.AddFavMealErrorState) {
+          showCustomSnackBar(mealState.error, context);
+          _favourite = !_favourite;
+          setState(() {});
         }
       },
       builder: (context, mealState) {
@@ -300,6 +306,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                     const Close(),
                                     IconButton(
                                       onPressed: () {
+                                        cubit.addFavMeal(widget.meal.id!);
                                         _favourite = !_favourite;
                                         setState(() {});
                                       },

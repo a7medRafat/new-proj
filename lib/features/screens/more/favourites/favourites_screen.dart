@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
+import 'package:jai/cubit/meals/meals_cubit.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/more/favourites/tabs/favourite_meals_view.dart';
 import 'package:jai/features/screens/more/favourites/tabs/favourite_restaurants_view.dart';
@@ -31,15 +32,15 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      _getData();
-    });
+    _getData();
   }
 
   _getData() async {
     final BranchesCubit branchesCubit = BranchesCubit.get(context);
+    final MealsCubit mealsCubit = MealsCubit.get(context);
 
     branchesCubit.getFavBranches();
+    mealsCubit.getFavMeals();
   }
 
   @override

@@ -50,6 +50,8 @@ class ApiNames {
   static const String getBranchMealCategories = 'client/branches/categories';
   static const String getMeals = 'client/branches/meals';
   static const String getMealDetails = 'client/branches/meals';
+  static const String addFavMeal = 'client/branches/meals/favourite';
+  static const String getFavMeals = 'client/branches/meals/favourites';
 
   ///======================= Cart =======================///
   static const String addToCart = 'client/cart/add';

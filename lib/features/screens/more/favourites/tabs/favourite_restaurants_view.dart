@@ -7,6 +7,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 
 class FavouriteRestaurantsView extends StatelessWidget {
   const FavouriteRestaurantsView({super.key});
@@ -14,37 +15,39 @@ class FavouriteRestaurantsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<BranchesCubit, BranchesStates>(
-        listener: (context, branchState) {
-      // if (state is GetFaqErrorState) {
-      //   showCustomSnackBar(state.error, context, isError: true);
-      // }
-    }, builder: (context, branchState) {
-      final BranchesCubit branchesCubit = BranchesCubit.get(context);
-      if (branchState is GetFavBranchesLoadingState) {
-        return Center(
-          child: Platform.isAndroid
-              ? const CircularProgressIndicator()
-              : const CupertinoActivityIndicator(),
+      listener: (context, state) {
+        if (state is GetFavBranchesErrorState) {
+          showCustomSnackBar(state.error, context, isError: true);
+        }
+      },
+      builder: (context, state) {
+        final BranchesCubit cubit = BranchesCubit.get(context);
+        if (state is GetFavBranchesLoadingState) {
+          return Center(
+            child: Platform.isAndroid
+                ? const CircularProgressIndicator()
+                : const CupertinoActivityIndicator(),
+          );
+        }
+        if (cubit.favBranches?.isEmpty ?? true) {
+          return Center(
+            child: Text(
+              tr('no_data'),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                  fontWeight: FontWeight.w700),
+            ),
+          );
+        }
+        return ListView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          children: cubit.favBranches
+                  ?.map((branch) => RestaurantCard(branch: branch))
+                  .toList() ??
+              [],
         );
-      }
-      if (branchesCubit.favBranches?.isEmpty ?? true) {
-        return Center(
-          child: Text(
-            tr('no_data'),
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                fontSize: Dimensions.FONT_SIZE_LARGE,
-                fontWeight: FontWeight.w700),
-          ),
-        );
-      }
-      return ListView(
-        physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.symmetric(vertical: 20),
-        children: branchesCubit.favBranches
-                ?.map((branch) => RestaurantCard(branch: branch))
-                .toList() ??
-            [],
-      );
-    });
+      },
+    );
   }
 }
