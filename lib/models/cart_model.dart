@@ -1,40 +1,53 @@
-import 'package:jai/models/branch_model.dart';
+import 'package:jai/models/car_model.dart';
 import 'package:jai/models/cart_details_model.dart';
+import 'package:jai/models/coupon_model.dart';
 
 class CartModel {
   int? id;
-  BranchModel? branch;
+  int? branchId;
   int? deliveryTypeId;
   String? deliveryType;
   int? carId;
   String? processingTime;
-  int? amount;
+  num? amount;
+  num? discountAmount;
   List<CartDetails>? details;
+  CouponModel? coupon;
+  CarModel? car;
 
   CartModel(
       {this.id,
-      this.branch,
+      this.branchId,
       this.deliveryTypeId,
       this.deliveryType,
       this.carId,
       this.processingTime,
       this.amount,
+      this.discountAmount,
+      this.coupon,
+      this.car,
       this.details});
 
   CartModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    branch =
-        json['branch'] != null ? BranchModel.fromJson(json['branch']) : null;
+    branchId = json['branchId'];
     deliveryTypeId = json['delivery_type_id'];
     deliveryType = json['delivery_type'];
     carId = json['car_id'];
     processingTime = json['processing_time'];
     amount = json['amount'];
+    discountAmount = json['discount'];
     if (json['details'] != null) {
       details = <CartDetails>[];
       json['details'].forEach((v) {
         details!.add(CartDetails.fromJson(v));
       });
+    }
+    if (json['car'] != null) {
+      car = CarModel.fromJson(json['car']);
+    }
+    if (json['coupon'] != null) {
+      coupon = CouponModel.fromJson(json['coupon']);
     }
   }
 }

@@ -22,6 +22,7 @@ import 'package:jai/features/widgets/cards/cart/receive_type_selector.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:jai/models/car_model.dart';
 import 'package:jai/models/cart_details_model.dart';
 
 class CartScreen extends StatefulWidget {
@@ -39,10 +40,10 @@ class _CartScreenState extends State<CartScreen> {
   bool _autoValidate = false;
 
   int _selectedTab = 0;
-  bool _carSelected = false;
+  CarModel? _carSelected;
   // String? _coupon;
 
-  late List<CartDetails> _meals;
+  List<CartDetails>? _meals;
 
   @override
   void initState() {
@@ -94,7 +95,8 @@ class _CartScreenState extends State<CartScreen> {
       showCustomSnackBar(tr('using_existing_coupon'), context);
       return;
     }
-    cubit.applyCoupon(coupon: _couponController.text);
+    cubit.checkCoupon(coupon: _couponController.text);
+    // cubit.applyCoupon(coupon: _couponController.text);
   }
 
   @override
@@ -149,17 +151,25 @@ class _CartScreenState extends State<CartScreen> {
         },
         builder: (context, state) {
           CartCubit cubit = CartCubit.get(context);
-          if (state is GetCartLoadingState) {
+          if (state is GetCartLoadingState ||
+              state is DeleteCartItemLoadingState) {
             return Center(
               child: Platform.isAndroid
                   ? const CircularProgressIndicator()
                   : const CupertinoActivityIndicator(),
             );
           }
-          return _meals.isEmpty
-              ? EmptyWidget(
-                  title: tr('empty_cart'),
-                  assetPath: 'empty_cart'.toSvg,
+          return (_meals?.isEmpty ?? true)
+              ? Column(
+                  children: [
+                    Expanded(
+                      child: EmptyWidget(
+                        title: tr('empty_cart'),
+                        assetPath: 'empty_cart'.toSvg,
+                      ),
+                    ),
+                    100.ph,
+                  ],
                 )
               : Form(
                   key: _formKey,
@@ -181,16 +191,21 @@ class _CartScreenState extends State<CartScreen> {
                       SlidableAutoCloseBehavior(
                         child: Column(
                           children: _meals
-                              .map(
-                                (meal) => CartMealCard(
-                                  onDelete: (id) {
-                                    _meals.removeWhere((meal) => meal.id == id);
-                                    setState(() {});
-                                  },
-                                  cartDetails: meal,
-                                ),
-                              )
-                              .toList(),
+                                  ?.map(
+                                    (meal) => CartMealCard(
+                                      onDelete: (id) {
+                                        _meals?.removeWhere(
+                                            (meal) => meal.id == id);
+                                        setState(() {});
+                                        CartCubit cubit =
+                                            CartCubit.get(context);
+                                        cubit.deleteCartItem(itemId: id);
+                                      },
+                                      cartDetails: meal,
+                                    ),
+                                  )
+                                  .toList() ??
+                              [],
                         ),
                       ),
                       24.ph,
@@ -208,8 +223,9 @@ class _CartScreenState extends State<CartScreen> {
                               onTap: () {
                                 if (_selectedTab == 0) return;
                                 _selectedTab = 0;
-                                _carSelected = false;
+                                _carSelected = null;
                                 setState(() {});
+                                cubit.updateDeliveryType(deliveryType: 1);
                               },
                               title: tr('from_store'),
                               assetPath: 'type_receiving'.toSvg,
@@ -223,16 +239,21 @@ class _CartScreenState extends State<CartScreen> {
                                 if (_selectedTab == 1) return;
                                 _selectedTab = 1;
                                 _carSelected = await Navigator.push(
-                                        context,
-                                        CupertinoPageRoute(
-                                            builder: (_) => const MyCarsScreen(
-                                                selector: true))) !=
-                                    null;
-                                if (!_carSelected) _selectedTab = 0;
+                                    context,
+                                    CupertinoPageRoute(
+                                        builder: (_) => const MyCarsScreen(
+                                            selector: true)));
+                                if (_carSelected == null) {
+                                  _selectedTab = 0;
+                                  return;
+                                }
+                                cubit.updateDeliveryType(
+                                    deliveryType: 2, carId: _carSelected!.id!);
                                 setState(() {});
                               },
-                              title: _carSelected
-                                  ? '(نيسان أكس تريل)'
+                              title: _carSelected != null ||
+                                      cubit.cart?.car != null
+                                  ? '(${_carSelected?.type ?? cubit.cart?.car?.type})'
                                   : tr('to_car'),
                               assetPath: 'type_car'.toSvg,
                               selected: _selectedTab == 1,
@@ -248,7 +269,8 @@ class _CartScreenState extends State<CartScreen> {
                         hintText: tr('enter_coupon_code'),
                         fillColor: Theme.of(context).cardColor,
                         prefixIcon: SvgPicture.asset('coupon'.toSvg),
-                        suffixIcon: state is ApplyCouponLoadingState
+                        suffixIcon: state is ApplyCouponLoadingState ||
+                                state is CheckCouponLoadingState
                             ? SizedBox(
                                 height: 24,
                                 width: 24,

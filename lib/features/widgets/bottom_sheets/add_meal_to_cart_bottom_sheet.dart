@@ -76,12 +76,10 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   _getData() async {
     MealsCubit cubit = MealsCubit.get(context);
 
-    await Future.wait({
+    Future.wait({
       cubit.getMeals(widget.meal.branchId!, widget.meal.mealCategoryId!, 1),
       cubit.getMealDetails(widget.meal.id!),
     });
-    _selectedSize = cubit.meal?.sizes?.first;
-    setState(() {});
   }
 
   _calculatePrice() {
@@ -109,6 +107,10 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
         if (mealState is meal_state.GetMealDetailsErrorState) {
           showCustomSnackBar(mealState.error, context,
               isError: true, isToast: true);
+        } else if (mealState is meal_state.GetMealDetailsSuccessState) {
+          MealsCubit cubit = MealsCubit.get(context);
+
+          _selectedSize = cubit.meal?.sizes?.first;
         }
         if (mealState is meal_state.GetMealsErrorState) {
           showCustomSnackBar(mealState.error, context,

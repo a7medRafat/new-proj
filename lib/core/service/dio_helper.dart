@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -57,6 +58,12 @@ class DioHelper {
         ),
       );
     } on DioError catch (e) {
+      if (e.type == DioErrorType.other ||
+          e.type == DioErrorType.connectTimeout) {
+        return Response(data: {
+          'message': tr('no_internet'),
+        }, requestOptions: RequestOptions(path: ''));
+      }
       return e.response!;
     }
   }
@@ -81,6 +88,9 @@ class DioHelper {
         ),
       );
     } on DioError catch (e) {
+      if (e.type == DioErrorType.other) {
+        return e.error;
+      }
       return e.response!;
     }
   }
@@ -97,6 +107,9 @@ class DioHelper {
         data: data,
       );
     } on DioError catch (e) {
+      if (e.type == DioErrorType.other) {
+        return e.error;
+      }
       return e.response!;
     }
   }

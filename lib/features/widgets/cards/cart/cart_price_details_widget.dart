@@ -12,12 +12,8 @@ class CartPriceDetailsWidget extends StatelessWidget {
   final CartModel cart;
   final CouponModel? coupon;
 
-  _calculateTotal() {
-    if (coupon?.couponType?.id == 1) {
-      return (cart.amount ?? 0) -
-          ((cart.amount ?? 0) * ((coupon?.value ?? 0) / 100));
-    }
-    return (cart.amount ?? 0) - (coupon?.value ?? 0);
+  _calculateAmount() {
+    return (cart.amount ?? 0) + (cart.discountAmount ?? 0);
   }
 
   _calculateCouponAmount() {
@@ -41,13 +37,14 @@ class CartPriceDetailsWidget extends StatelessWidget {
         6.ph,
         DetailsRow(
           title: tr('product_price'),
-          data: '${cart.amount} ${tr('rs')}',
+          data: '${_calculateAmount()} ${tr('rs')}',
         ),
-        DetailsRow(
-          title: tr('discounts'),
-          data: '- ${_calculateCouponAmount()} ${tr('rs')}',
-          isGreenColor: true,
-        ),
+        if (cart.discountAmount != 0)
+          DetailsRow(
+            title: tr('discounts'),
+            data: '- ${cart.discountAmount} ${tr('rs')}',
+            isGreenColor: true,
+          ),
         DetailsRow(
           title: tr('extras'),
           data: '0.0 ${tr('rs')}',
@@ -61,7 +58,7 @@ class CartPriceDetailsWidget extends StatelessWidget {
         const Divider(),
         DetailsRow(
           title: tr('total'),
-          data: '${_calculateTotal()} ${tr('rs')}',
+          data: '${cart.amount} ${tr('rs')}',
           isSecondaryColor: true,
           withBackground: true,
         ),

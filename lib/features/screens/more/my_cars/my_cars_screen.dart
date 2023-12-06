@@ -15,6 +15,7 @@ import 'package:jai/features/widgets/cards/base/empty_widget.dart';
 import 'package:jai/features/widgets/cards/cars/car_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:jai/models/car_model.dart';
 
 class MyCarsScreen extends StatefulWidget {
   const MyCarsScreen({super.key, this.selector = false});
@@ -26,7 +27,7 @@ class MyCarsScreen extends StatefulWidget {
 }
 
 class _MyCarsScreenState extends State<MyCarsScreen> {
-  int? _selectedId;
+  CarModel? _selectedCar;
   late List<CarCard> _cars;
 
   @override
@@ -147,7 +148,7 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                                     .map(
                                       (car) => CarCard(
                                         onTap: () {
-                                          _selectedId = car.id;
+                                          _selectedCar = car;
                                           setState(() {});
                                         },
                                         onUpdate: () => showModalBottomSheet(
@@ -161,7 +162,7 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                                         onDelete: cubit.deleteCar,
                                         car: car,
                                         selector: widget.selector,
-                                        selected: _selectedId == car.id,
+                                        selected: _selectedCar?.id == car.id,
                                       ),
                                     )
                                     .toList(),
@@ -214,11 +215,11 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                             8.ph,
                             CustomButton(
                               onTap: () {
-                                if (_selectedId == null) {
+                                if (_selectedCar == null) {
                                   showCustomSnackBar(tr('select_car'), context);
                                   return;
                                 }
-                                Navigator.pop(context, _selectedId);
+                                Navigator.pop(context, _selectedCar);
                               },
                               title: tr('continue'),
                             ),
