@@ -1,14 +1,21 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/reservations/reservation_cubit.dart';
+import 'package:jai/cubit/reservations/reservations_cubit.dart';
+import 'package:jai/cubit/reservations/reservations_states.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/cancel_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
+import 'package:jai/features/widgets/cards/base/order_details_restaurant_widget.dart';
 import 'package:jai/features/widgets/cards/reservations/reservation_details/reservation_details_widget.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:screenshot/screenshot.dart';
 
@@ -28,6 +35,8 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
   bool _canceled = false;
 
   _takeAndShareScreenshot() {
+    final cubit = ReservationCubit.get(context);
+    final reservation = cubit.reservation;
     final String languageCode = context.locale.languageCode;
 
     final Widget child = Padding(
@@ -53,7 +62,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                 ),
                 4.pw,
                 Text(
-                  '100097',
+                  '#${reservation.id}',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                       fontWeight: FontWeight.w700),
@@ -67,7 +76,9 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                 ),
                 4.pw,
                 Text(
-                  '06/11/2023 9.00 ${tr('am')}',
+                  // '06/11/2023 9.00 ${tr('am')}',
+                  DateFormat('dd/MM/y h:m a')
+                      .format(reservation.createdAt ?? DateTime.now()),
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                       fontWeight: FontWeight.w400),
@@ -76,7 +87,10 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
             ),
           ),
           24.ph,
-          // OrderDetailRestaurantWidget(isHistory: widget.isHistory),
+          OrderDetailRestaurantWidget(
+            isHistory: widget.isHistory,
+            branch: reservation.branch!,
+          ),
           24.ph,
           ReservationDetailsWidget(languageCode: languageCode),
         ],
@@ -90,7 +104,21 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    _getData();
+  }
+
+  _getData() async {
+    final cubit = ReservationCubit.get(context);
+
+    cubit.getReservationDetails();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final cubit = ReservationCubit.get(context);
+    final reservation = cubit.reservation;
     return Screenshot(
       controller: _screenshotController,
       child: Scaffold(
@@ -126,80 +154,124 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
             8.pw,
           ],
         ),
-        body: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          physics: const BouncingScrollPhysics(),
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              alignment: Alignment.center,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    '${tr('reservation_number')}:',
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                        fontWeight: FontWeight.w400),
+        body: BlocConsumer<ReservationCubit, ReservationsStates>(
+          listener: (context, state) {
+            if (state is GetReservationDetailsErrorState) {
+              showCustomSnackBar(state.error, context, isError: true);
+            }
+            if (state is CancelReservationErrorState) {
+              showCustomSnackBar(state.error, context);
+            } else if (state is CancelReservationSuccessState) {
+              _canceled = true;
+              final reservationsCubit = ReservationsCubit.get(context);
+              reservationsCubit.getReservations();
+            }
+          },
+          builder: (context, state) {
+            return ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              physics: const BouncingScrollPhysics(),
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    borderRadius: BorderRadius.circular(20),
                   ),
-                  4.pw,
-                  Text(
-                    '100097',
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                        fontWeight: FontWeight.w700),
+                  alignment: Alignment.center,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        '${tr('reservation_number')}:',
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w400),
+                      ),
+                      4.pw,
+                      Text(
+                        '#${reservation.id}',
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w700),
+                      ),
+                      12.pw,
+                      SvgPicture.asset(
+                        'clock'.toSvg,
+                        color: Theme.of(context).colorScheme.secondary,
+                        height: 16,
+                        width: 16,
+                      ),
+                      4.pw,
+                      Text(
+                        DateFormat('dd/MM/y')
+                            .format(reservation.createdAt ?? DateTime.now()),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w400),
+                      ),
+                    ],
                   ),
-                  12.pw,
-                  SvgPicture.asset(
-                    'clock'.toSvg,
-                    color: Theme.of(context).colorScheme.secondary,
-                    height: 16,
-                    width: 16,
+                ),
+                24.ph,
+                OrderDetailRestaurantWidget(
+                  isHistory: reservation.statusId != 1,
+                  onShare: _takeAndShareScreenshot,
+                  branch: reservation.branch!,
+                ),
+                24.ph,
+                if (state is GetReservationDetailsLoadingState) ...{
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    child: Center(
+                      child: Platform.isAndroid
+                          ? const CircularProgressIndicator()
+                          : const CupertinoActivityIndicator(),
+                    ),
                   ),
-                  4.pw,
-                  Text(
-                    '06/11/2023 9.00 ${tr('am')}',
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                        fontWeight: FontWeight.w400),
+                } else ...{
+                  BlocProvider<ReservationCubit>.value(
+                    value: cubit,
+                    child: const ReservationDetailsWidget(),
                   ),
-                ],
-              ),
-            ),
-            24.ph,
-            // OrderDetailRestaurantWidget(
-            //     isHistory: widget.isHistory, onShare: _takeAndShareScreenshot),
-            24.ph,
-            const ReservationDetailsWidget(),
-            12.ph,
-            if (!widget.isHistory && !_canceled) ...{
-              48.ph,
-              CustomButton(
-                onTap: () async {
-                  _canceled = await showModalBottomSheet(
-                        context: context,
-                        backgroundColor: Colors.transparent,
-                        isScrollControlled: true,
-                        builder: (builder) =>
-                            const CancelBottomSheet(isReservation: true),
-                      ) ??
-                      false;
-                  setState(() {});
+                  12.ph,
+                  if (reservation.statusId == 1 && !_canceled) ...{
+                    48.ph,
+                    state is CancelReservationLoadingState
+                        ? Center(
+                            child: Platform.isAndroid
+                                ? const CircularProgressIndicator()
+                                : const CupertinoActivityIndicator(),
+                          )
+                        : CustomButton(
+                            onTap: () async {
+                              _canceled = await showModalBottomSheet(
+                                    context: context,
+                                    backgroundColor: Colors.transparent,
+                                    isScrollControlled: true,
+                                    builder: (builder) =>
+                                        const CancelBottomSheet(
+                                            isReservation: true),
+                                  ) ??
+                                  false;
+                              setState(() {});
+                            },
+                            hasVibration: true,
+                            title: tr('cancel_reservation'),
+                            color: Theme.of(context).colorScheme.background,
+                            textStyle: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                                    fontWeight: FontWeight.w700),
+                          ),
+                  },
                 },
-                hasVibration: true,
-                title: tr('cancel_reservation'),
-                color: Theme.of(context).colorScheme.background,
-                textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontSize: Dimensions.FONT_SIZE_LARGE,
-                    fontWeight: FontWeight.w700),
-              ),
-            },
-          ],
+              ],
+            );
+          },
         ),
       ),
     );

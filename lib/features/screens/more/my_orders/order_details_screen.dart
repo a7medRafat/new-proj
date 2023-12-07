@@ -36,7 +36,6 @@ class OrderDetailsScreen extends StatefulWidget {
 }
 
 class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
-  bool _arrived = false;
   bool _canceled = false;
 
   final ScreenshotController _screenshotController = ScreenshotController();
@@ -349,7 +348,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         }
                         return Row(
                           children: [
-                            if (order.deliveryTypeId == 2 && !_arrived)
+                            if (order.deliveryTypeId == 2 &&
+                                !(order.arrived ?? false))
                               Expanded(
                                 child: CustomButton(
                                   onTap: cubit.confirmArrival,

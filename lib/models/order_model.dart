@@ -19,6 +19,7 @@ class OrderModel {
   CarModel? car;
   PaymentSummaryModel? paymentSummary;
   String? paid;
+  DateTime? createdAt;
   List<CartDetails>? details;
 
   OrderModel(
@@ -33,6 +34,7 @@ class OrderModel {
       this.status,
       this.cancelReason,
       this.arrived,
+      this.createdAt,
       this.car,
       this.paymentSummary});
 
@@ -61,6 +63,7 @@ class OrderModel {
       json['details'].forEach((detail) {
         details!.add(CartDetails.fromJson(detail));
       });
+      createdAt = DateTime.parse(json['created_at']);
     }
   }
 }

@@ -83,63 +83,63 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
             8.pw,
           ],
         ),
-        body:
-            BlocConsumer<OrdersCubit, OrdersStates>(listener: (context, state) {
-          if (state is GetOrdersErrorState) {
-            showCustomSnackBar(state.error, context, isError: true);
-          }
-        }, builder: (context, state) {
-          OrdersCubit cubit = OrdersCubit.get(context);
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            child: Column(
-              children: [
-                CustomTabBar(
-                    onTap: (value) {
-                      if (_selectedTab == value) return;
-                      _selectedTab = value;
-                      setState(() {});
-                    },
-                    tabs: tabs,
-                    takeFullSize: true),
-                Expanded(
-                  // child: Center(
-                  //   child: SvgPicture.asset('fav_empty'.toSvg),
-                  // ),
-                  child: state is GetOrdersLoadingState
-                      ? Center(
-                          child: Platform.isAndroid
-                              ? const CircularProgressIndicator()
-                              : const CupertinoActivityIndicator(),
-                        )
-                      : cubit.orders?.isEmpty ?? true
-                          ? Center(
-                              child: Text(
-                                tr('no_data'),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_LARGE,
-                                        fontWeight: FontWeight.w700),
-                              ),
-                            )
-                          : _selectedTab == 0
-                              ? TweenAnimation(
-                                  key: UniqueKey(),
-                                  child:
-                                      CurrentOrdersView(orders: cubit.orders!),
-                                )
-                              : TweenAnimation(
-                                  key: UniqueKey(),
-                                  child:
-                                      HistoryOrdersView(orders: cubit.orders!),
+        body: BlocConsumer<OrdersCubit, OrdersStates>(
+          listener: (context, state) {
+            if (state is GetOrdersErrorState) {
+              showCustomSnackBar(state.error, context, isError: true);
+            }
+          },
+          builder: (context, state) {
+            OrdersCubit cubit = OrdersCubit.get(context);
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              child: Column(
+                children: [
+                  CustomTabBar(
+                      onTap: (value) {
+                        if (_selectedTab == value) return;
+                        _selectedTab = value;
+                        setState(() {});
+                      },
+                      tabs: tabs,
+                      takeFullSize: true),
+                  Expanded(
+                    // child: Center(
+                    //   child: SvgPicture.asset('fav_empty'.toSvg),
+                    // ),
+                    child: state is GetOrdersLoadingState
+                        ? Center(
+                            child: Platform.isAndroid
+                                ? const CircularProgressIndicator()
+                                : const CupertinoActivityIndicator(),
+                          )
+                        : cubit.orders?.isEmpty ?? true
+                            ? Center(
+                                child: Text(
+                                  tr('no_data'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.copyWith(
+                                          fontSize: Dimensions.FONT_SIZE_LARGE,
+                                          fontWeight: FontWeight.w700),
                                 ),
-                ),
-              ],
-            ),
-          );
-        }),
+                              )
+                            : _selectedTab == 0
+                                ? TweenAnimation(
+                                    key: UniqueKey(),
+                                    child: const CurrentOrdersView(),
+                                  )
+                                : TweenAnimation(
+                                    key: UniqueKey(),
+                                    child: const HistoryOrdersView(),
+                                  ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

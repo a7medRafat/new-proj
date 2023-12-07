@@ -69,7 +69,7 @@ class _TableBookingViewState extends State<TableBookingView> {
       tablePosition: _tablePosition,
       timeFrom: _selectedShift == 1
           ? _selectedTime
-          : ('${int.parse(_selectedTime!.split(':').first) + 12}:00:00'),
+          : ('${int.parse(_selectedTime!.split(':').first)}:00:00'),
     );
     // try {
     //   final cubit = ReservationsCubit.get(context);

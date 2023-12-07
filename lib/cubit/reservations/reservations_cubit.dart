@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
-import 'package:jai/models/order_model.dart';
+import 'package:jai/models/reservation_model.dart';
 import 'package:jai/models/user_model.dart';
 
 import 'reservations_states.dart';
@@ -16,8 +16,7 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
 
   static ReservationsCubit get(context) => BlocProvider.of(context);
 
-  List<OrderModel>? orders;
-  OrderModel? order;
+  List<ReservationModel>? reservations;
 
   Future<void> addReservation({
     String? name,
@@ -79,7 +78,7 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
     emit(GetReservationsLoadingState());
     final token = await UserModel.getToken;
 
-    orders = null;
+    reservations = null;
     await _api
         .getData(
       ApiNames.getReservations,
@@ -89,10 +88,10 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        orders = [];
+        reservations = [];
 
         for (final order in data['data']) {
-          orders?.add(OrderModel.fromJson(order));
+          reservations?.add(ReservationModel.fromJson(order));
         }
 
         emit(GetReservationsSuccessState(message: data['message'] ?? ""));

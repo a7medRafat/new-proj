@@ -1,15 +1,20 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/reservations/reservations_cubit.dart';
+import 'package:jai/cubit/reservations/reservations_states.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/more/my_reservations/tabs/current_reservations_view.dart';
 import 'package:jai/features/screens/more/my_reservations/tabs/history_reservations_view.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 
 class MyReservationsScreen extends StatefulWidget {
@@ -28,6 +33,18 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
   ];
 
   int _selectedTab = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _getData();
+  }
+
+  _getData() async {
+    final ReservationsCubit cubit = ReservationsCubit.get(context);
+
+    cubit.getReservations();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,35 +83,61 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
             8.pw,
           ],
         ),
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          child: Column(
-            children: [
-              CustomTabBar(
-                  onTap: (value) {
-                    if (_selectedTab == value) return;
-                    _selectedTab = value;
-                    setState(() {});
-                  },
-                  tabs: tabs,
-                  takeFullSize: true),
-              Expanded(
-                // child: Center(
-                //   child: SvgPicture.asset('fav_empty'.toSvg),
-                // ),
-                child: _selectedTab == 0
-                    ? TweenAnimation(
-                        key: UniqueKey(),
-                        child: const CurrentReservationsView(),
-                      )
-                    : TweenAnimation(
-                        key: UniqueKey(),
-                        child: const HistoryReservationsView(),
-                      ),
-              ),
-            ],
-          ),
-        ),
+        body: BlocConsumer<ReservationsCubit, ReservationsStates>(
+            listener: (context, state) {
+          if (state is GetReservationsErrorState) {
+            showCustomSnackBar(state.error, context, isError: true);
+          }
+        }, builder: (context, state) {
+          ReservationsCubit cubit = ReservationsCubit.get(context);
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Column(
+              children: [
+                CustomTabBar(
+                    onTap: (value) {
+                      if (_selectedTab == value) return;
+                      _selectedTab = value;
+                      setState(() {});
+                    },
+                    tabs: tabs,
+                    takeFullSize: true),
+                Expanded(
+                  // child: Center(
+                  //   child: SvgPicture.asset('fav_empty'.toSvg),
+                  // ),
+                  child: state is GetReservationsLoadingState
+                      ? Center(
+                          child: Platform.isAndroid
+                              ? const CircularProgressIndicator()
+                              : const CupertinoActivityIndicator(),
+                        )
+                      : cubit.reservations?.isEmpty ?? true
+                          ? Center(
+                              child: Text(
+                                tr('no_data'),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                                        fontWeight: FontWeight.w700),
+                              ),
+                            )
+                          : _selectedTab == 0
+                              ? TweenAnimation(
+                                  key: UniqueKey(),
+                                  child: const CurrentReservationsView(),
+                                )
+                              : TweenAnimation(
+                                  key: UniqueKey(),
+                                  child: const HistoryReservationsView(),
+                                ),
+                ),
+              ],
+            ),
+          );
+        }),
       ),
     );
   }

@@ -27,3 +27,29 @@ class GetReservationsErrorState extends ReservationsStates {
 }
 
 class GetReservationsLoadingState extends ReservationsStates {}
+
+class GetReservationDetailsSuccessState extends ReservationsStates {
+  GetReservationDetailsSuccessState({required this.message});
+  String message;
+}
+
+class GetReservationDetailsErrorState extends ReservationsStates {
+  GetReservationDetailsErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class GetReservationDetailsLoadingState extends ReservationsStates {}
+
+class CancelReservationSuccessState extends ReservationsStates {
+  CancelReservationSuccessState({required this.message});
+  String message;
+}
+
+class CancelReservationErrorState extends ReservationsStates {
+  CancelReservationErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class CancelReservationLoadingState extends ReservationsStates {}
