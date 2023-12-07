@@ -1,0 +1,76 @@
+class SettingsModel {
+  int? id;
+  String? phone;
+  String? email;
+  String? nameEn;
+  String? acceptBookingDurationMinites;
+  String? pointForOneRiyal;
+  String? nameAr;
+  String? noteEn;
+  String? noteAr;
+  String? termsEn;
+  String? termsAr;
+  String? addressEn;
+  String? addressAr;
+  String? whatsapp;
+  String? facebook;
+  String? twitter;
+  String? linkedin;
+  String? banner;
+  String? image;
+  String? video;
+  String? addressLat;
+  String? addressLong;
+  bool? showDeleteAccount;
+
+  SettingsModel(
+      {this.id,
+      this.phone,
+      this.email,
+      this.nameEn,
+      this.acceptBookingDurationMinites,
+      this.pointForOneRiyal,
+      this.nameAr,
+      this.noteEn,
+      this.noteAr,
+      this.termsEn,
+      this.termsAr,
+      this.addressEn,
+      this.addressAr,
+      this.whatsapp,
+      this.facebook,
+      this.twitter,
+      this.linkedin,
+      this.banner,
+      this.image,
+      this.video,
+      this.addressLat,
+      this.addressLong,
+      this.showDeleteAccount});
+
+  SettingsModel.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    phone = json['phone'];
+    email = json['email'];
+    nameEn = json['name_en'];
+    acceptBookingDurationMinites = json['accept_booking_duration_minites'];
+    pointForOneRiyal = json['point_for_one_riyal'];
+    nameAr = json['name_ar'];
+    noteEn = json['note_en'];
+    noteAr = json['note_ar'];
+    termsEn = json['terms_en'];
+    termsAr = json['terms_ar'];
+    addressEn = json['address_en'];
+    addressAr = json['address_ar'];
+    whatsapp = json['whatsapp'];
+    facebook = json['facebook'];
+    twitter = json['twitter'];
+    linkedin = json['linkedin'];
+    banner = json['banner'];
+    image = json['image'];
+    video = json['video'];
+    addressLat = json['address_lat'];
+    addressLong = json['address_long'];
+    showDeleteAccount = json['show_delete_account'];
+  }
+}

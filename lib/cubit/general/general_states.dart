@@ -26,6 +26,18 @@ class GetFaqErrorState extends GeneralStates {
 
 class GetFaqLoadingState extends GeneralStates {}
 
+class GetSettingsSuccessState extends GeneralStates {
+  GetSettingsSuccessState({required this.message});
+  String message;
+}
+
+class GetSettingsErrorState extends GeneralStates {
+  GetSettingsErrorState(this.error);
+  String error;
+}
+
+class GetSettingsLoadingState extends GeneralStates {}
+
 class GetSlidersSuccessState extends GeneralStates {
   GetSlidersSuccessState({required this.message});
   String message;

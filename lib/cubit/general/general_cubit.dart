@@ -5,6 +5,7 @@ import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/cancel_reason_model.dart';
 import 'package:jai/models/faq_model.dart';
 import 'package:jai/models/general_model.dart';
+import 'package:jai/models/settings_model.dart';
 import 'package:jai/models/slider_model.dart';
 import 'package:jai/models/user_model.dart';
 
@@ -23,6 +24,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
   List<FaqModel>? faqs;
   List<SliderModel>? sliders;
   List<CancelReasonModel>? cancelReasons;
+  SettingsModel? settings;
 
   Future<void> getGeneralData({required String endpoint}) async {
     emit(GetDataLoadingState());
@@ -61,6 +63,36 @@ class GeneralCubit extends Cubit<GeneralStates> {
       print(e);
       print(s);
       emit(GetDataErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getSettings() async {
+    emit(GetSettingsLoadingState());
+    settings = null;
+    await _api.getData(ApiNames.settings).then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        settings = SettingsModel.fromJson(data['data'].first);
+
+        emit(GetSettingsSuccessState(
+          message: data['message'] ?? "",
+        ));
+      } else if (value.statusCode == 404) {
+        emit(GetSettingsErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(GetSettingsErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetSettingsErrorState('${data['message']}'));
+        } else {
+          emit(GetSettingsErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(GetSettingsErrorState(e.toString()));
     });
   }
 

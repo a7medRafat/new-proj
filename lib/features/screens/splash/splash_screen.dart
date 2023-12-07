@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/on_boarding/on_boarding_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,6 +21,13 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     _checkNavigation();
+    _getData();
+  }
+
+  _getData() async {
+    final GeneralCubit cubit = GeneralCubit.get(context);
+
+    cubit.getSettings();
   }
 
   _checkNavigation() async {

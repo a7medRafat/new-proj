@@ -19,6 +19,7 @@ class ApiNames {
   static const String faqs = 'general/faqs';
   static const String sliders = 'general/sliders';
   static const String shiftTypes = 'general/shift-types';
+  static const String settings = 'general/settings';
 
   ///======================== Auth ========================///
   static const String login = 'client/login';

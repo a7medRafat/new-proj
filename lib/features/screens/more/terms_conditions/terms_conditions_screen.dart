@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:quiver/strings.dart';
 
 class TermsConditionsScreen extends StatefulWidget {
   const TermsConditionsScreen({super.key});
@@ -13,6 +15,8 @@ class TermsConditionsScreen extends StatefulWidget {
 class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
   @override
   Widget build(BuildContext context) {
+    final GeneralCubit cubit = GeneralCubit.get(context);
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -25,16 +29,33 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
         leading: const Back(),
         elevation: 0,
       ),
-      body: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-        child: Text(
-          'لوريم ايبسوم هو نموذج افتراضي يوضع في التصاميم لتعرض على العميل ليتصور طريقه وضع النصوص بالتصاميم سواء كانت تصاميم مطبوعه وريم ايبسوم هو نموذج افتراضي يوضع في التصاميم لتعرض على العميل ليتصور طريقه وضع النصوص بالتصاميم سواء كانت تصاميم مطبوعه وريم ايبسوم هو نموذج افتراضي يوضع في التصاميم لتعرض على العميل ليتصور طريقه وضع النصوص بالتصاميم سواء كانت تصاميم مطبوعه',
-          style: Theme.of(context).textTheme.displayMedium!.copyWith(
-              fontSize: Dimensions.FONT_SIZE_SMALL,
-              fontWeight: FontWeight.w400),
-        ),
-      ),
+      body: isBlank(context.locale.languageCode == 'ar'
+              ? cubit.settings?.termsAr ?? ''
+              : cubit.settings?.termsEn ?? '')
+          ? Center(
+              child: Text(
+                tr('no_data'),
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                    fontWeight: FontWeight.w700),
+              ),
+            )
+          : SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+              child: Row(
+                children: [
+                  Text(
+                    context.locale.languageCode == 'ar'
+                        ? cubit.settings?.termsAr ?? ''
+                        : cubit.settings?.termsEn ?? '',
+                    style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w400),
+                  ),
+                ],
+              ),
+            ),
     );
   }
 }
