@@ -43,7 +43,7 @@ class ReservationDetailsWidget extends StatelessWidget {
         DetailsRow(
           title: tr('time'),
           data:
-              '${reservation.timeFrom?.split(':').first} ${num.parse(reservation.timeFrom!.split(':').first) > 12 ? tr('pm') : tr('am')}',
+              '${reservation.timeFrom?.split(':').first} ${num.parse(reservation.timeFrom!.split(':').first) >= 12 ? tr('pm') : tr('am')}',
           languageCode: languageCode,
         ),
         const HalfAndQuarterDivider(),
