@@ -1,14 +1,22 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/general/general_cubit.dart';
+import 'package:jai/cubit/general/general_states.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 
 class TimeWidget extends StatefulWidget {
-  const TimeWidget({super.key, this.onChanged, this.disabledDates});
+  const TimeWidget(
+      {super.key, this.onChanged, this.onShiftChanged, this.disabledDates});
 
-  final Function(DateTime)? onChanged;
+  final Function(String)? onChanged;
+  final Function(int)? onShiftChanged;
   final List<String>? disabledDates;
 
   @override
@@ -16,10 +24,7 @@ class TimeWidget extends StatefulWidget {
 }
 
 class _TimeWidgetState extends State<TimeWidget> {
-  final List<String> tabs = [
-    tr('day'),
-    tr('night'),
-  ];
+  List<String>? tabs;
 
   final List<String> _times = [];
   final List<String> _selectedTimes = [];
@@ -35,6 +40,7 @@ class _TimeWidgetState extends State<TimeWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final generalCubit = GeneralCubit.get(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -55,15 +61,46 @@ class _TimeWidgetState extends State<TimeWidget> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Center(
-                child: SizedBox(
-                    width: MediaQuery.of(context).size.width / 2,
-                    child: CustomTabBar(
-                      onTap: (value) {},
-                      tabs: tabs,
-                      isSmall: true,
-                      takeFullSize: true,
-                    )),
+              BlocConsumer<GeneralCubit, GeneralStates>(
+                listener: (context, state) {
+                  if (state is GetDataErrorState) {
+                    showCustomSnackBar(state.error, context, isError: true);
+                    tabs = [];
+                  }
+                  if (state is GetDataSuccessState) {
+                    tabs = [];
+                    generalCubit.generalsData?.forEach((shift) {
+                      tabs?.add(shift.data!);
+                    });
+                  }
+                },
+                builder: (context, state) {
+                  if (state is GetDataLoadingState) {
+                    return Center(
+                      child: Platform.isAndroid
+                          ? const CircularProgressIndicator()
+                          : const CupertinoActivityIndicator(),
+                    );
+                  }
+                  return Center(
+                    child: SizedBox(
+                        width: MediaQuery.of(context).size.width / 2,
+                        child: CustomTabBar(
+                          onTap: (value) {
+                            final tmpShiftName = tabs![value];
+                            final tmpShiftId = generalCubit.generalsData
+                                ?.firstWhere((shift) =>
+                                    shift.data?.toLowerCase() ==
+                                    tmpShiftName.toLowerCase())
+                                .id;
+                            widget.onShiftChanged!(tmpShiftId!);
+                          },
+                          tabs: tabs!,
+                          isSmall: true,
+                          takeFullSize: true,
+                        )),
+                  );
+                },
               ),
               24.ph,
               SizedBox(
@@ -89,6 +126,7 @@ class _TimeWidgetState extends State<TimeWidget> {
                               } else {
                                 _selectedTimes.add(selectedTime);
                               }
+                              widget.onChanged!(_selectedTimes.first);
                               setState(() {});
                             },
                           ))

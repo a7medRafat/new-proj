@@ -237,5 +237,6 @@
   "no_data": "There is no data to show",
   "server_error": "An error occurred, please try again",
   "wrong_code": "Wrong Coupon Code",
-  "using_existing_coupon": "Your are using existing coupon"
+  "using_existing_coupon": "Your are using existing coupon",
+  "select_time": "Select time of reservation"
 }

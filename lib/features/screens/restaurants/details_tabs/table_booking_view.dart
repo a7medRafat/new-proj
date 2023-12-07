@@ -1,11 +1,18 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flrx_validator/flrx_validator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/branches/branch_cubit.dart';
+import 'package:jai/cubit/general/general_cubit.dart';
+import 'package:jai/cubit/reservations/reservations_cubit.dart';
+import 'package:jai/cubit/reservations/reservations_states.dart';
 import 'package:jai/features/screens/payment/payment_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/booking_table_view/date_widget.dart';
@@ -16,9 +23,7 @@ import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
 
 class TableBookingView extends StatefulWidget {
-  const TableBookingView({super.key, this.hasReservationFees = false});
-
-  final bool hasReservationFees;
+  const TableBookingView({super.key});
 
   @override
   State<TableBookingView> createState() => _TableBookingViewState();
@@ -32,6 +37,9 @@ class _TableBookingViewState extends State<TableBookingView> {
   String? _phone;
   String? _membersCount;
   String? _notes;
+  DateTime _selectedDate = DateTime.now();
+  String? _selectedTime;
+  int? _selectedShift;
   int _tablePosition = 1;
 
   _submit() async {
@@ -39,41 +47,65 @@ class _TableBookingViewState extends State<TableBookingView> {
       if (!_autoValidate) setState(() => _autoValidate = true);
       return;
     }
+    if (_selectedTime == null) {
+      showCustomSnackBar(tr('select_time'), context);
+      return;
+    }
 
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
-    try {
-      _isLoading = true;
-      setState(() {});
-      // final fcmToken = await context.read<AppProvider>().getFCMToken();
-      // if (!mounted) return;
-      // await context.read<AuthProvider>().login(_phone!, _password!, fcmToken!);
-      // if (!mounted) return;
-      // _isLoading = false;
-      // setState(() {});
-      _isLoading = false;
-      setState(() {});
-      if (widget.hasReservationFees) {
-        Navigator.push(
-            context, CupertinoPageRoute(builder: (_) => const PaymentScreen()));
-      } else {
-        // showCustomSnackBar(tr('table_reserved_successfully'), context,
-        //     isError: false);
-        showDialog(
-            context: context,
-            builder: (_) => ActionDonePopUp(
-                title: tr('table_reserved_successfully')));
-        Navigator.pop(context);
-      }
-    } catch (e) {
-      _isLoading = false;
-      setState(() {});
-      // showCustomSnackBar(readableError(e), context, isError: true);
-    }
+
+    final cubit = ReservationsCubit.get(context);
+    final branchCubit = BranchCubit.get(context);
+
+    cubit.addReservation(
+      name: _name,
+      branchId: branchCubit.branch.id,
+      date: DateFormat('y-MM-dd').format(_selectedDate),
+      membersCount: _membersCount,
+      note: _notes,
+      phone: _phone,
+      shift: _selectedShift,
+      tablePosition: _tablePosition,
+      timeFrom: _selectedShift == 1
+          ? _selectedTime
+          : ('${int.parse(_selectedTime!.split(':').first) + 12}:00:00'),
+    );
+    // try {
+    //   final cubit = ReservationsCubit.get(context);
+    //   _isLoading = true;
+    //   setState(() {});
+    //   // final fcmToken = await context.read<AppProvider>().getFCMToken();
+    //   // if (!mounted) return;
+    //   // await context.read<AuthProvider>().login(_phone!, _password!, fcmToken!);
+    //   // if (!mounted) return;
+    //   // _isLoading = false;
+    //   // setState(() {});
+    //   _isLoading = false;
+    //   setState(() {});
+    // } catch (e) {
+    //   _isLoading = false;
+    //   setState(() {});
+    //   // showCustomSnackBar(readableError(e), context, isError: true);
+    // }
+  }
+
+  _getData() async {
+    final GeneralCubit cubit = GeneralCubit.get(context);
+
+    await cubit.getGeneralData(endpoint: ApiNames.shiftTypes);
+    _selectedShift = cubit.generalsData?.first.id;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _getData();
   }
 
   @override
   Widget build(BuildContext context) {
+    final cubit = BranchCubit.get(context);
     return Form(
       key: _formKey,
       autovalidateMode:
@@ -84,20 +116,30 @@ class _TableBookingViewState extends State<TableBookingView> {
           children: [
             12.ph,
             DateWidget(
-              onChanged: (date) {},
-              disabledDates: [
-                DateTime.now().add(const Duration(days: 1)),
-                DateTime.now().add(const Duration(days: 5)),
-              ],
+              onChanged: (date) {
+                _selectedDate = date;
+                setState(() {});
+              },
+              // disabledDates: [
+              // DateTime.now().add(const Duration(days: 1)),
+              // DateTime.now().add(const Duration(days: 5)),
+              // ],
             ),
             16.ph,
             TimeWidget(
-              onChanged: (time) {},
-              disabledDates: const [
-                '12:00',
-                '4:00',
-                '1:00',
-              ],
+              onChanged: (time) {
+                _selectedTime = time;
+                setState(() {});
+              },
+              onShiftChanged: (shift) {
+                _selectedShift = shift;
+                setState(() {});
+              },
+              // disabledDates: const [
+              // '12:00',
+              // '4:00',
+              // '1:00',
+              // ],
             ),
             24.ph,
             Container(
@@ -109,7 +151,8 @@ class _TableBookingViewState extends State<TableBookingView> {
               ),
               child: Column(
                 children: [
-                  if (widget.hasReservationFees)
+                  if (cubit.branch.bookingFees != null &&
+                      cubit.branch.bookingFees != 0)
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 4),
@@ -121,7 +164,9 @@ class _TableBookingViewState extends State<TableBookingView> {
                         borderRadius: BorderRadius.circular(100),
                       ),
                       child: Text(
-                        tr('table_fees', namedArgs: {'amount': '10'}),
+                        tr('table_fees', namedArgs: {
+                          'amount': '${cubit.branch.bookingFees}'
+                        }),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_DEFAULT,
                             fontWeight: FontWeight.w400),
@@ -215,10 +260,44 @@ class _TableBookingViewState extends State<TableBookingView> {
               ),
             ),
             24.ph,
-            CustomButton(
-              onTap: _submit,
-              title: tr('book_table'),
-              assetPath: 'booking_calendar'.toSvg,
+            BlocConsumer<ReservationsCubit, ReservationsStates>(
+              listener: (context, state) {
+                if (state is AddReservationSuccessState) {
+                  if (cubit.branch.bookingFees != null &&
+                      cubit.branch.bookingFees != 0) {
+                    Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                            builder: (_) => const PaymentScreen()));
+                    showDialog(
+                        context: context,
+                        builder: (_) => ActionDonePopUp(
+                            title: tr('table_reserved_successfully')));
+                  } else {
+                    Navigator.pop(context);
+                    showDialog(
+                        context: context,
+                        builder: (_) => ActionDonePopUp(
+                            title: tr('table_reserved_successfully')));
+                  }
+                } else if (state is AddReservationErrorState) {
+                  showCustomSnackBar(state.error, context, isError: true);
+                }
+              },
+              builder: (context, state) {
+                if (state is AddReservationLoadingState) {
+                  return Center(
+                    child: Platform.isAndroid
+                        ? const CircularProgressIndicator()
+                        : const CupertinoActivityIndicator(),
+                  );
+                }
+                return CustomButton(
+                  onTap: _submit,
+                  title: tr('book_table'),
+                  assetPath: 'booking_calendar'.toSvg,
+                );
+              },
             ),
           ],
         ),

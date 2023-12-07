@@ -18,6 +18,7 @@ class ApiNames {
   static const String genders = 'general/genders';
   static const String faqs = 'general/faqs';
   static const String sliders = 'general/sliders';
+  static const String shiftTypes = 'general/shift-types';
 
   ///======================== Auth ========================///
   static const String login = 'client/login';
@@ -69,6 +70,10 @@ class ApiNames {
   static const String getCancelReasons = 'client/orders/cancel-reason';
   static const String cancelOrder = 'client/orders/cancel';
   static const String clientArrived = 'client/orders/arrived';
+
+  ///======================= Reservations =======================///
+  static const String addReservation = 'client/reservations/add';
+  static const String getReservations = 'client/reservations';
 
   ///======================= Payment =======================///
   static const String stripe = 'payment_intents';
