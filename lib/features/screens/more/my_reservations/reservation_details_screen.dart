@@ -11,7 +11,7 @@ import 'package:jai/cubit/reservations/reservations_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_states.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
-import 'package:jai/features/widgets/bottom_sheets/cancel_bottom_sheet.dart';
+import 'package:jai/features/widgets/bottom_sheets/cancel_reservation_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/order_details_restaurant_widget.dart';
 import 'package:jai/features/widgets/cards/reservations/reservation_details/reservation_details_widget.dart';
@@ -250,9 +250,12 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                                     context: context,
                                     backgroundColor: Colors.transparent,
                                     isScrollControlled: true,
-                                    builder: (builder) =>
-                                        const CancelBottomSheet(
-                                            isReservation: true),
+                                    builder: (builder) => BlocProvider<
+                                            ReservationCubit>.value(
+                                        value: cubit,
+                                        child:
+                                            const CancelReservationBottomSheet(
+                                                isReservation: true)),
                                   ) ??
                                   false;
                               setState(() {});

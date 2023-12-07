@@ -62,7 +62,9 @@ class ReservationModel {
     notes = json['notes'];
     statusId = json['status_id'];
     status = json['status'];
-    cancelReason = json['cancel_reason'];
+    cancelReason = cancelReason != null
+        ? CancelReasonModel.fromJson(json['cancel_reason'])
+        : null;
     createdAt = DateTime.parse(json['created_at']);
   }
 }
