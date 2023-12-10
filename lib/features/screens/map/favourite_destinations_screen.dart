@@ -59,6 +59,16 @@ class _FavouriteDestinationsScreenState
       if (searchedLocation != null) {
         await Future.delayed(const Duration(milliseconds: 300));
         _startLocation = searchedLocation;
+        if (!mounted) return;
+        final placeMarks = await placemarkFromCoordinates(
+          _startLocation?.latitude ?? 29.9728896,
+          _startLocation?.longitude ?? 31.2377344,
+          localeIdentifier: context.locale.languageCode,
+        );
+        _location =
+            '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+
+        _fromController.text = _location ?? '';
         print('aksdjlaksj $_startLocation');
       } else {
         LocationPermission permission = await Geolocator.requestPermission();
@@ -321,8 +331,15 @@ class _FavouriteDestinationsScreenState
                                           await _getLocation(
                                               searchedLocation:
                                                   searchedLocation);
-                                          _fromController.text =
-                                              _location ?? '';
+                                          // _fromController.text =
+                                          //     _location ?? '';
+
+                                          // if (!mounted) return;
+                                          //
+                                          // context
+                                          //         .read<LocationCubit>()
+                                          //         .selectedLocation =
+                                          //     searchedLocation;
                                           setState(() {});
                                         },
                                         child: Row(

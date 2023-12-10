@@ -220,17 +220,17 @@ class _HomeScreenState extends State<HomeScreen> {
                                             builder: (_) =>
                                                 const YourDestinationScreen())),
                                     child: SvgPicture.asset('route'.toSvg)),
-                                8.pw,
-                                InkWell(
-                                    // onTap: () async {
-                                    //   final searchedLocation = await Navigator.push(
-                                    //       context,
-                                    //       CupertinoPageRoute(
-                                    //           builder: (_) => const MapScreen()));
-                                    //
-                                    //   _getLocation(searchedLocation: searchedLocation);
-                                    // },
-                                    child: SvgPicture.asset('map'.toSvg)),
+                                // 8.pw,
+                                // InkWell(
+                                // onTap: () async {
+                                //   final searchedLocation = await Navigator.push(
+                                //       context,
+                                //       CupertinoPageRoute(
+                                //           builder: (_) => const MapScreen()));
+                                //
+                                //   _getLocation(searchedLocation: searchedLocation);
+                                // },
+                                // child: SvgPicture.asset('map'.toSvg)),
                                 8.pw,
                                 InkWell(
                                   onTap: () => Navigator.push(

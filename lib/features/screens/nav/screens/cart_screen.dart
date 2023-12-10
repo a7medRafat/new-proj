@@ -119,11 +119,11 @@ class _CartScreenState extends State<CartScreen> {
                   CupertinoPageRoute(
                       builder: (_) => const YourDestinationScreen())),
               child: SvgPicture.asset('route'.toSvg)),
-          8.pw,
-          InkWell(
-              // onTap: () => Navigator.push(context,
-              //     CupertinoPageRoute(builder: (_) => const MapScreen())),
-              child: SvgPicture.asset('map'.toSvg)),
+          // 8.pw,
+          // InkWell(
+          // onTap: () => Navigator.push(context,
+          //     CupertinoPageRoute(builder: (_) => const MapScreen())),
+          // child: SvgPicture.asset('map'.toSvg)),
           8.pw,
           InkWell(
               onTap: () => Navigator.push(

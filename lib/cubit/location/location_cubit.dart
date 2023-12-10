@@ -14,4 +14,9 @@ class LocationCubit extends Cubit<LocationStates> {
   LatLng? selectedLocation;
   LatLng? startLocation;
   LatLng? endLocation;
+
+  updateLocation(LatLng newLocation) {
+    selectedLocation = newLocation;
+    emit(state);
+  }
 }
