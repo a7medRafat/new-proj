@@ -19,6 +19,7 @@ import 'package:jai/cubit/general/general_states.dart' as general_state;
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/filter/filter_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
+import 'package:jai/features/screens/nav/screens/search_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurants_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
@@ -103,6 +104,16 @@ class _HomeScreenState extends State<HomeScreen> {
       _isLoading = false;
       if (mounted) setState(() {});
     }
+  }
+
+  Future<void> _showSearch() async {
+    await showSearch(
+      context: context,
+      delegate: SearchScreen(
+        context: context,
+      ),
+      query: "",
+    );
   }
 
   @override
@@ -250,6 +261,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           children: [
                             Expanded(
                               child: InputFormField(
+                                onTap: _showSearch,
+                                readOnly: true,
                                 fillColor: Theme.of(context).cardColor,
                                 hintText: tr('search_store'),
                                 prefixIcon: SvgPicture.asset(

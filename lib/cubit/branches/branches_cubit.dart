@@ -19,8 +19,63 @@ class BranchesCubit extends Cubit<BranchesStates> {
 
   BranchModel? branch;
   List<BranchModel>? branches;
+  List<BranchModel>? searchedBranches;
   List<BranchModel>? specialOfferBranches;
   List<BranchModel>? favBranches;
+
+  Future<List<BranchModel>?> searchBranches(String name) async {
+    emit(SearchBranchesLoadingState());
+    final token = await UserModel.getToken;
+
+    searchedBranches = null;
+    await _api
+        .getData(
+      ApiNames.searchBranches,
+      query: {'name': name},
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        searchedBranches = [];
+
+        for (final branch in data['data']) {
+          searchedBranches?.add(BranchModel.fromJson(branch));
+        }
+
+        emit(SearchBranchesSuccessState(
+          message: data['message'] ?? "",
+        ));
+
+        return searchedBranches;
+      } else if (value.statusCode == 401) {
+        emit(SearchBranchesErrorState(data['message'],
+            statusCode: value.statusCode));
+        return [];
+      } else if (value.statusCode == 404) {
+        emit(SearchBranchesErrorState(data['message']['errors'][0]));
+        return [];
+      } else if (value.statusCode == 442) {
+        emit(SearchBranchesErrorState(data['message']));
+        return [];
+      } else {
+        if (data['message'] != null) {
+          emit(SearchBranchesErrorState('${data['message']}'));
+          return [];
+        } else {
+          emit(SearchBranchesErrorState(tr('server_error')));
+          return [];
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(SearchBranchesErrorState(e.toString()));
+      return [];
+    });
+    return searchedBranches;
+  }
 
   Future<void> getBranches({LatLng? location}) async {
     emit(GetBranchesLoadingState());
