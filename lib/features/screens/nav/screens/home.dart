@@ -506,27 +506,27 @@ class _HomeScreenState extends State<HomeScreen> {
                                     // ],
                                   ),
                                 ),
-                                22.ph,
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 16),
-                                  child: TitleWidget(title: tr('reorder')),
-                                ),
-                                14.ph,
-                                SizedBox(
-                                  height: 74.h,
-                                  child: ListView(
-                                    physics: const BouncingScrollPhysics(),
-                                    scrollDirection: Axis.horizontal,
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 8),
-                                    children: [
-                                      const ReorderCard(),
-                                      8.pw,
-                                      const ReorderCard(),
-                                    ],
-                                  ),
-                                ),
+                                // 22.ph,
+                                // Padding(
+                                //   padding: const EdgeInsets.symmetric(
+                                //       horizontal: 16),
+                                //   child: TitleWidget(title: tr('reorder')),
+                                // ),
+                                // 14.ph,
+                                // SizedBox(
+                                //   height: 74.h,
+                                //   child: ListView(
+                                //     physics: const BouncingScrollPhysics(),
+                                //     scrollDirection: Axis.horizontal,
+                                //     padding: const EdgeInsets.symmetric(
+                                //         horizontal: 8),
+                                //     children: [
+                                //       const ReorderCard(),
+                                //       8.pw,
+                                //       const ReorderCard(),
+                                //     ],
+                                //   ),
+                                // ),
                                 30.ph,
                               ],
                             ),
