@@ -34,7 +34,6 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   late Uint8List _endLocationMarkerIcon;
   bool _isLoading = false;
   LatLng? _currentLocation;
-  final TextEditingController _locationController = TextEditingController();
   List<LatLng> polylineCoordinates = [];
   Set<Polyline> polyLines = {};
   final location.Location _location = location.Location();
