@@ -62,3 +62,16 @@ class GetCancelReasonsErrorState extends GeneralStates {
 }
 
 class GetCancelReasonsLoadingState extends GeneralStates {}
+
+class GetCategoriesSuccessState extends GeneralStates {
+  GetCategoriesSuccessState({required this.message});
+  String message;
+}
+
+class GetCategoriesErrorState extends GeneralStates {
+  GetCategoriesErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class GetCategoriesLoadingState extends GeneralStates {}

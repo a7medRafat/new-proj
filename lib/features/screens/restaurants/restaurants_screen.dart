@@ -18,10 +18,14 @@ import 'package:jai/features/widgets/icon_buttons/floating_button.dart';
 
 class RestaurantsScreen extends StatefulWidget {
   const RestaurantsScreen(
-      {super.key, this.specialOffers = false, this.selectedTab});
+      {super.key,
+      this.specialOffers = false,
+      this.fromFilter = false,
+      this.selectedTab});
 
   final bool specialOffers;
   final int? selectedTab;
+  final bool fromFilter;
 
   @override
   State<RestaurantsScreen> createState() => _RestaurantsScreenState();
@@ -40,14 +44,14 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
   @override
   void initState() {
     super.initState();
-    _getData();
+    _selectedTab = widget.selectedTab ?? 0;
+    if (!widget.fromFilter) _getData();
   }
 
   _getData() async {
     final BranchesCubit branchesCubit = BranchesCubit.get(context);
     final LocationCubit locationCubit = LocationCubit.get(context);
 
-    _selectedTab = widget.selectedTab ?? 0;
     branchesCubit.getBranches(location: locationCubit.selectedLocation);
   }
 
@@ -88,7 +92,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
             8.pw,
           ],
         ),
-        floatingActionButton: const FloatingButton(),
+        floatingActionButton: const FloatingButton(fromBranches: true),
         body: BlocConsumer<BranchesCubit, BranchesStates>(
           listener: (context, state) {
             // if (state is GetFaqErrorState) {

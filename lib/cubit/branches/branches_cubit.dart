@@ -77,7 +77,11 @@ class BranchesCubit extends Cubit<BranchesStates> {
     return searchedBranches;
   }
 
-  Future<void> getBranches({LatLng? location}) async {
+  Future<void> getBranches(
+      {LatLng? location,
+      double? rates,
+      double? radius,
+      List<int>? categories}) async {
     emit(GetBranchesLoadingState());
     final token = await UserModel.getToken;
 
@@ -88,6 +92,9 @@ class BranchesCubit extends Cubit<BranchesStates> {
       query: {
         'address_lat': location?.latitude ?? '',
         'address_long': location?.longitude ?? '',
+        'rate': rates,
+        'radius': radius,
+        'categories': categories,
       },
       token: token,
     )

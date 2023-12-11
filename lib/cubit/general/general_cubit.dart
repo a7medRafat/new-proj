@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/models/branch_meal_category_model.dart';
 import 'package:jai/models/cancel_reason_model.dart';
 import 'package:jai/models/faq_model.dart';
 import 'package:jai/models/general_model.dart';
@@ -25,6 +26,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
   List<SliderModel>? sliders;
   List<CancelReasonModel>? cancelReasons;
   SettingsModel? settings;
+  List<BranchMealCategoryModel>? categories;
 
   Future<void> getGeneralData({required String endpoint}) async {
     emit(GetDataLoadingState());
@@ -205,6 +207,48 @@ class GeneralCubit extends Cubit<GeneralStates> {
       print(e);
       print(s);
       emit(GetCancelReasonsErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getCategories() async {
+    emit(GetCategoriesLoadingState());
+    final token = await UserModel.getToken;
+
+    categories = null;
+    await _api
+        .getData(
+      ApiNames.getBranchMealCategories,
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        categories = [];
+
+        for (final faq in data['data']) {
+          categories?.add(BranchMealCategoryModel.fromJson(faq));
+        }
+
+        emit(GetCategoriesSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        emit(GetCategoriesErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(GetCategoriesErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(GetCategoriesErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetCategoriesErrorState('${data['message']}'));
+        } else {
+          emit(GetCategoriesErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(GetCategoriesErrorState(e.toString()));
     });
   }
 }
