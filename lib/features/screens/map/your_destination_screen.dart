@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -11,6 +10,7 @@ import 'package:google_places_flutter/model/prediction.dart';
 import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/map/map_screen.dart';
 import 'package:jai/features/screens/map/on_my_way_map_screen.dart';
@@ -48,7 +48,14 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
       _getLocation(
           searchedLocation: context.read<LocationCubit>().selectedLocation,
           isStart: true);
+      _getData();
     });
+  }
+
+  _getData() async {
+    final BranchesCubit cubit = BranchesCubit.get(context);
+
+    cubit.getBranches(isMap: true);
   }
 
   Future<void> _getLocation(

@@ -14,6 +14,10 @@ import 'package:google_maps_webservice/directions.dart' as direction;
 import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/branches/branches_cubit.dart';
+import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
+import 'package:jai/models/branch_model.dart';
+import 'package:jai/providers/app_provider.dart';
 import 'package:location/location.dart' as location;
 
 class OnMyWayMapScreen extends StatefulWidget {
@@ -29,6 +33,7 @@ class OnMyWayMapScreen extends StatefulWidget {
 
 class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   final Completer<GoogleMapController> _controller = Completer();
+  List<Marker> _defaultMarker = [];
   List<Marker> _myMarker = [];
   late Uint8List _startLocationMarkerIcon;
   late Uint8List _endLocationMarkerIcon;
@@ -43,8 +48,9 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   @override
   void initState() {
     super.initState();
+    _dio = Dio();
+    _getLocation();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      _getLocation();
       // _getDirections();
       _locationSubscription = _location.onLocationChanged
           .listen((location.LocationData locationData) {
@@ -111,25 +117,29 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
 
   _handleTap(LatLng tappedPoint) async {
     _currentLocation = tappedPoint;
-    setState(() {
-      _myMarker = [];
-      _myMarker.add(Marker(
-        markerId: MarkerId(tappedPoint.toString()),
-        position: tappedPoint,
-      ));
-      _myMarker.add(Marker(
-        markerId: const MarkerId('Start'),
-        position: widget.startLocation,
-        infoWindow: InfoWindow(title: tr('starting_point')),
-        icon: BitmapDescriptor.fromBytes(_startLocationMarkerIcon),
-      ));
-      _myMarker.add(Marker(
-        markerId: const MarkerId('End'),
-        position: widget.endLocation, // End point coordinates
-        infoWindow: InfoWindow(title: tr('arrival_point')),
-        icon: BitmapDescriptor.fromBytes(_endLocationMarkerIcon),
-      ));
-    });
+    _myMarker = [];
+
+    await _loadMarkers();
+    await Future.delayed(const Duration(seconds: 1));
+
+    _myMarker.add(Marker(
+      markerId: MarkerId(tappedPoint.toString()),
+      position: tappedPoint,
+    ));
+
+    _myMarker.add(Marker(
+      markerId: const MarkerId('Start'),
+      position: widget.startLocation,
+      infoWindow: InfoWindow(title: tr('starting_point')),
+      icon: BitmapDescriptor.fromBytes(_startLocationMarkerIcon),
+    ));
+    _myMarker.add(Marker(
+      markerId: const MarkerId('End'),
+      position: widget.endLocation, // End point coordinates
+      infoWindow: InfoWindow(title: tr('arrival_point')),
+      icon: BitmapDescriptor.fromBytes(_endLocationMarkerIcon),
+    ));
+
     setState(() {});
   }
 
@@ -188,6 +198,46 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       _isLoading = false;
       if (mounted) setState(() {});
     }
+  }
+
+  late Dio _dio;
+
+  Future<void> _loadMarkers() async {
+    final cubit = BranchesCubit.get(context);
+
+    cubit.mapBranches?.forEach((branch) {
+      _addMarker(branch);
+    });
+  }
+
+  Future<void> _addMarker(BranchModel branch) async {
+    // Fetch image bytes using Dio
+    Response<List<int>> response = await _dio.get<List<int>>(branch.logo ?? '',
+        options: Options(responseType: ResponseType.bytes));
+
+    // Create marker
+    final Uint8List markerIcon = Uint8List.fromList(response.data!);
+    final MarkerId markerId = MarkerId(branch.id.toString());
+    final Marker marker = Marker(
+      markerId: markerId,
+      infoWindow: InfoWindow(title: branch.name),
+      position: LatLng(double.parse(branch.addressLat ?? '0'),
+          double.parse(branch.addressLong ?? '0')),
+      icon: BitmapDescriptor.fromBytes(markerIcon),
+      onTap: () {
+        // Navigate to a screen related to the tapped marker
+        Navigator.push(
+          context,
+          CupertinoPageRoute(
+            builder: (context) => RestaurantDetailsScreen(branch: branch),
+          ),
+        );
+      },
+    );
+
+    setState(() {
+      _myMarker.add(marker);
+    });
   }
 
   @override

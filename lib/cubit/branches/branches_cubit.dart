@@ -19,6 +19,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
 
   BranchModel? branch;
   List<BranchModel>? branches;
+  List<BranchModel>? mapBranches;
   List<BranchModel>? searchedBranches;
   List<BranchModel>? specialOfferBranches;
   List<BranchModel>? favBranches;
@@ -78,20 +79,25 @@ class BranchesCubit extends Cubit<BranchesStates> {
   }
 
   Future<void> getBranches(
-      {LatLng? location,
+      {bool isMap = false,
+      LatLng? location,
       double? rates,
       double? radius,
       List<int>? categories}) async {
     emit(GetBranchesLoadingState());
     final token = await UserModel.getToken;
 
-    branches = null;
+    if (isMap) {
+      mapBranches = null;
+    } else {
+      branches = null;
+    }
     await _api
         .getData(
       ApiNames.getBranches,
       query: {
-        'address_lat': location?.latitude ?? '',
-        'address_long': location?.longitude ?? '',
+        'address_lat': location?.latitude,
+        'address_long': location?.longitude,
         'rate': rates,
         'radius': radius,
         'categories': categories,
@@ -102,10 +108,18 @@ class BranchesCubit extends Cubit<BranchesStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        branches = [];
+        if (isMap) {
+          mapBranches = [];
 
-        for (final branch in data['data']) {
-          branches?.add(BranchModel.fromJson(branch));
+          for (final branch in data['data']) {
+            mapBranches?.add(BranchModel.fromJson(branch));
+          }
+        } else {
+          branches = [];
+
+          for (final branch in data['data']) {
+            branches?.add(BranchModel.fromJson(branch));
+          }
         }
 
         emit(GetBranchesSuccessState(
