@@ -25,7 +25,6 @@ import 'package:jai/features/screens/restaurants/restaurants_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/title_widget.dart';
 import 'package:jai/features/widgets/cards/home/order_type_card.dart';
-import 'package:jai/features/widgets/cards/home/reorder_card.dart';
 import 'package:jai/features/widgets/cards/home/restaurant_card.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
@@ -468,7 +467,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 8),
                                     children: branchesCubit.specialOfferBranches
-                                            ?.map((branch) =>
+                                            ?.take(5)
+                                            .map((branch) =>
                                                 RestaurantCard(branch: branch))
                                             .toList() ??
                                         [],
@@ -495,7 +495,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 8),
                                     children: branchesCubit.branches
-                                            ?.map((branch) =>
+                                            ?.take(5)
+                                            .map((branch) =>
                                                 RestaurantCard(branch: branch))
                                             .toList() ??
                                         [],
