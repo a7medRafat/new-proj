@@ -167,7 +167,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   Widget build(BuildContext context) {
     final cubit = OrderCubit.get(context);
     final ordersCubit = OrdersCubit.get(context);
-    final order = cubit.order;
 
     return Screenshot(
       controller: _screenshotController,
@@ -211,6 +210,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             }
           },
           builder: (context, state) {
+            final order = cubit.order;
             return ListView(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               physics: const BouncingScrollPhysics(),
@@ -321,9 +321,11 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     value: cubit,
                     child: const PriceDetailsWidget(),
                   ),
-                  if ((order.statusId == 1 || order.statusId == 2) &&
-                      !_canceled &&
-                      !(order.arrived ?? false)) ...{
+                  if (order.statusId == 1 ||
+                      order.statusId == 2 && !_canceled) ...{
+                    // &&
+                    //                       !_canceled &&
+                    //                       !(order.arrived ?? false)
                     48.ph,
                     BlocConsumer<OrderCubit, OrdersStates>(
                       listener: (context, state) {
@@ -348,7 +350,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         }
                         return Row(
                           children: [
-                            if (order.deliveryTypeId == 2 &&
+                            if ((order.deliveryTypeId == 2 ||
+                                    order.deliveryTypeId == 1) &&
                                 !(order.arrived ?? false))
                               Expanded(
                                 child: CustomButton(
