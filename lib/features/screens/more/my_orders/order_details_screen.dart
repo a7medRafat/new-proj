@@ -321,8 +321,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     value: cubit,
                     child: const PriceDetailsWidget(),
                   ),
-                  if (order.statusId == 1 ||
-                      order.statusId == 2 && !_canceled) ...{
+                  if ((order.statusId == 1 || order.statusId == 2) &&
+                      !_canceled) ...{
                     // &&
                     //                       !_canceled &&
                     //                       !(order.arrived ?? false)
@@ -352,7 +352,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           children: [
                             if ((order.deliveryTypeId == 2 ||
                                     order.deliveryTypeId == 1) &&
-                                !(order.arrived ?? false))
+                                !(order.arrived ?? false) &&
+                                order.car != null)
                               Expanded(
                                 child: CustomButton(
                                   onTap: cubit.confirmArrival,
@@ -364,8 +365,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                       ?.color,
                                 ),
                               ),
-                            if (order.deliveryTypeId == 2 &&
-                                !(order.arrived ?? false))
+                            if ((order.deliveryTypeId == 2 ||
+                                    order.deliveryTypeId == 1) &&
+                                !(order.arrived ?? false) &&
+                                order.car != null)
                               10.pw,
                             Expanded(
                               child: CustomButton(
