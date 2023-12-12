@@ -152,8 +152,7 @@ class _CartScreenState extends State<CartScreen> {
         builder: (context, state) {
           CartCubit cubit = CartCubit.get(context);
           if (state is GetCartLoadingState ||
-              state is DeleteCartItemLoadingState ||
-              cubit.cart == null) {
+              state is DeleteCartItemLoadingState) {
             return Center(
               child: Platform.isAndroid
                   ? const CircularProgressIndicator()
