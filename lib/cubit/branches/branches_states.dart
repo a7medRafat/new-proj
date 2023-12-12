@@ -79,3 +79,16 @@ class GetFavBranchesErrorState extends BranchesStates {
 }
 
 class GetFavBranchesLoadingState extends BranchesStates {}
+
+class RateBranchSuccessState extends BranchesStates {
+  RateBranchSuccessState({required this.message});
+  String message;
+}
+
+class RateBranchErrorState extends BranchesStates {
+  RateBranchErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class RateBranchLoadingState extends BranchesStates {}

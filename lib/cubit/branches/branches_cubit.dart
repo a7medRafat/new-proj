@@ -320,4 +320,44 @@ class BranchesCubit extends Cubit<BranchesStates> {
       emit(GetFavBranchesErrorState(e.toString()));
     });
   }
+
+  Future<void> rateBranch({int? branchId, double? rate, String? body}) async {
+    emit(RateBranchLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .postData(
+      ApiNames.rateBranch,
+      body: {
+        'branch_id': branchId,
+        'rate': rate,
+        'body': body,
+      },
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        emit(RateBranchSuccessState(message: data['message']));
+      } else if (value.statusCode == 401) {
+        emit(RateBranchErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(RateBranchErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(RateBranchErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(RateBranchErrorState('${data['message']}'));
+        } else {
+          emit(RateBranchErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(RateBranchErrorState(e.toString()));
+    });
+  }
 }

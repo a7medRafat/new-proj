@@ -77,7 +77,8 @@ class OrderDetailRestaurantWidget extends StatelessWidget {
                       context: context,
                       backgroundColor: Colors.transparent,
                       isScrollControlled: true,
-                      builder: (builder) => const RateRestaurantBottomSheet(),
+                      builder: (builder) =>
+                          RateRestaurantBottomSheet(branch: branch),
                     ),
                     child: Text(
                       tr('rate_store'),
