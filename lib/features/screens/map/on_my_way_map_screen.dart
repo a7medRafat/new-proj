@@ -102,6 +102,12 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
           ),
         ),
       );
+    } else {
+      // If the map controller or current location is null,
+      // wait for a short duration and try again
+      Future.delayed(const Duration(milliseconds: 500), () {
+        _updateMapCamera();
+      });
     }
   }
 
@@ -115,17 +121,35 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
         .asUint8List();
   }
 
-  _handleTap(LatLng tappedPoint) async {
+  _handleTap(LatLng tappedPoint, {bool isUpdate = false}) async {
+    if (isUpdate) {
+      _myMarker.removeWhere(
+          (mark) => mark.markerId == const MarkerId('currentLocation'));
+
+      _myMarker.insert(
+          0,
+          Marker(
+            markerId:
+                const MarkerId('currentLocation'), //tappedPoint.toString()
+            position: tappedPoint,
+          ));
+
+      setState(() {});
+      return;
+    }
+
     _currentLocation = tappedPoint;
     _myMarker = [];
 
     await _loadMarkers();
     await Future.delayed(const Duration(seconds: 1));
 
-    _myMarker.add(Marker(
-      markerId: MarkerId(tappedPoint.toString()),
-      position: tappedPoint,
-    ));
+    _myMarker.insert(
+        0,
+        Marker(
+          markerId: const MarkerId('currentLocation'), //tappedPoint.toString()
+          position: tappedPoint,
+        ));
 
     _myMarker.add(Marker(
       markerId: const MarkerId('Start'),
@@ -263,7 +287,8 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                   myLocationButtonEnabled: false,
                   markers: Set.from(_myMarker),
                   zoomControlsEnabled: false,
-                  onCameraMove: (CameraPosition p) => _handleTap(p.target),
+                  onCameraMove: (CameraPosition p) =>
+                      _handleTap(p.target, isUpdate: true),
                   polylines: polyLines,
                   initialCameraPosition: CameraPosition(
                     target: _currentLocation ??
