@@ -12,10 +12,13 @@ import 'package:quiver/strings.dart';
 
 class OrderDetailRestaurantWidget extends StatelessWidget {
   const OrderDetailRestaurantWidget(
-      {super.key, required this.branch, this.isHistory = false, this.onShare});
+      {super.key,
+      required this.branch,
+      required this.orderStatus,
+      this.onShare});
 
   final BranchModel branch;
-  final bool isHistory;
+  final int orderStatus;
   final VoidCallback? onShare;
 
   @override
@@ -68,7 +71,7 @@ class OrderDetailRestaurantWidget extends StatelessWidget {
                         fontWeight: FontWeight.w400),
                   ),
                 },
-                if (isHistory)
+                if (orderStatus == 4)
                   TextButton(
                     onPressed: () => showModalBottomSheet(
                       context: context,

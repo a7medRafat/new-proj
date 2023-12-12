@@ -93,8 +93,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           ),
           24.ph,
           OrderDetailRestaurantWidget(
-              branch: order.branch!,
-              isHistory: order.statusId != 1 && order.statusId != 2),
+              branch: order.branch!, orderStatus: order.statusId ?? 1),
           24.ph,
           CustomDataRow(
             title: tr('status'),
@@ -260,7 +259,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 24.ph,
                 OrderDetailRestaurantWidget(
                     branch: order.branch!,
-                    isHistory: order.statusId != 1 && order.statusId != 2,
+                    orderStatus: order.statusId ?? 1,
+                    // isHistory: order.statusId != 1 && order.statusId != 2,
                     onShare: _takeAndShareScreenshot),
                 24.ph,
                 CustomDataRow(

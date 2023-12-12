@@ -20,9 +20,7 @@ import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:screenshot/screenshot.dart';
 
 class ReservationDetailsScreen extends StatefulWidget {
-  const ReservationDetailsScreen({super.key, this.isHistory = false});
-
-  final bool isHistory;
+  const ReservationDetailsScreen({super.key});
 
   @override
   State<ReservationDetailsScreen> createState() =>
@@ -88,7 +86,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
           ),
           24.ph,
           OrderDetailRestaurantWidget(
-            isHistory: widget.isHistory,
+            orderStatus: reservation.statusId ?? 1,
             branch: reservation.branch!,
           ),
           24.ph,
@@ -216,7 +214,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                 ),
                 24.ph,
                 OrderDetailRestaurantWidget(
-                  isHistory: reservation.statusId != 1,
+                  orderStatus: reservation.statusId ?? 1,
                   onShare: _takeAndShareScreenshot,
                   branch: reservation.branch!,
                 ),
