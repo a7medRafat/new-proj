@@ -152,7 +152,8 @@ class _CartScreenState extends State<CartScreen> {
         builder: (context, state) {
           CartCubit cubit = CartCubit.get(context);
           if (state is GetCartLoadingState ||
-              state is DeleteCartItemLoadingState) {
+              state is DeleteCartItemLoadingState ||
+              cubit.cart == null) {
             return Center(
               child: Platform.isAndroid
                   ? const CircularProgressIndicator()
@@ -348,7 +349,6 @@ class _CartScreenState extends State<CartScreen> {
                       },
                       24.ph,
                       CartPriceDetailsWidget(
-                        cart: cubit.cart!,
                         coupon: cubit.appliedCoupon,
                       ),
                       24.ph,

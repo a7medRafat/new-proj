@@ -2,29 +2,32 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/features/widgets/cards/base/details_row.dart';
-import 'package:jai/models/cart_model.dart';
 import 'package:jai/models/coupon_model.dart';
 
 class CartPriceDetailsWidget extends StatelessWidget {
-  const CartPriceDetailsWidget({super.key, required this.cart, this.coupon});
-
-  final CartModel cart;
+  const CartPriceDetailsWidget({super.key, this.coupon});
   final CouponModel? coupon;
 
-  _calculateAmount() {
-    return (cart.amount ?? 0) + (cart.discountAmount ?? 0);
+  _calculateAmount(BuildContext context) {
+    final cart = CartCubit.get(context).cart;
+
+    return (cart?.amount ?? 0) + (cart?.discountAmount ?? 0);
   }
 
-  _calculateCouponAmount() {
+  _calculateCouponAmount(BuildContext context) {
+    final cart = CartCubit.get(context).cart;
     if (coupon?.couponType?.id == 1) {
-      return (cart.amount ?? 0) * ((coupon?.value ?? 0) / 100);
+      return (cart?.amount ?? 0) * ((coupon?.value ?? 0) / 100);
     }
     return coupon?.value ?? 0;
   }
 
   @override
   Widget build(BuildContext context) {
+    final cart = CartCubit.get(context).cart;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -37,28 +40,27 @@ class CartPriceDetailsWidget extends StatelessWidget {
         6.ph,
         DetailsRow(
           title: tr('product_price'),
-          data: '${_calculateAmount()} ${tr('rs')}',
+          data: '${cart?.paymentSummary?.price ?? 0} ${tr('rs')}',
         ),
-        if (cart.discountAmount != 0)
+        if (cart?.paymentSummary?.discount != 0 &&
+            cart?.paymentSummary?.discount != null)
           DetailsRow(
             title: tr('discounts'),
-            data: '- ${cart.discountAmount} ${tr('rs')}',
+            data: '- ${cart?.paymentSummary?.discount ?? 0} ${tr('rs')}',
             isGreenColor: true,
           ),
         DetailsRow(
           title: tr('extras'),
-          data: '0.0 ${tr('rs')}',
+          data: '${cart?.paymentSummary?.extras ?? 0} ${tr('rs')}',
         ),
-
-        /// TODO: Tax add when come from api
-        // DetailsRow(
-        //   title: tr('tax'),
-        //   data: '0.0 ${tr('rs')}',
-        // ),
+        DetailsRow(
+          title: tr('tax'),
+          data: '${cart?.paymentSummary?.tax ?? 0} ${tr('rs')}',
+        ),
         const Divider(),
         DetailsRow(
           title: tr('total'),
-          data: '${cart.amount} ${tr('rs')}',
+          data: '${cart?.amount} ${tr('rs')}',
           isSecondaryColor: true,
           withBackground: true,
         ),

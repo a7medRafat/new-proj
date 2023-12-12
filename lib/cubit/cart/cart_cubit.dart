@@ -291,8 +291,8 @@ class CartCubit extends Cubit<CartStates> {
     });
   }
 
-  Future<void> getCartCounts() async {
-    emit(GetCartCountsLoadingState());
+  Future<void> getCartCounts({bool withoutReload = false}) async {
+    if (!withoutReload) emit(GetCartCountsLoadingState());
     final token = await UserModel.getToken;
 
     await _api
@@ -330,11 +330,12 @@ class CartCubit extends Cubit<CartStates> {
     });
   }
 
-  Future<void> getCart() async {
-    emit(GetCartLoadingState());
+  Future<void> getCart({bool withoutReload = false}) async {
+    if (!withoutReload) emit(GetCartLoadingState());
     final token = await UserModel.getToken;
 
-    cart = null;
+    if (!withoutReload) cart = null;
+
     await _api
         .getData(
       ApiNames.getCart,

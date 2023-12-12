@@ -1,6 +1,7 @@
 import 'package:jai/models/car_model.dart';
 import 'package:jai/models/cart_details_model.dart';
 import 'package:jai/models/coupon_model.dart';
+import 'package:jai/models/payment_summary_model.dart';
 
 class CartModel {
   int? id;
@@ -14,6 +15,7 @@ class CartModel {
   List<CartDetails>? details;
   CouponModel? coupon;
   CarModel? car;
+  PaymentSummaryModel? paymentSummary;
 
   CartModel(
       {this.id,
@@ -24,6 +26,7 @@ class CartModel {
       this.processingTime,
       this.amount,
       this.discountAmount,
+      this.paymentSummary,
       this.coupon,
       this.car,
       this.details});
@@ -45,6 +48,9 @@ class CartModel {
     }
     if (json['car'] != null) {
       car = CarModel.fromJson(json['car']);
+    }
+    if (json['payment_summary'] != null) {
+      paymentSummary = PaymentSummaryModel.fromJson(json['payment_summary']);
     }
     if (json['coupon'] != null) {
       coupon = CouponModel.fromJson(json['coupon']);

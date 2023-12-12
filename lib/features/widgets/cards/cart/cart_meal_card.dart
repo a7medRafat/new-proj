@@ -39,8 +39,11 @@ class _CartMealCardState extends State<CartMealCard> {
   _updateItem() {
     CartCubit cubit = CartCubit.get(context);
     if (_debounce?.isActive ?? false) _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 1000), () {
-      cubit.updateCartItem(itemId: widget.cartDetails.id!, quantity: _quantity);
+    _debounce = Timer(const Duration(milliseconds: 1000), () async {
+      await cubit.updateCartItem(
+          itemId: widget.cartDetails.id!, quantity: _quantity);
+      cubit.getCart(withoutReload: true);
+      cubit.getCartCounts(withoutReload: true);
     });
   }
 
