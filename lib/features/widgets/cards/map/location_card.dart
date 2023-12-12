@@ -11,13 +11,15 @@ class LocationCard extends StatefulWidget {
       required this.title,
       this.isLast = false,
       this.canFav = false,
-      this.onTap});
+      this.onTap,
+      this.onDeleteLocation});
 
   final String assetPath;
   final String title;
   final bool canFav;
   final bool isLast;
   final VoidCallback? onTap;
+  final VoidCallback? onDeleteLocation;
 
   @override
   State<LocationCard> createState() => _LocationCardState();
@@ -50,6 +52,7 @@ class _LocationCardState extends State<LocationCard> {
                 InkWell(
                   onTap: () {
                     _fav = !_fav;
+                    widget.onDeleteLocation!();
                     setState(() {});
                   },
                   child: Padding(

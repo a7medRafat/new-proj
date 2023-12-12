@@ -45,7 +45,7 @@ class _AddFavouriteLocationBottomSheetState
 
     final FavouriteLocationsCubit cubit = FavouriteLocationsCubit.get(context);
 
-    cubit.addFavBranch(_locationName ?? '', widget.lat, widget.long);
+    cubit.addFavLocation(_locationName ?? '', widget.lat, widget.long);
   }
 
   @override
@@ -53,7 +53,13 @@ class _AddFavouriteLocationBottomSheetState
     return BlocConsumer<FavouriteLocationsCubit, FavouriteLocationsStates>(
       listener: (context, state) {
         if (state is AddFavLocationErrorState) {
-          showCustomSnackBar(state.error, context, isError: true);
+          if (state.statusCode == 200) {
+            Navigator.pop(context, false);
+            showCustomSnackBar(state.error, context, isError: false);
+          } else {
+            showCustomSnackBar(state.error, context,
+                isError: true, isToast: true);
+          }
         } else if (state is AddFavLocationSuccessState) {
           Navigator.pop(context, true);
         }

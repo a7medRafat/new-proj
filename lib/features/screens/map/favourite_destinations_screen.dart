@@ -399,6 +399,15 @@ class _FavouriteDestinationsScreenState
                                               title: favLocation.name ?? '',
                                               assetPath: 'location_icon'.toSvg,
                                               canFav: true,
+                                              onDeleteLocation: () async {
+                                                final FavouriteLocationsCubit
+                                                    cubit =
+                                                    FavouriteLocationsCubit.get(
+                                                        context);
+
+                                                cubit.deleteFavLocation(
+                                                    favLocation.id!);
+                                              },
                                               isLast: favLocation.id ==
                                                   cubit.favouriteLocations?.last
                                                       .id,

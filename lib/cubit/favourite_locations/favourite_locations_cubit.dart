@@ -18,7 +18,7 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
 
   List<FavouriteLocationModel>? favouriteLocations;
 
-  Future<void> addFavBranch(String name, String lat, String long) async {
+  Future<void> addFavLocation(String name, String lat, String long) async {
     emit(AddFavLocationLoadingState());
     final token = await UserModel.getToken;
 
@@ -36,8 +36,53 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        favouriteLocations ??= [];
-        favouriteLocations?.add(FavouriteLocationModel.fromJson(data['data']));
+        if (data['data'] == 1) {
+          getFavLocations();
+          emit(AddFavLocationErrorState(data['message'],
+              statusCode: value.statusCode));
+        } else {
+          favouriteLocations ??= [];
+
+          favouriteLocations
+              ?.add(FavouriteLocationModel.fromJson(data['data']));
+          emit(AddFavLocationSuccessState(message: data['message']));
+        }
+      } else if (value.statusCode == 401) {
+        emit(AddFavLocationErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(AddFavLocationErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(AddFavLocationErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(AddFavLocationErrorState('${data['message']}'));
+        } else {
+          emit(AddFavLocationErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(AddFavLocationErrorState(e.toString()));
+    });
+  }
+
+  Future<void> deleteFavLocation(int id) async {
+    emit(AddFavLocationLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .postData(
+      ApiNames.addFavLocations,
+      body: {'id': id},
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        favouriteLocations?.removeWhere((location) => location.id == id);
 
         emit(AddFavLocationSuccessState(message: data['message']));
       } else if (value.statusCode == 401) {
