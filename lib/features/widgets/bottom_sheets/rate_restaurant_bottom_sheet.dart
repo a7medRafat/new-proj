@@ -9,6 +9,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
+import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
@@ -39,6 +40,9 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
           showCustomSnackBar(state.error, context, isToast: true);
         }
         if (state is RateBranchSuccessState) {
+          final cubit = OrdersCubit.get(context);
+          cubit.getOrders();
+          Navigator.pop(context, true);
           showCustomSnackBar(state.message, context,
               isError: false, isToast: true);
         }

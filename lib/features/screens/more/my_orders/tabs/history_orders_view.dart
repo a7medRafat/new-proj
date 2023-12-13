@@ -27,7 +27,7 @@ class HistoryOrdersView extends StatelessWidget {
             physics: const BouncingScrollPhysics(),
             padding: const EdgeInsets.symmetric(vertical: 20),
             children: orders?.map((order) {
-                  if (order.statusId == 1 || order.statusId == 2) {
+                  if (order.statusId != 4 && order.statusId != 5) {
                     return const SizedBox();
                   }
                   return BlocProvider<OrderCubit>(

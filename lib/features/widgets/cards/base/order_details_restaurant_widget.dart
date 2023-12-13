@@ -10,7 +10,7 @@ import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 import 'package:jai/models/branch_model.dart';
 import 'package:quiver/strings.dart';
 
-class OrderDetailRestaurantWidget extends StatelessWidget {
+class OrderDetailRestaurantWidget extends StatefulWidget {
   const OrderDetailRestaurantWidget(
       {super.key,
       required this.branch,
@@ -22,6 +22,22 @@ class OrderDetailRestaurantWidget extends StatelessWidget {
   final VoidCallback? onShare;
 
   @override
+  State<OrderDetailRestaurantWidget> createState() =>
+      _OrderDetailRestaurantWidgetState();
+}
+
+class _OrderDetailRestaurantWidgetState
+    extends State<OrderDetailRestaurantWidget> {
+  bool _rated = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _rated = widget.branch.ratedByMe ?? false;
+    setState(() {});
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -29,7 +45,7 @@ class OrderDetailRestaurantWidget extends StatelessWidget {
         Row(
           children: [
             CachedNetworkImage(
-              imageUrl: branch.logo ?? '',
+              imageUrl: widget.branch.logo ?? '',
               width: 88.w,
               height: 88.h,
               fit: BoxFit.cover,
@@ -57,29 +73,33 @@ class OrderDetailRestaurantWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  branch.name ?? '',
+                  widget.branch.name ?? '',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                       fontWeight: FontWeight.w400),
                 ),
-                if (isNotBlank(branch.description)) ...{
+                if (isNotBlank(widget.branch.description)) ...{
                   2.ph,
                   Text(
-                    branch.description ?? '',
+                    widget.branch.description ?? '',
                     style: Theme.of(context).textTheme.displayMedium?.copyWith(
                         fontSize: Dimensions.FONT_SIZE_SMALL,
                         fontWeight: FontWeight.w400),
                   ),
                 },
-                if (orderStatus == 4)
+                if (widget.orderStatus == 4 && !_rated)
                   TextButton(
-                    onPressed: () => showModalBottomSheet(
-                      context: context,
-                      backgroundColor: Colors.transparent,
-                      isScrollControlled: true,
-                      builder: (builder) =>
-                          RateRestaurantBottomSheet(branch: branch),
-                    ),
+                    onPressed: () async {
+                      _rated = await showModalBottomSheet(
+                            context: context,
+                            backgroundColor: Colors.transparent,
+                            isScrollControlled: true,
+                            builder: (builder) => RateRestaurantBottomSheet(
+                                branch: widget.branch),
+                          ) ??
+                          false;
+                      setState(() {});
+                    },
                     child: Text(
                       tr('rate_store'),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -93,7 +113,7 @@ class OrderDetailRestaurantWidget extends StatelessWidget {
         ),
         IconContainer(
           // onTap: () => Share.share('check out my website https://example.com'),
-          onTap: onShare,
+          onTap: widget.onShare,
           iconPath: 'share'.toSvg,
           height: 32,
           width: 32,

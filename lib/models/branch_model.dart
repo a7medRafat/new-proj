@@ -11,6 +11,7 @@ class BranchModel {
   String? addressLong;
   int? status;
   bool? receiving;
+  bool? ratedByMe;
   bool? carDelivering;
   bool? tableBooking;
   int? bookingFees;
@@ -38,6 +39,7 @@ class BranchModel {
       this.bookingFees,
       this.verifiedEmail,
       this.hasSpecialOffer,
+      this.ratedByMe,
       this.favourite,
       this.rates,
       this.ratesCount,
@@ -63,6 +65,7 @@ class BranchModel {
     rates = json['rates'];
     ratesCount = json['rates_count'];
     processingTime = json['processing_time'];
+    ratedByMe = json['rated_by_me'];
     hasSpecialOffer = json['has_special_offer'];
     if (json['cover_images'] != null) {
       coverImages = <ImageModel>[];
