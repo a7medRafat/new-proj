@@ -166,6 +166,13 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
             }
           },
           builder: (context, state) {
+            if (reservation.branch == null) {
+              return Center(
+                child: Platform.isAndroid
+                    ? const CircularProgressIndicator()
+                    : const CupertinoActivityIndicator(),
+              );
+            }
             return ListView(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               physics: const BouncingScrollPhysics(),

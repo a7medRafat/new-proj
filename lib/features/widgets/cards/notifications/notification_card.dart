@@ -8,8 +8,11 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/notification/notification_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/cubit/orders/order_cubit.dart';
+import 'package:jai/cubit/reservations/reservation_cubit.dart';
 import 'package:jai/features/screens/more/my_orders/order_details_screen.dart';
+import 'package:jai/features/screens/more/my_reservations/reservation_details_screen.dart';
 import 'package:jai/models/order_model.dart';
+import 'package:jai/models/reservation_model.dart';
 import 'package:vibration/vibration.dart';
 
 class NotificationCard extends StatelessWidget {
@@ -78,13 +81,21 @@ class NotificationCard extends StatelessWidget {
         child: InkWell(
           onTap: () {
             cubit.readNotification();
-            Navigator.push(
-                context,
-                CupertinoPageRoute(
-                    builder: (_) => BlocProvider<OrderCubit>(
-                        create: (_) =>
-                            OrderCubit(OrderModel(id: notification.orderId)),
-                        child: const OrderDetailsScreen())));
+            notification.type == 1
+                ? Navigator.push(
+                    context,
+                    CupertinoPageRoute(
+                        builder: (_) => BlocProvider<OrderCubit>(
+                            create: (_) => OrderCubit(
+                                OrderModel(id: notification.orderId)),
+                            child: const OrderDetailsScreen())))
+                : Navigator.push(
+                    context,
+                    CupertinoPageRoute(
+                        builder: (_) => BlocProvider<ReservationCubit>(
+                            create: (_) => ReservationCubit(
+                                ReservationModel(id: notification.orderId)),
+                            child: const ReservationDetailsScreen())));
           },
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),

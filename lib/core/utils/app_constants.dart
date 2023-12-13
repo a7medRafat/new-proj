@@ -82,6 +82,7 @@ class ApiNames {
   ///======================= Notifications =======================///
   static const String getNotifications = 'client/notifications';
   static const String readNotification = 'client/notifications/readOneNotify';
+  static const String deleteNotification = 'client/notifications/delete';
 
   ///======================= Payment =======================///
   static const String stripe = 'payment_intents';

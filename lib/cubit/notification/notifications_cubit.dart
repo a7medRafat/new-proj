@@ -97,4 +97,41 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
       emit(DeleteNotificationErrorState(e.toString()));
     });
   }
+
+  Future<void> deleteNotifications() async {
+    emit(DeleteNotificationLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .getData(
+      ApiNames.deleteNotification,
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        notifications?.clear();
+
+        emit(DeleteNotificationSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        emit(DeleteNotificationErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(DeleteNotificationErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(DeleteNotificationErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(DeleteNotificationErrorState('${data['message']}'));
+        } else {
+          emit(DeleteNotificationErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(DeleteNotificationErrorState(e.toString()));
+    });
+  }
 }

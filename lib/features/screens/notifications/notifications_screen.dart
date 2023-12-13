@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/notification/notification_cubit.dart';
@@ -122,13 +123,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   fontWeight: FontWeight.w700),
             ),
             leading: const Back(),
-            // actions: [
-            //   if (cubit.notifications?.isNotEmpty ?? false)
-            //     IconButton(
-            //       onPressed: () => setState(() => cubit.notifications?.clear()),
-            //       icon: SvgPicture.asset('delete'.toSvg),
-            //     ),
-            // ],
+            actions: [
+              if (cubit.notifications?.isNotEmpty ?? false)
+                IconButton(
+                  onPressed: cubit.deleteNotifications,
+                  icon: SvgPicture.asset('delete'.toSvg),
+                ),
+            ],
             elevation: 0,
           ),
           body: state is GetNotificationsLoadingState ||

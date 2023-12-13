@@ -5,6 +5,7 @@ class NotificationModel {
   SenderModel? sender;
   bool? read;
   int? orderId;
+  int? type;
   String? classification;
   String? date;
   String? date1;
@@ -17,6 +18,7 @@ class NotificationModel {
       this.read,
       this.orderId,
       this.classification,
+      this.type,
       this.date,
       this.date1});
 
@@ -24,6 +26,7 @@ class NotificationModel {
     id = json['id'];
     title = json['title'];
     body = json['body'];
+    type = json['type'];
     sender =
         json['sender'] != null ? SenderModel.fromJson(json['sender']) : null;
     read = json['read'];
