@@ -90,7 +90,9 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
             branch: reservation.branch!,
           ),
           24.ph,
-          ReservationDetailsWidget(languageCode: languageCode),
+          BlocProvider<ReservationCubit>.value(
+              value: cubit,
+              child: ReservationDetailsWidget(languageCode: languageCode)),
         ],
       ),
     );
