@@ -164,9 +164,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = OrderCubit.get(context);
-    final ordersCubit = OrdersCubit.get(context);
-
     return Screenshot(
       controller: _screenshotController,
       child: Scaffold(
@@ -209,7 +206,17 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             }
           },
           builder: (context, state) {
+            final cubit = OrderCubit.get(context);
+            final ordersCubit = OrdersCubit.get(context);
             final order = cubit.order;
+
+            if (order.branch == null) {
+              return Center(
+                child: Platform.isAndroid
+                    ? const CircularProgressIndicator()
+                    : const CupertinoActivityIndicator(),
+              );
+            }
             return ListView(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               physics: const BouncingScrollPhysics(),

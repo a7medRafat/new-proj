@@ -79,6 +79,10 @@ class ApiNames {
   static const String getReservations = 'client/reservations';
   static const String cancelReservation = 'client/reservations/cancel';
 
+  ///======================= Notifications =======================///
+  static const String getNotifications = 'client/notifications';
+  static const String readNotification = 'client/notifications/readOneNotify';
+
   ///======================= Payment =======================///
   static const String stripe = 'payment_intents';
 }
