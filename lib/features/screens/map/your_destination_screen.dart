@@ -182,7 +182,6 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                               child: Focus(
                                 onFocusChange: (focus) => setState(() {
                                   _fromFocus = focus;
-                                  _toFocus = false;
                                 }),
                                 child: GooglePlaceAutoCompleteTextField(
                                   textEditingController: _fromController,
@@ -333,7 +332,6 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                               child: Focus(
                                 onFocusChange: (focus) => setState(() {
                                   _toFocus = focus;
-                                  _fromFocus = false;
                                 }),
                                 child: GooglePlaceAutoCompleteTextField(
                                   textEditingController: _toController,
@@ -491,12 +489,20 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                       children: [
                                         TextButton(
                                           onPressed: () async {
+                                            final tmpFocus = _fromFocus
+                                                ? 'from'
+                                                : _toFocus
+                                                    ? 'to'
+                                                    : '';
                                             final searchedLocation =
                                                 await Navigator.push(
                                                     context,
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
                                                             const MapScreen()));
+
+                                            _fromFocus = tmpFocus == 'from';
+                                            _toFocus = tmpFocus == 'to';
 
                                             await _getLocation(
                                                 searchedLocation:
