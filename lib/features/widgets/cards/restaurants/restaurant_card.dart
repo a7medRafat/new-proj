@@ -168,7 +168,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                               ),
                               4.pw,
                               Text(
-                                '(${widget.branch.ratesCount})',
+                                '(${widget.branch.ratesCount ?? 0})',
                                 style: Theme.of(context)
                                     .textTheme
                                     .displayMedium

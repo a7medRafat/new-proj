@@ -12,7 +12,7 @@ class CurrentOrdersView extends StatelessWidget {
   Widget build(BuildContext context) {
     final orders = OrdersCubit.get(context).orders;
     return orders
-                ?.where((order) => order.statusId == 1 || order.statusId == 2)
+                ?.where((order) => order.statusId != 5 && order.statusId != 4)
                 .isEmpty ??
             true
         ? Center(

@@ -17,6 +17,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
   static OrdersCubit get(context) => BlocProvider.of(context);
 
   List<OrderModel>? orders;
+  List<OrderModel>? lastOrders;
 
   Future<void> applyOrder() async {
     emit(ApplyOrderLoadingState());
@@ -54,24 +55,76 @@ class OrdersCubit extends Cubit<OrdersStates> {
     });
   }
 
-  Future<void> getOrders() async {
-    emit(GetOrdersLoadingState());
+  Future<void> reorder(int id) async {
+    emit(ApplyOrderLoadingState());
     final token = await UserModel.getToken;
 
-    orders = null;
     await _api
-        .getData(
-      ApiNames.getOrders,
+        .postData(
+      ApiNames.reorder,
+      body: {'id': id},
       token: token,
     )
         .then((value) async {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        orders = [];
+        emit(ApplyOrderSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        emit(ApplyOrderErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(ApplyOrderErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(ApplyOrderErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(ApplyOrderErrorState('${data['message']}'));
+        } else {
+          emit(ApplyOrderErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(ApplyOrderErrorState(e.toString()));
+    });
+  }
 
-        for (final order in data['data']) {
-          orders?.add(OrderModel.fromJson(order));
+  Future<void> getOrders({bool isLastOrders = false}) async {
+    emit(GetOrdersLoadingState());
+    final token = await UserModel.getToken;
+
+    if (isLastOrders) {
+      lastOrders = null;
+    } else {
+      orders = null;
+    }
+
+    await _api
+        .getData(
+      ApiNames.getOrders,
+      query: {
+        if (isLastOrders) 'last_orders': isLastOrders,
+      },
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        if (isLastOrders) {
+          lastOrders = [];
+
+          for (final order in data['data']) {
+            lastOrders?.add(OrderModel.fromJson(order));
+          }
+        } else {
+          orders = [];
+
+          for (final order in data['data']) {
+            orders?.add(OrderModel.fromJson(order));
+          }
         }
 
         emit(GetOrdersSuccessState(message: data['message'] ?? ""));

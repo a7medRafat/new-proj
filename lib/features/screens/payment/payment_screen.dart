@@ -22,7 +22,9 @@ import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:quiver/strings.dart';
 
 class PaymentScreen extends StatefulWidget {
-  const PaymentScreen({super.key});
+  const PaymentScreen({super.key, this.reorder = false, this.id});
+  final bool reorder;
+  final int? id;
 
   @override
   State<PaymentScreen> createState() => _PaymentScreenState();
@@ -53,7 +55,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
     FocusScope.of(context).unfocus();
 
     OrdersCubit cubit = OrdersCubit.get(context);
-    cubit.applyOrder();
+    if (widget.reorder) {
+      cubit.reorder(widget.id!);
+    } else {
+      cubit.applyOrder();
+    }
   }
 
   @override
