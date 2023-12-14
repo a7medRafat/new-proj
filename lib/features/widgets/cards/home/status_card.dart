@@ -13,9 +13,9 @@ class StatusCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(5),
-        color: status == 0
+        color: status == 1
             ? Theme.of(context).colorScheme.secondary.withOpacity(0.1)
-            : status == 1
+            : status == 2
                 ? Theme.of(context)
                     .textTheme
                     .headlineMedium
@@ -28,14 +28,14 @@ class StatusCard extends StatelessWidget {
                     ?.withOpacity(0.1),
       ),
       child: Text(
-        tr(status == 0
+        tr(status == 1
             ? 'closed'
-            : status == 1
+            : status == 2
                 ? 'open'
                 : 'busy'),
-        style: (status == 0
+        style: (status == 1
                 ? Theme.of(context).textTheme.labelMedium
-                : status == 1
+                : status == 2
                     ? Theme.of(context).textTheme.headlineMedium
                     : Theme.of(context).textTheme.labelSmall)
             ?.copyWith(
