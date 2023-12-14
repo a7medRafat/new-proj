@@ -52,7 +52,12 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
     final BranchesCubit branchesCubit = BranchesCubit.get(context);
     final LocationCubit locationCubit = LocationCubit.get(context);
 
-    branchesCubit.getBranches(location: locationCubit.selectedLocation);
+    if (widget.specialOffers) {
+      branchesCubit.getSpecialOfferBranches(
+          location: locationCubit.selectedLocation);
+    } else {
+      branchesCubit.getBranches(location: locationCubit.selectedLocation);
+    }
   }
 
   @override
@@ -114,7 +119,8 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                     selectedTab: widget.selectedTab,
                   ),
                   Expanded(
-                    child: state is GetBranchesLoadingState
+                    child: state is GetBranchesLoadingState ||
+                            state is GetSpecialOfferBranchesLoadingState
                         ? Center(
                             child: Platform.isAndroid
                                 ? const CircularProgressIndicator()
@@ -123,7 +129,10 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                         : ListView(
                             physics: const BouncingScrollPhysics(),
                             padding: const EdgeInsets.symmetric(vertical: 20),
-                            children: cubit.branches?.map((branch) {
+                            children: (widget.specialOffers
+                                        ? cubit.specialOfferBranches
+                                        : cubit.branches)
+                                    ?.map((branch) {
                                   if (_selectedTab == 0 ||
                                       (_selectedTab == 1 &&
                                           (branch.receiving ?? false)) ||
