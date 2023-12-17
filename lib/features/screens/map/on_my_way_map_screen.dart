@@ -33,7 +33,7 @@ class OnMyWayMapScreen extends StatefulWidget {
 
 class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   final Completer<GoogleMapController> _controller = Completer();
-  List<Marker> _defaultMarker = [];
+  // List<Marker> _defaultMarker = [];
   List<Marker> _myMarker = [];
   late Uint8List _startLocationMarkerIcon;
   late Uint8List _endLocationMarkerIcon;
@@ -50,17 +50,26 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     super.initState();
     _dio = Dio();
     _getLocation();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      // _getDirections();
-      _locationSubscription = _location.onLocationChanged
-          .listen((location.LocationData locationData) {
-        setState(() {
-          _currentLocation =
-              LatLng(locationData.latitude!, locationData.longitude!);
-        });
-        _updateMapCamera();
+    _locationSubscription = _location.onLocationChanged
+        .listen((location.LocationData locationData) {
+      setState(() {
+        _currentLocation =
+            LatLng(locationData.latitude!, locationData.longitude!);
       });
+      _updateMapCamera(_currentLocation!);
     });
+    // WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+    // _getDirections();
+    // _locationSubscription = _location.onLocationChanged
+    //     .listen((location.LocationData locationData) {
+    //   setState(() {
+    //     _currentLocation =
+    //         LatLng(locationData.latitude!, locationData.longitude!);
+    //   });
+    //   print('location updating');
+    //   _updateMapCamera(_currentLocation!);
+    // });
+    // });
   }
 
   Future<void> _getLocation() async {
@@ -78,7 +87,9 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
             (await getBytesFromAsset('start_location'.toImage, 24))!;
         _endLocationMarkerIcon =
             (await getBytesFromAsset('end_location'.toImage, 24))!;
-        _handleTap(_currentLocation!);
+
+        _loadMarkers();
+        // _handleTap(_currentLocation!);
         _getDirections();
         _isLoading = false;
         if (mounted) setState(() {});
@@ -92,21 +103,24 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     }
   }
 
-  void _updateMapCamera() {
-    if (_currentLocation != null && _mapController != null) {
+  void _updateMapCamera(LatLng newLocation) {
+    if (_mapController != null) {
       _mapController!.animateCamera(
         CameraUpdate.newCameraPosition(
           CameraPosition(
-            target: _currentLocation!,
-            zoom: 15.0,
+            target: newLocation,
+
+            ///TODO: make it 15.0
+            zoom: 60.0,
           ),
         ),
       );
+      setState(() {});
     } else {
       // If the map controller or current location is null,
       // wait for a short duration and try again
       Future.delayed(const Duration(milliseconds: 500), () {
-        _updateMapCamera();
+        _updateMapCamera(newLocation);
       });
     }
   }
@@ -123,46 +137,46 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
 
   _handleTap(LatLng tappedPoint, {bool isUpdate = false}) async {
     if (isUpdate) {
-      _myMarker.removeWhere(
-          (mark) => mark.markerId == const MarkerId('currentLocation'));
-
-      _myMarker.insert(
-          0,
-          Marker(
-            markerId:
-                const MarkerId('currentLocation'), //tappedPoint.toString()
-            position: tappedPoint,
-          ));
-
-      setState(() {});
+      // _myMarker.removeWhere(
+      //     (mark) => mark.markerId == const MarkerId('currentLocation'));
+      //
+      // _myMarker.insert(
+      //     0,
+      //     Marker(
+      //       markerId:
+      //           const MarkerId('currentLocation'), //tappedPoint.toString()
+      //       position: tappedPoint,
+      //     ));
+      //
+      // setState(() {});
       return;
     }
 
-    _currentLocation = tappedPoint;
+    // _currentLocation = tappedPoint;
     _myMarker = [];
 
     await _loadMarkers();
-    await Future.delayed(const Duration(seconds: 1));
+    await Future.delayed(const Duration(seconds: 2));
 
-    _myMarker.insert(
-        0,
-        Marker(
-          markerId: const MarkerId('currentLocation'), //tappedPoint.toString()
-          position: tappedPoint,
-        ));
+    // _myMarker.insert(
+    //     0,
+    //     Marker(
+    //       markerId: const MarkerId('currentLocation'), //tappedPoint.toString()
+    //       position: tappedPoint,
+    //     ));
 
-    _myMarker.add(Marker(
-      markerId: const MarkerId('Start'),
-      position: widget.startLocation,
-      infoWindow: InfoWindow(title: tr('starting_point')),
-      icon: BitmapDescriptor.fromBytes(_startLocationMarkerIcon),
-    ));
-    _myMarker.add(Marker(
-      markerId: const MarkerId('End'),
-      position: widget.endLocation, // End point coordinates
-      infoWindow: InfoWindow(title: tr('arrival_point')),
-      icon: BitmapDescriptor.fromBytes(_endLocationMarkerIcon),
-    ));
+    // _myMarker.add(Marker(
+    //   markerId: const MarkerId('Start'),
+    //   position: widget.startLocation,
+    //   infoWindow: InfoWindow(title: tr('starting_point')),
+    //   icon: BitmapDescriptor.fromBytes(_startLocationMarkerIcon),
+    // ));
+    // _myMarker.add(Marker(
+    //   markerId: const MarkerId('End'),
+    //   position: widget.endLocation, // End point coordinates
+    //   infoWindow: InfoWindow(title: tr('arrival_point')),
+    //   icon: BitmapDescriptor.fromBytes(_endLocationMarkerIcon),
+    // ));
 
     setState(() {});
   }
@@ -283,12 +297,33 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                       : const CupertinoActivityIndicator(),
                 )
               : GoogleMap(
-                  myLocationEnabled: false,
+                  myLocationEnabled: true,
                   myLocationButtonEnabled: false,
-                  markers: Set.from(_myMarker),
+                  // markers: Set.from(_myMarker),
+                  markers: {
+                    ..._myMarker.map((marker) => marker),
+                    Marker(
+                      markerId: const MarkerId(
+                          'currentLocation'), //tappedPoint.toString()
+                      position: _currentLocation!,
+                    ),
+                    Marker(
+                      markerId: const MarkerId('Start'),
+                      position: widget.startLocation,
+                      infoWindow: InfoWindow(title: tr('starting_point')),
+                      icon:
+                          BitmapDescriptor.fromBytes(_startLocationMarkerIcon),
+                    ),
+                    Marker(
+                      markerId: const MarkerId('End'),
+                      position: widget.endLocation, // End point coordinates
+                      infoWindow: InfoWindow(title: tr('arrival_point')),
+                      icon: BitmapDescriptor.fromBytes(_endLocationMarkerIcon),
+                    ),
+                  },
                   zoomControlsEnabled: false,
-                  onCameraMove: (CameraPosition p) =>
-                      _handleTap(p.target, isUpdate: true),
+                  // onCameraMove: (CameraPosition p) =>
+                  //     _handleTap(p.target, isUpdate: true),
                   polylines: polyLines,
                   initialCameraPosition: CameraPosition(
                     target: _currentLocation ??
@@ -296,7 +331,9 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                           29.9728896,
                           31.2377344,
                         ),
-                    zoom: 15.0,
+
+                    ///TODO: make it 15.0
+                    zoom: 60.0,
                   ),
                   onMapCreated: _onMapCreated,
                 ),

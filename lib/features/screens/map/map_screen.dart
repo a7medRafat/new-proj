@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:easy_debounce/easy_debounce.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -106,8 +105,9 @@ class _MapScreenState extends State<MapScreen> {
       positionParam: tappedPoint,
     );
 
-    _markers.remove(_myLocationMarker);
-    _markers.add(updatedMarker);
+    ///TODO: return if nothing happened
+    // _markers.remove(_myLocationMarker);
+    // _markers.add(updatedMarker);
     _myLocationMarker = updatedMarker;
 
     // _myMarker = [];
@@ -168,7 +168,7 @@ class _MapScreenState extends State<MapScreen> {
   @override
   void dispose() {
     _locationController.dispose();
-    EasyDebounce.cancelAll();
+    // EasyDebounce.cancelAll();
     super.dispose();
   }
 
@@ -184,11 +184,11 @@ class _MapScreenState extends State<MapScreen> {
                       : const CupertinoActivityIndicator(),
                 )
               : GoogleMap(
-                  myLocationEnabled: false,
+                  myLocationEnabled: true,
                   myLocationButtonEnabled: false,
                   onCameraIdle: _onCameraIdle,
-                  // markers: Set.from(_myMarker),
-                  markers: _markers,
+                  markers: Set.from({_myLocationMarker}),
+                  // markers: _markers,
                   zoomControlsEnabled: false,
                   onCameraMove: (CameraPosition p) => _handleTap(p.target),
                   initialCameraPosition: CameraPosition(
