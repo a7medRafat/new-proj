@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart' as poly;
 import 'package:flutter_svg/svg.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:geolocator/geolocator.dart' as geo;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_maps_webservice/directions.dart' as direction;
 import 'package:jai/core/const.dart';
@@ -44,14 +45,21 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   final location.Location _location = location.Location();
   GoogleMapController? _mapController;
   StreamSubscription<location.LocationData>? _locationSubscription;
+  Stream<Position>? _geoLocatorLocationSubscription;
 
   @override
   void initState() {
     super.initState();
     _dio = Dio();
     _getLocation();
+    _geoLocatorLocationSubscription = geo.Geolocator.getPositionStream();
+    _geoLocatorLocationSubscription?.listen((position) {
+      print('asjdalksjd $position');
+    });
+
     _locationSubscription = _location.onLocationChanged
         .listen((location.LocationData locationData) {
+      print('kokokoko $locationData');
       setState(() {
         _currentLocation =
             LatLng(locationData.latitude!, locationData.longitude!);
@@ -111,7 +119,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
             target: newLocation,
 
             ///TODO: make it 15.0
-            zoom: 60.0,
+            zoom: 15.0,
           ),
         ),
       );
@@ -280,6 +288,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
 
   @override
   void dispose() {
+    _geoLocatorLocationSubscription;
     _locationSubscription?.cancel();
     _mapController?.dispose();
     super.dispose();
@@ -333,7 +342,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                         ),
 
                     ///TODO: make it 15.0
-                    zoom: 60.0,
+                    zoom: 15.0,
                   ),
                   onMapCreated: _onMapCreated,
                 ),
