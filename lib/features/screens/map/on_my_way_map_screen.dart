@@ -106,9 +106,9 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
         _endLocationMarkerIcon =
             (await getBytesFromAsset('end_location'.toImage, 24))!;
 
-        _loadMarkers();
+        await _loadMarkers();
         // _handleTap(_currentLocation!);
-        _getDirections();
+        await _getDirections();
         _isLoading = false;
         if (mounted) setState(() {});
       } else {
@@ -123,6 +123,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
 
   void _updateMapCamera(LatLng newLocation) {
     if (_mapController != null) {
+      _handleTap(newLocation, isUpdate: true);
       _mapController!.animateCamera(
         CameraUpdate.newCameraPosition(
           CameraPosition(
@@ -248,8 +249,8 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
           });
         }
       }
-      _isLoading = false;
-      setState(() {});
+      // _isLoading = false;
+      // setState(() {});
     } catch (e) {
       _isLoading = false;
       if (mounted) setState(() {});
@@ -259,6 +260,8 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   late Dio _dio;
 
   Future<void> _loadMarkers() async {
+    _isLoading = true;
+    setState(() {});
     final cubit = BranchesCubit.get(context);
 
     cubit.mapBranches?.forEach((branch) {
