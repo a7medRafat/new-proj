@@ -9,7 +9,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart' as poly;
 import 'package:flutter_svg/svg.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:geolocator/geolocator.dart' as geo;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_maps_webservice/directions.dart' as direction;
 import 'package:jai/core/const.dart';
@@ -19,7 +18,7 @@ import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
 import 'package:jai/models/branch_model.dart';
 import 'package:jai/providers/app_provider.dart';
-import 'package:location/location.dart' as location;
+// import 'package:location/location.dart' as location;
 
 class OnMyWayMapScreen extends StatefulWidget {
   const OnMyWayMapScreen(
@@ -42,9 +41,9 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   LatLng? _currentLocation;
   List<LatLng> polylineCoordinates = [];
   Set<Polyline> polyLines = {};
-  final location.Location _location = location.Location();
+  // final location.Location _location = location.Location();
   GoogleMapController? _mapController;
-  StreamSubscription<location.LocationData>? _locationSubscription;
+  // StreamSubscription<location.LocationData>? _locationSubscription;
   StreamSubscription<Position>? _geoLocatorLocationSubscription;
 
   @override
@@ -53,26 +52,30 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     _dio = Dio();
     _getLocation();
 
-    if (Platform.isIOS) {
-      _geoLocatorLocationSubscription =
-          geo.Geolocator.getPositionStream().listen((position) {
-        print('asjdalksjd $position');
+    // if (Platform.isAndroid) {
+    _geoLocatorLocationSubscription =
+        Geolocator.getPositionStream().listen((position) {
+      // print('asjdalksjd $position');
 
-        _currentLocation = LatLng(position.latitude, position.longitude);
+      _currentLocation = LatLng(position.latitude, position.longitude);
 
-        _updateMapCamera(_currentLocation!);
-      });
-    } else {
-      _locationSubscription = _location.onLocationChanged
-          .listen((location.LocationData locationData) {
-        print('kokokoko $locationData');
-        setState(() {
-          _currentLocation =
-              LatLng(locationData.latitude!, locationData.longitude!);
-        });
-        _updateMapCamera(_currentLocation!);
-      });
-    }
+      _updateMapCamera(_currentLocation!);
+    });
+
+    ///
+    // } else {
+    //   _locationSubscription = _location.onLocationChanged
+    //       .listen((location.LocationData locationData) {
+    //     print('kokokoko $locationData');
+    //     setState(() {
+    //       _currentLocation =
+    //           LatLng(locationData.latitude!, locationData.longitude!);
+    //     });
+    //     _updateMapCamera(_currentLocation!);
+    //   });
+    // }
+    ///
+    ///
     // WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
     // _getDirections();
     // _locationSubscription = _location.onLocationChanged
@@ -296,7 +299,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   @override
   void dispose() {
     _geoLocatorLocationSubscription?.cancel();
-    _locationSubscription?.cancel();
+    // _locationSubscription?.cancel();
     _mapController?.dispose();
     super.dispose();
   }
