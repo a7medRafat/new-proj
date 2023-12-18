@@ -106,8 +106,8 @@ class _MapScreenState extends State<MapScreen> {
     );
 
     ///TODO: return if nothing happened
-    // _markers.remove(_myLocationMarker);
-    // _markers.add(updatedMarker);
+    _markers.remove(_myLocationMarker);
+    _markers.add(updatedMarker);
     _myLocationMarker = updatedMarker;
 
     // _myMarker = [];
@@ -187,8 +187,8 @@ class _MapScreenState extends State<MapScreen> {
                   myLocationEnabled: true,
                   myLocationButtonEnabled: false,
                   onCameraIdle: _onCameraIdle,
-                  markers: Set.from({_myLocationMarker}),
-                  // markers: _markers,
+                  // markers: Set.from({_myLocationMarker}),
+                  markers: _markers,
                   zoomControlsEnabled: false,
                   onCameraMove: (CameraPosition p) => _handleTap(p.target),
                   initialCameraPosition: CameraPosition(

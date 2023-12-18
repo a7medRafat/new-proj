@@ -45,14 +45,6 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSCameraUsageDescription</key>
-	<string>This app need camera access for taking photo for user profile picture.</string>
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>This app needs access to location when in the background.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app needs access to location when open.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>This app need photo gallery access for taking photo for user profile picture.</string>
 	<key>NSTouchIDUsageDescription</key>
 	<string>Authenticate using your fingerprint for secure access to the app.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
