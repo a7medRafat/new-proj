@@ -45,27 +45,34 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   final location.Location _location = location.Location();
   GoogleMapController? _mapController;
   StreamSubscription<location.LocationData>? _locationSubscription;
-  Stream<Position>? _geoLocatorLocationSubscription;
+  StreamSubscription<Position>? _geoLocatorLocationSubscription;
 
   @override
   void initState() {
     super.initState();
     _dio = Dio();
     _getLocation();
-    _geoLocatorLocationSubscription = geo.Geolocator.getPositionStream();
-    _geoLocatorLocationSubscription?.listen((position) {
-      print('asjdalksjd $position');
-    });
 
-    _locationSubscription = _location.onLocationChanged
-        .listen((location.LocationData locationData) {
-      print('kokokoko $locationData');
-      setState(() {
-        _currentLocation =
-            LatLng(locationData.latitude!, locationData.longitude!);
+    if (Platform.isIOS) {
+      _geoLocatorLocationSubscription =
+          geo.Geolocator.getPositionStream().listen((position) {
+        print('asjdalksjd $position');
+
+        _currentLocation = LatLng(position.latitude, position.longitude);
+
+        _updateMapCamera(_currentLocation!);
       });
-      _updateMapCamera(_currentLocation!);
-    });
+    } else {
+      _locationSubscription = _location.onLocationChanged
+          .listen((location.LocationData locationData) {
+        print('kokokoko $locationData');
+        setState(() {
+          _currentLocation =
+              LatLng(locationData.latitude!, locationData.longitude!);
+        });
+        _updateMapCamera(_currentLocation!);
+      });
+    }
     // WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
     // _getDirections();
     // _locationSubscription = _location.onLocationChanged
@@ -119,7 +126,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
             target: newLocation,
 
             ///TODO: make it 15.0
-            zoom: 15.0,
+            zoom: 16.0,
           ),
         ),
       );
@@ -288,7 +295,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
 
   @override
   void dispose() {
-    _geoLocatorLocationSubscription;
+    _geoLocatorLocationSubscription?.cancel();
     _locationSubscription?.cancel();
     _mapController?.dispose();
     super.dispose();
@@ -342,7 +349,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                         ),
 
                     ///TODO: make it 15.0
-                    zoom: 15.0,
+                    zoom: 16.0,
                   ),
                   onMapCreated: _onMapCreated,
                 ),
