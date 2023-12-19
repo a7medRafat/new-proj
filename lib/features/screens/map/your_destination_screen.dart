@@ -59,8 +59,11 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
 
   _getData() async {
     final BranchesCubit cubit = BranchesCubit.get(context);
+    final FavouriteLocationsCubit locationsCubit =
+        FavouriteLocationsCubit.get(context);
 
     cubit.getBranches(isMap: true);
+    locationsCubit.getFavLocations();
   }
 
   Future<void> _getLocation(
