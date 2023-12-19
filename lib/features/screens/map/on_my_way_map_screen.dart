@@ -330,6 +330,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
               : GoogleMap(
                   myLocationEnabled: true,
                   myLocationButtonEnabled: false,
+                  mapToolbarEnabled: false,
                   // markers: Set.from(_myMarker),
                   markers: {
                     ..._myMarker.map((marker) => marker),
@@ -391,7 +392,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                 ),
                 Padding(
                   padding:
-                      const EdgeInsets.symmetric(vertical: 60, horizontal: 16),
+                      const EdgeInsets.symmetric(vertical: 30, horizontal: 16),
                   child: Column(
                     children: [
                       Row(

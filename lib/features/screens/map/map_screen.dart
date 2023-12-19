@@ -186,6 +186,7 @@ class _MapScreenState extends State<MapScreen> {
               : GoogleMap(
                   myLocationEnabled: true,
                   myLocationButtonEnabled: false,
+                  mapToolbarEnabled: false,
                   onCameraIdle: _onCameraIdle,
                   // markers: Set.from({_myLocationMarker}),
                   markers: _markers,
