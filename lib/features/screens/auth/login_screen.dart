@@ -42,8 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void initState() {
     super.initState();
-    _checkFingerprint();
-    _initialSharedPrefs();
+    _checkData();
   }
 
   _submit() async {
@@ -60,7 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
     cubit.login(phone: _phoneController.text, isRegistration: false);
   }
 
-  _checkFingerprint() async {
+  Future<void> _checkFingerprint() async {
     final LocalAuthentication auth = LocalAuthentication();
 
     final bool canAuthenticateWithBiometrics = await auth.canCheckBiometrics;
@@ -101,9 +100,20 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  _initialSharedPrefs() async {
+  Future<void> _initialSharedPrefs() async {
     _prefs = await SharedPreferences.getInstance();
     setState(() {});
+  }
+
+  _checkData() async {
+    await Future.wait({
+      _checkFingerprint(),
+      _initialSharedPrefs(),
+    });
+
+    if (_hasBiometricLogin && isNotBlank(_prefs?.getString('token'))) {
+      _loginFingerPrint();
+    }
   }
 
   @override
