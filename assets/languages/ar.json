@@ -239,6 +239,6 @@
   "wrong_code": "رمز قسيمة خاطئ",
   "using_existing_coupon": "أنت تستخدم القسيمة الموجودة",
   "select_time": "اختر وقت الحجز",
-  "start_navigation_mode": "تفعيل وضع التنقل",
-  "stop_navigation_mode": "إيقاف وضع التنقل"
+  "start": "تفعيل",
+  "stop": "إيقاف"
 }

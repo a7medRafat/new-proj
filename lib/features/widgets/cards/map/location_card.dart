@@ -75,9 +75,9 @@ class _LocationCardState extends State<LocationCard> {
                 ),
             ],
           ),
-          if (!widget.isLast) ...{
+          if (!widget.isLast && !widget.canFav) ...{
             const Divider(),
-            10.ph,
+            // 10.ph,
           },
         ],
       ),

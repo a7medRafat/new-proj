@@ -16,8 +16,9 @@ import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/branch_model.dart';
 
 class RestaurantCard extends StatefulWidget {
-  const RestaurantCard({super.key, required this.branch});
+  const RestaurantCard({super.key, required this.branch, this.fromMap = false});
   final BranchModel branch;
+  final bool fromMap;
 
   @override
   State<RestaurantCard> createState() => _RestaurantCardState();
@@ -218,32 +219,33 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                   fontWeight: FontWeight.w400),
                         ),
                       ),
-                    IconButton(
-                      onPressed: () {
-                        cubit.addFavBranch(widget.branch.id);
+                    if (!widget.fromMap)
+                      IconButton(
+                        onPressed: () {
+                          cubit.addFavBranch(widget.branch.id);
 
-                        _favourite = !_favourite;
-                        setState(() {});
-                      },
-                      icon: CustomAnimatedSwitcher(
-                        asset: _favourite
-                            ? SvgPicture.asset(
-                                'favourite_filled'.toSvg,
-                                height: 16,
-                                width: 16,
-                                key: const ValueKey('icon1'),
-                                fit: BoxFit.cover,
-                              )
-                            : SvgPicture.asset(
-                                'favourite'.toSvg,
-                                height: 16,
-                                width: 16,
-                                color: Theme.of(context).primaryColor,
-                                key: const ValueKey('icon2'),
-                                fit: BoxFit.cover,
-                              ),
+                          _favourite = !_favourite;
+                          setState(() {});
+                        },
+                        icon: CustomAnimatedSwitcher(
+                          asset: _favourite
+                              ? SvgPicture.asset(
+                                  'favourite_filled'.toSvg,
+                                  height: 16,
+                                  width: 16,
+                                  key: const ValueKey('icon1'),
+                                  fit: BoxFit.cover,
+                                )
+                              : SvgPicture.asset(
+                                  'favourite'.toSvg,
+                                  height: 16,
+                                  width: 16,
+                                  color: Theme.of(context).primaryColor,
+                                  key: const ValueKey('icon2'),
+                                  fit: BoxFit.cover,
+                                ),
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ],

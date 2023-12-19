@@ -71,6 +71,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
     try {
       _isLoading = true;
       setState(() {});
+
       if (searchedLocation != null) {
         await Future.delayed(const Duration(milliseconds: 300));
         if (isStart) {
@@ -102,14 +103,11 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
           '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
       if (isStart) {
         _fromController.text = _location ?? '';
+      } else {
+        _toController.text = _location ?? '';
       }
       _isLoading = false;
-      if (mounted) {
-        setState(() {});
-      } else {
-        _isLoading = false;
-        if (mounted) setState(() {});
-      }
+      setState(() {});
     } catch (e) {
       _isLoading = false;
       if (mounted) setState(() {});
@@ -184,6 +182,9 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                             FocusScope(
                               child: Focus(
                                 onFocusChange: (focus) => setState(() {
+                                  print(
+                                      'here is from focus $focus to focus $_toFocus');
+
                                   _fromFocus = focus;
                                 }),
                                 child: GooglePlaceAutoCompleteTextField(
@@ -334,6 +335,8 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                             FocusScope(
                               child: Focus(
                                 onFocusChange: (focus) => setState(() {
+                                  print(
+                                      'here is to focus $focus from focus $_fromFocus');
                                   _toFocus = focus;
                                 }),
                                 child: GooglePlaceAutoCompleteTextField(
@@ -356,7 +359,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                       ),
                                     ),
                                     suffixIcon: InkWell(
-                                      onTap: isBlank(_fromController.text)
+                                      onTap: isBlank(_toController.text)
                                           ? null
                                           : () async {
                                               bool fav = _toFav;
@@ -372,14 +375,13 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                                           useSafeArea: true,
                                                           builder: (builder) =>
                                                               AddFavouriteLocationBottomSheet(
-                                                            name:
-                                                                _fromController
-                                                                    .text,
-                                                            lat: _startLocation
+                                                            name: _toController
+                                                                .text,
+                                                            lat: _endLocation
                                                                     ?.latitude
                                                                     .toString() ??
                                                                 '0',
-                                                            long: _startLocation
+                                                            long: _endLocation
                                                                     ?.longitude
                                                                     .toString() ??
                                                                 '0',
@@ -492,11 +494,11 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                       children: [
                                         TextButton(
                                           onPressed: () async {
-                                            final tmpFocus = _fromFocus
-                                                ? 'from'
-                                                : _toFocus
-                                                    ? 'to'
-                                                    : '';
+                                            // final tmpFocus = _fromFocus
+                                            //     ? 'from'
+                                            //     : _toFocus
+                                            //         ? 'to'
+                                            //         : '';
                                             final searchedLocation =
                                                 await Navigator.push(
                                                     context,
@@ -504,8 +506,8 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                                         builder: (_) =>
                                                             const MapScreen()));
 
-                                            _fromFocus = tmpFocus == 'from';
-                                            _toFocus = tmpFocus == 'to';
+                                            // _fromFocus = tmpFocus == 'from';
+                                            // _toFocus = tmpFocus == 'to';
 
                                             await _getLocation(
                                                 searchedLocation:
@@ -544,7 +546,17 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                     ),
                                     LocationCard(
                                       onTap: () async {
+                                        // final tmpFocus = _fromFocus
+                                        //     ? 'from'
+                                        //     : _toFocus
+                                        //         ? 'to'
+                                        //         : '';
+
                                         await _getLocation(isStart: _fromFocus);
+
+                                        // _fromFocus = tmpFocus == 'from';
+                                        // _toFocus = tmpFocus == 'to';
+
                                         if (_fromFocus) {
                                           _fromController.text =
                                               _location ?? '';
@@ -563,94 +575,73 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                         title: tr('favourites'),
                                         assetPath: 'fav_locations'.toSvg,
                                       ),
-                                    ...cubit.favouriteLocations
-                                            ?.map(
-                                              (favLocation) => LocationCard(
-                                                onTap: () {
-                                                  _getLocation(
-                                                      isStart: _fromFocus,
-                                                      searchedLocation: LatLng(
-                                                          double.parse(favLocation
-                                                                  .addressLat ??
-                                                              '0'),
-                                                          double.parse(favLocation
-                                                                  .addressLong ??
-                                                              '0')));
-                                                  if (_fromFocus) {
-                                                    _fromController.text =
-                                                        favLocation.name ?? '';
-                                                  }
-                                                  if (_toFocus) {
-                                                    _toController.text =
-                                                        favLocation.name ?? '';
-                                                  }
-                                                  setState(() {});
-                                                },
-                                                title: favLocation.name ?? '',
-                                                assetPath:
-                                                    'location_icon'.toSvg,
-                                                canFav: true,
-                                                onDeleteLocation: () async {
-                                                  final FavouriteLocationsCubit
-                                                      cubit =
-                                                      FavouriteLocationsCubit
-                                                          .get(context);
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 24),
+                                      child: Column(
+                                        children: cubit.favouriteLocations
+                                                ?.map(
+                                                  (favLocation) => LocationCard(
+                                                    onTap: () async {
+                                                      // final tmpFocus = _fromFocus
+                                                      //     ? 'from'
+                                                      //     : _toFocus
+                                                      //         ? 'to'
+                                                      //         : '';
 
-                                                  cubit.deleteFavLocation(
-                                                      favLocation.id!);
-                                                },
-                                                isLast: favLocation.id ==
-                                                    cubit.favouriteLocations
-                                                        ?.last.id,
-                                              ),
-                                            )
-                                            .toList() ??
-                                        [],
-                                    // LocationCard(
-                                    //   title: tr('favourites'),
-                                    //   assetPath: 'fav_locations'.toSvg,
-                                    // ),
-                                    // LocationCard(
-                                    //   onTap: () {
-                                    //     _getLocation(
-                                    //         searchedLocation:
-                                    //             const LatLng(29.324234, 31.9048329),
-                                    //         isStart: _fromFocus);
-                                    //     if (_fromFocus) {
-                                    //       _fromController.text =
-                                    //           'كويزار للتسويق الرقمي';
-                                    //     }
-                                    //     if (_toFocus) {
-                                    //       _toController.text =
-                                    //           'كويزار للتسويق الرقمي';
-                                    //     }
-                                    //     setState(() {});
-                                    //   },
-                                    //   title: 'كويزار للتسويق الرقمي',
-                                    //   assetPath: 'location_icon'.toSvg,
-                                    //   canFav: true,
-                                    // ),
-                                    // LocationCard(
-                                    //   onTap: () {
-                                    //     _getLocation(
-                                    //         searchedLocation:
-                                    //             const LatLng(29.324234, 31.9048329),
-                                    //         isStart: _fromFocus);
-                                    //     if (_fromFocus) {
-                                    //       _fromController.text =
-                                    //           'النعيم - شارع الأمير سلطان';
-                                    //     }
-                                    //     if (_toFocus) {
-                                    //       _toController.text =
-                                    //           'النعيم - شارع الأمير سلطان';
-                                    //     }
-                                    //     setState(() {});
-                                    //   },
-                                    //   title: 'النعيم - شارع الأمير سلطان',
-                                    //   assetPath: 'location_icon'.toSvg,
-                                    //   canFav: true,
-                                    //   isLast: true,
-                                    // ),
+                                                      await _getLocation(
+                                                          isStart: _fromFocus,
+                                                          searchedLocation: LatLng(
+                                                              double.parse(
+                                                                  favLocation
+                                                                          .addressLat ??
+                                                                      '0'),
+                                                              double.parse(
+                                                                  favLocation
+                                                                          .addressLong ??
+                                                                      '0')));
+
+                                                      // _fromFocus =
+                                                      //     tmpFocus == 'from';
+                                                      // _toFocus = tmpFocus == 'to';
+
+                                                      if (_fromFocus) {
+                                                        _fromController.text =
+                                                            favLocation.name ??
+                                                                '';
+                                                      }
+                                                      if (_toFocus) {
+                                                        _toController.text =
+                                                            favLocation.name ??
+                                                                '';
+                                                      }
+                                                      _fromFocus = false;
+                                                      _toFocus = false;
+                                                      setState(() {});
+                                                    },
+                                                    title:
+                                                        favLocation.name ?? '',
+                                                    assetPath:
+                                                        'location_icon'.toSvg,
+                                                    canFav: true,
+                                                    onDeleteLocation: () async {
+                                                      final FavouriteLocationsCubit
+                                                          cubit =
+                                                          FavouriteLocationsCubit
+                                                              .get(context);
+
+                                                      cubit.deleteFavLocation(
+                                                          favLocation.id!);
+                                                    },
+                                                    isLast: favLocation.id ==
+                                                        cubit.favouriteLocations
+                                                            ?.last.id,
+                                                  ),
+                                                )
+                                                .toList() ??
+                                            [],
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -666,11 +657,6 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                   tr('select_locations'), context);
                               return;
                             }
-                            // await context.read<ServiceProvider>().getDirections(
-                            //     _startLocation!.latitude,
-                            //     _startLocation!.longitude,
-                            //     _endLocation!.latitude,
-                            //     _endLocation!.longitude);
                             await Navigator.push(
                                 context,
                                 CupertinoPageRoute(

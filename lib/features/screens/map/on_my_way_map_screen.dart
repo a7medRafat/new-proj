@@ -15,7 +15,7 @@ import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
-import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
+import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/models/branch_model.dart';
 import 'package:jai/providers/app_provider.dart';
 // import 'package:location/location.dart' as location;
@@ -42,6 +42,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   LatLng? _currentLocation;
   List<LatLng> polylineCoordinates = [];
   Set<Polyline> polyLines = {};
+  BranchModel? _selectedBranch;
   // final location.Location _location = location.Location();
   GoogleMapController? _mapController;
   // StreamSubscription<location.LocationData>? _locationSubscription;
@@ -297,12 +298,8 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       icon: BitmapDescriptor.fromBytes(markerIcon),
       onTap: () {
         // Navigate to a screen related to the tapped marker
-        Navigator.push(
-          context,
-          CupertinoPageRoute(
-            builder: (context) => RestaurantDetailsScreen(branch: branch),
-          ),
-        );
+        _selectedBranch = branch;
+        setState(() {});
       },
     );
 
@@ -367,7 +364,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                         ),
 
                     ///TODO: make it 15.0
-                    zoom: 15.0,
+                    zoom: 10,
                   ),
                   onMapCreated: _onMapCreated,
                 ),
@@ -375,72 +372,75 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
+                Row(
                   children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () => Navigator.pop(context),
-                          icon: SvgPicture.asset(
-                            'arrow_back'.toSvg,
-                            matchTextDirection: true,
-                          ),
-                        ),
-                        Text(
-                          tr('my_way'),
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(
-                                  fontSize:
-                                      Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
-                                  fontWeight: FontWeight.w700),
-                        ),
-                      ],
+                    IconButton(
+                      onPressed: () => Navigator.pop(context),
+                      icon: SvgPicture.asset(
+                        'arrow_back'.toSvg,
+                        matchTextDirection: true,
+                      ),
                     ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        InkWell(
-                          onTap: _enableNavigationMode,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 4),
-                            margin: const EdgeInsets.symmetric(horizontal: 10),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              color: _navigationMode
-                                  ? Theme.of(context).colorScheme.secondary
-                                  : Theme.of(context).primaryColor,
-                            ),
-                            child: Row(
-                              children: [
-                                Icon(
-                                  _navigationMode
-                                      ? Icons.location_disabled
-                                      : Icons.location_searching,
-                                  color: Theme.of(context).cardColor,
-                                  size: 20,
-                                ),
-                                6.pw,
-                                Text(
-                                  tr(_navigationMode
-                                      ? 'stop_navigation_mode'
-                                      : 'start_navigation_mode'),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
+                    Text(
+                      tr('my_way'),
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                          fontWeight: FontWeight.w700),
                     ),
                   ],
+                ),
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 60, horizontal: 16),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          InkWell(
+                            onTap: _enableNavigationMode,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8),
+                                color: _navigationMode
+                                    ? Theme.of(context).colorScheme.secondary
+                                    : Theme.of(context).primaryColor,
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    _navigationMode
+                                        ? Icons.location_disabled
+                                        : Icons.location_searching,
+                                    color: Theme.of(context).cardColor,
+                                    size: 20,
+                                  ),
+                                  6.pw,
+                                  Text(
+                                    tr(_navigationMode ? 'stop' : 'start'),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall
+                                        ?.copyWith(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (_selectedBranch != null) ...{
+                        24.ph,
+                        RestaurantCard(
+                          branch: _selectedBranch!,
+                          fromMap: true,
+                        ),
+                      }
+                    ],
+                  ),
                 ),
               ],
             ),
