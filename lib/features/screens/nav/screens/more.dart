@@ -80,53 +80,59 @@ class _MoreScreenState extends State<MoreScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      0.pw,
-                      Row(
-                        children: [
-                          Container(
-                            height: 70,
-                            width: 70,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).dividerColor,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                  color:
-                                      Theme.of(context).scaffoldBackgroundColor,
-                                  width: 8),
-                            ),
-                            alignment: Alignment.center,
-                            child: SvgPicture.asset(
-                              'user'.toSvg,
-                              color: Theme.of(context).primaryColor,
-                            ),
-                          ),
-                          16.pw,
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '${tr('welcome')} ${cubit.currentUser?.name?.split(' ').firstOrNull}',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_LARGE,
-                                        fontWeight: FontWeight.w700),
+                      InkWell(
+                        onTap: () => Navigator.push(
+                            context,
+                            CupertinoPageRoute(
+                              builder: (_) => const EditDataScreen(),
+                            )),
+                        child: Row(
+                          children: [
+                            Container(
+                              height: 70,
+                              width: 70,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).dividerColor,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                    color: Theme.of(context)
+                                        .scaffoldBackgroundColor,
+                                    width: 8),
                               ),
-                              10.ph,
-                              Text(
-                                '+${cubit.currentUser?.phone}',
-                                textDirection: TextDirection.ltr,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_LARGE,
-                                        fontWeight: FontWeight.w400),
+                              alignment: Alignment.center,
+                              child: SvgPicture.asset(
+                                'user'.toSvg,
+                                color: Theme.of(context).primaryColor,
                               ),
-                            ],
-                          ),
-                        ],
+                            ),
+                            16.pw,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${tr('welcome')} ${cubit.currentUser?.name?.split(' ').firstOrNull}',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(
+                                          fontSize: Dimensions.FONT_SIZE_LARGE,
+                                          fontWeight: FontWeight.w700),
+                                ),
+                                10.ph,
+                                Text(
+                                  '+${cubit.currentUser?.phone}',
+                                  textDirection: TextDirection.ltr,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(
+                                          fontSize: Dimensions.FONT_SIZE_LARGE,
+                                          fontWeight: FontWeight.w400),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                       InkWell(
                           onTap: () => Navigator.push(
@@ -198,7 +204,7 @@ class _MoreScreenState extends State<MoreScreen> {
                             CupertinoPageRoute(
                               builder: (_) => const EditDataScreen(),
                             )),
-                        title: 'change_name_phone',
+                        title: 'edit_profile',
                       ),
                       MoreCard(
                         onTap: () async {

@@ -112,7 +112,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         title: Text(
-          tr('change_name_phone'),
+          tr('edit_profile'),
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
               fontWeight: FontWeight.w700),
