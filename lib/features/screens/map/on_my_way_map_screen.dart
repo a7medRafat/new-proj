@@ -38,6 +38,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   late Uint8List _startLocationMarkerIcon;
   late Uint8List _endLocationMarkerIcon;
   bool _isLoading = false;
+  bool _navigationMode = false;
   LatLng? _currentLocation;
   List<LatLng> polylineCoordinates = [];
   Set<Polyline> polyLines = {};
@@ -53,15 +54,9 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     _getLocation();
 
     // if (Platform.isAndroid) {
-    _geoLocatorLocationSubscription =
-        Geolocator.getPositionStream().listen((position) {
-      // print('asjdalksjd $position');
 
-      _currentLocation = LatLng(position.latitude, position.longitude);
-
-      _updateMapCamera(_currentLocation!);
-    });
-
+    // _enableNavigationMode();
+    //
     ///
     // } else {
     //   _locationSubscription = _location.onLocationChanged
@@ -88,6 +83,23 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     //   _updateMapCamera(_currentLocation!);
     // });
     // });
+  }
+
+  _enableNavigationMode() {
+    _navigationMode = !_navigationMode;
+    setState(() {});
+    if (_navigationMode) {
+      _geoLocatorLocationSubscription =
+          Geolocator.getPositionStream().listen((position) {
+        // print('asjdalksjd $position');
+
+        _currentLocation = LatLng(position.latitude, position.longitude);
+
+        _updateMapCamera(_currentLocation!);
+      });
+    } else {
+      _geoLocatorLocationSubscription?.cancel();
+    }
   }
 
   Future<void> _getLocation() async {
@@ -130,7 +142,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
             target: newLocation,
 
             ///TODO: make it 15.0
-            zoom: 16.0,
+            zoom: 15.0,
           ),
         ),
       );
@@ -355,7 +367,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                         ),
 
                     ///TODO: make it 15.0
-                    zoom: 16.0,
+                    zoom: 15.0,
                   ),
                   onMapCreated: _onMapCreated,
                 ),
@@ -383,6 +395,48 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                                   fontSize:
                                       Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
                                   fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        InkWell(
+                          onTap: _enableNavigationMode,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 4),
+                            margin: const EdgeInsets.symmetric(horizontal: 10),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              color: _navigationMode
+                                  ? Theme.of(context).colorScheme.secondary
+                                  : Theme.of(context).primaryColor,
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  _navigationMode
+                                      ? Icons.location_disabled
+                                      : Icons.location_searching,
+                                  color: Theme.of(context).cardColor,
+                                  size: 20,
+                                ),
+                                6.pw,
+                                Text(
+                                  tr(_navigationMode
+                                      ? 'stop_navigation_mode'
+                                      : 'start_navigation_mode'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                       ],
                     ),

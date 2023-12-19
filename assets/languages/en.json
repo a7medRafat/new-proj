@@ -238,5 +238,7 @@
   "server_error": "An error occurred, please try again",
   "wrong_code": "Wrong Coupon Code",
   "using_existing_coupon": "Your are using existing coupon",
-  "select_time": "Select time of reservation"
+  "select_time": "Select time of reservation",
+  "start_navigation_mode": "Start Navigation Mode",
+  "stop_navigation_mode": "Stop Navigation Mode"
 }
