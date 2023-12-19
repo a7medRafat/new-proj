@@ -541,7 +541,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                         ),
                                       ),
                                     },
-                                    if (ordersCubit.lastOrders?.isNotEmpty ??
+                                    if (ordersCubit.lastOrders
+                                            ?.where(
+                                                (order) => order.statusId == 4)
+                                            .isNotEmpty ??
                                         false) ...{
                                       22.ph,
                                       Padding(
@@ -560,21 +563,21 @@ class _HomeScreenState extends State<HomeScreen> {
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 8),
                                           children: ordersCubit.lastOrders
-                                                  ?.map((order) {
-                                                if (order.statusId != 4) {
-                                                  return const SizedBox();
-                                                }
-                                                return Row(
-                                                  children: [
-                                                    BlocProvider<OrderCubit>(
-                                                        create: (_) =>
-                                                            OrderCubit(order),
-                                                        child:
-                                                            const ReorderCard()),
-                                                    8.pw,
-                                                  ],
-                                                );
-                                              }).toList() ??
+                                                  ?.where((order) =>
+                                                      order.statusId == 4)
+                                                  .map((order) => Row(
+                                                        children: [
+                                                          BlocProvider<
+                                                                  OrderCubit>(
+                                                              create: (_) =>
+                                                                  OrderCubit(
+                                                                      order),
+                                                              child:
+                                                                  const ReorderCard()),
+                                                          8.pw,
+                                                        ],
+                                                      ))
+                                                  .toList() ??
                                               [],
                                           // children: [
                                           //   const ReorderCard(),
