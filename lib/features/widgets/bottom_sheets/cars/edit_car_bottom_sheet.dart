@@ -11,22 +11,19 @@ import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/cubit/cars/cars_cubit.dart';
+import 'package:jai/cubit/cars/car_cubit.dart';
 import 'package:jai/cubit/cars/cars_states.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 import 'package:jai/features/widgets/pop_ups/take_photo_pop_up.dart';
-import 'package:jai/models/car_model.dart';
 import 'package:jai/models/image_model.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
 import 'package:quiver/strings.dart';
 
 class EditCarBottomSheet extends StatefulWidget {
-  const EditCarBottomSheet({Key? key, required this.car}) : super(key: key);
-
-  final CarModel car;
+  const EditCarBottomSheet({super.key});
 
   @override
   State<EditCarBottomSheet> createState() => _EditCarBottomSheetState();
@@ -66,10 +63,8 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
 
-    // CarCubit cubit = CarCubit.get(context);
-    CarsCubit cubit = CarsCubit.get(context);
+    final CarCubit cubit = CarCubit.get(context);
     cubit.editCar(
-      carId: widget.car.id!,
       type: _carType ?? '',
       color: _carColor ?? '',
       plate: '${_plateCharactersController.text} $_carPlateNumbers',
@@ -92,8 +87,8 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
           isError: true, isToast: true);
       return;
     }
-    CarsCubit cubit = CarsCubit.get(context);
-    cubit.deleteCarImage(widget.car.id!, id);
+    final CarCubit cubit = CarCubit.get(context);
+    cubit.deleteCarImage(id);
     _uploadedImages.removeWhere((image) => image.id == id);
     setState(() {});
   }
@@ -133,21 +128,10 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   }
 
   @override
-  void initState() {
-    super.initState();
-    _plateCharactersController.text = widget.car.plate?.split(' ').first ?? '';
-    _carColor = widget.car.color ?? '';
-    _carType = widget.car.type ?? '';
-    _carPlateNumbers = widget.car.plate?.split(' ').last ?? '';
-    _uploadedImages.addAll(widget.car.images ?? []);
-    setState(() {});
-  }
-
-  @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      child: BlocConsumer<CarsCubit, CarsStates>(
+      child: BlocConsumer<CarCubit, CarsStates>(
         listener: (context, state) {
           if (state is EditCarErrorState) {
             showCustomSnackBar(state.error, context,
@@ -159,6 +143,15 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
           }
         },
         builder: (context, state) {
+          final CarCubit cubit = CarCubit.get(context);
+          _plateCharactersController.text =
+              cubit.car.plate?.split(' ').first ?? '';
+          _carColor = cubit.car.color ?? '';
+          _carType = cubit.car.type ?? '';
+          _carPlateNumbers = cubit.car.plate?.split(' ').last ?? '';
+          if (_uploadedImages.isEmpty) {
+            _uploadedImages.addAll(cubit.car.images ?? []);
+          }
           return Form(
             key: _formKey,
             autovalidateMode: _autoValidate

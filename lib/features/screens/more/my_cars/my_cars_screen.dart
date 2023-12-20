@@ -6,10 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/cars/car_cubit.dart';
 import 'package:jai/cubit/cars/cars_cubit.dart';
 import 'package:jai/cubit/cars/cars_states.dart';
 import 'package:jai/features/widgets/bottom_sheets/cars/add_car_bottom_sheet.dart';
-import 'package:jai/features/widgets/bottom_sheets/cars/edit_car_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/empty_widget.dart';
 import 'package:jai/features/widgets/cards/cars/car_card.dart';
@@ -28,7 +28,6 @@ class MyCarsScreen extends StatefulWidget {
 
 class _MyCarsScreenState extends State<MyCarsScreen> {
   CarModel? _selectedCar;
-  late List<CarCard> _cars;
 
   @override
   void initState() {
@@ -146,48 +145,22 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                               child: Column(
                                 children: cubit.cars!
                                     .map(
-                                      (car) => CarCard(
-                                        onTap: () {
-                                          _selectedCar = car;
-                                          setState(() {});
-                                        },
-                                        onUpdate: () => showModalBottomSheet(
-                                          context: context,
-                                          backgroundColor: Colors.transparent,
-                                          isScrollControlled: true,
-                                          useSafeArea: true,
-                                          builder: (builder) =>
-                                              EditCarBottomSheet(car: car),
+                                      (car) => BlocProvider<CarCubit>(
+                                        create: (_) => CarCubit(car),
+                                        child: CarCard(
+                                          onTap: () {
+                                            _selectedCar = car;
+                                            setState(() {});
+                                          },
+                                          onDelete: cubit.deleteCar,
+                                          selector: widget.selector,
+                                          selected: _selectedCar?.id == car.id,
                                         ),
-                                        onDelete: cubit.deleteCar,
-                                        car: car,
-                                        selector: widget.selector,
-                                        selected: _selectedCar?.id == car.id,
                                       ),
                                     )
                                     .toList(),
                               ),
                             ),
-                      // CarCard(
-                      //         onTap: () {
-                      //           _selectedIndex = 1;
-                      //           setState(() {});
-                      //         },
-                      //         onUpdate: () => showModalBottomSheet(
-                      //           context: context,
-                      //           backgroundColor: Colors.transparent,
-                      //           isScrollControlled: true,
-                      //           useSafeArea: true,
-                      //           builder: (builder) => const AddCarBottomSheet(updating: true),
-                      //         ),
-                      //         onDelete: (index) {
-                      //           _cars.removeWhere((car) => car.index == index);
-                      //           setState(() {});
-                      //         },
-                      //         index: 1,
-                      //         selector: widget.selector,
-                      //         selected: _selectedIndex == 1,
-                      //       ),
                       Column(
                         children: [
                           CustomButton(
