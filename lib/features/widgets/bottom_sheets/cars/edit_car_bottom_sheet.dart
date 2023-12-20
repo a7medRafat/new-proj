@@ -210,7 +210,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                               RequiredRule(
                                   validationMessage: tr('car_type_validation')),
                             ],
-                          ),
+                          ).call,
                         ),
                         12.ph,
                         InputFormField(
@@ -226,7 +226,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                   validationMessage:
                                       tr('car_color_validation')),
                             ],
-                          ),
+                          ).call,
                         ),
                         12.ph,
                         Text(
@@ -310,7 +310,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                         validationMessage:
                                             tr('car_plate_numbers_validation')),
                                   ],
-                                ),
+                                ).call,
                               ),
                             ),
                           ],

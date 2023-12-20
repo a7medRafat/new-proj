@@ -188,7 +188,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           RequiredRule(
                               validationMessage: tr('phone_validation')),
                         ],
-                      ),
+                      ).call,
                     ),
                     16.ph,
                     BlocConsumer<AuthCubit, AuthStates>(

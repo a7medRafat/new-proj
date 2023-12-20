@@ -184,7 +184,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                       validationMessage:
                                           tr('phone_validation')),
                                 ],
-                              ),
+                              ).call,
                             ),
                             12.ph,
                             InputFormField(
@@ -204,7 +204,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                               //         validationMessage:
                               //             tr('full_name_validation')),
                               //   ],
-                              // ),
+                              // ).call,
                             ),
                             12.ph,
                             InputFormField(
@@ -235,7 +235,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                               //         validationMessage:
                               //             tr('birthdate_validation')),
                               //   ],
-                              // ),
+                              // ).call,
                             ),
                             12.ph,
                             BlocConsumer<GeneralCubit, GeneralStates>(
@@ -267,7 +267,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                 //     RequiredRule(
                                 //         validationMessage: tr('gender_validation')),
                                 //   ],
-                                // ),
+                                // ).call,
                               );
                             }),
                           ],

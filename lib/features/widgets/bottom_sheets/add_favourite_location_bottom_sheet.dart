@@ -132,7 +132,7 @@ class _AddFavouriteLocationBottomSheetState
                                   validationMessage:
                                       tr('location_name_validation')),
                             ],
-                          ),
+                          ).call,
                         ),
                         12.ph,
                         Column(

@@ -137,7 +137,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       rules: [
                         RequiredRule(validationMessage: tr('phone_validation')),
                       ],
-                    ),
+                    ).call,
                   ),
                   12.ph,
                   InputFormField(
@@ -155,7 +155,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     //     RequiredRule(
                     //         validationMessage: tr('full_name_validation')),
                     //   ],
-                    // ),
+                    // ).call,
                   ),
                   12.ph,
                   InputFormField(
@@ -184,7 +184,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     //     RequiredRule(
                     //         validationMessage: tr('birthdate_validation')),
                     //   ],
-                    // ),
+                    // ).call,
                   ),
                   12.ph,
                   BlocConsumer<GeneralCubit, GeneralStates>(
@@ -213,7 +213,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       //     RequiredRule(
                       //         validationMessage: tr('gender_validation')),
                       //   ],
-                      // ),
+                      // ).call,
                     );
                   }),
                   16.ph,

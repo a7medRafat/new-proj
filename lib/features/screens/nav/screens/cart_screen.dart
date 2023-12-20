@@ -297,7 +297,7 @@ class _CartScreenState extends State<CartScreen> {
                             RequiredRule(
                                 validationMessage: tr('coupon_validation')),
                           ],
-                        ),
+                        ).call,
                       ),
                       8.ph,
                       if (cubit.appliedCoupon == null) ...{

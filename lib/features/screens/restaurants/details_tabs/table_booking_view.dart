@@ -185,7 +185,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                         RequiredRule(
                             validationMessage: tr('full_name_validation')),
                       ],
-                    ),
+                    ).call,
                   ),
                   12.ph,
                   InputFormField(
@@ -201,7 +201,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                       rules: [
                         RequiredRule(validationMessage: tr('phone_validation')),
                       ],
-                    ),
+                    ).call,
                   ),
                   12.ph,
                   Row(
@@ -245,7 +245,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                         RequiredRule(
                             validationMessage: tr('members_count_validation')),
                       ],
-                    ),
+                    ).call,
                   ),
                   12.ph,
                   InputFormField(

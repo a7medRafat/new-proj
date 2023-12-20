@@ -171,7 +171,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                               RequiredRule(
                                   validationMessage: tr('car_type_validation')),
                             ],
-                          ),
+                          ).call,
                         ),
                         12.ph,
                         InputFormField(
@@ -187,7 +187,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                   validationMessage:
                                       tr('car_color_validation')),
                             ],
-                          ),
+                          ).call,
                         ),
                         12.ph,
                         Text(
@@ -270,7 +270,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                         validationMessage:
                                             tr('car_plate_numbers_validation')),
                                   ],
-                                ),
+                                ).call,
                               ),
                             ),
                           ],

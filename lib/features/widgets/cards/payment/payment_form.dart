@@ -110,7 +110,7 @@ class _PaymentFormState extends State<PaymentForm> {
               rules: [
                 RequiredRule(validationMessage: tr('card_number_validation')),
               ],
-            ),
+            ).call,
           ),
           12.ph,
           Row(
@@ -155,7 +155,7 @@ class _PaymentFormState extends State<PaymentForm> {
                       RequiredRule(
                           validationMessage: tr('expiry_date_validation')),
                     ],
-                  ),
+                  ).call,
                 ),
               ),
               8.pw,
@@ -174,7 +174,7 @@ class _PaymentFormState extends State<PaymentForm> {
                       MinLengthRule(3,
                           validationMessage: tr('ccv_length_validation')),
                     ],
-                  ),
+                  ).call,
                 ),
               ),
             ],
