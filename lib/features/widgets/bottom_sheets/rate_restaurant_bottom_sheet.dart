@@ -7,20 +7,16 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/cubit/branches/branches_cubit.dart';
+import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
-import 'package:jai/models/branch_model.dart';
 
 class RateRestaurantBottomSheet extends StatefulWidget {
-  const RateRestaurantBottomSheet({Key? key, required this.branch})
-      : super(key: key);
-
-  final BranchModel branch;
+  const RateRestaurantBottomSheet({super.key});
 
   @override
   State<RateRestaurantBottomSheet> createState() =>
@@ -34,7 +30,7 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<BranchesCubit, BranchesStates>(
+    return BlocConsumer<BranchCubit, BranchesStates>(
       listener: (context, state) {
         if (state is RateBranchErrorState) {
           showCustomSnackBar(state.error, context, isToast: true);
@@ -127,11 +123,11 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
                         Expanded(
                           child: CustomButton(
                             onTap: () {
-                              final cubit = BranchesCubit.get(context);
-                              cubit.rateBranch(
-                                  branchId: widget.branch.id!,
-                                  body: _notes,
-                                  rate: _rating);
+                              final BranchCubit branchCubit =
+                                  BranchCubit.get(context);
+
+                              branchCubit.rateBranch(
+                                  body: _notes, rate: _rating);
                             },
                             title: tr('rating'),
                           ),

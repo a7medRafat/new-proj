@@ -8,7 +8,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
-import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart' as branches_states;
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/cart/cart_states.dart' as cart_states;
@@ -19,15 +18,9 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restau
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restaurant_images_carousel_sliders_widget.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
-import 'package:jai/models/branch_model.dart';
 
 class RestaurantDetailsScreen extends StatefulWidget {
-  const RestaurantDetailsScreen({
-    super.key,
-    required this.branch,
-  });
-
-  final BranchModel branch;
+  const RestaurantDetailsScreen({super.key});
 
   @override
   State<RestaurantDetailsScreen> createState() =>
@@ -39,27 +32,22 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
 
   late List<String> _tabs;
 
-  final List<String> _data = [
-    'restaurant_cover'.toImage,
-    'restaurant_cover'.toImage,
-    'restaurant_cover'.toImage,
-  ];
-
   @override
   void initState() {
     super.initState();
+    final branchCubit = BranchCubit.get(context);
     _tabs = [
       tr('menu'),
-      if (widget.branch.tableBooking ?? false) tr('table_booking'),
+      if (branchCubit.branch.tableBooking ?? false) tr('table_booking'),
     ];
     _getData();
   }
 
   _getData() {
-    BranchesCubit cubit = BranchesCubit.get(context);
+    final branchCubit = BranchCubit.get(context);
     CartCubit cartCubit = CartCubit.get(context);
 
-    cubit.getBranchDetails(widget.branch.id!);
+    branchCubit.getBranchDetails();
     cartCubit.getCartCounts();
   }
 
@@ -69,7 +57,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
     return DefaultTabController(
       length: _tabs.length,
       child: Scaffold(
-        body: BlocConsumer<BranchesCubit, branches_states.BranchesStates>(
+        body: BlocConsumer<BranchCubit, branches_states.BranchesStates>(
           listener: (context, branchState) {
             if (branchState is branches_states.GetBranchDetailsErrorState) {
               showCustomSnackBar(branchState.error, context);
@@ -84,7 +72,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
               );
             }
 
-            final BranchesCubit cubit = BranchesCubit.get(context);
+            final BranchCubit branchCubit = BranchCubit.get(context);
             return Stack(
               alignment: Alignment.bottomCenter,
               children: [
@@ -115,7 +103,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                       ),
                       flexibleSpace: FlexibleSpaceBar(
                         background: RestaurantImagesCarouselSlidersWidget(
-                            data: cubit.branch?.coverImages ?? []),
+                            data: branchCubit.branch.coverImages ?? []),
                         // background: Image.asset(
                         //   'restaurant_cover'.toImage,
                         //   width: double.infinity,
@@ -132,8 +120,10 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                             child: Column(
                               children: [
                                 16.ph,
-                                RestaurantDetailsCard(
-                                    branch: cubit.branch ?? widget.branch),
+                                BlocProvider<BranchCubit>.value(
+                                  value: branchCubit,
+                                  child: const RestaurantDetailsCard(),
+                                ),
                                 16.ph,
                                 if (_tabs.length > 1)
                                   CustomTabBar(
@@ -148,10 +138,10 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                           ),
                           _selectedTab == 0
                               ? MenuView(
-                                  branchId: widget.branch.id ?? 0,
+                                  branchId: branchCubit.branch.id ?? 0,
                                 )
-                              : BlocProvider<BranchCubit>(
-                                  create: (_) => BranchCubit(widget.branch),
+                              : BlocProvider<BranchCubit>.value(
+                                  value: branchCubit,
                                   child: const TableBookingView(),
                                 ),
                           80.ph,

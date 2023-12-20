@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
@@ -99,11 +100,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
         ),
         floatingActionButton: const FloatingButton(fromBranches: true),
         body: BlocConsumer<BranchesCubit, BranchesStates>(
-          listener: (context, state) {
-            // if (state is GetFaqErrorState) {
-            //   showCustomSnackBar(state.error, context, isError: true);
-            // }
-          },
+          listener: (context, state) {},
           builder: (context, state) {
             final BranchesCubit cubit = BranchesCubit.get(context);
             return Padding(
@@ -140,7 +137,9 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                                           (branch.carDelivering ?? false) ||
                                       _selectedTab == 3 &&
                                           (branch.tableBooking ?? false)) {
-                                    return RestaurantCard(branch: branch);
+                                    return BlocProvider<BranchCubit>(
+                                        create: (_) => BranchCubit(branch),
+                                        child: const RestaurantCard());
                                   }
                                   return const SizedBox();
                                 }).toList() ??

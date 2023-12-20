@@ -5,6 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/models/branch_model.dart';
@@ -95,8 +96,9 @@ class SearchScreen extends SearchDelegate<String> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12.0, vertical: 24),
                 itemCount: snapshot.data?.length ?? 0,
-                itemBuilder: (content, index) =>
-                    RestaurantCard(branch: snapshot.data![index]),
+                itemBuilder: (content, index) => BlocProvider<BranchCubit>(
+                    create: (_) => BranchCubit(snapshot.data![index]),
+                    child: const RestaurantCard()),
               )
             : Container();
       },

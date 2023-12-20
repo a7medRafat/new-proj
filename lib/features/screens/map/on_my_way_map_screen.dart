@@ -14,6 +14,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/models/branch_model.dart';
@@ -435,9 +436,11 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                       ),
                       if (_selectedBranch != null) ...{
                         24.ph,
-                        RestaurantCard(
-                          branch: _selectedBranch!,
-                          fromMap: true,
+                        BlocProvider<BranchCubit>(
+                          create: (_) => BranchCubit(_selectedBranch!),
+                          child: const RestaurantCard(
+                            fromMap: true,
+                          ),
                         ),
                       }
                     ],

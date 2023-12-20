@@ -12,6 +12,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart' as branches_state;
 import 'package:jai/cubit/general/general_cubit.dart';
@@ -124,18 +125,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<GeneralCubit, general_state.GeneralStates>(
-      listener: (context, generalState) {
-        // if (state is GetFaqErrorState) {
-        //   showCustomSnackBar(state.error, context, isError: true);
-        // }
-      },
+      listener: (context, generalState) {},
       builder: (context, generalState) {
         return BlocConsumer<BranchesCubit, branches_state.BranchesStates>(
-          listener: (context, branchState) {
-            // if (state is GetFaqErrorState) {
-            //   showCustomSnackBar(state.error, context, isError: true);
-            // }
-          },
+          listener: (context, branchState) {},
           builder: (context, branchState) {
             final GeneralCubit generalCubit = GeneralCubit.get(context);
             final BranchesCubit branchesCubit = BranchesCubit.get(context);
@@ -170,27 +163,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                            // Row(
-                                            //   children: [
-                                            // Text(
-                                            //   tr('current_location'),
-                                            //   style: Theme.of(context)
-                                            //       .textTheme
-                                            //       .bodyLarge
-                                            //       ?.copyWith(
-                                            //           fontSize:
-                                            //               Dimensions.FONT_SIZE_DEFAULT,
-                                            //           fontWeight: FontWeight.w400),
-                                            // ),
-                                            // 10.pw,
-                                            // SvgPicture.asset(
-                                            //   'arrow_down'.toSvg,
-                                            //   height: 4,
-                                            //   width: 6,
-                                            //   color: Theme.of(context).primaryColor,
-                                            // ),
-                                            //   ],
-                                            // ),
                                             Text(
                                               tr('current_location'),
                                               style: Theme.of(context)
@@ -399,11 +371,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           const Icon(
                                                               Icons.error),
                                                     ),
-                                                    // child: Image.asset(
-                                                    //   _data[index],
-                                                    //   width: double.infinity,
-                                                    //   fit: BoxFit.cover,
-                                                    // ),
                                                   ),
                                                 );
                                               },
@@ -472,37 +439,51 @@ class _HomeScreenState extends State<HomeScreen> {
                                               ),
                                             ],
                                           ),
-                                          22.ph,
-                                          TitleWidget(
-                                            onTap: () => Navigator.push(
-                                                context,
-                                                CupertinoPageRoute(
-                                                    builder: (_) =>
-                                                        const RestaurantsScreen(
-                                                            specialOffers:
-                                                                true))),
-                                            title: tr('special_offers'),
-                                          ),
                                         ],
                                       ),
                                     ),
-                                    13.ph,
-                                    SizedBox(
-                                      height: 210.h,
-                                      child: ListView(
-                                        physics: const BouncingScrollPhysics(),
-                                        scrollDirection: Axis.horizontal,
+                                    if (branchesCubit
+                                            .specialOfferBranches?.isNotEmpty ??
+                                        false) ...{
+                                      22.ph,
+                                      Padding(
                                         padding: const EdgeInsets.symmetric(
-                                            horizontal: 8),
-                                        children: branchesCubit
-                                                .specialOfferBranches
-                                                ?.take(5)
-                                                .map((branch) => RestaurantCard(
-                                                    branch: branch))
-                                                .toList() ??
-                                            [],
+                                            horizontal: 16),
+                                        child: TitleWidget(
+                                          onTap: () => Navigator.push(
+                                              context,
+                                              CupertinoPageRoute(
+                                                  builder: (_) =>
+                                                      const RestaurantsScreen(
+                                                          specialOffers:
+                                                              true))),
+                                          title: tr('special_offers'),
+                                        ),
                                       ),
-                                    ),
+                                      13.ph,
+                                      SizedBox(
+                                        height: 210.h,
+                                        child: ListView(
+                                          physics:
+                                              const BouncingScrollPhysics(),
+                                          scrollDirection: Axis.horizontal,
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 8),
+                                          children: branchesCubit
+                                                  .specialOfferBranches
+                                                  ?.take(5)
+                                                  .map((branch) =>
+                                                      BlocProvider<BranchCubit>(
+                                                        create: (_) =>
+                                                            BranchCubit(branch),
+                                                        child:
+                                                            const RestaurantCard(),
+                                                      ))
+                                                  .toList() ??
+                                              [],
+                                        ),
+                                      ),
+                                    },
                                     if (branchesCubit.branches?.isNotEmpty ??
                                         false) ...{
                                       22.ph,
@@ -528,16 +509,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                               horizontal: 8),
                                           children: branchesCubit.branches
                                                   ?.take(5)
-                                                  .map((branch) =>
-                                                      RestaurantCard(
-                                                          branch: branch))
+                                                  .map((branch) => BlocProvider<
+                                                          BranchCubit>(
+                                                      create: (_) =>
+                                                          BranchCubit(branch),
+                                                      child:
+                                                          const RestaurantCard()))
                                                   .toList() ??
                                               [],
-                                          // children: const [
-                                          //   RestaurantCard(status: 1),
-                                          //   RestaurantCard(status: 0),
-                                          //   RestaurantCard(status: 2),
-                                          // ],
                                         ),
                                       ),
                                     },
@@ -579,11 +558,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                                       ))
                                                   .toList() ??
                                               [],
-                                          // children: [
-                                          //   const ReorderCard(),
-                                          //   8.pw,
-                                          //   const ReorderCard(),
-                                          // ],
                                         ),
                                       ),
                                     },

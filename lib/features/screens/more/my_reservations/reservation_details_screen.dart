@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/reservations/reservation_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_states.dart';
@@ -85,9 +86,11 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
             ),
           ),
           24.ph,
-          OrderDetailRestaurantWidget(
-            orderStatus: reservation.statusId ?? 1,
-            branch: reservation.branch!,
+          BlocProvider<BranchCubit>(
+            create: (_) => BranchCubit(reservation.branch!),
+            child: OrderDetailRestaurantWidget(
+              orderStatus: reservation.statusId ?? 1,
+            ),
           ),
           24.ph,
           BlocProvider<ReservationCubit>.value(
@@ -222,10 +225,12 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                   ),
                 ),
                 24.ph,
-                OrderDetailRestaurantWidget(
-                  orderStatus: reservation.statusId ?? 1,
-                  onShare: _takeAndShareScreenshot,
-                  branch: reservation.branch!,
+                BlocProvider<BranchCubit>(
+                  create: (_) => BranchCubit(reservation.branch!),
+                  child: OrderDetailRestaurantWidget(
+                    orderStatus: reservation.statusId ?? 1,
+                    onShare: _takeAndShareScreenshot,
+                  ),
                 ),
                 24.ph,
                 if (state is GetReservationDetailsLoadingState) ...{

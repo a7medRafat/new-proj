@@ -194,89 +194,6 @@ class BranchesCubit extends Cubit<BranchesStates> {
     });
   }
 
-  Future<void> getBranchDetails(int id) async {
-    emit(GetBranchDetailsLoadingState());
-    final token = await UserModel.getToken;
-
-    await _api
-        .getData(
-      '${ApiNames.getBranches}/$id',
-      token: token,
-    )
-        .then((value) async {
-      final data = value.data;
-
-      if (value.statusCode == 200 && data['status']) {
-        branch = BranchModel.fromJson(data['data']);
-
-        emit(GetBranchDetailsSuccessState(message: data['message'] ?? ""));
-      } else if (value.statusCode == 401) {
-        emit(GetBranchDetailsErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(GetBranchDetailsErrorState(data['message']['errors'][0]));
-      } else if (value.statusCode == 442) {
-        emit(GetBranchDetailsErrorState(data['message']));
-      } else {
-        if (data['message'] != null) {
-          emit(GetBranchDetailsErrorState('${data['message']}'));
-        } else {
-          emit(GetBranchDetailsErrorState(tr('server_error')));
-        }
-      }
-    }).catchError((e, s) {
-      print(e);
-      print(s);
-      emit(GetBranchDetailsErrorState(e.toString()));
-    });
-  }
-
-  Future<void> addFavBranch(int? branchId) async {
-    emit(AddFavBranchLoadingState());
-    final token = await UserModel.getToken;
-
-    await _api
-        .postData(
-      ApiNames.addFavBranch,
-      body: {
-        'branch_id': branchId,
-      },
-      token: token,
-    )
-        .then((value) async {
-      final data = value.data;
-
-      if (value.statusCode == 200 && data['status']) {
-        // final tmpBranch =
-        //     branches?.firstWhere((branch) => branch.id == branchId);
-        // if (tmpBranch != null) {
-        //   tmpBranch.favourite = !(tmpBranch.favourite ?? false);
-        //   branches?.removeWhere((branch) => branch.id == branchId);
-        //   branches?.add(tmpBranch);
-        // }
-
-        emit(AddFavBranchSuccessState(message: data['message']));
-      } else if (value.statusCode == 401) {
-        emit(AddFavBranchErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(AddFavBranchErrorState(data['message']['errors'][0]));
-      } else if (value.statusCode == 442) {
-        emit(AddFavBranchErrorState(data['message']));
-      } else {
-        if (data['message'] != null) {
-          emit(AddFavBranchErrorState('${data['message']}'));
-        } else {
-          emit(AddFavBranchErrorState(tr('server_error')));
-        }
-      }
-    }).catchError((e, s) {
-      print(e);
-      print(s);
-      emit(AddFavBranchErrorState(e.toString()));
-    });
-  }
-
   Future<void> getFavBranches() async {
     emit(GetFavBranchesLoadingState());
     final token = await UserModel.getToken;
@@ -321,43 +238,21 @@ class BranchesCubit extends Cubit<BranchesStates> {
     });
   }
 
-  Future<void> rateBranch({int? branchId, double? rate, String? body}) async {
-    emit(RateBranchLoadingState());
-    final token = await UserModel.getToken;
-
-    await _api
-        .postData(
-      ApiNames.rateBranch,
-      body: {
-        'branch_id': branchId,
-        'rate': rate,
-        'body': body,
-      },
-      token: token,
-    )
-        .then((value) async {
-      final data = value.data;
-
-      if (value.statusCode == 200 && data['status']) {
-        emit(RateBranchSuccessState(message: data['message']));
-      } else if (value.statusCode == 401) {
-        emit(RateBranchErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(RateBranchErrorState(data['message']['errors'][0]));
-      } else if (value.statusCode == 442) {
-        emit(RateBranchErrorState(data['message']));
-      } else {
-        if (data['message'] != null) {
-          emit(RateBranchErrorState('${data['message']}'));
-        } else {
-          emit(RateBranchErrorState(tr('server_error')));
-        }
-      }
-    }).catchError((e, s) {
-      print(e);
-      print(s);
-      emit(RateBranchErrorState(e.toString()));
-    });
-  }
+  // checkFavInSpecialOffers(int branchId, bool fav) async {
+  //   // emit(GetSpecialOfferBranchesLoadingState());
+  //   final tmpIndex =
+  //       specialOfferBranches?.indexWhere((branch) => branch.id == branchId) ??
+  //           -1;
+  //   if (tmpIndex >= 0) {
+  //     specialOfferBranches![tmpIndex].favourite = fav;
+  //     final tmpData = List.of(specialOfferBranches!);
+  //     specialOfferBranches = null;
+  //     emit(GetSpecialOfferBranchesSuccessState());
+  //     await Future.delayed(const Duration(milliseconds: 500));
+  //     specialOfferBranches = List.of(tmpData);
+  //     print('helloooooo $tmpIndex $fav');
+  //     emit(GetSpecialOfferBranchesSuccessState());
+  //   }
+  //   // emit(GetSpecialOfferBranchesSuccessState());
+  // }
 }

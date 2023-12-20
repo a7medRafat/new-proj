@@ -18,7 +18,7 @@ class BranchCubit extends Cubit<BranchesStates> {
 
   BranchModel branch;
 
-  Future<void> addFavBranch(int? branchId) async {
+  Future<void> addFavBranch() async {
     emit(AddFavBranchLoadingState());
     final token = await UserModel.getToken;
 
@@ -26,7 +26,7 @@ class BranchCubit extends Cubit<BranchesStates> {
         .postData(
       ApiNames.addFavBranch,
       body: {
-        'branch_id': branchId,
+        'branch_id': branch.id,
       },
       token: token,
     )
@@ -34,13 +34,7 @@ class BranchCubit extends Cubit<BranchesStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        // final tmpBranch =
-        //     branches?.firstWhere((branch) => branch.id == branchId);
-        // if (tmpBranch != null) {
-        //   tmpBranch.favourite = !(tmpBranch.favourite ?? false);
-        //   branches?.removeWhere((branch) => branch.id == branchId);
-        //   branches?.add(tmpBranch);
-        // }
+        branch.favourite = !(branch.favourite ?? false);
 
         emit(AddFavBranchSuccessState(message: data['message']));
       } else if (value.statusCode == 401) {
@@ -61,6 +55,83 @@ class BranchCubit extends Cubit<BranchesStates> {
       print(e);
       print(s);
       emit(AddFavBranchErrorState(e.toString()));
+    });
+  }
+
+  Future<void> getBranchDetails() async {
+    emit(GetBranchDetailsLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .getData(
+      '${ApiNames.getBranches}/${branch.id}',
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        branch = BranchModel.fromJson(data['data']);
+
+        emit(GetBranchDetailsSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        emit(GetBranchDetailsErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(GetBranchDetailsErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(GetBranchDetailsErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetBranchDetailsErrorState('${data['message']}'));
+        } else {
+          emit(GetBranchDetailsErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(GetBranchDetailsErrorState(e.toString()));
+    });
+  }
+
+  Future<void> rateBranch({double? rate, String? body}) async {
+    emit(RateBranchLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .postData(
+      ApiNames.rateBranch,
+      body: {
+        'branch_id': branch.id,
+        'rate': rate,
+        'body': body,
+      },
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        emit(RateBranchSuccessState(message: data['message']));
+      } else if (value.statusCode == 401) {
+        emit(RateBranchErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(RateBranchErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(RateBranchErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(RateBranchErrorState('${data['message']}'));
+        } else {
+          emit(RateBranchErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(RateBranchErrorState(e.toString()));
     });
   }
 }

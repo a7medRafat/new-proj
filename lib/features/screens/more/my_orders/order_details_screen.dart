@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
@@ -92,8 +93,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             ),
           ),
           24.ph,
-          OrderDetailRestaurantWidget(
-              branch: order.branch!, orderStatus: order.statusId ?? 1),
+          BlocProvider<BranchCubit>(
+              create: (_) => BranchCubit(order.branch!),
+              child: OrderDetailRestaurantWidget(
+                  orderStatus: order.statusId ?? 1)),
           24.ph,
           CustomDataRow(
             title: tr('status'),
@@ -264,11 +267,13 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ),
                 ),
                 24.ph,
-                OrderDetailRestaurantWidget(
-                    branch: order.branch!,
-                    orderStatus: order.statusId ?? 1,
-                    // isHistory: order.statusId != 1 && order.statusId != 2,
-                    onShare: _takeAndShareScreenshot),
+                BlocProvider<BranchCubit>(
+                  create: (_) => BranchCubit(order.branch!),
+                  child: OrderDetailRestaurantWidget(
+                      orderStatus: order.statusId ?? 1,
+                      // isHistory: order.statusId != 1 && order.statusId != 2,
+                      onShare: _takeAndShareScreenshot),
+                ),
                 24.ph,
                 CustomDataRow(
                   title: tr('status'),

@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
@@ -43,7 +44,9 @@ class FavouriteRestaurantsView extends StatelessWidget {
           physics: const BouncingScrollPhysics(),
           padding: const EdgeInsets.symmetric(vertical: 20),
           children: cubit.favBranches
-                  ?.map((branch) => RestaurantCard(branch: branch))
+                  ?.map((branch) => BlocProvider<BranchCubit>(
+                      create: (_) => BranchCubit(branch),
+                      child: const RestaurantCard()))
                   .toList() ??
               [],
         );
