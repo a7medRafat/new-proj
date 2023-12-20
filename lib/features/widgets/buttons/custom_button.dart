@@ -7,7 +7,7 @@ import 'package:vibration/vibration.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton(
-      {Key? key,
+      {super.key,
       required this.title,
       this.assetPath,
       this.textStyle,
@@ -19,8 +19,7 @@ class CustomButton extends StatelessWidget {
       this.isDynamic = false,
       this.hasVibration = false,
       this.isSmall = false,
-      this.withShadow = false})
-      : super(key: key);
+      this.withShadow = false});
   final String title;
   final String? assetPath;
   final Function()? onTap;

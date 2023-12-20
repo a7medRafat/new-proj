@@ -10,8 +10,7 @@ class TakePhotoPopUp extends StatelessWidget {
   final void Function()? pickImageOnPressed;
 
   const TakePhotoPopUp(
-      {Key? key, this.pickImageOnPressed, this.takeImageOnPressed})
-      : super(key: key);
+      {super.key, this.pickImageOnPressed, this.takeImageOnPressed});
 
   @override
   Widget build(BuildContext context) {

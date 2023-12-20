@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 
 class IconContainer extends StatelessWidget {
   const IconContainer(
-      {Key? key,
+      {super.key,
       required this.iconPath,
       this.hasShadow = false,
       this.iconColor,
@@ -12,8 +12,7 @@ class IconContainer extends StatelessWidget {
       this.width,
       this.onTap,
       this.gradientColors,
-      this.isGradient = false})
-      : super(key: key);
+      this.isGradient = false});
   final String iconPath;
   final bool hasShadow;
   final Color? color;

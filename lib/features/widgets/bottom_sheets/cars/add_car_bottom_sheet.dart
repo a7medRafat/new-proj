@@ -21,7 +21,7 @@ import 'package:pin_code_text_field/pin_code_text_field.dart';
 import 'package:quiver/strings.dart';
 
 class AddCarBottomSheet extends StatefulWidget {
-  const AddCarBottomSheet({Key? key}) : super(key: key);
+  const AddCarBottomSheet({super.key});
 
   @override
   State<AddCarBottomSheet> createState() => _AddCarBottomSheetState();

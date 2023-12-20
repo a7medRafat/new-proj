@@ -3,8 +3,7 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 
 class NotificationButton extends StatelessWidget {
-  const NotificationButton({Key? key, this.hasShadow = false})
-      : super(key: key);
+  const NotificationButton({super.key, this.hasShadow = false});
   final bool hasShadow;
 
   @override

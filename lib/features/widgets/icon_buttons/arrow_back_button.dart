@@ -4,12 +4,11 @@ import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 
 class ArrowBackButton extends StatelessWidget {
   const ArrowBackButton(
-      {Key? key,
+      {super.key,
       this.isSuccessColor = false,
       this.hasShadow = false,
       this.fromNav = false,
-      this.color})
-      : super(key: key);
+      this.color});
   final bool isSuccessColor;
   final bool hasShadow;
   final bool fromNav;

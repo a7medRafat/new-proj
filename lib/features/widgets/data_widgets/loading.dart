@@ -6,10 +6,10 @@ class LoadingWidget extends StatelessWidget {
   final double size;
 
   const LoadingWidget({
-    Key? key,
+    super.key,
     this.size = 150,
     this.indicator = Indicator.ballScale,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

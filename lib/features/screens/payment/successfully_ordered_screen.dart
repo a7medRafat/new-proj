@@ -9,14 +9,13 @@ import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 
 class SuccessfullyOrderedScreen extends StatefulWidget {
-  const SuccessfullyOrderedScreen({Key? key}) : super(key: key);
+  const SuccessfullyOrderedScreen({super.key});
 
   @override
   State<SuccessfullyOrderedScreen> createState() =>
       _SuccessfullyOrderedScreenState();
 }
 
-///TODO: Rate cycle
 class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
   @override
   Widget build(BuildContext context) {

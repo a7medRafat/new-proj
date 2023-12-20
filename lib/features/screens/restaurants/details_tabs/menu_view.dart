@@ -26,13 +26,6 @@ class _MenuViewState extends State<MenuView> {
   int _selectedTab = 0;
 
   late List<BranchMealCategoryModel> tabs;
-  // = [
-  // 'الأكثر طلبا',
-  // 'اطباق متنوعة',
-  // 'الشوربة',
-  // 'السلطات',
-  // 'وجبات الأطفال',
-  // ];
 
   @override
   void initState() {
@@ -44,7 +37,6 @@ class _MenuViewState extends State<MenuView> {
     final MealsCubit cubit = MealsCubit.get(context);
 
     cubit.getBranchMealCategories(widget.branchId);
-    // cubit.getBranchMeals(widget.branchId);
   }
 
   @override
@@ -145,14 +137,6 @@ class _MenuViewState extends State<MenuView> {
                           )
                           .toList() ??
                       [],
-                  // children: [
-                  //   MealCard(onCartAdded: widget.onCartAdded),
-                  //   MealCard(onCartAdded: widget.onCartAdded),
-                  //   MealCard(onCartAdded: widget.onCartAdded),
-                  //   MealCard(onCartAdded: widget.onCartAdded),
-                  //   MealCard(onCartAdded: widget.onCartAdded),
-                  //   MealCard(onCartAdded: widget.onCartAdded),
-                  // ],
                 ),
               ),
             ],

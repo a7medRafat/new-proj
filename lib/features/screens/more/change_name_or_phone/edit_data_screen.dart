@@ -21,7 +21,7 @@ import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/models/general_model.dart';
 
 class EditDataScreen extends StatefulWidget {
-  const EditDataScreen({Key? key}) : super(key: key);
+  const EditDataScreen({super.key});
 
   @override
   State<EditDataScreen> createState() => _EditDataScreenState();

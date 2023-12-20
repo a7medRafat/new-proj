@@ -9,12 +9,11 @@ class ErrorPopUp extends StatelessWidget {
   final VoidCallback? onClick;
 
   const ErrorPopUp(
-      {Key? key,
+      {super.key,
       @required this.message,
       this.title,
       this.buttonText,
-      this.onClick})
-      : super(key: key);
+      this.onClick});
 
   @override
   Widget build(BuildContext context) {

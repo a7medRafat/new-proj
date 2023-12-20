@@ -22,7 +22,7 @@ import 'package:jai/models/general_model.dart';
 import '../../../cubit/general/general_states.dart';
 
 class SignupScreen extends StatefulWidget {
-  const SignupScreen({Key? key}) : super(key: key);
+  const SignupScreen({super.key});
 
   @override
   State<SignupScreen> createState() => _SignupScreenState();

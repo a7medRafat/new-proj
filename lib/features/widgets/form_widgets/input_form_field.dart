@@ -39,7 +39,7 @@ class InputFormField extends StatelessWidget {
   final TextDirection? textDirection;
 
   const InputFormField({
-    Key? key,
+    super.key,
     this.prefixIcon,
     this.suffixIcon,
     this.fontSize,
@@ -71,7 +71,7 @@ class InputFormField extends StatelessWidget {
     this.borderColor,
     this.borderRadius,
     this.controller,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

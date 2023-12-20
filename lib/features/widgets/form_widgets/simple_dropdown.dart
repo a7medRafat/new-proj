@@ -16,7 +16,7 @@ class SimpleDropDown<T> extends StatefulWidget {
   final Widget? prefixIcon;
   final bool above;
   const SimpleDropDown({
-    Key? key,
+    super.key,
     this.value,
     @required this.onChanged,
     this.hintText,
@@ -28,7 +28,7 @@ class SimpleDropDown<T> extends StatefulWidget {
     @required this.validator,
     @required this.onSaved,
     this.prefixIcon,
-  }) : super(key: key);
+  });
 
   @override
   State<SimpleDropDown> createState() => _SimpleDropDownState<T>();

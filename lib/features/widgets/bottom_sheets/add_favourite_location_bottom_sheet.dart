@@ -16,8 +16,7 @@ import 'package:jai/features/widgets/icon_buttons/close.dart';
 
 class AddFavouriteLocationBottomSheet extends StatefulWidget {
   const AddFavouriteLocationBottomSheet(
-      {Key? key, required this.name, required this.lat, required this.long})
-      : super(key: key);
+      {super.key, required this.name, required this.lat, required this.long});
 
   final String name;
   final String lat;

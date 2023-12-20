@@ -8,7 +8,7 @@ import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 
 class RateAppBottomSheet extends StatefulWidget {
-  const RateAppBottomSheet({Key? key}) : super(key: key);
+  const RateAppBottomSheet({super.key});
 
   @override
   State<RateAppBottomSheet> createState() => _RateAppBottomSheetState();

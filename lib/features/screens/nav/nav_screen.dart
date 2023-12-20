@@ -12,7 +12,7 @@ import 'package:jai/features/screens/nav/screens/my_orders_screen.dart';
 import 'package:jai/features/screens/nav/screens/my_reservations_screen.dart';
 
 class NavScreen extends StatefulWidget {
-  const NavScreen({Key? key, this.index}) : super(key: key);
+  const NavScreen({super.key, this.index});
   final int? index;
 
   @override
