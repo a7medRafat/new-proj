@@ -54,36 +54,6 @@ class _OTPScreenState extends State<OTPScreen> {
     super.dispose();
   }
 
-  // _resendOTP() async {
-  //   try {
-  //
-  //     // _isLoading = true;
-  //     // setState(() {});
-  //     // final fcmToken = await context.read<AppProvider>().getFCMToken();
-  //     // if (!mounted) return;
-  //     // await context.read<AuthCubit>().login(phone: _phone!);
-  //     // if (!mounted) return;
-  //     // _isLoading = false;
-  //     // setState(() {});
-  //     // if (!mounted) return;
-  //     // Navigator.push(
-  //     //   context,
-  //     //   CupertinoPageRoute(
-  //     //     builder: (_) => OTPScreen(phone: _phone ?? ''),
-  //     //   ),
-  //     //   CustomRouterAnimation(OTPScreen(phone: _phone ?? '')),
-  //     // );
-  //     // _isLoading = false;
-  //     // setState(() {});
-  //   } catch (e, s) {
-  //     // _isLoading = false;
-  //     // setState(() {});
-  //     print(e);
-  //     print(s);
-  //     // showCustomSnackBar(readableError(e), context, isError: true);
-  //   }
-  // }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -142,6 +112,8 @@ class _OTPScreenState extends State<OTPScreen> {
             Center(
               child: PinCodeTextField(
                 autofocus: true,
+                highlightAnimation: true,
+                highlightColor: Theme.of(context).primaryColor,
                 controller: _controller,
                 defaultBorderColor: Colors.transparent,
                 hasTextBorderColor: Theme.of(context).colorScheme.secondary,

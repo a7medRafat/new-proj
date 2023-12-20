@@ -103,21 +103,8 @@ class _FaqCardState extends State<FaqCard> {
                         animatedTexts: [
                           TypewriterAnimatedText(widget.faq.answer ?? ''),
                         ],
-                        // onTap: () {
-                        //   print("Tap Event");
-                        // },
                       ),
                     ),
-
-                    // Text(
-                    //   '',
-                    //   style: Theme.of(context)
-                    //       .textTheme
-                    //       .displayMedium
-                    //       ?.copyWith(
-                    //           fontSize: Dimensions.FONT_SIZE_SMALL,
-                    //           fontWeight: FontWeight.w400),
-                    // ),
                   ),
                 ],
               ),

@@ -19,7 +19,6 @@ import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/models/branch_model.dart';
 import 'package:jai/providers/app_provider.dart';
-// import 'package:location/location.dart' as location;
 
 class OnMyWayMapScreen extends StatefulWidget {
   const OnMyWayMapScreen(
@@ -34,7 +33,6 @@ class OnMyWayMapScreen extends StatefulWidget {
 
 class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   final Completer<GoogleMapController> _controller = Completer();
-  // List<Marker> _defaultMarker = [];
   List<Marker> _myMarker = [];
   late Uint8List _startLocationMarkerIcon;
   late Uint8List _endLocationMarkerIcon;
@@ -44,9 +42,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   List<LatLng> polylineCoordinates = [];
   Set<Polyline> polyLines = {};
   BranchModel? _selectedBranch;
-  // final location.Location _location = location.Location();
   GoogleMapController? _mapController;
-  // StreamSubscription<location.LocationData>? _locationSubscription;
   StreamSubscription<Position>? _geoLocatorLocationSubscription;
 
   @override
@@ -54,37 +50,6 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     super.initState();
     _dio = Dio();
     _getLocation();
-
-    // if (Platform.isAndroid) {
-
-    // _enableNavigationMode();
-    //
-    ///
-    // } else {
-    //   _locationSubscription = _location.onLocationChanged
-    //       .listen((location.LocationData locationData) {
-    //     print('kokokoko $locationData');
-    //     setState(() {
-    //       _currentLocation =
-    //           LatLng(locationData.latitude!, locationData.longitude!);
-    //     });
-    //     _updateMapCamera(_currentLocation!);
-    //   });
-    // }
-    ///
-    ///
-    // WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-    // _getDirections();
-    // _locationSubscription = _location.onLocationChanged
-    //     .listen((location.LocationData locationData) {
-    //   setState(() {
-    //     _currentLocation =
-    //         LatLng(locationData.latitude!, locationData.longitude!);
-    //   });
-    //   print('location updating');
-    //   _updateMapCamera(_currentLocation!);
-    // });
-    // });
   }
 
   _enableNavigationMode() {
@@ -93,8 +58,6 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     if (_navigationMode) {
       _geoLocatorLocationSubscription =
           Geolocator.getPositionStream().listen((position) {
-        // print('asjdalksjd $position');
-
         _currentLocation = LatLng(position.latitude, position.longitude);
 
         _updateMapCamera(_currentLocation!);
@@ -137,7 +100,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
 
   void _updateMapCamera(LatLng newLocation) {
     if (_mapController != null) {
-      _handleTap(newLocation, isUpdate: true);
+      // _handleTap(newLocation, isUpdate: true);
       _mapController!.animateCamera(
         CameraUpdate.newCameraPosition(
           CameraPosition(
@@ -150,8 +113,6 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       );
       setState(() {});
     } else {
-      // If the map controller or current location is null,
-      // wait for a short duration and try again
       Future.delayed(const Duration(milliseconds: 500), () {
         _updateMapCamera(newLocation);
       });
@@ -263,8 +224,6 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
           });
         }
       }
-      // _isLoading = false;
-      // setState(() {});
     } catch (e) {
       _isLoading = false;
       if (mounted) setState(() {});
@@ -298,7 +257,6 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
           double.parse(branch.addressLong ?? '0')),
       icon: BitmapDescriptor.fromBytes(markerIcon),
       onTap: () {
-        // Navigate to a screen related to the tapped marker
         _selectedBranch = branch;
         setState(() {});
       },
@@ -312,7 +270,6 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   @override
   void dispose() {
     _geoLocatorLocationSubscription?.cancel();
-    // _locationSubscription?.cancel();
     _mapController?.dispose();
     super.dispose();
   }

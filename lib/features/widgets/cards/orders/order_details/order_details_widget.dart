@@ -30,9 +30,6 @@ class OrderDetailsWidget extends StatelessWidget {
             orderDetail: detail,
           ),
         ),
-        // OrderMealCard(languageCode: languageCode),
-        // OrderMealCard(languageCode: languageCode),
-        // OrderMealCard(languageCode: languageCode),
       ],
     );
   }

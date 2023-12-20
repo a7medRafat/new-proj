@@ -12,7 +12,7 @@ import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
-import 'package:jai/features/widgets/bottom_sheets/cancel_bottom_sheet.dart';
+import 'package:jai/features/widgets/bottom_sheets/cancel_order_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/custom_data_row.dart';
 import 'package:jai/features/widgets/cards/base/order_details_restaurant_widget.dart';
@@ -27,10 +27,6 @@ import 'package:screenshot/screenshot.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
   const OrderDetailsScreen({super.key});
-
-  // final OrderModel order;
-  // final bool isCarReceiving;
-  // final bool isHistory;
 
   @override
   State<OrderDetailsScreen> createState() => _OrderDetailsScreenState();
@@ -389,11 +385,11 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                         context: context,
                                         backgroundColor: Colors.transparent,
                                         isScrollControlled: true,
-                                        builder: (builder) =>
-                                            BlocProvider<OrderCubit>.value(
-                                                value: cubit,
-                                                child:
-                                                    const CancelBottomSheet()),
+                                        builder: (builder) => BlocProvider<
+                                                OrderCubit>.value(
+                                            value: cubit,
+                                            child:
+                                                const CancelOrderBottomSheet()),
                                       ) ??
                                       false;
                                   setState(() {});

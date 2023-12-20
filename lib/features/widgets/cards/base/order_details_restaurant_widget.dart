@@ -67,7 +67,6 @@ class _OrderDetailRestaurantWidgetState
                   const CupertinoActivityIndicator(),
               errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
-            // Image.asset('restaurant_circle'.toImage),
             8.pw,
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,7 +113,6 @@ class _OrderDetailRestaurantWidgetState
           ],
         ),
         IconContainer(
-          // onTap: () => Share.share('check out my website https://example.com'),
           onTap: widget.onShare,
           iconPath: 'share'.toSvg,
           height: 32,

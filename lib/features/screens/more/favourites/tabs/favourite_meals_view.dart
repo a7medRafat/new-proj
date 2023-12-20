@@ -46,12 +46,6 @@ class FavouriteMealsView extends StatelessWidget {
                     create: (_) => MealCubit(meal), child: const MealCard()))
                 .toList() ??
             [],
-        // children: const [
-        // MealCard(),
-        // MealCard(),
-        // MealCard(),
-        // MealCard(),
-        // ],
       );
     });
   }

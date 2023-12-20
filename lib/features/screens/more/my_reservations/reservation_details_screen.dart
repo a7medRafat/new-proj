@@ -266,8 +266,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                                             ReservationCubit>.value(
                                         value: cubit,
                                         child:
-                                            const CancelReservationBottomSheet(
-                                                isReservation: true)),
+                                            const CancelReservationBottomSheet()),
                                   ) ??
                                   false;
                               setState(() {});

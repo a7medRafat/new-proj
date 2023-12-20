@@ -103,12 +103,6 @@ class _RestaurantCardState extends State<RestaurantCard> {
                         errorWidget: (context, url, error) =>
                             const Icon(Icons.error),
                       ),
-                      // child: Image.asset(
-                      //   'restaurant'.toImage,
-                      //   width: 200.w,
-                      //   height: 100.h,
-                      //   fit: BoxFit.cover,
-                      // ),
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,

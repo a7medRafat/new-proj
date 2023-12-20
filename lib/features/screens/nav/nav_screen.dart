@@ -22,8 +22,6 @@ class NavScreen extends StatefulWidget {
 class _NavScreenState extends State<NavScreen> {
   late List<Widget> _widgetOptions = <Widget>[];
   int _selectedIndex = 0;
-  // final NotchBottomBarController _notchBottomBarController =
-  //     NotchBottomBarController();
 
   @override
   void initState() {
@@ -36,13 +34,6 @@ class _NavScreenState extends State<NavScreen> {
       const MyOrdersScreen(fromNav: true),
       const MoreScreen(),
     ];
-    // SystemChrome.setSystemUIOverlayStyle(
-    //   const SystemUiOverlayStyle(
-    //     statusBarColor: Colors.transparent,
-    //     statusBarIconBrightness: Brightness.light,
-    //     statusBarBrightness: Brightness.light,
-    //   ),
-    // );
   }
 
   @override
@@ -50,12 +41,6 @@ class _NavScreenState extends State<NavScreen> {
     return WillPopScope(
       onWillPop: onWillPop,
       child: Scaffold(
-        //body: IndexedStack(
-        //         index: _selectedIndex,
-        //         children: [
-        //           ..._widgetOptions.map((e) => e).toList(),
-        //         ],
-        //       ),
         body: _widgetOptions.elementAt(_selectedIndex),
         extendBody: true,
         bottomNavigationBar: CurvedNavigationBar(

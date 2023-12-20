@@ -209,38 +209,6 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                         FontWeight.w700),
                                           ),
                                           6.ph,
-                                          // Row(
-                                          //   children: [
-                                          //     RatingBar(
-                                          //       initialRating: 4,
-                                          //       direction: Axis.horizontal,
-                                          //       allowHalfRating: true,
-                                          //       itemSize: 10,
-                                          //       itemCount: 5,
-                                          //       ratingWidget: RatingWidget(
-                                          //         full: SvgPicture.asset('star_filled'.toSvg),
-                                          //         half: SvgPicture.asset('star_half'.toSvg),
-                                          //         empty: SvgPicture.asset('star'.toSvg),
-                                          //       ),
-                                          //       ignoreGestures: true,
-                                          //       itemPadding:
-                                          //           const EdgeInsets.symmetric(horizontal: 1),
-                                          //       onRatingUpdate: (rating) {},
-                                          //     ),
-                                          //     4.pw,
-                                          //     Text(
-                                          //       '(118)',
-                                          //       style: Theme.of(context)
-                                          //           .textTheme
-                                          //           .displayMedium
-                                          //           ?.copyWith(
-                                          //               fontSize:
-                                          //                   Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                          //               fontWeight: FontWeight.w400),
-                                          //     ),
-                                          //   ],
-                                          // ),
-                                          // 6.ph,
                                           Text(
                                             '${_selectedSize?.price ?? cubit.meal.price} ${tr('rs')}',
                                             style: Theme.of(context)
@@ -487,28 +455,6 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                               ))
                                                           .toList() ??
                                                       [],
-                                                  // children: [
-                                                  //   OrderTogetherCard(
-                                                  //     imagePath: 'mayo'.toImage,
-                                                  //     price: 1,
-                                                  //     title: 'مايونيز',
-                                                  //   ),
-                                                  //   OrderTogetherCard(
-                                                  //     imagePath: 'katchup'.toImage,
-                                                  //     price: 1,
-                                                  //     title: 'كاتشب',
-                                                  //   ),
-                                                  //   OrderTogetherCard(
-                                                  //     imagePath: 'mayo'.toImage,
-                                                  //     price: 1,
-                                                  //     title: 'مايونيز',
-                                                  //   ),
-                                                  //   OrderTogetherCard(
-                                                  //     imagePath: 'katchup'.toImage,
-                                                  //     price: 1,
-                                                  //     title: 'كاتشب',
-                                                  //   ),
-                                                  // ],
                                                 ),
                                               ),
                                               24.ph,

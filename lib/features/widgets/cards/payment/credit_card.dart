@@ -48,14 +48,6 @@ class CreditCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.secondary,
                     borderRadius: BorderRadius.circular(10),
-                    // borderRadius: BorderRadius.horizontal(
-                    //   left: context.locale.languageCode == 'ar'
-                    //       ? const Radius.circular(10)
-                    //       : const Radius.circular(0),
-                    //   right: context.locale.languageCode == 'en'
-                    //       ? const Radius.circular(10)
-                    //       : const Radius.circular(0),
-                    // ),
                   ),
                   alignment: Alignment.center,
                   child: Column(
@@ -87,16 +79,6 @@ class CreditCard extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: 8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            // borderRadius: BorderRadius.only(
-            //   topRight:
-            //       Radius.circular(context.locale.languageCode == 'ar' ? 10 : 0),
-            //   topLeft:
-            //       Radius.circular(context.locale.languageCode == 'en' ? 10 : 0),
-            //   bottomRight:
-            //       Radius.circular(context.locale.languageCode == 'ar' ? 10 : 0),
-            //   bottomLeft:
-            //       Radius.circular(context.locale.languageCode == 'en' ? 10 : 0),
-            // ),
             color: Theme.of(context).scaffoldBackgroundColor,
             border: Border.all(
                 color: selected

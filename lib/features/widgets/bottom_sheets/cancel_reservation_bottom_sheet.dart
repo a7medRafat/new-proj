@@ -18,8 +18,7 @@ import 'package:jai/features/widgets/icon_buttons/close.dart';
 import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
 
 class CancelReservationBottomSheet extends StatefulWidget {
-  const CancelReservationBottomSheet({super.key, this.isReservation = false});
-  final bool isReservation;
+  const CancelReservationBottomSheet({super.key});
 
   @override
   State<CancelReservationBottomSheet> createState() =>
@@ -40,7 +39,7 @@ class _CancelReservationBottomSheetState
   _getData() async {
     final GeneralCubit cubit = GeneralCubit.get(context);
 
-    cubit.getCancelReasons(widget.isReservation ? 2 : 1);
+    cubit.getCancelReasons(2);
   }
 
   @override
@@ -140,57 +139,6 @@ class _CancelReservationBottomSheetState
                     );
                   },
                 ),
-                // if (widget.isReservation) ...{
-                //   RadioSelectorWidget(
-                //     onTap: (value) {
-                //       _validation = false;
-                //       _selectedOption = value;
-                //       setState(() {});
-                //     },
-                //     title: 'not_able_attend',
-                //     selected: _selectedOption == 'not_able_attend',
-                //   ),
-                //   10.ph,
-                //   RadioSelectorWidget(
-                //     onTap: (value) {
-                //       _validation = false;
-                //       _selectedOption = value;
-                //       setState(() {});
-                //     },
-                //     title: 'change_reservation_time',
-                //     selected: _selectedOption == 'change_reservation_time',
-                //   ),
-                // } else ...{
-                //   RadioSelectorWidget(
-                //     onTap: (value) {
-                //       _validation = false;
-                //       _selectedOption = value;
-                //       setState(() {});
-                //     },
-                //     title: 'wrong_food',
-                //     selected: _selectedOption == 'wrong_food',
-                //   ),
-                //   10.ph,
-                //   RadioSelectorWidget(
-                //     onTap: (value) {
-                //       _validation = false;
-                //       _selectedOption = value;
-                //       setState(() {});
-                //     },
-                //     title: 'too_much_time_deliver',
-                //     selected: _selectedOption == 'too_much_time_deliver',
-                //   ),
-                // },
-                // 10.ph,
-                // RadioSelectorWidget(
-                //   onTap: (value) {
-                //     _validation = false;
-                //     _selectedOption = value;
-                //     setState(() {});
-                //   },
-                //   title: 'other_reasons',
-                //   selected: _selectedOption == 'other_reasons',
-                // ),
                 if (_validation) ...{
                   12.ph,
                   Text(
@@ -214,9 +162,7 @@ class _CancelReservationBottomSheetState
                                 title: tr(
                                   'canceled_successfully',
                                   namedArgs: {
-                                    'type': widget.isReservation
-                                        ? tr('reservation')
-                                        : tr('order'),
+                                    'type': tr('reservation'),
                                   },
                                 ),
                               ));

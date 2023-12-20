@@ -182,9 +182,6 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                             FocusScope(
                               child: Focus(
                                 onFocusChange: (focus) => setState(() {
-                                  print(
-                                      'here is from focus $focus to focus $_toFocus');
-
                                   _fromFocus = focus;
                                 }),
                                 child: GooglePlaceAutoCompleteTextField(
@@ -293,10 +290,6 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                   isLatLngRequired: true,
                                   getPlaceDetailWithLatLng:
                                       (Prediction prediction) {
-                                    // _startLocation = LatLng(
-                                    //     double.parse(prediction.lat!),
-                                    //     double.parse(prediction.lng!));
-                                    // setState(() {});
                                     _getLocation(
                                         searchedLocation: LatLng(
                                             double.parse(prediction.lat!),
@@ -335,8 +328,6 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                             FocusScope(
                               child: Focus(
                                 onFocusChange: (focus) => setState(() {
-                                  print(
-                                      'here is to focus $focus from focus $_fromFocus');
                                   _toFocus = focus;
                                 }),
                                 child: GooglePlaceAutoCompleteTextField(
@@ -444,11 +435,6 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                   isLatLngRequired: true,
                                   getPlaceDetailWithLatLng:
                                       (Prediction prediction) {
-                                    // _endLocation = LatLng(
-                                    //     double.parse(prediction.lat!),
-                                    //     double.parse(prediction.lng!));
-                                    // setState(() {});
-
                                     _getLocation(
                                         searchedLocation: LatLng(
                                             double.parse(prediction.lat!),
@@ -494,20 +480,12 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                       children: [
                                         TextButton(
                                           onPressed: () async {
-                                            // final tmpFocus = _fromFocus
-                                            //     ? 'from'
-                                            //     : _toFocus
-                                            //         ? 'to'
-                                            //         : '';
                                             final searchedLocation =
                                                 await Navigator.push(
                                                     context,
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
                                                             const MapScreen()));
-
-                                            // _fromFocus = tmpFocus == 'from';
-                                            // _toFocus = tmpFocus == 'to';
 
                                             await _getLocation(
                                                 searchedLocation:
@@ -546,16 +524,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                     ),
                                     LocationCard(
                                       onTap: () async {
-                                        // final tmpFocus = _fromFocus
-                                        //     ? 'from'
-                                        //     : _toFocus
-                                        //         ? 'to'
-                                        //         : '';
-
                                         await _getLocation(isStart: _fromFocus);
-
-                                        // _fromFocus = tmpFocus == 'from';
-                                        // _toFocus = tmpFocus == 'to';
 
                                         if (_fromFocus) {
                                           _fromController.text =
@@ -583,12 +552,6 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                                 ?.map(
                                                   (favLocation) => LocationCard(
                                                     onTap: () async {
-                                                      // final tmpFocus = _fromFocus
-                                                      //     ? 'from'
-                                                      //     : _toFocus
-                                                      //         ? 'to'
-                                                      //         : '';
-
                                                       await _getLocation(
                                                           isStart: _fromFocus,
                                                           searchedLocation: LatLng(
@@ -600,10 +563,6 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                                                   favLocation
                                                                           .addressLong ??
                                                                       '0')));
-
-                                                      // _fromFocus =
-                                                      //     tmpFocus == 'from';
-                                                      // _toFocus = tmpFocus == 'to';
 
                                                       if (_fromFocus) {
                                                         _fromController.text =

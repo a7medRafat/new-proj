@@ -26,13 +26,10 @@ class MapScreen extends StatefulWidget {
 
 class _MapScreenState extends State<MapScreen> {
   final Completer<GoogleMapController> _controller = Completer();
-  // List<Marker> _myMarker = [];
   Marker _myLocationMarker = const Marker(markerId: MarkerId('my_location'));
   final Set<Marker> _markers = {};
-  String? _search;
   String? _subLocality;
   String? _location;
-  late Uint8List _markerIcon;
   bool _isLoading = false;
   bool _isLocationChangeLoading = false;
   LatLng? _selectedLocation;
@@ -96,45 +93,16 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   _handleTap(LatLng tappedPoint) async {
-    // _isLocationChangeLoading = true;
-    // setState(() {});
-
     _selectedLocation = tappedPoint;
 
     final updatedMarker = _myLocationMarker.copyWith(
       positionParam: tappedPoint,
     );
 
-    ///TODO: return if nothing happened
     _markers.remove(_myLocationMarker);
     _markers.add(updatedMarker);
     _myLocationMarker = updatedMarker;
 
-    // _myMarker = [];
-    // _myMarker.add(Marker(
-    //   markerId: MarkerId(tappedPoint.toString()),
-    //   position: tappedPoint,
-    //   // icon: BitmapDescriptor.fromBytes(_markerIcon),
-    // ));
-    // setState(() {});
-
-    // EasyDebounce.debounce('my-debouncer', const Duration(milliseconds: 500),
-    //     () async {
-    //   _isLocationChangeLoading = true;
-    //   setState(() {});
-    //   final placeMarks = await placemarkFromCoordinates(
-    //     tappedPoint.latitude,
-    //     tappedPoint.longitude,
-    //     localeIdentifier: context.locale.languageCode,
-    //   );
-    //   _subLocality = placeMarks.first.locality;
-    //   _location =
-    //       '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
-    // });
-    //
-    // await Future.delayed(const Duration(milliseconds: 500));
-
-    // _isLocationChangeLoading = false;
     setState(() {});
   }
 
@@ -168,7 +136,6 @@ class _MapScreenState extends State<MapScreen> {
   @override
   void dispose() {
     _locationController.dispose();
-    // EasyDebounce.cancelAll();
     super.dispose();
   }
 
@@ -188,7 +155,6 @@ class _MapScreenState extends State<MapScreen> {
                   myLocationButtonEnabled: false,
                   mapToolbarEnabled: false,
                   onCameraIdle: _onCameraIdle,
-                  // markers: Set.from({_myLocationMarker}),
                   markers: _markers,
                   zoomControlsEnabled: false,
                   onCameraMove: (CameraPosition p) => _handleTap(p.target),
@@ -277,19 +243,6 @@ class _MapScreenState extends State<MapScreen> {
                         isCrossBtnShown: true,
                       ),
                     ),
-                    // Padding(
-                    //   padding: const EdgeInsets.symmetric(horizontal: 16),
-                    //   child: InputFormField(
-                    //     readOnly: _isLoading,
-                    //     hintText: tr('search_text'),
-                    //     borderRadius: BorderRadius.circular(40),
-                    //     suffixIcon: SvgPicture.asset('search_circle'.toSvg),
-                    //     onChanged: (search) {
-                    //       _search = search;
-                    //       setState(() {});
-                    //     },
-                    //   ),
-                    // ),
                   ],
                 ),
                 if (_isLocationChangeLoading)
@@ -312,10 +265,6 @@ class _MapScreenState extends State<MapScreen> {
                             borderRadius: BorderRadius.circular(20),
                             color: Theme.of(context).cardColor,
                           ),
-                          // child: InkWell(
-                          //   onTap: _getLocation,
-                          //   child: SvgPicture.asset('active_location'.toSvg),
-                          // ),
                           child: Row(
                             children: [
                               InkWell(

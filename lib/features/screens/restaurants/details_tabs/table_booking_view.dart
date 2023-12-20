@@ -71,23 +71,6 @@ class _TableBookingViewState extends State<TableBookingView> {
           ? _selectedTime
           : ('${int.parse(_selectedTime!.split(':').first)}:00:00'),
     );
-    // try {
-    //   final cubit = ReservationsCubit.get(context);
-    //   _isLoading = true;
-    //   setState(() {});
-    //   // final fcmToken = await context.read<AppProvider>().getFCMToken();
-    //   // if (!mounted) return;
-    //   // await context.read<AuthProvider>().login(_phone!, _password!, fcmToken!);
-    //   // if (!mounted) return;
-    //   // _isLoading = false;
-    //   // setState(() {});
-    //   _isLoading = false;
-    //   setState(() {});
-    // } catch (e) {
-    //   _isLoading = false;
-    //   setState(() {});
-    //   // showCustomSnackBar(readableError(e), context, isError: true);
-    // }
   }
 
   _getData() async {

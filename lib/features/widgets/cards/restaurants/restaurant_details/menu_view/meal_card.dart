@@ -135,25 +135,6 @@ class _MealCardState extends State<MealCard> {
                 const CupertinoActivityIndicator(),
             errorWidget: (context, url, error) => const Icon(Icons.error),
           ),
-          // SizedBox(
-          //   height: 84,
-          //   width: 84,
-          //   child: CircleAvatar(
-          //     radius: 56,
-          //     backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          //     child: Padding(
-          //       padding: const EdgeInsets.all(8), // Border radius
-          //       child: ClipOval(
-          //         child: Image.asset(
-          //           'food'.toImage,
-          //           height: 84,
-          //           width: 84,
-          //           fit: BoxFit.fill,
-          //         ),
-          //       ),
-          //     ),
-          //   ),
-          // ),
         ],
       ),
     );

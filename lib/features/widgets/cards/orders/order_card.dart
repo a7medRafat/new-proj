@@ -12,20 +12,10 @@ import 'package:jai/features/widgets/cards/base/status_card.dart';
 
 class OrderCard extends StatelessWidget {
   const OrderCard(
-      {super.key,
-      // this.onTap,
-      // required this.status,
-      required this.statusBackgroundColor,
-      // this.isHistory = false,
-      // this.isCarReceiving = false,
-      this.statusTextStyle});
+      {super.key, required this.statusBackgroundColor, this.statusTextStyle});
 
-  // final VoidCallback? onTap;
-  // final String status;
   final TextStyle? statusTextStyle;
   final Color statusBackgroundColor;
-  // final bool isHistory;
-  // final bool isCarReceiving;
 
   @override
   Widget build(BuildContext context) {

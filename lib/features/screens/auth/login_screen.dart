@@ -37,8 +37,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   SharedPreferences? _prefs;
 
-  // String? _phone;
-
   @override
   void initState() {
     super.initState();
@@ -176,11 +174,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       // readOnly: _isLoading,
                       labelText: tr('phone'),
                       hintText: '543543543',
-                      // isValidating: isBlank(_phone),
                       keyboardType: TextInputType.phone,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                       onChanged: (phone) {
-                        // _phone = phone;
                         setState(() {});
                       },
                       validator: Validator(

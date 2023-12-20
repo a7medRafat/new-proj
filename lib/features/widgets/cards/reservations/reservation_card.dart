@@ -73,26 +73,11 @@ class ReservationCard extends StatelessWidget {
                     errorWidget: (context, url, error) =>
                         const Icon(Icons.error),
                   ),
-                  // Image.asset(
-                  //   'restaurant_circle'.toImage,
-                  //   fit: BoxFit.cover,
-                  // ),
                   12.pw,
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Text(
-                        //   '${tr('table')} ${reservation.tableId}',
-                        //   style: Theme.of(context)
-                        //       .textTheme
-                        //       .labelLarge
-                        //       ?.copyWith(
-                        //           fontSize: Dimensions.FONT_SIZE_SMALL,
-                        //           fontWeight: FontWeight.w400),
-                        //   overflow: TextOverflow.ellipsis,
-                        // ),
-                        // 4.ph,
                         Text(
                           '${tr('reservation_number')}: #${reservation.id}',
                           style: Theme.of(context)
@@ -115,7 +100,6 @@ class ReservationCard extends StatelessWidget {
                         4.ph,
                         Text(
                           reservation.date ?? '',
-                          // '06/11/2023 9.00 ${tr('am')}',
                           style: Theme.of(context)
                               .textTheme
                               .displayMedium

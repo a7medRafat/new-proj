@@ -93,9 +93,6 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
                   tabs: tabs,
                   takeFullSize: true),
               Expanded(
-                // child: Center(
-                //   child: SvgPicture.asset('fav_empty'.toSvg),
-                // ),
                 child: _selectedTab == 0
                     ? TweenAnimation(
                         key: UniqueKey(),

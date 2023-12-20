@@ -103,9 +103,6 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
                     tabs: tabs,
                     takeFullSize: true),
                 Expanded(
-                  // child: Center(
-                  //   child: SvgPicture.asset('fav_empty'.toSvg),
-                  // ),
                   child: state is GetReservationsLoadingState
                       ? Center(
                           child: Platform.isAndroid

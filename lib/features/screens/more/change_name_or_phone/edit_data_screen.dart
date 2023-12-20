@@ -32,9 +32,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
   final TextEditingController _birthdateController =
       TextEditingController(text: '24-09-2023');
   bool _autoValidate = false;
-  // bool _isLoading = false;
   final TextEditingController _phoneController = TextEditingController();
-  // String? _phone = '594876332';
   String? _name;
   GeneralModel? _gender;
 
@@ -61,33 +59,6 @@ class _EditDataScreenState extends State<EditDataScreen> {
         gender: _gender?.id,
         birthDate: _birthdateController.text);
   }
-
-  // _submit() async {
-  //   if (!_formKey.currentState!.validate()) {
-  //     if (!_autoValidate) setState(() => _autoValidate = true);
-  //     return;
-  //   }
-  //
-  //   _formKey.currentState?.save();
-  //   FocusScope.of(context).unfocus();
-  //   try {
-  //     _isLoading = true;
-  //     setState(() {});
-  //     // final fcmToken = await context.read<AppProvider>().getFCMToken();
-  //     // if (!mounted) return;
-  //     // await context.read<AuthProvider>().login(_phone!, _password!, fcmToken!);
-  //     // if (!mounted) return;
-  //     // _isLoading = false;
-  //     // setState(() {});
-  //     Navigator.pop(context);
-  //     _isLoading = false;
-  //     setState(() {});
-  //   } catch (e) {
-  //     _isLoading = false;
-  //     setState(() {});
-  //     // showCustomSnackBar(readableError(e), context, isError: true);
-  //   }
-  // }
 
   _initData() async {
     final GeneralCubit generalCubit = GeneralCubit.get(context);
@@ -167,15 +138,12 @@ class _EditDataScreenState extends State<EditDataScreen> {
                               controller: _phoneController,
                               // readOnly: _isLoading,
                               labelText: tr('phone'),
-                              // initialValue: '594876332',
                               hintText: '543543543',
-                              // isValidating: isBlank(_phone),
                               keyboardType: TextInputType.phone,
                               inputFormatters: [
                                 FilteringTextInputFormatter.digitsOnly
                               ],
                               onChanged: (phone) {
-                                // _phone = phone;
                                 setState(() {});
                               },
                               validator: Validator(

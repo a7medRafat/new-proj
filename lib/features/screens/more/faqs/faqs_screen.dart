@@ -75,17 +75,7 @@ class _FaqsScreenState extends State<FaqsScreen> {
               itemBuilder: (BuildContext context, int index) => FaqCard(
                     opened: index == 0,
                     faq: cubit.faqs![index],
-                  )
-              // children:
-              //     cubit.faqs?.map((faq) => FaqCard(opened: true)).toList() ?? [],
-              // children: const [
-              //   FaqCard(opened: true),
-              //   FaqCard(),
-              //   FaqCard(),
-              //   FaqCard(),
-              //   FaqCard(),
-              // ],
-              );
+                  ));
         },
       ),
     );

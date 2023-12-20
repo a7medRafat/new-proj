@@ -51,14 +51,6 @@ class CarCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Theme.of(context).colorScheme.secondary,
                       borderRadius: BorderRadius.circular(20),
-                      // borderRadius: BorderRadius.horizontal(
-                      //   left: context.locale.languageCode == 'ar'
-                      //       ? const Radius.circular(20)
-                      //       : const Radius.circular(0),
-                      //   right: context.locale.languageCode == 'en'
-                      //       ? const Radius.circular(20)
-                      //       : const Radius.circular(0),
-                      // ),
                     ),
                     alignment: Alignment.center,
                     child: Column(

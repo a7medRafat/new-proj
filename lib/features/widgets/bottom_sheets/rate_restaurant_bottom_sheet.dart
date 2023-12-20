@@ -25,7 +25,6 @@ class RateRestaurantBottomSheet extends StatefulWidget {
 
 class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
   double _rating = 3;
-  // bool _isLoading = false;
   String? _notes;
 
   @override

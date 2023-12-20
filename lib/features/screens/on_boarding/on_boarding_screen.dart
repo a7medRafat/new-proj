@@ -101,9 +101,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                         enableInfiniteScroll: false,
                         scrollDirection: Axis.horizontal,
                         scrollPhysics: const NeverScrollableScrollPhysics(),
-                        // autoPlay: true,
-                        // autoPlayInterval: const Duration(seconds: 3),
-                        // autoPlayAnimationDuration: const Duration(milliseconds: 800),
                         onPageChanged: (index, reason) {
                           setState(() {
                             indicatorIndex = index;

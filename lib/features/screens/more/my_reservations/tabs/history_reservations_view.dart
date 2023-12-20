@@ -48,37 +48,6 @@ class HistoryReservationsView extends StatelessWidget {
                   );
                 }).toList() ??
                 [],
-            // children: [
-            // ReservationCard(
-            //   onTap: () => Navigator.push(
-            //       context,
-            //       CupertinoPageRoute(
-            //           builder: (_) =>
-            //               const ReservationDetailsScreen(isHistory: true))),
-            //   status: tr('came'),
-            //   statusTextStyle: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            //       fontSize: Dimensions.FONT_SIZE_SMALL,
-            //       fontWeight: FontWeight.w700),
-            //   statusBackgroundColor: Theme.of(context)
-            //       .textTheme
-            //       .headlineMedium!
-            //       .color!
-            //       .withOpacity(0.1),
-            // ),
-            // ReservationCard(
-            //   onTap: () => Navigator.push(
-            //       context,
-            //       CupertinoPageRoute(
-            //           builder: (_) =>
-            //               const ReservationDetailsScreen(isHistory: true))),
-            //   status: tr('canceled'),
-            //   statusTextStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-            //       fontSize: Dimensions.FONT_SIZE_SMALL,
-            //       fontWeight: FontWeight.w700),
-            //   statusBackgroundColor:
-            //       Theme.of(context).textTheme.bodySmall!.color!.withOpacity(0.1),
-            // ),
-            // ],
           );
   }
 }

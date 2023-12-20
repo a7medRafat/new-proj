@@ -68,26 +68,6 @@ class OrderMealCard extends StatelessWidget {
               const CupertinoActivityIndicator(),
           errorWidget: (context, url, error) => const Icon(Icons.error),
         ),
-        //
-        // SizedBox(
-        //   height: 64,
-        //   width: 64,
-        //   child: CircleAvatar(
-        //     radius: 56,
-        //     backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        //     child: Padding(
-        //       padding: const EdgeInsets.all(8), // Border radius
-        //       child: ClipOval(
-        //         child: Image.asset(
-        //           'food'.toImage,
-        //           height: 84,
-        //           width: 84,
-        //           fit: BoxFit.fill,
-        //         ),
-        //       ),
-        //     ),
-        //   ),
-        // ),
       ],
     );
   }
@@ -130,24 +110,6 @@ class MealDesc extends StatelessWidget {
                       fontWeight: FontWeight.w400),
                 ),
               ),
-              // Text(
-              //   tr('extra_chicken'),
-              //   style: Theme.of(context).textTheme.displayMedium?.copyWith(
-              //       fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-              //       fontWeight: FontWeight.w400),
-              // ),
-              // Text(
-              //   tr('extra_cheese'),
-              //   style: Theme.of(context).textTheme.displayMedium?.copyWith(
-              //       fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-              //       fontWeight: FontWeight.w400),
-              // ),
-              // Text(
-              //   tr('extra_meat'),
-              //   style: Theme.of(context).textTheme.displayMedium?.copyWith(
-              //       fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-              //       fontWeight: FontWeight.w400),
-              // ),
             ],
           ),
         ),
@@ -203,24 +165,6 @@ class MealDescScreenshot extends StatelessWidget {
                         fontWeight: FontWeight.w400),
                   ),
                 ),
-                // Text(
-                //   tr('extra_chicken'),
-                //   style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                //       fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                //       fontWeight: FontWeight.w400),
-                // ),
-                // Text(
-                //   tr('extra_cheese'),
-                //   style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                //       fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                //       fontWeight: FontWeight.w400),
-                // ),
-                // Text(
-                //   tr('extra_meat'),
-                //   style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                //       fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                //       fontWeight: FontWeight.w400),
-                // ),
               ],
             ),
           ],

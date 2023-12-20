@@ -100,10 +100,6 @@ class _RestaurantCardState extends State<RestaurantCard> {
                         errorWidget: (context, url, error) =>
                             const Icon(Icons.error),
                       ),
-                      // Image.asset(
-                      //   'restaurant_circle'.toImage,
-                      //   fit: BoxFit.cover,
-                      // ),
                       12.pw,
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

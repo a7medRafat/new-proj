@@ -104,9 +104,6 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                       tabs: tabs,
                       takeFullSize: true),
                   Expanded(
-                    // child: Center(
-                    //   child: SvgPicture.asset('fav_empty'.toSvg),
-                    // ),
                     child: state is GetOrdersLoadingState
                         ? Center(
                             child: Platform.isAndroid

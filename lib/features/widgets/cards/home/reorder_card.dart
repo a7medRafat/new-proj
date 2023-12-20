@@ -129,25 +129,6 @@ class ReorderCard extends StatelessWidget {
                   const CupertinoActivityIndicator(),
               errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
-            // SizedBox(
-            //   height: 64,
-            //   width: 64,
-            //   child: CircleAvatar(
-            //     radius: 56,
-            //     backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            //     child: Padding(
-            //       padding: const EdgeInsets.all(8), // Border radius
-            //       child: ClipOval(
-            //         child: Image.asset(
-            //           'food'.toImage,
-            //           height: 64,
-            //           width: 64,
-            //           fit: BoxFit.fill,
-            //         ),
-            //       ),
-            //     ),
-            //   ),
-            // ),
           ],
         ),
       ),

@@ -32,9 +32,7 @@ class _SignupScreenState extends State<SignupScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _birthdateController = TextEditingController();
   bool _autoValidate = false;
-  // bool _isLoading = false;
   final TextEditingController _phoneController = TextEditingController();
-  // String? _phone;
   String? _name;
   GeneralModel? _gender;
 
@@ -247,16 +245,6 @@ class _SignupScreenState extends State<SignupScreen> {
                       );
                     },
                   ),
-                  // !_isLoading
-                  //     ? CustomButton(
-                  //         onTap: _submit,
-                  //         title: tr('signup'),
-                  //       )
-                  //     : Center(
-                  //         child: CircularProgressIndicator(
-                  //         valueColor: AlwaysStoppedAnimation<Color>(
-                  //             Theme.of(context).primaryColor),
-                  //       )),
                   20.ph,
                   Center(
                     child: TextButton(

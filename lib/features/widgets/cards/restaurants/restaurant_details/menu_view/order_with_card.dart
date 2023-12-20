@@ -68,12 +68,6 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                   const CupertinoActivityIndicator(),
               errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
-            // child: Image.asset(
-            //   widget.imagePath,
-            //   width: 30,
-            //   height: 65,
-            //   // fit: BoxFit.cover,
-            // ),
           ),
           8.ph,
           Padding(

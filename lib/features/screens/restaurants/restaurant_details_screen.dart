@@ -104,12 +104,6 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                       flexibleSpace: FlexibleSpaceBar(
                         background: RestaurantImagesCarouselSlidersWidget(
                             data: branchCubit.branch.coverImages ?? []),
-                        // background: Image.asset(
-                        //   'restaurant_cover'.toImage,
-                        //   width: double.infinity,
-                        //   height: 275.h,
-                        //   fit: BoxFit.cover,
-                        // ),
                       ),
                     ),
                     SliverToBoxAdapter(

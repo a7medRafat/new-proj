@@ -170,21 +170,6 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                       ),
               ),
             ),
-            // IconButton(
-            //   onPressed: () =>
-            //       setState(() => _favourite = !_favourite),
-            //   icon: CustomAnimatedSwitcher(
-            //     asset: _favourite
-            //         ? SvgPicture.asset(
-            //             'heart_filled'.toSvg,
-            //             key: const ValueKey('icon1'),
-            //           )
-            //         : SvgPicture.asset(
-            //             'heart'.toSvg,
-            //             key: const ValueKey('icon2'),
-            //           ),
-            //   ),
-            // ),
           ],
         );
       },

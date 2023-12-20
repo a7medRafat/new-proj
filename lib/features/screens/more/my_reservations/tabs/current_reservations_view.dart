@@ -48,26 +48,6 @@ class CurrentReservationsView extends StatelessWidget {
                   );
                 }).toList() ??
                 [],
-            // children: [
-            //   ReservationCard(
-            //     onTap: () => Navigator.push(
-            //         context,
-            //         CupertinoPageRoute(
-            //             builder: (_) => const ReservationDetailsScreen())),
-            //     status: tr('reserved'),
-            //     statusTextStyle: Theme.of(context)
-            //         .textTheme
-            //         .bodyLarge
-            //         ?.copyWith(
-            //             fontSize: Dimensions.FONT_SIZE_SMALL,
-            //             fontWeight: FontWeight.w700),
-            //     statusBackgroundColor: Theme.of(context)
-            //         .textTheme
-            //         .bodyLarge!
-            //         .color!
-            //         .withOpacity(0.2),
-            //   ),
-            // ],
           );
   }
 }

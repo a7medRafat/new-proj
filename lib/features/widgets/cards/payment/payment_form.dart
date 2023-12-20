@@ -120,15 +120,6 @@ class _PaymentFormState extends State<PaymentForm> {
                 child: InputFormField(
                   controller: _dateController,
                   onTap: () async {
-                    // date = await showDatePicker(
-                    //   context: context,
-                    //   firstDate: DateTime.now(),
-                    //   initialDate: DateTime.now(),
-                    //   currentDate: DateTime.now(),
-                    //   locale: context.locale.languageCode,
-                    //   lastDate: DateTime(DateTime.now().year + 10),
-                    // );
-
                     date = await showMonthPicker(
                       context: context,
                       initialDate: DateTime.now(),

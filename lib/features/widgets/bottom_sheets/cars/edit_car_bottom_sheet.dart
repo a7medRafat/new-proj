@@ -377,17 +377,6 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                                 (context, url, error) =>
                                                     const Icon(Icons.error),
                                           ),
-                                          // ClipRRect(
-                                          //   borderRadius:
-                                          //       BorderRadius
-                                          //           .circular(14),
-                                          //   child: Image.file(
-                                          //     File(_images[i].path),
-                                          //     width: 60.w,
-                                          //     height: 48.h,
-                                          //     fit: BoxFit.cover,
-                                          //   ),
-                                          // ),
                                           Padding(
                                             padding: const EdgeInsets.all(4),
                                             child: Icon(Icons.close,

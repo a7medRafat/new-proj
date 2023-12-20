@@ -37,7 +37,6 @@ class MoreScreen extends StatefulWidget {
 class _MoreScreenState extends State<MoreScreen> {
   @override
   Widget build(BuildContext context) {
-    final AuthCubit cubit = AuthCubit.get(context);
     return BlocConsumer<AuthCubit, AuthStates>(
       listener: (context, state) {
         if (state is LogoutLoadingState) {
@@ -208,11 +207,6 @@ class _MoreScreenState extends State<MoreScreen> {
                       ),
                       MoreCard(
                         onTap: () async {
-                          // final location = await Navigator.push(
-                          //     context,
-                          //     CupertinoPageRoute(
-                          //         builder: (_) => const MapScreen()));
-
                           final location = await Navigator.push(
                               context,
                               CupertinoPageRoute(
@@ -226,10 +220,6 @@ class _MoreScreenState extends State<MoreScreen> {
                         },
                         title: 'location',
                       ),
-                      // MoreCard(
-                      //   onTap: () {},
-                      //   title: 'add_new_location',
-                      // ),
                       MoreCard(
                         onTap: () => showModalBottomSheet(
                           context: context,

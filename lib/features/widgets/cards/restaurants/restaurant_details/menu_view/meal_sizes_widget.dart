@@ -41,26 +41,6 @@ class MealSizesWidget extends StatelessWidget {
                 10.ph,
               ],
             )),
-        // RadioSelectorWidget(
-        //   onTap: onSelect,
-        //   title: tr('small'),
-        //   price: 0,
-        //   selected: selectedSize == tr('small'),
-        // ),
-        // 10.ph,
-        // RadioSelectorWidget(
-        //   onTap: onSelect,
-        //   title: tr('medium'),
-        //   price: 10,
-        //   selected: selectedSize == tr('medium'),
-        // ),
-        // 10.ph,
-        // RadioSelectorWidget(
-        //   onTap: onSelect,
-        //   title: tr('large'),
-        //   price: 20,
-        //   selected: selectedSize == tr('large'),
-        // ),
       ],
     );
   }

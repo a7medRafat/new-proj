@@ -49,29 +49,6 @@ class _CartScreenState extends State<CartScreen> {
   void initState() {
     super.initState();
     _getData();
-    // _meals = [
-    //   CartMealCard(
-    //     onDelete: (index) {
-    //       _meals.removeWhere((notification) => notification.index == index);
-    //       setState(() {});
-    //     },
-    //     index: 0,
-    //   ),
-    //   CartMealCard(
-    //     onDelete: (index) {
-    //       _meals.removeWhere((notification) => notification.index == index);
-    //       setState(() {});
-    //     },
-    //     index: 1,
-    //   ),
-    //   CartMealCard(
-    //     onDelete: (index) {
-    //       _meals.removeWhere((notification) => notification.index == index);
-    //       setState(() {});
-    //     },
-    //     index: 2,
-    //   ),
-    // ];
   }
 
   _getData() {
@@ -291,7 +268,6 @@ class _CartScreenState extends State<CartScreen> {
                                           fontWeight: FontWeight.w400),
                                 ),
                               ),
-                        // onSaved: (coupon) => _coupon = coupon,
                         validator: Validator(
                           rules: [
                             RequiredRule(

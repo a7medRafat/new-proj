@@ -23,80 +23,11 @@ class NotificationsScreen extends StatefulWidget {
 }
 
 class _NotificationsScreenState extends State<NotificationsScreen> {
-  // late List<NotificationCard> _notifications;
-
   @override
   void initState() {
     super.initState();
     _getData();
   }
-
-  //_notifications = [
-  //       NotificationCard(
-  //           onDelete: (index) {
-  //             _notifications
-  //                 .removeWhere((notification) => notification.index == index);
-  //             setState(() {});
-  //           },
-  //           index: 0,
-  //           newNotification: true),
-  //       NotificationCard(
-  //           onDelete: (index) {
-  //             _notifications
-  //                 .removeWhere((notification) => notification.index == index);
-  //             setState(() {});
-  //           },
-  //           index: 1,
-  //           newNotification: true),
-  //       NotificationCard(
-  //         onDelete: (index) {
-  //           _notifications
-  //               .removeWhere((notification) => notification.index == index);
-  //           setState(() {});
-  //         },
-  //         index: 2,
-  //       ),
-  //       NotificationCard(
-  //         onDelete: (index) {
-  //           _notifications
-  //               .removeWhere((notification) => notification.index == index);
-  //           setState(() {});
-  //         },
-  //         index: 3,
-  //       ),
-  //       NotificationCard(
-  //         onDelete: (index) {
-  //           _notifications
-  //               .removeWhere((notification) => notification.index == index);
-  //           setState(() {});
-  //         },
-  //         index: 4,
-  //       ),
-  //       NotificationCard(
-  //         onDelete: (index) {
-  //           _notifications
-  //               .removeWhere((notification) => notification.index == index);
-  //           setState(() {});
-  //         },
-  //         index: 5,
-  //       ),
-  //       NotificationCard(
-  //         onDelete: (index) {
-  //           _notifications
-  //               .removeWhere((notification) => notification.index == index);
-  //           setState(() {});
-  //         },
-  //         index: 6,
-  //       ),
-  //       NotificationCard(
-  //         onDelete: (index) {
-  //           _notifications
-  //               .removeWhere((notification) => notification.index == index);
-  //           setState(() {});
-  //         },
-  //         index: 7,
-  //       ),
-  //     ];
 
   _getData() async {
     final NotificationsCubit cubit = NotificationsCubit.get(context);

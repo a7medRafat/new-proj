@@ -63,22 +63,6 @@ class MealExtrasWidget extends StatelessWidget {
             ],
           ),
         ),
-        // 10.ph,
-        // RadioSelectorWidget(
-        //   onTap: onSelect,
-        //   title: tr('extra_chicken'),
-        //   price: 7,
-        //   isCheckbox: true,
-        //   selected: selectedExtras.contains(tr('extra_chicken')),
-        // ),
-        // 10.ph,
-        // RadioSelectorWidget(
-        //   onTap: onSelect,
-        //   title: tr('extra_meat'),
-        //   price: 10,
-        //   isCheckbox: true,
-        //   selected: selectedExtras.contains(tr('extra_meat')),
-        // ),
       ],
     );
   }

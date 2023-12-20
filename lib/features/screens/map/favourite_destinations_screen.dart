@@ -45,10 +45,8 @@ class _FavouriteDestinationsScreenState
   @override
   void initState() {
     super.initState();
-    // WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
     _getLocation(
         searchedLocation: context.read<LocationCubit>().selectedLocation);
-    // });
     _getData();
   }
 
@@ -69,7 +67,6 @@ class _FavouriteDestinationsScreenState
             '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
 
         _fromController.text = _location ?? '';
-        print('aksdjlaksj $_startLocation');
       } else {
         LocationPermission permission = await Geolocator.requestPermission();
 
@@ -273,10 +270,6 @@ class _FavouriteDestinationsScreenState
                                   isLatLngRequired: true,
                                   getPlaceDetailWithLatLng:
                                       (Prediction prediction) {
-                                    // _startLocation = LatLng(
-                                    //     double.parse(prediction.lat!),
-                                    //     double.parse(prediction.lng!));
-                                    // setState(() {});
                                     _getLocation(
                                         searchedLocation: LatLng(
                                             double.parse(prediction.lat!),
@@ -311,7 +304,6 @@ class _FavouriteDestinationsScreenState
                                 ),
                               ),
                             ),
-                            // if (_fromFocus) ...{
                             TweenAnimation(
                               child: Column(
                                 children: [
@@ -331,15 +323,7 @@ class _FavouriteDestinationsScreenState
                                           await _getLocation(
                                               searchedLocation:
                                                   searchedLocation);
-                                          // _fromController.text =
-                                          //     _location ?? '';
 
-                                          // if (!mounted) return;
-                                          //
-                                          // context
-                                          //         .read<LocationCubit>()
-                                          //         .selectedLocation =
-                                          //     searchedLocation;
                                           setState(() {});
                                         },
                                         child: Row(
@@ -415,37 +399,9 @@ class _FavouriteDestinationsScreenState
                                           )
                                           .toList() ??
                                       [],
-                                  // LocationCard(
-                                  //   onTap: () {
-                                  //     _getLocation(
-                                  //         searchedLocation: const LatLng(
-                                  //             29.324234, 31.9048329));
-                                  //     _fromController.text =
-                                  //         'كويزار للتسويق الرقمي';
-                                  //     setState(() {});
-                                  //   },
-                                  //   title: 'كويزار للتسويق الرقمي',
-                                  //   assetPath: 'location_icon'.toSvg,
-                                  //   canFav: true,
-                                  // ),
-                                  // LocationCard(
-                                  //   onTap: () {
-                                  //     _getLocation(
-                                  //         searchedLocation: const LatLng(
-                                  //             29.324234, 31.9048329));
-                                  //     _fromController.text =
-                                  //         'النعيم - شارع الأمير سلطان';
-                                  //     setState(() {});
-                                  //   },
-                                  //   title: 'النعيم - شارع الأمير سلطان',
-                                  //   assetPath: 'location_icon'.toSvg,
-                                  //   canFav: true,
-                                  //   isLast: true,
-                                  // ),
                                 ],
                               ),
                             ),
-                            // },
                             24.ph,
                           ],
                         ),

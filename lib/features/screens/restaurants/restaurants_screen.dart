@@ -83,11 +83,6 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                     CupertinoPageRoute(
                         builder: (_) => const YourDestinationScreen())),
                 child: SvgPicture.asset('route'.toSvg)),
-            // 8.pw,
-            // InkWell(
-            // onTap: () => Navigator.push(context,
-            //     CupertinoPageRoute(builder: (_) => const MapScreen())),
-            // child: SvgPicture.asset('map'.toSvg)),
             8.pw,
             InkWell(
                 onTap: () => Navigator.push(
@@ -144,23 +139,6 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                                   return const SizedBox();
                                 }).toList() ??
                                 [],
-                            // children: [
-                            // RestaurantCard(
-                            //     specialOffer: widget.specialOffers,
-                            //     hasReservations: false),
-                            // RestaurantCard(
-                            //     specialOffer: widget.specialOffers,
-                            //     hasReservationFees: true),
-                            // RestaurantCard(
-                            //   specialOffer: widget.specialOffers,
-                            // ),
-                            // RestaurantCard(
-                            //   specialOffer: widget.specialOffers,
-                            // ),
-                            // RestaurantCard(
-                            //   specialOffer: widget.specialOffers,
-                            // ),
-                            // ],
                           ),
                   ),
                 ],
