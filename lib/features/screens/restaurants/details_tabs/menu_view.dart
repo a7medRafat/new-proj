@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/meals/meal_cubit.dart';
 import 'package:jai/cubit/meals/meals_cubit.dart';
 import 'package:jai/cubit/meals/meals_states.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_card.dart';
@@ -57,7 +58,7 @@ class _MenuViewState extends State<MenuView> {
           setState(() {});
 
           if (tabs.isNotEmpty) {
-            cubit.getMeals(widget.branchId, tabs[_selectedTab].id ?? 0, 0);
+            cubit.getMeals(widget.branchId, tabs[_selectedTab].id ?? 0);
           }
         } else if (state is GetBranchMealCategoriesErrorState) {
           showCustomSnackBar(state.error, context, isError: true);
@@ -112,7 +113,7 @@ class _MenuViewState extends State<MenuView> {
                         _selectedTab = value;
                         setState(() {});
                         cubit.getMeals(
-                            widget.branchId, tabs[_selectedTab].id ?? 0, 0);
+                            widget.branchId, tabs[_selectedTab].id ?? 0);
                       },
                       tabs: tabs
                           .map((tab) => Tab(
@@ -138,7 +139,9 @@ class _MenuViewState extends State<MenuView> {
                 child: Column(
                   children: cubit.meals
                           ?.map(
-                            (meal) => MealCard(meal: meal),
+                            (meal) => BlocProvider<MealCubit>(
+                                create: (_) => MealCubit(meal),
+                                child: const MealCard()),
                           )
                           .toList() ??
                       [],

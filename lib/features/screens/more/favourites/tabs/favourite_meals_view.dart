@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/cubit/meals/meal_cubit.dart';
 import 'package:jai/cubit/meals/meals_cubit.dart';
 import 'package:jai/cubit/meals/meals_states.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_card.dart';
@@ -40,8 +41,11 @@ class FavouriteMealsView extends StatelessWidget {
       return ListView(
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.symmetric(vertical: 20),
-        children:
-            cubit.favMeals?.map((meal) => MealCard(meal: meal)).toList() ?? [],
+        children: cubit.favMeals
+                ?.map((meal) => BlocProvider<MealCubit>(
+                    create: (_) => MealCubit(meal), child: const MealCard()))
+                .toList() ??
+            [],
         // children: const [
         // MealCard(),
         // MealCard(),

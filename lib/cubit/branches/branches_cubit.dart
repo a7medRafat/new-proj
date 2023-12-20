@@ -17,7 +17,6 @@ class BranchesCubit extends Cubit<BranchesStates> {
 
   static BranchesCubit get(context) => BlocProvider.of(context);
 
-  BranchModel? branch;
   List<BranchModel>? branches;
   List<BranchModel>? mapBranches;
   List<BranchModel>? searchedBranches;
