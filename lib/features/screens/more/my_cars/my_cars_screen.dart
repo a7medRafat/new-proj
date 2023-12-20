@@ -33,7 +33,6 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
   void initState() {
     super.initState();
     _getData();
-    // if (!widget.selector) _getCars();
   }
 
   _getData() {
@@ -41,55 +40,8 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
     cubit.getCars();
   }
 
-  // _getCars() {
-  //   _cars = [
-  //     CarCard(
-  //       onTap: () {
-  //         _selectedIndex = 0;
-  //         setState(() {});
-  //       },
-  //       onUpdate: () => showModalBottomSheet(
-  //         context: context,
-  //         backgroundColor: Colors.transparent,
-  //         isScrollControlled: true,
-  //         useSafeArea: true,
-  //         builder: (builder) => const AddCarBottomSheet(updating: true),
-  //       ),
-  //       onDelete: (index) {
-  //         _cars.removeWhere((car) => car.index == index);
-  //         setState(() {});
-  //       },
-  //       index: 0,
-  //       selector: widget.selector,
-  //       selected: _selectedIndex == 0,
-  //     ),
-  //     CarCard(
-  //       onTap: () {
-  //         _selectedIndex = 1;
-  //         setState(() {});
-  //       },
-  //       onUpdate: () => showModalBottomSheet(
-  //         context: context,
-  //         backgroundColor: Colors.transparent,
-  //         isScrollControlled: true,
-  //         useSafeArea: true,
-  //         builder: (builder) => const AddCarBottomSheet(updating: true),
-  //       ),
-  //       onDelete: (index) {
-  //         _cars.removeWhere((car) => car.index == index);
-  //         setState(() {});
-  //       },
-  //       index: 1,
-  //       selector: widget.selector,
-  //       selected: _selectedIndex == 1,
-  //     ),
-  //   ];
-  //   setState(() {});
-  // }
-
   @override
   Widget build(BuildContext context) {
-    // if (widget.selector) _getCars();
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
