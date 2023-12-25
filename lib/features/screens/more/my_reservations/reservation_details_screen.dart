@@ -10,6 +10,7 @@ import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/reservations/reservation_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/cancel_reservation_bottom_sheet.dart';
@@ -161,9 +162,21 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
           listener: (context, state) {
             if (state is GetReservationDetailsErrorState) {
               showCustomSnackBar(state.error, context, isError: true);
+              if (state.statusCode == 401) {
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                    (route) => false);
+              }
             }
             if (state is CancelReservationErrorState) {
               showCustomSnackBar(state.error, context);
+              if (state.statusCode == 401) {
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                    (route) => false);
+              }
             } else if (state is CancelReservationSuccessState) {
               _canceled = true;
               final reservationsCubit = ReservationsCubit.get(context);

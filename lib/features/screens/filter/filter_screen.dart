@@ -11,6 +11,7 @@ import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/general/general_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurants_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/filter/filter_type_selector.dart';
@@ -61,6 +62,12 @@ class _FilterScreenState extends State<FilterScreen> {
         listener: (context, state) {
           if (state is GetCategoriesErrorState) {
             showCustomSnackBar(state.error, context, isError: true);
+            if (state.statusCode == 401) {
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                  (route) => false);
+            }
           }
         },
         builder: (context, state) {

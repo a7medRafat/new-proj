@@ -10,6 +10,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/payment/add_new_card_screen.dart';
@@ -299,6 +300,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           if (state is ApplyOrderErrorState) {
                             showCustomSnackBar(state.error, context,
                                 isError: true, isToast: true);
+                            if (state.statusCode == 401) {
+                              Navigator.pushAndRemoveUntil(
+                                  context,
+                                  CupertinoPageRoute(
+                                      builder: (_) => const LoginScreen()),
+                                  (route) => false);
+                            }
                           } else if (state is ApplyOrderSuccessState) {
                             Navigator.push(
                                 context,

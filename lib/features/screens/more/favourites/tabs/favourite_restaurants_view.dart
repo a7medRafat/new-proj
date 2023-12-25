@@ -7,6 +7,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 
@@ -19,6 +20,12 @@ class FavouriteRestaurantsView extends StatelessWidget {
       listener: (context, state) {
         if (state is GetFavBranchesErrorState) {
           showCustomSnackBar(state.error, context, isError: true);
+          if (state.statusCode == 401) {
+            Navigator.pushAndRemoveUntil(
+                context,
+                CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                (route) => false);
+          }
         }
       },
       builder: (context, state) {

@@ -8,6 +8,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/more/my_orders/tabs/current_orders_view.dart';
 import 'package:jai/features/screens/more/my_orders/tabs/history_orders_view.dart';
@@ -87,6 +88,12 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
           listener: (context, state) {
             if (state is GetOrdersErrorState) {
               showCustomSnackBar(state.error, context, isError: true);
+              if (state.statusCode == 401) {
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                    (route) => false);
+              }
             }
           },
           builder: (context, state) {

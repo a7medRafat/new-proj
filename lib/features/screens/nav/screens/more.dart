@@ -47,9 +47,7 @@ class _MoreScreenState extends State<MoreScreen> {
               ),
               (route) => false);
         }
-        if (state is LogoutSuccessState) {
-          showCustomSnackBar(state.message, context, isError: false);
-        } else if (state is DeleteAccountSuccessState) {
+        if (state is DeleteAccountSuccessState) {
           showCustomSnackBar(state.message, context, isError: false);
           Navigator.pushAndRemoveUntil(
               context,

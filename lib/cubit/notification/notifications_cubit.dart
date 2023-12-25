@@ -41,6 +41,7 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
 
         emit(GetNotificationsSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(GetNotificationsErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -78,6 +79,7 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
 
         emit(DeleteNotificationSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(DeleteNotificationErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -115,6 +117,7 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
 
         emit(DeleteNotificationSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(DeleteNotificationErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {

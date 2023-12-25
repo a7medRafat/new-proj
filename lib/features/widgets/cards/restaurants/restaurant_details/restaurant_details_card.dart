@@ -8,6 +8,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 
@@ -37,6 +38,12 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
           showCustomSnackBar(state.error, context);
           _favourite = !_favourite;
           setState(() {});
+          if (state.statusCode == 401) {
+            Navigator.pushAndRemoveUntil(
+                context,
+                CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                (route) => false);
+          }
         }
       },
       builder: (context, state) {

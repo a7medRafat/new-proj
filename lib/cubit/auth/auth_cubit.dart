@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/user_model.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'auth_states.dart';
 
@@ -146,6 +145,7 @@ class AuthCubit extends Cubit<AuthStates> {
 
         emit(GetProfileSuccessState());
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(GetProfileErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -191,6 +191,7 @@ class AuthCubit extends Cubit<AuthStates> {
 
         emit(UpdateProfileSuccessState());
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(UpdateProfileErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -215,9 +216,7 @@ class AuthCubit extends Cubit<AuthStates> {
     emit(LogoutLoadingState());
     final token = await UserModel.getToken;
 
-    SharedPreferences prefs = await SharedPreferences.getInstance();
     currentUser = null;
-    prefs.remove('token');
 
     await _api.postData(
       ApiNames.logout,
@@ -229,6 +228,7 @@ class AuthCubit extends Cubit<AuthStates> {
       if (value.statusCode == 200 && data['status']) {
         emit(LogoutSuccessState(data['message']));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(LogoutErrorState(data['message'], statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(LogoutErrorState(data['message']));
@@ -252,9 +252,7 @@ class AuthCubit extends Cubit<AuthStates> {
     emit(DeleteAccountLoadingState());
     final token = await UserModel.getToken;
 
-    SharedPreferences prefs = await SharedPreferences.getInstance();
     currentUser = null;
-    prefs.remove('token');
 
     await _api
         .getData(
@@ -267,6 +265,7 @@ class AuthCubit extends Cubit<AuthStates> {
       if (value.statusCode == 200 && data['status']) {
         emit(DeleteAccountSuccessState(data['message']));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(DeleteAccountErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {

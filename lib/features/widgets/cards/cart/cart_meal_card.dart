@@ -11,6 +11,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/cart/cart_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/cart_details_model.dart';
 import 'package:vibration/vibration.dart';
@@ -95,6 +96,12 @@ class _CartMealCardState extends State<CartMealCard> {
           if (state is UpdateCartItemErrorState) {
             showCustomSnackBar(state.error, context,
                 isError: true, isToast: true);
+            if (state.statusCode == 401) {
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                  (route) => false);
+            }
           }
         },
         builder: (context, state) {

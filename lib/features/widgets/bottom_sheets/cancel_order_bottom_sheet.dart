@@ -11,6 +11,7 @@ import 'package:jai/cubit/general/general_states.dart';
 import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/radio_selector_widget.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
@@ -151,6 +152,13 @@ class _CancelOrderBottomSheetState extends State<CancelOrderBottomSheet> {
                   listener: (context, state) {
                     if (state is CancelOrderErrorState) {
                       showCustomSnackBar(state.error, context);
+                      if (state.statusCode == 401) {
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            CupertinoPageRoute(
+                                builder: (_) => const LoginScreen()),
+                            (route) => false);
+                      }
                     } else if (state is CancelOrderSuccessState) {
                       ordersCubit.getOrders();
                       Navigator.pop(context, true);

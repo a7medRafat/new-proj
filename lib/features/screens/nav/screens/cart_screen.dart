@@ -10,6 +10,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/cart/cart_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/more/my_cars/my_cars_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
@@ -116,6 +117,12 @@ class _CartScreenState extends State<CartScreen> {
           if (state is GetCartErrorState) {
             showCustomSnackBar(state.error, context,
                 isError: true, isToast: true);
+            if (state.statusCode == 401) {
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                  (route) => false);
+            }
           } else if (state is GetCartSuccessState) {
             CartCubit cubit = CartCubit.get(context);
             _meals = List.of(cubit.cart?.details ?? []);

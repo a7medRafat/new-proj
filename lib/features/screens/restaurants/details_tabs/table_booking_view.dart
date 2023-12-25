@@ -13,6 +13,7 @@ import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/payment/payment_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/booking_table_view/date_widget.dart';
@@ -265,6 +266,12 @@ class _TableBookingViewState extends State<TableBookingView> {
                   }
                 } else if (state is AddReservationErrorState) {
                   showCustomSnackBar(state.error, context, isError: true);
+                  if (state.statusCode == 401) {
+                    Navigator.pushAndRemoveUntil(
+                        context,
+                        CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                        (route) => false);
+                  }
                 }
               },
               builder: (context, state) {

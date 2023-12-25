@@ -206,6 +206,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                 builder: (_) => const NavScreen(),
                               ),
                               (route) => false);
+                        } else if (state is GetProfileErrorState) {
+                          showCustomSnackBar(state.error, context,
+                              isError: true);
                         } else if (state is LoginErrorState) {
                           showCustomSnackBar(state.error, context,
                               isError: true);

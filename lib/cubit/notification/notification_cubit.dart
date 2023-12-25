@@ -35,6 +35,7 @@ class NotificationCubit extends Cubit<NotificationsStates> {
 
         emit(ReadNotificationsSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(ReadNotificationsErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {

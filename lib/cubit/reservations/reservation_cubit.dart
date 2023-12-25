@@ -35,6 +35,7 @@ class ReservationCubit extends Cubit<ReservationsStates> {
 
         emit(GetReservationDetailsSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(GetReservationDetailsErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -73,6 +74,7 @@ class ReservationCubit extends Cubit<ReservationsStates> {
       if (value.statusCode == 200 && data['status']) {
         emit(CancelReservationSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(CancelReservationErrorState(data['errors'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {

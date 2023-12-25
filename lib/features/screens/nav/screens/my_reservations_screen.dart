@@ -8,6 +8,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/more/my_reservations/tabs/current_reservations_view.dart';
 import 'package:jai/features/screens/more/my_reservations/tabs/history_reservations_view.dart';
@@ -87,6 +88,12 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
             listener: (context, state) {
           if (state is GetReservationsErrorState) {
             showCustomSnackBar(state.error, context, isError: true);
+            if (state.statusCode == 401) {
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                  (route) => false);
+            }
           }
         }, builder: (context, state) {
           ReservationsCubit cubit = ReservationsCubit.get(context);

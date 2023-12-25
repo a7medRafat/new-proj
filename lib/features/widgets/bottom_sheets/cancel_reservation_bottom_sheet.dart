@@ -11,6 +11,7 @@ import 'package:jai/cubit/general/general_states.dart';
 import 'package:jai/cubit/reservations/reservation_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/radio_selector_widget.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
@@ -153,6 +154,13 @@ class _CancelReservationBottomSheetState
                   listener: (context, state) {
                     if (state is CancelReservationErrorState) {
                       showCustomSnackBar(state.error, context);
+                      if (state.statusCode == 401) {
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            CupertinoPageRoute(
+                                builder: (_) => const LoginScreen()),
+                            (route) => false);
+                      }
                     } else if (state is CancelReservationSuccessState) {
                       reservationsCubit.getReservations();
                       Navigator.pop(context, true);

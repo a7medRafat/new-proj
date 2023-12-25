@@ -7,6 +7,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/cubit/meals/meal_cubit.dart';
 import 'package:jai/cubit/meals/meals_cubit.dart';
 import 'package:jai/cubit/meals/meals_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 
@@ -18,6 +19,12 @@ class FavouriteMealsView extends StatelessWidget {
     return BlocConsumer<MealsCubit, MealsStates>(listener: (context, state) {
       if (state is GetFavMealsErrorState) {
         showCustomSnackBar(state.error, context, isError: true);
+        if (state.statusCode == 401) {
+          Navigator.pushAndRemoveUntil(
+              context,
+              CupertinoPageRoute(builder: (_) => const LoginScreen()),
+              (route) => false);
+        }
       }
     }, builder: (context, state) {
       final MealsCubit cubit = MealsCubit.get(context);

@@ -12,6 +12,7 @@ import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/cart/cart_states.dart' as cart_state;
 import 'package:jai/cubit/meals/meal_cubit.dart';
 import 'package:jai/cubit/meals/meals_states.dart' as meal_state;
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_extras_widget.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_sizes_widget.dart';
@@ -107,6 +108,12 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
         if (mealState is meal_state.GetMealDetailsErrorState) {
           showCustomSnackBar(mealState.error, context,
               isError: true, isToast: true);
+          if (mealState.statusCode == 401) {
+            Navigator.pushAndRemoveUntil(
+                context,
+                CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                (route) => false);
+          }
         } else if (mealState is meal_state.GetMealDetailsSuccessState) {
           final MealCubit cubit = MealCubit.get(context);
           _favourite = cubit.meal.favourite ?? false;
@@ -115,11 +122,23 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
         if (mealState is meal_state.GetMealsErrorState) {
           showCustomSnackBar(mealState.error, context,
               isError: true, isToast: true);
+          if (mealState.statusCode == 401) {
+            Navigator.pushAndRemoveUntil(
+                context,
+                CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                (route) => false);
+          }
         }
         if (mealState is meal_state.AddFavMealErrorState) {
           showCustomSnackBar(mealState.error, context);
           _favourite = !_favourite;
           setState(() {});
+          if (mealState.statusCode == 401) {
+            Navigator.pushAndRemoveUntil(
+                context,
+                CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                (route) => false);
+          }
         }
       },
       builder: (context, mealState) {
@@ -128,6 +147,12 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
             if (cartState is cart_state.AddToCartErrorState) {
               showCustomSnackBar(cartState.error, context,
                   isError: true, isToast: true);
+              if (cartState.statusCode == 401) {
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                    (route) => false);
+              }
             } else if (cartState is cart_state.AddToCartSuccessState) {
               CartCubit cubit = CartCubit.get(context);
               cubit.getCartCounts();

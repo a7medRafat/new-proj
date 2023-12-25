@@ -11,6 +11,7 @@ import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart' as branches_states;
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/cart/cart_states.dart' as cart_states;
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/nav/screens/cart_screen.dart';
 import 'package:jai/features/screens/restaurants/details_tabs/menu_view.dart';
 import 'package:jai/features/screens/restaurants/details_tabs/table_booking_view.dart';
@@ -61,6 +62,12 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
           listener: (context, branchState) {
             if (branchState is branches_states.GetBranchDetailsErrorState) {
               showCustomSnackBar(branchState.error, context);
+              if (branchState.statusCode == 401) {
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                    (route) => false);
+              }
             }
           },
           builder: (context, branchState) {
@@ -146,133 +153,145 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                 ),
                 if (_selectedTab == 0)
                   BlocConsumer<CartCubit, cart_states.CartStates>(
-                      listener: (context, carState) {
-                    if (carState is cart_states.GetCartCountsErrorState) {
-                      showCustomSnackBar(carState.error, context);
-                    }
-                  }, builder: (context, carState) {
-                    if (carState is cart_states.GetCartCountsLoadingState) {
-                      return Center(
-                        child: Platform.isAndroid
-                            ? const CircularProgressIndicator()
-                            : const CupertinoActivityIndicator(),
-                      );
-                    }
-                    return InkWell(
-                      onTap: cartCubit.cartCounts?.amount != 0
-                          ? () => Navigator.push(
+                    listener: (context, cartState) {
+                      if (cartState is cart_states.GetCartCountsErrorState) {
+                        showCustomSnackBar(cartState.error, context);
+                        if (cartState.statusCode == 401) {
+                          Navigator.pushAndRemoveUntil(
                               context,
                               CupertinoPageRoute(
-                                  builder: (_) => const CartScreen()))
-                          : null,
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 10),
-                        child: Stack(
-                          children: [
-                            Container(
-                              margin: EdgeInsets.only(
-                                right: context.locale.languageCode == 'ar'
-                                    ? 32
-                                    : 0,
-                                left: context.locale.languageCode == 'en'
-                                    ? 32
-                                    : 0,
-                              ),
-                              height: 50,
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                color: Theme.of(context)
-                                    .primaryColor
-                                    .withOpacity(
-                                        cartCubit.cartCounts?.amount != 0
-                                            ? 1
-                                            : 0.5),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Theme.of(context)
-                                        .shadowColor
-                                        .withOpacity(0.02),
-                                    offset: const Offset(0, 0),
-                                    blurRadius: 5,
-                                  ),
-                                ],
-                              ),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Row(
-                                    children: [
-                                      40.pw,
-                                      Text(
-                                        tr('cart_orders'),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(
-                                                fontSize: Dimensions
-                                                    .FONT_SIZE_DEFAULT,
-                                                fontWeight: FontWeight.w700),
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ],
-                                  ),
-                                  Row(
-                                    children: [
-                                      Text(
-                                        '${cartCubit.cartCounts?.amount} ${tr('rs')}',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displaySmall
-                                            ?.copyWith(
-                                                fontSize: Dimensions
-                                                    .FONT_SIZE_DEFAULT,
-                                                fontWeight: FontWeight.w700),
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                      12.pw,
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              height: 50,
-                              width: 50,
-                              decoration: BoxDecoration(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .secondary
-                                    .withOpacity(
-                                        cartCubit.cartCounts?.amount != 0
-                                            ? 1
-                                            : 0.5),
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color:
-                                      Theme.of(context).scaffoldBackgroundColor,
-                                  width: 6,
+                                  builder: (_) => const LoginScreen()),
+                              (route) => false);
+                        }
+                      }
+                    },
+                    builder: (context, cartState) {
+                      if (cartState is cart_states.GetCartCountsLoadingState) {
+                        return Center(
+                          child: Platform.isAndroid
+                              ? const CircularProgressIndicator()
+                              : const CupertinoActivityIndicator(),
+                        );
+                      }
+                      return InkWell(
+                        onTap: cartCubit.cartCounts?.amount != 0
+                            ? () => Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) => const CartScreen()))
+                            : null,
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 10),
+                          child: Stack(
+                            children: [
+                              Container(
+                                margin: EdgeInsets.only(
+                                  right: context.locale.languageCode == 'ar'
+                                      ? 32
+                                      : 0,
+                                  left: context.locale.languageCode == 'en'
+                                      ? 32
+                                      : 0,
+                                ),
+                                height: 50,
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 8),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(10),
+                                  color: Theme.of(context)
+                                      .primaryColor
+                                      .withOpacity(
+                                          cartCubit.cartCounts?.amount != 0
+                                              ? 1
+                                              : 0.5),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Theme.of(context)
+                                          .shadowColor
+                                          .withOpacity(0.02),
+                                      offset: const Offset(0, 0),
+                                      blurRadius: 5,
+                                    ),
+                                  ],
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        40.pw,
+                                        Text(
+                                          tr('cart_orders'),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(
+                                                  fontSize: Dimensions
+                                                      .FONT_SIZE_DEFAULT,
+                                                  fontWeight: FontWeight.w700),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ],
+                                    ),
+                                    Row(
+                                      children: [
+                                        Text(
+                                          '${cartCubit.cartCounts?.amount} ${tr('rs')}',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(
+                                                  fontSize: Dimensions
+                                                      .FONT_SIZE_DEFAULT,
+                                                  fontWeight: FontWeight.w700),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        12.pw,
+                                      ],
+                                    ),
+                                  ],
                                 ),
                               ),
-                              alignment: Alignment.center,
-                              child: Text(
-                                cartCubit.cartCounts?.itemsCount?.toString() ??
-                                    '0',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                        fontWeight: FontWeight.w700),
+                              Container(
+                                height: 50,
+                                width: 50,
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .secondary
+                                      .withOpacity(
+                                          cartCubit.cartCounts?.amount != 0
+                                              ? 1
+                                              : 0.5),
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: Theme.of(context)
+                                        .scaffoldBackgroundColor,
+                                    width: 6,
+                                  ),
+                                ),
+                                alignment: Alignment.center,
+                                child: Text(
+                                  cartCubit.cartCounts?.itemsCount
+                                          ?.toString() ??
+                                      '0',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w700),
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                    );
-                  }),
+                      );
+                    },
+                  ),
               ],
             );
           },

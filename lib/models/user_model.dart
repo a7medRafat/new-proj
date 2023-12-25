@@ -60,4 +60,9 @@ class UserModel {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString('token', token);
   }
+
+  static Future<void> deleteToken() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.remove('token');
+  }
 }

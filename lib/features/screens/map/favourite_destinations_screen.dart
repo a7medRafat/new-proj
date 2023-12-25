@@ -15,6 +15,7 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/favourite_locations/favourite_locations_cubit.dart';
 import 'package:jai/cubit/favourite_locations/favourite_locations_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/map_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/add_favourite_location_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
@@ -131,6 +132,12 @@ class _FavouriteDestinationsScreenState
         listener: (context, state) {
           if (state is GetFavLocationErrorState) {
             showCustomSnackBar(state.error, context, isError: true);
+            if (state.statusCode == 401) {
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                  (route) => false);
+            }
           }
         },
         builder: (context, state) {

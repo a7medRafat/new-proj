@@ -13,6 +13,7 @@ import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/auth/auth_states.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/general/general_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
@@ -91,189 +92,200 @@ class _EditDataScreenState extends State<EditDataScreen> {
         leading: const Back(),
         elevation: 0,
       ),
-      body: BlocConsumer<AuthCubit, AuthStates>(listener: (context, state) {
-        if (state is GetProfileErrorState) {
-          showCustomSnackBar(state.error, context, isError: true);
-        }
-      }, builder: (context, state) {
-        if (state is GetProfileLoadingState) {
-          return Center(
-            child: Platform.isAndroid
-                ? const CircularProgressIndicator()
-                : const CupertinoActivityIndicator(),
-          );
-        }
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              padding: EdgeInsets.zero,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                    minWidth: constraints.maxWidth,
-                    minHeight: constraints.maxHeight),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Form(
-                      key: _formKey,
-                      autovalidateMode: _autoValidate
-                          ? AutovalidateMode.always
-                          : AutovalidateMode.disabled,
-                      child: Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 24),
-                        margin: const EdgeInsets.symmetric(horizontal: 16),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor,
-                          borderRadius: const BorderRadius.vertical(
-                              top: Radius.circular(10)),
-                        ),
-                        child: Column(
-                          children: [
-                            InputFormField(
-                              above: true,
-                              isPhone: true,
-                              controller: _phoneController,
-                              // readOnly: _isLoading,
-                              labelText: tr('phone'),
-                              hintText: '543543543',
-                              keyboardType: TextInputType.phone,
-                              inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly
-                              ],
-                              onChanged: (phone) {
-                                setState(() {});
-                              },
-                              validator: Validator(
-                                rules: [
-                                  RequiredRule(
-                                      validationMessage:
-                                          tr('phone_validation')),
-                                ],
-                              ).call,
-                            ),
-                            12.ph,
-                            InputFormField(
-                              above: true,
-                              // readOnly: _isLoading,
-                              labelText: tr('full_name'),
-                              hintText: tr('enter_full_name'),
-                              initialValue: _name,
-                              suffixIcon: SvgPicture.asset('user'.toSvg),
-                              onChanged: (name) {
-                                _name = name;
-                                setState(() {});
-                              },
-                              // validator: Validator(
-                              //   rules: [
-                              //     RequiredRule(
-                              //         validationMessage:
-                              //             tr('full_name_validation')),
-                              //   ],
-                              // ).call,
-                            ),
-                            12.ph,
-                            InputFormField(
-                              above: true,
-                              readOnly: true,
-                              onTap: () async {
-                                final date = await showDatePicker(
-                                  context: context,
-                                  firstDate: DateTime(1960),
-                                  lastDate: DateTime(DateTime.now().year - 10),
-                                  initialDate:
-                                      DateTime(DateTime.now().year - 10),
-                                );
-
-                                if (date != null) {
-                                  _birthdateController.text =
-                                      DateFormat('dd-MM-y').format(date);
-                                  setState(() {});
-                                }
-                              },
-                              controller: _birthdateController,
-                              labelText: tr('birthdate'),
-                              hintText: tr('enter_birthdate'),
-                              suffixIcon: SvgPicture.asset('calendar'.toSvg),
-                              // validator: Validator(
-                              //   rules: [
-                              //     RequiredRule(
-                              //         validationMessage:
-                              //             tr('birthdate_validation')),
-                              //   ],
-                              // ).call,
-                            ),
-                            12.ph,
-                            BlocConsumer<GeneralCubit, GeneralStates>(
-                                listener: (context, state) {
-                              if (state is GetDataErrorState) {
-                                showCustomSnackBar(state.error, context,
-                                    isError: true);
-                              }
-                            }, builder: (context, state) {
-                              if (state is GetDataLoadingState ||
-                                  state is GetProfileLoadingState) {
-                                return Center(
-                                  child: Platform.isAndroid
-                                      ? const CircularProgressIndicator()
-                                      : const CupertinoActivityIndicator(),
-                                );
-                              }
-                              return SimpleDropDown<GeneralModel>(
-                                list: context.read<GeneralCubit>().generalsData,
+      body: BlocConsumer<AuthCubit, AuthStates>(
+        listener: (context, state) {
+          if (state is GetProfileErrorState) {
+            showCustomSnackBar(state.error, context, isError: true);
+            if (state.statusCode == 401) {
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                  (route) => false);
+            }
+          }
+        },
+        builder: (context, state) {
+          if (state is GetProfileLoadingState) {
+            return Center(
+              child: Platform.isAndroid
+                  ? const CircularProgressIndicator()
+                  : const CupertinoActivityIndicator(),
+            );
+          }
+          return LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                padding: EdgeInsets.zero,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                      minWidth: constraints.maxWidth,
+                      minHeight: constraints.maxHeight),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Form(
+                        key: _formKey,
+                        autovalidateMode: _autoValidate
+                            ? AutovalidateMode.always
+                            : AutovalidateMode.disabled,
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 24),
+                          margin: const EdgeInsets.symmetric(horizontal: 16),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            borderRadius: const BorderRadius.vertical(
+                                top: Radius.circular(10)),
+                          ),
+                          child: Column(
+                            children: [
+                              InputFormField(
                                 above: true,
-                                labelText: tr('gender'),
-                                hintText: tr('select_gender'),
-                                onChanged: (v) {},
-                                onSaved: (gender) => _gender = gender,
-                                value: _gender,
-                                validator: null,
+                                isPhone: true,
+                                controller: _phoneController,
+                                // readOnly: _isLoading,
+                                labelText: tr('phone'),
+                                hintText: '543543543',
+                                keyboardType: TextInputType.phone,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.digitsOnly
+                                ],
+                                onChanged: (phone) {
+                                  setState(() {});
+                                },
+                                validator: Validator(
+                                  rules: [
+                                    RequiredRule(
+                                        validationMessage:
+                                            tr('phone_validation')),
+                                  ],
+                                ).call,
+                              ),
+                              12.ph,
+                              InputFormField(
+                                above: true,
+                                // readOnly: _isLoading,
+                                labelText: tr('full_name'),
+                                hintText: tr('enter_full_name'),
+                                initialValue: _name,
+                                suffixIcon: SvgPicture.asset('user'.toSvg),
+                                onChanged: (name) {
+                                  _name = name;
+                                  setState(() {});
+                                },
                                 // validator: Validator(
                                 //   rules: [
                                 //     RequiredRule(
-                                //         validationMessage: tr('gender_validation')),
+                                //         validationMessage:
+                                //             tr('full_name_validation')),
                                 //   ],
                                 // ).call,
-                              );
-                            }),
-                          ],
+                              ),
+                              12.ph,
+                              InputFormField(
+                                above: true,
+                                readOnly: true,
+                                onTap: () async {
+                                  final date = await showDatePicker(
+                                    context: context,
+                                    firstDate: DateTime(1960),
+                                    lastDate:
+                                        DateTime(DateTime.now().year - 10),
+                                    initialDate:
+                                        DateTime(DateTime.now().year - 10),
+                                  );
+
+                                  if (date != null) {
+                                    _birthdateController.text =
+                                        DateFormat('dd-MM-y').format(date);
+                                    setState(() {});
+                                  }
+                                },
+                                controller: _birthdateController,
+                                labelText: tr('birthdate'),
+                                hintText: tr('enter_birthdate'),
+                                suffixIcon: SvgPicture.asset('calendar'.toSvg),
+                                // validator: Validator(
+                                //   rules: [
+                                //     RequiredRule(
+                                //         validationMessage:
+                                //             tr('birthdate_validation')),
+                                //   ],
+                                // ).call,
+                              ),
+                              12.ph,
+                              BlocConsumer<GeneralCubit, GeneralStates>(
+                                  listener: (context, state) {
+                                if (state is GetDataErrorState) {
+                                  showCustomSnackBar(state.error, context,
+                                      isError: true);
+                                }
+                              }, builder: (context, state) {
+                                if (state is GetDataLoadingState ||
+                                    state is GetProfileLoadingState) {
+                                  return Center(
+                                    child: Platform.isAndroid
+                                        ? const CircularProgressIndicator()
+                                        : const CupertinoActivityIndicator(),
+                                  );
+                                }
+                                return SimpleDropDown<GeneralModel>(
+                                  list:
+                                      context.read<GeneralCubit>().generalsData,
+                                  above: true,
+                                  labelText: tr('gender'),
+                                  hintText: tr('select_gender'),
+                                  onChanged: (v) {},
+                                  onSaved: (gender) => _gender = gender,
+                                  value: _gender,
+                                  validator: null,
+                                  // validator: Validator(
+                                  //   rules: [
+                                  //     RequiredRule(
+                                  //         validationMessage: tr('gender_validation')),
+                                  //   ],
+                                  // ).call,
+                                );
+                              }),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 22, vertical: 20),
-                      child: BlocConsumer<AuthCubit, AuthStates>(
-                          listener: (context, state) {
-                        if (state is UpdateProfileSuccessState) {
-                          Navigator.pop(context);
-                        } else if (state is UpdateProfileErrorState) {
-                          showCustomSnackBar(state.error, context,
-                              isError: true);
-                        }
-                      }, builder: (context, state) {
-                        if (state is UpdateProfileLoadingState) {
-                          return Center(
-                            child: Platform.isAndroid
-                                ? const CircularProgressIndicator()
-                                : const CupertinoActivityIndicator(),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 22, vertical: 20),
+                        child: BlocConsumer<AuthCubit, AuthStates>(
+                            listener: (context, state) {
+                          if (state is UpdateProfileSuccessState) {
+                            Navigator.pop(context);
+                          } else if (state is UpdateProfileErrorState) {
+                            showCustomSnackBar(state.error, context,
+                                isError: true);
+                          }
+                        }, builder: (context, state) {
+                          if (state is UpdateProfileLoadingState) {
+                            return Center(
+                              child: Platform.isAndroid
+                                  ? const CircularProgressIndicator()
+                                  : const CupertinoActivityIndicator(),
+                            );
+                          }
+                          return CustomButton(
+                            onTap: _submit,
+                            title: tr('save'),
                           );
-                        }
-                        return CustomButton(
-                          onTap: _submit,
-                          title: tr('save'),
-                        );
-                      }),
-                    ),
-                  ],
+                        }),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            );
-          },
-        );
-      }),
+              );
+            },
+          );
+        },
+      ),
     );
   }
 }

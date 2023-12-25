@@ -9,6 +9,7 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/cars/car_cubit.dart';
 import 'package:jai/cubit/cars/cars_cubit.dart';
 import 'package:jai/cubit/cars/cars_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/cars/add_car_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/empty_widget.dart';
@@ -67,8 +68,22 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                 listener: (context, state) {
                   if (state is GetCarsErrorState) {
                     showCustomSnackBar(state.error, context, isError: true);
+                    if (state.statusCode == 401) {
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          CupertinoPageRoute(
+                              builder: (_) => const LoginScreen()),
+                          (route) => false);
+                    }
                   } else if (state is DeleteCarErrorState) {
                     showCustomSnackBar(state.error, context, isError: true);
+                    if (state.statusCode == 401) {
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          CupertinoPageRoute(
+                              builder: (_) => const LoginScreen()),
+                          (route) => false);
+                    }
                   } else if (state is DeleteCarSuccessState) {
                     showCustomSnackBar(state.message, context, isError: false);
                   }

@@ -45,6 +45,7 @@ class MealsCubit extends Cubit<MealsStates> {
         emit(GetBranchMealCategoriesSuccessState(
             message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(GetBranchMealCategoriesErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -92,6 +93,7 @@ class MealsCubit extends Cubit<MealsStates> {
 
         emit(GetMealsSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(GetMealsErrorState(data['message'], statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(GetMealsErrorState(data['message']['errors'][0]));
@@ -135,6 +137,7 @@ class MealsCubit extends Cubit<MealsStates> {
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(GetFavMealsErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {

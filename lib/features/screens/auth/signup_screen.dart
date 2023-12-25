@@ -186,34 +186,36 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                   12.ph,
                   BlocConsumer<GeneralCubit, GeneralStates>(
-                      listener: (context, state) {
-                    if (state is GetDataErrorState) {
-                      showCustomSnackBar(state.error, context, isError: true);
-                    }
-                  }, builder: (context, state) {
-                    if (state is GetDataLoadingState) {
-                      return Center(
-                        child: Platform.isAndroid
-                            ? const CircularProgressIndicator()
-                            : const CupertinoActivityIndicator(),
+                    listener: (context, state) {
+                      if (state is GetDataErrorState) {
+                        showCustomSnackBar(state.error, context, isError: true);
+                      }
+                    },
+                    builder: (context, state) {
+                      if (state is GetDataLoadingState) {
+                        return Center(
+                          child: Platform.isAndroid
+                              ? const CircularProgressIndicator()
+                              : const CupertinoActivityIndicator(),
+                        );
+                      }
+                      return SimpleDropDown<GeneralModel>(
+                        list: context.read<GeneralCubit>().generalsData,
+                        above: true,
+                        labelText: tr('gender'),
+                        hintText: tr('select_gender'),
+                        onChanged: (v) {},
+                        onSaved: (gender) => _gender = gender,
+                        validator: null,
+                        // validator: Validator(
+                        //   rules: [
+                        //     RequiredRule(
+                        //         validationMessage: tr('gender_validation')),
+                        //   ],
+                        // ).call,
                       );
-                    }
-                    return SimpleDropDown<GeneralModel>(
-                      list: context.read<GeneralCubit>().generalsData,
-                      above: true,
-                      labelText: tr('gender'),
-                      hintText: tr('select_gender'),
-                      onChanged: (v) {},
-                      onSaved: (gender) => _gender = gender,
-                      validator: null,
-                      // validator: Validator(
-                      //   rules: [
-                      //     RequiredRule(
-                      //         validationMessage: tr('gender_validation')),
-                      //   ],
-                      // ).call,
-                    );
-                  }),
+                    },
+                  ),
                   16.ph,
                   BlocConsumer<AuthCubit, AuthStates>(
                     listener: (context, state) {

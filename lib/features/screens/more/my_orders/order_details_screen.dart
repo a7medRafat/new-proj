@@ -10,6 +10,7 @@ import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/cancel_order_bottom_sheet.dart';
@@ -202,6 +203,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           listener: (context, state) {
             if (state is GetOrderDetailsErrorState) {
               showCustomSnackBar(state.error, context, isError: true);
+              if (state.statusCode == 401) {
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                    (route) => false);
+              }
             }
           },
           builder: (context, state) {
@@ -339,6 +346,13 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       listener: (context, state) {
                         if (state is ConfirmArrivalErrorState) {
                           showCustomSnackBar(state.error, context);
+                          if (state.statusCode == 401) {
+                            Navigator.pushAndRemoveUntil(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) => const LoginScreen()),
+                                (route) => false);
+                          }
                         } else if (state is ConfirmArrivalSuccessState) {
                           order.arrived = true;
                           ordersCubit.getOrders();

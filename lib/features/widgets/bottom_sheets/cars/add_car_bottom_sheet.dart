@@ -12,6 +12,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/cars/cars_cubit.dart';
 import 'package:jai/cubit/cars/cars_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
@@ -114,6 +115,12 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
           if (state is AddCarErrorState) {
             showCustomSnackBar(state.error, context,
                 isError: true, isToast: true);
+            if (state.statusCode == 401) {
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                  (route) => false);
+            }
           } else if (state is AddCarSuccessState) {
             showCustomSnackBar(state.message, context,
                 isError: false, isToast: true);

@@ -50,6 +50,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
 
         return searchedBranches;
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(SearchBranchesErrorState(data['message'],
             statusCode: value.statusCode));
         return [];
@@ -125,6 +126,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(GetBranchesErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -173,6 +175,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(GetSpecialOfferBranchesErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -217,6 +220,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
         emit(GetFavBranchesErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
