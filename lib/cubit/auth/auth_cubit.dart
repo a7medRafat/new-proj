@@ -217,6 +217,7 @@ class AuthCubit extends Cubit<AuthStates> {
     final token = await UserModel.getToken;
 
     currentUser = null;
+    UserModel.deleteToken();
 
     await _api.postData(
       ApiNames.logout,
@@ -228,7 +229,6 @@ class AuthCubit extends Cubit<AuthStates> {
       if (value.statusCode == 200 && data['status']) {
         emit(LogoutSuccessState(data['message']));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
         emit(LogoutErrorState(data['message'], statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         emit(LogoutErrorState(data['message']));
