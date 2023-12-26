@@ -8,6 +8,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/auth/auth_states.dart';
+import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/favourite_destinations_screen.dart';
@@ -37,6 +38,8 @@ class MoreScreen extends StatefulWidget {
 class _MoreScreenState extends State<MoreScreen> {
   @override
   Widget build(BuildContext context) {
+    final settingsCubit = GeneralCubit.get(context);
+
     return BlocConsumer<AuthCubit, AuthStates>(
       listener: (context, state) {
         if (state is LogoutLoadingState) {
@@ -269,27 +272,29 @@ class _MoreScreenState extends State<MoreScreen> {
                               ),
                               title: 'rate_app',
                             ),
-                            MoreCard(
-                              onTap: () async {
-                                if (await Vibration.hasVibrator() ?? false) {
-                                  Vibration.vibrate(duration: 100);
-                                }
-                                if (!mounted) return;
-                                showDialog(
-                                    context: context,
-                                    builder: (_) => ConfirmPopUp(
-                                          title: tr('sure_delete'),
-                                          onConfirm: () {
-                                            Navigator.pop(context);
-                                            cubit.deleteAccount();
-                                          },
-                                        ));
-                              },
-                              title: 'delete_account',
-                              isRed: true,
-                              withoutIcon: true,
-                              isLast: true,
-                            ),
+                            if (settingsCubit.settings?.showDeleteAccount ??
+                                false)
+                              MoreCard(
+                                onTap: () async {
+                                  if (await Vibration.hasVibrator() ?? false) {
+                                    Vibration.vibrate(duration: 100);
+                                  }
+                                  if (!mounted) return;
+                                  showDialog(
+                                      context: context,
+                                      builder: (_) => ConfirmPopUp(
+                                            title: tr('sure_delete'),
+                                            onConfirm: () {
+                                              Navigator.pop(context);
+                                              cubit.deleteAccount();
+                                            },
+                                          ));
+                                },
+                                title: 'delete_account',
+                                isRed: true,
+                                withoutIcon: true,
+                                isLast: true,
+                              ),
                           ],
                         ),
                   16.ph,
