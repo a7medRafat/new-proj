@@ -118,7 +118,9 @@ class BranchesCubit extends Cubit<BranchesStates> {
           branches = [];
 
           for (final branch in data['data']) {
-            branches?.add(BranchModel.fromJson(branch));
+            if (!branch['has_special_offer']) {
+              branches?.add(BranchModel.fromJson(branch));
+            }
           }
         }
 
