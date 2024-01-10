@@ -352,9 +352,11 @@ class CartCubit extends Cubit<CartStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        cart = CartModel.fromJson(data['data']);
+        if (data['data'] != null) {
+          cart = CartModel.fromJson(data['data']);
 
-        appliedCoupon = cart?.coupon ?? CouponModel();
+          appliedCoupon = cart?.coupon ?? CouponModel();
+        }
         emit(GetCartSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
         UserModel.deleteToken();
