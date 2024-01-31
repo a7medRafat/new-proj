@@ -164,6 +164,7 @@
   "payment_ways": "طرق الدفع",
   "phone": "رقم الجوال",
   "phone_validation": "برجاء إدخال رقم الجوال",
+  "invalid_phone_validation": "برجاء إدخال رقم جوال صحيح",
   "pm": "م",
   "processing": "جاري التجهيز",
   "product_price": "سعر المنتج",

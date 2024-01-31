@@ -59,7 +59,7 @@ class EmailChecker {
 
 class PhoneChecker {
   static bool isNotValid(String phone) {
-    return !RegExp(r"^01[0125][0-9]{8}$").hasMatch(phone);
+    return !RegExp(r"^0?5[0-9]{8}$").hasMatch(phone);
   }
 }
 
