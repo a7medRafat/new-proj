@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flrx_validator/flrx_validator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -18,6 +17,7 @@ import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/form_widgets/simple_dropdown.dart';
 import 'package:jai/models/general_model.dart';
+import 'package:quiver/strings.dart';
 
 import '../../../cubit/general/general_states.dart';
 
@@ -131,11 +131,20 @@ class _SignupScreenState extends State<SignupScreen> {
                     onChanged: (phone) {
                       setState(() {});
                     },
-                    validator: Validator(
-                      rules: [
-                        RequiredRule(validationMessage: tr('phone_validation')),
-                      ],
-                    ).call,
+                    validator: (phone) {
+                      if (isBlank(phone)) {
+                        return tr('phone_validation');
+                      } else if (PhoneChecker.isNotValid(phone ?? '')) {
+                        return tr('invalid_phone_validation');
+                      } else {
+                        return null;
+                      }
+                    },
+                    // validator: Validator(
+                    //   rules: [
+                    //     RequiredRule(validationMessage: tr('phone_validation')),
+                    //   ],
+                    // ).call,
                   ),
                   12.ph,
                   InputFormField(

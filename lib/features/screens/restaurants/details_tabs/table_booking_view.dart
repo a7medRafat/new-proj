@@ -22,6 +22,7 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_details/bookin
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
+import 'package:quiver/strings.dart';
 
 class TableBookingView extends StatefulWidget {
   const TableBookingView({super.key});
@@ -181,11 +182,20 @@ class _TableBookingViewState extends State<TableBookingView> {
                     keyboardType: TextInputType.phone,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     onChanged: (phone) => _phone = phone,
-                    validator: Validator(
-                      rules: [
-                        RequiredRule(validationMessage: tr('phone_validation')),
-                      ],
-                    ).call,
+                    validator: (phone) {
+                      if (isBlank(phone)) {
+                        return tr('phone_validation');
+                      } else if (PhoneChecker.isNotValid(phone ?? '')) {
+                        return tr('invalid_phone_validation');
+                      } else {
+                        return null;
+                      }
+                    },
+                    // validator: Validator(
+                    //   rules: [
+                    //     RequiredRule(validationMessage: tr('phone_validation')),
+                    //   ],
+                    // ).call,
                   ),
                   12.ph,
                   Row(

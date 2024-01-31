@@ -164,6 +164,7 @@
   "payment_ways": "Payment methods",
   "phone": "Phone",
   "phone_validation": "Please enter your phone",
+  "invalid_phone_validation": "Please enter a valid phone number",
   "pm": "PM",
   "processing": "Processing",
   "product_price": "Product price",

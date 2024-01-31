@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flrx_validator/flrx_validator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -179,12 +178,21 @@ class _LoginScreenState extends State<LoginScreen> {
                       onChanged: (phone) {
                         setState(() {});
                       },
-                      validator: Validator(
-                        rules: [
-                          RequiredRule(
-                              validationMessage: tr('phone_validation')),
-                        ],
-                      ).call,
+                      validator: (phone) {
+                        if (isBlank(phone)) {
+                          return tr('phone_validation');
+                        } else if (PhoneChecker.isNotValid(phone ?? '')) {
+                          return tr('invalid_phone_validation');
+                        } else {
+                          return null;
+                        }
+                      },
+                      // validator: Validator(
+                      //   rules: [
+                      //     RequiredRule(
+                      //         validationMessage: tr('phone_validation')),
+                      //   ],
+                      // ).call,
                     ),
                     16.ph,
                     BlocConsumer<AuthCubit, AuthStates>(
