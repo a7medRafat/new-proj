@@ -102,7 +102,7 @@ class AuthCubit extends Cubit<AuthStates> {
     await _api.postData(
       ApiNames.resendOTP,
       body: {
-        'phone': phone,
+        'phone': '966$phone',
       },
     ).then((value) async {
       final data = value.data;
