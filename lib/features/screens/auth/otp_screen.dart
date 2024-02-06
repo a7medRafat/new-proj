@@ -175,7 +175,7 @@ class _OTPScreenState extends State<OTPScreen> {
                   children: [
                     CustomButton(
                       onTap: () {
-                        if(_tries==4){
+                        if (_tries == 4) {
                           Navigator.pop(context);
                           return;
                         }
