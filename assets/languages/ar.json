@@ -101,6 +101,8 @@
   "from_store": "من المحل",
   "full_name": "الاسم بالكامل",
   "full_name_validation": "برجاء إدخال الاسم",
+  "full_name_min_length_validation": "الإسم يتكون من 3 حروف أو أكثر",
+  "full_name_max_length_validation": "الإسم يتكون من 50 حرف فقط",
   "gallery": "المعرض",
   "gender": "الجنس",
   "gender_validation": "برجاء إختيار الجنس",
