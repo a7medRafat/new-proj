@@ -47,10 +47,15 @@ class _CustomTabBarState extends State<CustomTabBar>
       alignment: Alignment.center,
       child: TabBar(
         controller: _tabController,
-        isScrollable: true,
+        // isScrollable: true,
         indicatorPadding: EdgeInsets.zero,
+        labelPadding: EdgeInsets.zero,
+        dividerColor: Colors.transparent,
+        dividerHeight: 0,
+        // indicatorSize: TabBarIndicatorSize.label,
         padding: EdgeInsets.zero,
         indicatorColor: Colors.transparent,
+        tabAlignment: TabAlignment.fill,
         onTap: (value) {
           widget.onTap(value);
           setState(() {});
@@ -63,8 +68,8 @@ class _CustomTabBarState extends State<CustomTabBar>
             .map((tab) => SizedBox(
                   width: widget.tabs.length == 2 && widget.takeFullSize
                       ? widget.isSmall
-                          ? width * 0.15
-                          : width * 0.35
+                          ? (width - 24) * 0.5//width * 0.15
+                          : (width - 28) * 0.5
                       : widget.tabs.length == 1 && widget.takeFullSize
                           ? width * 0.15
                           : null,
