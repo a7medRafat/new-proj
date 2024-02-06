@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flrx_validator/flrx_validator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -185,13 +186,13 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                   _name = name;
                                   setState(() {});
                                 },
-                                // validator: Validator(
-                                //   rules: [
-                                //     RequiredRule(
-                                //         validationMessage:
-                                //             tr('full_name_validation')),
-                                //   ],
-                                // ).call,
+                                validator: Validator(
+                                  rules: [
+                                    RequiredRule(
+                                        validationMessage:
+                                            tr('full_name_validation')),
+                                  ],
+                                ).call,
                               ),
                               12.ph,
                               InputFormField(
