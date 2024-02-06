@@ -14,6 +14,18 @@ class LoginErrorState extends AuthStates {
 
 class LoginLoadingState extends AuthStates {}
 
+class RegisterSuccessState extends AuthStates {
+  RegisterSuccessState({required this.message});
+  String message;
+}
+
+class RegisterErrorState extends AuthStates {
+  RegisterErrorState(this.error);
+  String error;
+}
+
+class RegisterLoadingState extends AuthStates {}
+
 class ResendOtpSuccessState extends AuthStates {
   ResendOtpSuccessState(this.message);
   String message;

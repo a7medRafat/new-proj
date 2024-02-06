@@ -17,6 +17,50 @@ class AuthCubit extends Cubit<AuthStates> {
 
   UserModel? currentUser;
 
+  Future<void> signup({
+    required String phone,
+     String? name,
+    String? birthDate,
+    int? gender,
+    bool isRegistration = false,
+  }) async {
+    emit(RegisterLoadingState());
+    await _api.postData(
+      ApiNames.login,
+      body: {
+        'phone': '966$phone',
+        if (isRegistration) ...{
+          'name': name,
+          'birth_date': birthDate,
+          'gender': gender,
+        },
+        'is_registration': isRegistration,
+      },
+    ).then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        emit(RegisterSuccessState(
+          message: data['message'] ?? "",
+        ));
+      } else if (value.statusCode == 404) {
+        emit(RegisterErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(RegisterErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(RegisterErrorState('${data['message']}'));
+        } else {
+          emit(RegisterErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(RegisterErrorState(e.toString()));
+    });
+  }
+
   Future<void> login({
     required String phone,
     String? name,

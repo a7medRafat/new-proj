@@ -29,6 +29,7 @@ class _OTPScreenState extends State<OTPScreen> {
   bool hasError = false;
   String? _smsCode;
   int _counter = 60;
+  int _tries = 1;
   Timer? _timer;
 
   @override
@@ -173,7 +174,15 @@ class _OTPScreenState extends State<OTPScreen> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     CustomButton(
-                      onTap: () => cubit.verifyOtp(otp: _controller.text),
+                      onTap: () {
+                        if(_tries==4){
+                          Navigator.pop(context);
+                          return;
+                        }
+                        _tries++;
+                        setState(() {});
+                        cubit.verifyOtp(otp: _controller.text);
+                      },
                       title: tr('activate'),
                     ),
                     16.ph,

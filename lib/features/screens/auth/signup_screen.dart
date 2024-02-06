@@ -48,7 +48,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
     final AuthCubit cubit = AuthCubit.get(context);
 
-    cubit.login(
+    cubit.signup(
         phone: _phoneController.text,
         isRegistration: true,
         name: _name,
@@ -235,7 +235,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   16.ph,
                   BlocConsumer<AuthCubit, AuthStates>(
                     listener: (context, state) {
-                      if (state is LoginSuccessState) {
+                      if (state is RegisterSuccessState) {
                         showCustomSnackBar(state.message, context,
                             isError: false);
                         Navigator.push(
@@ -245,12 +245,12 @@ class _SignupScreenState extends State<SignupScreen> {
                                 OTPScreen(phone: _phoneController.text),
                           ),
                         );
-                      } else if (state is LoginErrorState) {
+                      } else if (state is RegisterErrorState) {
                         showCustomSnackBar(state.error, context, isError: true);
                       }
                     },
                     builder: (context, state) {
-                      if (state is LoginLoadingState) {
+                      if (state is RegisterLoadingState) {
                         return Center(
                           child: Platform.isAndroid
                               ? const CircularProgressIndicator()
