@@ -130,6 +130,12 @@ class _OTPScreenState extends State<OTPScreen> {
                   _smsCode = text;
                 },
                 onDone: (text) {
+                  if (_tries == 4) {
+                    Navigator.pop(context);
+                    return;
+                  }
+                  _tries++;
+                  setState(() {});
                   AuthCubit cubit = AuthCubit.get(context);
                   cubit.verifyOtp(otp: text);
                 },
