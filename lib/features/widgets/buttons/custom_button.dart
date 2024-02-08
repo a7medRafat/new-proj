@@ -61,7 +61,7 @@ class CustomButton extends StatelessWidget {
                   : Theme.of(context).primaryColor),
           borderRadius: BorderRadius.circular(30),
           border: onlyBorder
-              ? Border.all(color: Theme.of(context).dividerColor)
+              ? Border.all(color: Theme.of(context).dividerTheme.color??Colors.transparent)
               : null,
         ),
         alignment: isDynamic ? null : Alignment.center,

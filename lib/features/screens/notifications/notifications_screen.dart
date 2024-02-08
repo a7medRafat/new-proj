@@ -89,8 +89,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             vertical: 20, horizontal: 16),
                         children: cubit.notifications
                                 ?.map(
-                                  (notification) =>
-                                      BlocProvider<NotificationCubit>(
+                                  (notification) => BlocProvider<NotificationCubit>(
                                     create: (_) =>
                                         NotificationCubit(notification),
                                     child: NotificationCard(

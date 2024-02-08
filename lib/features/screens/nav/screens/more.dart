@@ -92,7 +92,7 @@ class _MoreScreenState extends State<MoreScreen> {
                               height: 70,
                               width: 70,
                               decoration: BoxDecoration(
-                                color: Theme.of(context).dividerColor,
+                                color: Theme.of(context).dividerTheme.color,
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                     color: Theme.of(context)
@@ -271,6 +271,7 @@ class _MoreScreenState extends State<MoreScreen> {
                                     const RateAppBottomSheet(),
                               ),
                               title: 'rate_app',
+                              isLast: true,
                             ),
                             if (settingsCubit.settings?.showDeleteAccount ??
                                 false)

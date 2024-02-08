@@ -43,7 +43,7 @@ class OrderCubit extends Cubit<OrdersStates> {
       } else if (value.statusCode == 442) {
         emit(GetOrderDetailsErrorState(data['message']));
       } else if (value.statusCode == 402) {
-        emit(GetOrderDetailsErrorState(data['message']));
+        emit(GetOrderDetailsErrorState(data['errors']));
       } else {
         if (data['message'] != null) {
           emit(GetOrderDetailsErrorState('${data['message']}'));

@@ -22,7 +22,7 @@ class CustomButtonTab extends StatelessWidget {
               : Theme.of(context).cardColor,
           border: selected
               ? null
-              : Border.all(color: Theme.of(context).dividerColor),
+              : Border.all(color: Theme.of(context).dividerTheme.color),
         ),
         alignment: Alignment.center,
         child: Text(

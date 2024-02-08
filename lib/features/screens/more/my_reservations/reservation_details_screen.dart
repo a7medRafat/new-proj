@@ -121,8 +121,6 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = ReservationCubit.get(context);
-    final reservation = cubit.reservation;
     return Screenshot(
       controller: _screenshotController,
       child: Scaffold(
@@ -184,6 +182,9 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
             }
           },
           builder: (context, state) {
+            final cubit = ReservationCubit.get(context);
+            final reservation = cubit.reservation;
+
             if (reservation.branch == null) {
               return Center(
                 child: Platform.isAndroid

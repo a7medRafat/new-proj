@@ -50,7 +50,7 @@ class MoreCard extends StatelessWidget {
           if (!isLast)
             Divider(
               height: 0,
-              color: Theme.of(context).dividerColor.withOpacity(0.5),
+              color: Theme.of(context).dividerTheme.color?.withOpacity(0.5),
             ),
         ],
       ),

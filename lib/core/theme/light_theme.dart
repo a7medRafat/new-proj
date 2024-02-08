@@ -19,7 +19,10 @@ class LightAppTheme {
         error: Color(0xFFDB1D1D),
         background: Color(0xFFE8EBEC),
       ),
-      dividerColor: const Color(0xFFCCD2E3),
+      dividerTheme: const DividerThemeData(
+        color: Color(0xFFCCD2E3),
+        thickness: 0.2,
+      ),
       textTheme: const TextTheme(
         bodySmall: TextStyle(
           color: Color(0xFFEB1700),

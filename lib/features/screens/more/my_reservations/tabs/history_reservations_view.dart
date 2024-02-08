@@ -25,7 +25,7 @@ class HistoryReservationsView extends StatelessWidget {
           )
         : ListView(
             physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.symmetric(vertical: 20),
+            padding: const EdgeInsets.only(top: 20, bottom: 80),
             children: reservations?.map((reservation) {
                   if (reservation.statusId == 1) {
                     return const SizedBox();

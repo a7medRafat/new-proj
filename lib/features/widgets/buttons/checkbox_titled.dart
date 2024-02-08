@@ -26,7 +26,9 @@ class CheckboxTitled extends StatelessWidget {
                   : Theme.of(context).cardColor,
               border: selected
                   ? null
-                  : Border.all(color: Theme.of(context).dividerColor),
+                  : Border.all(
+                      color: Theme.of(context).dividerTheme.color ??
+                          Colors.transparent),
               borderRadius: BorderRadius.circular(4),
             ),
             child: selected ? SvgPicture.asset('check'.toSvg) : null,

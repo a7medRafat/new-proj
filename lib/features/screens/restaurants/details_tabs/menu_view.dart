@@ -104,7 +104,11 @@ class _MenuViewState extends State<MenuView> {
                       isScrollable: true,
                       indicatorPadding: EdgeInsets.zero,
                       indicatorSize: TabBarIndicatorSize.label,
-                      padding: EdgeInsets.zero,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      labelPadding: EdgeInsets.zero,
+                      dividerColor: Colors.transparent,
+                      dividerHeight: 0,
+                      tabAlignment: TabAlignment.start,
                       indicatorColor:
                           Theme.of(context).textTheme.headlineSmall?.color,
                       onTap: (value) {

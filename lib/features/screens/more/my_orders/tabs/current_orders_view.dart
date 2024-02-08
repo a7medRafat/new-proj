@@ -25,7 +25,7 @@ class CurrentOrdersView extends StatelessWidget {
           )
         : ListView(
             physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.symmetric(vertical: 20),
+            padding: const EdgeInsets.only(top: 20, bottom: 80),
             children: orders?.map((order) {
                   if (order.statusId == 5 || order.statusId == 4) {
                     return const SizedBox();
