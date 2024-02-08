@@ -336,7 +336,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     value: cubit,
                     child: const PriceDetailsWidget(),
                   ),
-                  if ((order.statusId == 1 || order.statusId == 2) &&
+                  if ((order.statusId == 1
+                      // || order.statusId == 2
+                      ) &&
                       !_canceled) ...{
                     // &&
                     //                       !_canceled &&
@@ -387,7 +389,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                       ?.color,
                                 ),
                               ),
-                            if ((order.deliveryTypeId == 2 ||
+                            if ((
+                                    // order.deliveryTypeId == 2 ||
                                     order.deliveryTypeId == 1) &&
                                 !(order.arrived ?? false) &&
                                 order.car != null)
