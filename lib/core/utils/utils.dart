@@ -63,6 +63,12 @@ class PhoneChecker {
   }
 }
 
+class NameChecker {
+  static bool isNotValid(String phone) {
+    return !RegExp(r"^[a-zA-Z]$").hasMatch(phone);
+  }
+}
+
 DateTime? currentBackPressTime;
 
 Future<bool> onWillPop() {

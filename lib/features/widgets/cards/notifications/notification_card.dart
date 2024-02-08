@@ -108,8 +108,10 @@ class NotificationCard extends StatelessWidget {
                       Text(
                         notification.title ?? '',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
+                              fontSize: (notification.read ?? false) ? 14 : 16,
+                              fontWeight: (notification.read ?? false)
+                                  ? FontWeight.w500
+                                  : FontWeight.w700,
                             ),
                       ),
                       4.ph,

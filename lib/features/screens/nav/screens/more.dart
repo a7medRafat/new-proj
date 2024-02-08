@@ -271,7 +271,9 @@ class _MoreScreenState extends State<MoreScreen> {
                                     const RateAppBottomSheet(),
                               ),
                               title: 'rate_app',
-                              isLast: true,
+                              isLast:
+                                  !(settingsCubit.settings?.showDeleteAccount ??
+                                      false),
                             ),
                             if (settingsCubit.settings?.showDeleteAccount ??
                                 false)

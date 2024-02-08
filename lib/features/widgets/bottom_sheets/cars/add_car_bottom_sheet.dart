@@ -193,6 +193,11 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                               RequiredRule(
                                   validationMessage:
                                       tr('car_color_validation')),
+                              MinLengthRule(3,
+                                  validationMessage:
+                                      tr('car_color_min_length_validation')),
+                              RegexRule(r"^[a-zA-Z]$",
+                                  validationMessage: tr('color_invalid')),
                             ],
                           ).call,
                         ),
