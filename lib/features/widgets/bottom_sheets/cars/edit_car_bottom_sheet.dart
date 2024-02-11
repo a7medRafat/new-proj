@@ -255,6 +255,9 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                               MinLengthRule(3,
                                   validationMessage:
                                       tr('car_color_min_length_validation')),
+                              MaxLengthRule(25,
+                                  validationMessage:
+                                      tr('car_color_max_length_validation')),
                               RegexRule(r"^[a-zA-Zا-ي]+$",
                                   validationMessage: tr('color_invalid')),
                             ],
@@ -341,6 +344,9 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                     RequiredRule(
                                         validationMessage:
                                             tr('car_plate_numbers_validation')),
+                                    MaxLengthRule(5,
+                                        validationMessage: tr(
+                                            'car_plate_max_length_validation')),
                                   ],
                                 ).call,
                               ),
