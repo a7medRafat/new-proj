@@ -41,7 +41,7 @@
   "delete_car_images_validation": "لا يمكنك حذف جميع صور السيارة",
   "car_plate": "لوحة السيارة",
   "image_size_validation": "لا يمكن أن يتجاوز حجم الصور 5 ميغابايت",
-  "car_plate_max_length_validation": "الرجاء إدخال حروف السيارة بحد أقصى 5 أحرف",
+  "car_plate_max_length_validation": "الرجاء إدخال حروف السيارة بحد أقصى 4 أحرف",
   "car_color_max_length_validation": "الرجاء إدخال لون السيارة بحد أقصى 25 حرفًا",
   "car_plate_characters_validation": "برجاء إدخال حروف السيارة",
   "car_plate_numbers_validation": "برجاء إدخال أرقام السيارة",

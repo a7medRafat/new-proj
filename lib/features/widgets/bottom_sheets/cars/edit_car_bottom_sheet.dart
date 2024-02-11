@@ -344,7 +344,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                     RequiredRule(
                                         validationMessage:
                                             tr('car_plate_numbers_validation')),
-                                    MaxLengthRule(5,
+                                    MaxLengthRule(4,
                                         validationMessage: tr(
                                             'car_plate_max_length_validation')),
                                   ],
