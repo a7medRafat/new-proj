@@ -168,7 +168,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         MaxLengthRule(50,
                             validationMessage:
                                 tr('full_name_max_length_validation')),
-                        RegexRule(r"^[a-zA-Zا-ي]+$",
+                        RegexRule(r"^[a-zA-Z ا-ي]+$",
                             validationMessage: tr('full_name_invalid')),
                       ],
                     ).call,

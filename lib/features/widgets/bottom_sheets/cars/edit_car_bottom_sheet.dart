@@ -258,7 +258,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                               MaxLengthRule(25,
                                   validationMessage:
                                       tr('car_color_max_length_validation')),
-                              RegexRule(r"^[a-zA-Zا-ي]+$",
+                              RegexRule(r"^[a-zA-Z ا-ي]+$",
                                   validationMessage: tr('color_invalid')),
                             ],
                           ).call,
