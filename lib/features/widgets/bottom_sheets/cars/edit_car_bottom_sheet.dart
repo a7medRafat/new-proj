@@ -46,7 +46,9 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   final List<ImageModel> _uploadedImages = [];
 
   _submit() async {
-    if (!_formKey.currentState!.validate()) {
+    if (!_formKey.currentState!.validate() ||
+        _images.isEmpty ||
+        isBlank(_plateCharactersController.text)) {
       if (!_autoValidate) setState(() => _autoValidate = true);
       if (isBlank(_plateCharactersController.text)) {
         if (!_plateCharactersNotSet) {
@@ -99,11 +101,19 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
     final pFile = await ImagePicker().pickMultiImage(imageQuality: 10);
     if (pFile.isNotEmpty) {
       for (int i = 0; i < pFile.length; i++) {
-        _images.add(XFile(pFile[i].path));
+        if (_isImageSizeValid(File(pFile[i].path))) {
+          _images.add(XFile(pFile[i].path));
+
+          _imagesNotSet = false;
+          if (mounted) setState(() {});
+        } else {
+          if (!mounted) return;
+          showCustomSnackBar(tr('image_size_validation'), context,
+              isError: true, isToast: true);
+          return;
+        }
       }
-      _imagesNotSet = false;
     }
-    if (mounted) setState(() {});
   }
 
   Future<void> _takeMultiImage() async {
@@ -111,10 +121,17 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
     final pFile = await ImagePicker()
         .pickImage(source: ImageSource.camera, imageQuality: 10);
     if (pFile != null) {
-      _images.add(XFile(pFile.path));
-      _imagesNotSet = false;
+      if (_isImageSizeValid(File(pFile.path))) {
+        _images.add(XFile(pFile.path));
+        _imagesNotSet = false;
+        if (mounted) setState(() {});
+      } else {
+        if (!mounted) return;
+        showCustomSnackBar(tr('image_size_validation'), context,
+            isError: true, isToast: true);
+        return;
+      }
     }
-    if (mounted) setState(() {});
   }
 
   _putMultiImage() async {
@@ -126,6 +143,13 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
       ),
     );
     setState(() {});
+  }
+
+  bool _isImageSizeValid(File imageFile) {
+    const int maxSize = 5 * 1024 * 1024;
+    int imageSize = imageFile.lengthSync();
+
+    return imageSize <= maxSize;
   }
 
   @override
@@ -209,6 +233,9 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                             rules: [
                               RequiredRule(
                                   validationMessage: tr('car_type_validation')),
+                              MaxLengthRule(25,
+                                  validationMessage:
+                                      tr('car_type_max_length_validation')),
                             ],
                           ).call,
                         ),
@@ -225,6 +252,11 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                               RequiredRule(
                                   validationMessage:
                                       tr('car_color_validation')),
+                              MinLengthRule(3,
+                                  validationMessage:
+                                      tr('car_color_min_length_validation')),
+                              RegexRule(r"^[a-zA-Zا-ي]+$",
+                                  validationMessage: tr('color_invalid')),
                             ],
                           ).call,
                         ),

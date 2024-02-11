@@ -189,13 +189,17 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                 validator: Validator(
                                   rules: [
                                     RequiredRule(
-                                        validationMessage: tr('full_name_validation')),
-                                    MinLengthRule(
-                                        3,
-                                        validationMessage: tr('full_name_min_length_validation')),
-                                    MaxLengthRule(
-                                        50,
-                                        validationMessage: tr('full_name_max_length_validation')),
+                                        validationMessage:
+                                            tr('full_name_validation')),
+                                    MinLengthRule(3,
+                                        validationMessage: tr(
+                                            'full_name_min_length_validation')),
+                                    MaxLengthRule(50,
+                                        validationMessage: tr(
+                                            'full_name_max_length_validation')),
+                                    RegexRule(r"^[a-zA-Zا-ي]+$",
+                                        validationMessage:
+                                            tr('full_name_invalid')),
                                   ],
                                 ).call,
                               ),

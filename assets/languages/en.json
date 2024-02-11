@@ -44,6 +44,8 @@
   "car_plate_numbers_validation": "Please enter car numbers",
   "car_type": "Car type",
   "car_type_validation": "Please enter car type",
+  "image_size_validation": "Images can't exceed 5MB",
+  "car_type_max_length_validation": "Please enter car type with maximum 25 characters",
   "card_ending_with": "Card ending with {number}",
   "card_number": "Card number",
   "card_number_validation": "Please enter the card number",
