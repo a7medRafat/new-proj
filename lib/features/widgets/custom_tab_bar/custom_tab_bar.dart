@@ -49,13 +49,13 @@ class _CustomTabBarState extends State<CustomTabBar>
         controller: _tabController,
         // isScrollable: true,
         indicatorPadding: EdgeInsets.zero,
-        labelPadding: EdgeInsets.zero,
+        labelPadding: const EdgeInsets.symmetric(horizontal: 8),
         dividerColor: Colors.transparent,
         dividerHeight: 0,
-        // indicatorSize: TabBarIndicatorSize.label,
         padding: EdgeInsets.zero,
         indicatorColor: Colors.transparent,
         tabAlignment: TabAlignment.fill,
+        indicatorSize: TabBarIndicatorSize.tab,
         onTap: (value) {
           widget.onTap(value);
           setState(() {});
@@ -66,22 +66,38 @@ class _CustomTabBarState extends State<CustomTabBar>
         ),
         tabs: widget.tabs
             .map((tab) => SizedBox(
-                  width: widget.tabs.length == 2 && widget.takeFullSize
-                      ? widget.isSmall
-                          ? (width - 24) * 0.5//width * 0.15
-                          : (width - 28) * 0.5
-                      : widget.tabs.length == 1 && widget.takeFullSize
-                          ? width * 0.15
-                          : null,
+                  // width: widget.tabs.length == 2 && widget.takeFullSize
+                  //     ? widget.isSmall
+                  //         ? width * 0.15
+                  //         : width * 0.35
+                  //     : widget.tabs.length == 1 && widget.takeFullSize
+                  //         ? width * 0.15
+                  //         : width / widget.tabs.length,
+                  /////////////////////////////////
+                  // width: widget.tabs.length == 2 && widget.takeFullSize
+                  //     //     // ? widget.isSmall
+                  //     //     //     ? width * 0.15
+                  //     //     //     : width * 0.35
+                  //     //     // : widget.tabs.length == 1 && widget.takeFullSize
+                  //     //     //     ? width * 0.15
+                  //     //     //     : width * 0.35,
+                  //     ? widget.isSmall
+                  //         ? (width - 24) * 0.5 //width * 0.15
+                  //         : (width - 28) * 0.5
+                  //     : widget.tabs.length == 1 && widget.takeFullSize
+                  //         ? width * 0.15
+                  //         : (width - 24) / (widget.tabs.length - 1),
                   child: Tab(
-                      child: Text(
-                    tab,
-                    style: (widget.tabs[_tabController.index] == tab
-                            ? Theme.of(context).textTheme.labelMedium
-                            : Theme.of(context).textTheme.displaySmall)
-                        ?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w700),
+                      child: FittedBox(
+                    child: Text(
+                      tab,
+                      style: (widget.tabs[_tabController.index] == tab
+                              ? Theme.of(context).textTheme.labelMedium
+                              : Theme.of(context).textTheme.displaySmall)
+                          ?.copyWith(
+                              fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                              fontWeight: FontWeight.w700),
+                    ),
                   )),
                 ))
             .toList(),
