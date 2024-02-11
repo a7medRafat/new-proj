@@ -250,5 +250,6 @@
   "using_existing_coupon": "Your are using existing coupon",
   "select_time": "Select time of reservation",
   "start": "Start",
-  "stop": "Stop"
+  "stop": "Stop",
+  "check_internet": "Please check your internet connection and try again"
 }

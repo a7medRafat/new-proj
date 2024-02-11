@@ -61,7 +61,7 @@ class DioHelper {
       if (e.type == DioErrorType.other ||
           e.type == DioErrorType.connectTimeout) {
         return Response(data: {
-          'message': tr('no_internet'),
+          'message': tr('check_internet'),
         }, requestOptions: RequestOptions(path: ''));
       }
       return e.response!;
@@ -88,8 +88,11 @@ class DioHelper {
         ),
       );
     } on DioError catch (e) {
-      if (e.type == DioErrorType.other) {
-        return e.error;
+      if (e.type == DioErrorType.other ||
+          e.type == DioErrorType.connectTimeout) {
+        return Response(data: {
+          'message': tr('check_internet'),
+        }, requestOptions: RequestOptions(path: ''));
       }
       return e.response!;
     }
@@ -107,8 +110,11 @@ class DioHelper {
         data: data,
       );
     } on DioError catch (e) {
-      if (e.type == DioErrorType.other) {
-        return e.error;
+      if (e.type == DioErrorType.other ||
+          e.type == DioErrorType.connectTimeout) {
+        return Response(data: {
+          'message': tr('check_internet'),
+        }, requestOptions: RequestOptions(path: ''));
       }
       return e.response!;
     }
