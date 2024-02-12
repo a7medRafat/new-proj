@@ -19,7 +19,7 @@ class AuthCubit extends Cubit<AuthStates> {
 
   Future<void> signup({
     required String phone,
-     String? name,
+    String? name,
     String? birthDate,
     int? gender,
     bool isRegistration = false,
@@ -124,6 +124,8 @@ class AuthCubit extends Cubit<AuthStates> {
         emit(VerifyOtpErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(VerifyOtpErrorState(data['message']));
+      } else if (value.statusCode == 429) {
+        emit(VerifyOtpErrorState(tr('too_many_attempts')));
       } else {
         if (data['message'] != null &&
             data['message'] is Map<String, dynamic>) {
