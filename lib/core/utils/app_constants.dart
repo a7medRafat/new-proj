@@ -33,6 +33,7 @@ class ApiNames {
 
   ///======================= Branches =======================///
   static const String getBranches = 'client/branches';
+  static const String getFilterBranches = 'client/branches/filters';
   static const String searchBranches = 'client/branches/search';
   static const String getSpecialOfferBranches = 'client/branches/special';
   static const String addFavBranch = 'client/branches/favourite';

@@ -18,6 +18,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
   static BranchesCubit get(context) => BlocProvider.of(context);
 
   List<BranchModel>? branches;
+  List<BranchModel>? filterBranches;
   List<BranchModel>? mapBranches;
   List<BranchModel>? searchedBranches;
   List<BranchModel>? specialOfferBranches;
@@ -150,7 +151,8 @@ class BranchesCubit extends Cubit<BranchesStates> {
   }
 
   Future<void> getAllBranches(
-      {LatLng? location,
+      {bool isFilter = false,
+      LatLng? location,
       double? rates,
       double? radius,
       List<int>? categories}) async {
@@ -160,13 +162,13 @@ class BranchesCubit extends Cubit<BranchesStates> {
 
     await _api
         .getData(
-      ApiNames.getBranches,
+      isFilter ? ApiNames.getFilterBranches : ApiNames.getBranches,
       query: {
         'address_lat': location?.latitude,
         'address_long': location?.longitude,
         'rate': rates,
         'radius': radius,
-        'categories': categories,
+        'categories[]': categories,
       },
       token: token,
     )

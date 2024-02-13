@@ -276,7 +276,8 @@ class _FilterScreenState extends State<FilterScreen> {
                                   final locationCubit =
                                       LocationCubit.get(context);
 
-                                  branchCubit.getBranches(
+                                  branchCubit.getAllBranches(
+                                      isFilter: true,
                                       location: locationCubit.selectedLocation,
                                       radius: _value,
                                       rates: _rating,

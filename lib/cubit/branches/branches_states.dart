@@ -15,6 +15,19 @@ class GetBranchesErrorState extends BranchesStates {
 
 class GetBranchesLoadingState extends BranchesStates {}
 
+class GetFilterBranchesSuccessState extends BranchesStates {
+  GetFilterBranchesSuccessState({required this.message});
+  String message;
+}
+
+class GetFilterBranchesErrorState extends BranchesStates {
+  GetFilterBranchesErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class GetFilterBranchesLoadingState extends BranchesStates {}
+
 class SearchBranchesSuccessState extends BranchesStates {
   SearchBranchesSuccessState({required this.message});
   String message;
