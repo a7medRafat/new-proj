@@ -15,6 +15,7 @@ import 'package:jai/features/widgets/cards/base/empty_widget.dart';
 import 'package:jai/features/widgets/cards/notifications/notification_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -24,6 +25,9 @@ class NotificationsScreen extends StatefulWidget {
 }
 
 class _NotificationsScreenState extends State<NotificationsScreen> {
+  final RefreshController _refreshController =
+      RefreshController(initialRefresh: false);
+
   @override
   void initState() {
     super.initState();
@@ -33,6 +37,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   _getData() async {
     final NotificationsCubit cubit = NotificationsCubit.get(context);
     cubit.getNotifications();
+    _refreshController.refreshCompleted();
   }
 
   @override
@@ -70,37 +75,45 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             ],
             elevation: 0,
           ),
-          body: state is GetNotificationsLoadingState ||
-                  state is DeleteNotificationLoadingState
-              ? Center(
-                  child: Platform.isAndroid
-                      ? const CircularProgressIndicator()
-                      : const CupertinoActivityIndicator(),
-                )
-              : cubit.notifications?.isEmpty ?? true
-                  ? EmptyWidget(
-                      title: tr('notifications_empty'),
-                      assetPath: 'notification_empty'.toSvg,
-                    )
-                  : SlidableAutoCloseBehavior(
-                      child: ListView(
-                        physics: const BouncingScrollPhysics(),
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 20, horizontal: 16),
-                        children: cubit.notifications
-                                ?.map(
-                                  (notification) => BlocProvider<NotificationCubit>(
-                                    create: (_) =>
-                                        NotificationCubit(notification),
-                                    child: NotificationCard(
-                                      onDelete: cubit.deleteNotification,
+          body: SmartRefresher(
+            enablePullDown: true,
+            enablePullUp: false,
+            header: const WaterDropHeader(),
+            controller: _refreshController,
+            onRefresh: _getData,
+            child: state is GetNotificationsLoadingState ||
+                    state is DeleteNotificationLoadingState
+                ? Center(
+                    child: Platform.isAndroid
+                        ? const CircularProgressIndicator()
+                        : const CupertinoActivityIndicator(),
+                  )
+                : cubit.notifications?.isEmpty ?? true
+                    ? EmptyWidget(
+                        title: tr('notifications_empty'),
+                        assetPath: 'notification_empty'.toSvg,
+                      )
+                    : SlidableAutoCloseBehavior(
+                        child: ListView(
+                          physics: const BouncingScrollPhysics(),
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 20, horizontal: 16),
+                          children: cubit.notifications
+                                  ?.map(
+                                    (notification) =>
+                                        BlocProvider<NotificationCubit>(
+                                      create: (_) =>
+                                          NotificationCubit(notification),
+                                      child: NotificationCard(
+                                        onDelete: cubit.deleteNotification,
+                                      ),
                                     ),
-                                  ),
-                                )
-                                .toList() ??
-                            [],
+                                  )
+                                  .toList() ??
+                              [],
+                        ),
                       ),
-                    ),
+          ),
         );
       },
     );

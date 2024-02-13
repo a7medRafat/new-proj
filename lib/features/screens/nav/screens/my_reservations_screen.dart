@@ -17,6 +17,7 @@ import 'package:jai/features/widgets/custom_packages/animations/tween_animation.
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class MyReservationsScreen extends StatefulWidget {
   const MyReservationsScreen({super.key, this.fromNav = false});
@@ -28,6 +29,9 @@ class MyReservationsScreen extends StatefulWidget {
 }
 
 class _MyReservationsScreenState extends State<MyReservationsScreen> {
+  final RefreshController _refreshController =
+      RefreshController(initialRefresh: false);
+
   final List<String> tabs = [
     tr('current'),
     tr('history'),
@@ -45,6 +49,7 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
     final ReservationsCubit cubit = ReservationsCubit.get(context);
 
     cubit.getReservations();
+    _refreshController.refreshCompleted();
   }
 
   @override
@@ -84,64 +89,71 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
             8.pw,
           ],
         ),
-        body: BlocConsumer<ReservationsCubit, ReservationsStates>(
-            listener: (context, state) {
-          if (state is GetReservationsErrorState) {
-            showCustomSnackBar(state.error, context, isError: true);
-            if (state.statusCode == 401) {
-              Navigator.pushAndRemoveUntil(
-                  context,
-                  CupertinoPageRoute(builder: (_) => const LoginScreen()),
-                  (route) => false);
+        body: SmartRefresher(
+          enablePullDown: true,
+          enablePullUp: false,
+          header: const WaterDropHeader(),
+          controller: _refreshController,
+          onRefresh: _getData,
+          child: BlocConsumer<ReservationsCubit, ReservationsStates>(
+              listener: (context, state) {
+            if (state is GetReservationsErrorState) {
+              showCustomSnackBar(state.error, context, isError: true);
+              if (state.statusCode == 401) {
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                    (route) => false);
+              }
             }
-          }
-        }, builder: (context, state) {
-          ReservationsCubit cubit = ReservationsCubit.get(context);
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            child: Column(
-              children: [
-                CustomTabBar(
-                    onTap: (value) {
-                      if (_selectedTab == value) return;
-                      _selectedTab = value;
-                      setState(() {});
-                    },
-                    tabs: tabs,
-                    takeFullSize: true),
-                Expanded(
-                  child: state is GetReservationsLoadingState
-                      ? Center(
-                          child: Platform.isAndroid
-                              ? const CircularProgressIndicator()
-                              : const CupertinoActivityIndicator(),
-                        )
-                      : cubit.reservations?.isEmpty ?? true
-                          ? Center(
-                              child: Text(
-                                tr('no_data'),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_LARGE,
-                                        fontWeight: FontWeight.w700),
-                              ),
-                            )
-                          : _selectedTab == 0
-                              ? TweenAnimation(
-                                  key: UniqueKey(),
-                                  child: const CurrentReservationsView(),
-                                )
-                              : TweenAnimation(
-                                  key: UniqueKey(),
-                                  child: const HistoryReservationsView(),
+          }, builder: (context, state) {
+            ReservationsCubit cubit = ReservationsCubit.get(context);
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              child: Column(
+                children: [
+                  CustomTabBar(
+                      onTap: (value) {
+                        if (_selectedTab == value) return;
+                        _selectedTab = value;
+                        setState(() {});
+                      },
+                      tabs: tabs,
+                      takeFullSize: true),
+                  Expanded(
+                    child: state is GetReservationsLoadingState
+                        ? Center(
+                            child: Platform.isAndroid
+                                ? const CircularProgressIndicator()
+                                : const CupertinoActivityIndicator(),
+                          )
+                        : cubit.reservations?.isEmpty ?? true
+                            ? Center(
+                                child: Text(
+                                  tr('no_data'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.copyWith(
+                                          fontSize: Dimensions.FONT_SIZE_LARGE,
+                                          fontWeight: FontWeight.w700),
                                 ),
-                ),
-              ],
-            ),
-          );
-        }),
+                              )
+                            : _selectedTab == 0
+                                ? TweenAnimation(
+                                    key: UniqueKey(),
+                                    child: const CurrentReservationsView(),
+                                  )
+                                : TweenAnimation(
+                                    key: UniqueKey(),
+                                    child: const HistoryReservationsView(),
+                                  ),
+                  ),
+                ],
+              ),
+            );
+          }),
+        ),
       ),
     );
   }

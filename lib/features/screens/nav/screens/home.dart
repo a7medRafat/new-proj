@@ -33,6 +33,7 @@ import 'package:jai/features/widgets/cards/home/reorder_card.dart';
 import 'package:jai/features/widgets/cards/home/restaurant_card.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:quiver/strings.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -43,6 +44,9 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final RefreshController _refreshController =
+      RefreshController(initialRefresh: false);
+
   int _currentIndex = 0;
   String? _subLocality;
   String? _location;
@@ -68,6 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
     ordersCubit.getOrders(isLastOrders: true);
     branchesCubit.getSpecialOfferBranches(
         location: locationCubit.selectedLocation);
+    _refreshController.refreshCompleted();
   }
 
   Future<void> _getLocation({LatLng? searchedLocation}) async {
@@ -318,259 +323,271 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               )
                             : Expanded(
-                                child: ListView(
-                                  physics: const BouncingScrollPhysics(),
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 16),
-                                      child: Column(
-                                        children: [
-                                          if (generalCubit
-                                                  .sliders?.isNotEmpty ??
-                                              false)
-                                            CarouselSlider.builder(
-                                              options: CarouselOptions(
-                                                height: 140,
-                                                viewportFraction: 5 / 6,
-                                                enableInfiniteScroll: true,
-                                                autoPlay: true,
-                                                scrollDirection:
-                                                    Axis.horizontal,
-                                                onPageChanged: (index, _) {
-                                                  _currentIndex = index;
-                                                  setState(() {});
-                                                },
-                                              ),
-                                              itemCount:
-                                                  generalCubit.sliders!.length,
-                                              itemBuilder:
-                                                  (BuildContext context,
-                                                      int index, int i) {
-                                                return Container(
-                                                  margin: const EdgeInsets
-                                                      .symmetric(horizontal: 4),
-                                                  child: ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            20),
-                                                    child: CachedNetworkImage(
-                                                      imageUrl: generalCubit
-                                                              .sliders![index]
-                                                              .image ??
-                                                          '',
-                                                      width: double.maxFinite,
-                                                      height: 84,
-                                                      fit: BoxFit.cover,
-                                                      progressIndicatorBuilder:
-                                                          (context, url,
-                                                                  downloadProgress) =>
-                                                              const CupertinoActivityIndicator(),
-                                                      errorWidget: (context,
-                                                              url, error) =>
-                                                          const Icon(
-                                                              Icons.error),
-                                                    ),
-                                                  ),
-                                                );
-                                              },
-                                            ),
-                                          12.ph,
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              OrderTypeCard(
-                                                onTap: () => Navigator.push(
-                                                    context,
-                                                    CupertinoPageRoute(
-                                                        builder: (_) =>
-                                                            const RestaurantsScreen(
-                                                                allTypesOfBranches:
-                                                                    true,
-                                                                selectedTab:
-                                                                    0))),
-                                                title: tr('all'),
-                                                assetPath: 'type_all'.toSvg,
-                                                textStyle: Theme.of(context)
-                                                    .textTheme
-                                                    .labelLarge!,
-                                              ),
-                                              OrderTypeCard(
-                                                onTap: () => Navigator.push(
-                                                    context,
-                                                    CupertinoPageRoute(
-                                                        builder: (_) =>
-                                                            const RestaurantsScreen(
-                                                                allTypesOfBranches:
-                                                                    true,
-                                                                selectedTab:
-                                                                    1))),
-                                                title: tr('receiving'),
-                                                assetPath:
-                                                    'type_receiving'.toSvg,
-                                                textStyle: Theme.of(context)
-                                                    .textTheme
-                                                    .labelMedium!,
-                                              ),
-                                              OrderTypeCard(
-                                                onTap: () => Navigator.push(
-                                                    context,
-                                                    CupertinoPageRoute(
-                                                        builder: (_) =>
-                                                            const RestaurantsScreen(
-                                                                allTypesOfBranches:
-                                                                    true,
-                                                                selectedTab:
-                                                                    2))),
-                                                title: tr('car_deliver'),
-                                                assetPath: 'type_car'.toSvg,
-                                                textStyle: Theme.of(context)
-                                                    .textTheme
-                                                    .headlineSmall!,
-                                              ),
-                                              OrderTypeCard(
-                                                onTap: () => Navigator.push(
-                                                    context,
-                                                    CupertinoPageRoute(
-                                                        builder: (_) =>
-                                                            const RestaurantsScreen(
-                                                                allTypesOfBranches:
-                                                                    true,
-                                                                selectedTab:
-                                                                    3))),
-                                                title: tr('booking'),
-                                                assetPath: 'type_booking'.toSvg,
-                                                textStyle: Theme.of(context)
-                                                    .textTheme
-                                                    .headlineMedium!,
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    if (branchesCubit
-                                            .specialOfferBranches?.isNotEmpty ??
-                                        false) ...{
-                                      22.ph,
+                                child: SmartRefresher(
+                                  enablePullDown: true,
+                                  enablePullUp: false,
+                                  header: const WaterDropHeader(),
+                                  controller: _refreshController,
+                                  onRefresh: _getData,
+                                  child: ListView(
+                                    physics: const BouncingScrollPhysics(),
+                                    children: [
                                       Padding(
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 16),
-                                        child: TitleWidget(
-                                          onTap: () => Navigator.push(
-                                              context,
-                                              CupertinoPageRoute(
-                                                  builder: (_) =>
-                                                      const RestaurantsScreen(
-                                                          specialOffers:
-                                                              true))),
-                                          title: tr('special_offers'),
+                                        child: Column(
+                                          children: [
+                                            if (generalCubit
+                                                    .sliders?.isNotEmpty ??
+                                                false)
+                                              CarouselSlider.builder(
+                                                options: CarouselOptions(
+                                                  height: 140,
+                                                  viewportFraction: 5 / 6,
+                                                  enableInfiniteScroll: true,
+                                                  autoPlay: true,
+                                                  scrollDirection:
+                                                      Axis.horizontal,
+                                                  onPageChanged: (index, _) {
+                                                    _currentIndex = index;
+                                                    setState(() {});
+                                                  },
+                                                ),
+                                                itemCount: generalCubit
+                                                    .sliders!.length,
+                                                itemBuilder:
+                                                    (BuildContext context,
+                                                        int index, int i) {
+                                                  return Container(
+                                                    margin: const EdgeInsets
+                                                        .symmetric(
+                                                        horizontal: 4),
+                                                    child: ClipRRect(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              20),
+                                                      child: CachedNetworkImage(
+                                                        imageUrl: generalCubit
+                                                                .sliders![index]
+                                                                .image ??
+                                                            '',
+                                                        width: double.maxFinite,
+                                                        height: 84,
+                                                        fit: BoxFit.cover,
+                                                        progressIndicatorBuilder:
+                                                            (context, url,
+                                                                    downloadProgress) =>
+                                                                const CupertinoActivityIndicator(),
+                                                        errorWidget: (context,
+                                                                url, error) =>
+                                                            const Icon(
+                                                                Icons.error),
+                                                      ),
+                                                    ),
+                                                  );
+                                                },
+                                              ),
+                                            12.ph,
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                OrderTypeCard(
+                                                  onTap: () => Navigator.push(
+                                                      context,
+                                                      CupertinoPageRoute(
+                                                          builder: (_) =>
+                                                              const RestaurantsScreen(
+                                                                  allTypesOfBranches:
+                                                                      true,
+                                                                  selectedTab:
+                                                                      0))),
+                                                  title: tr('all'),
+                                                  assetPath: 'type_all'.toSvg,
+                                                  textStyle: Theme.of(context)
+                                                      .textTheme
+                                                      .labelLarge!,
+                                                ),
+                                                OrderTypeCard(
+                                                  onTap: () => Navigator.push(
+                                                      context,
+                                                      CupertinoPageRoute(
+                                                          builder: (_) =>
+                                                              const RestaurantsScreen(
+                                                                  allTypesOfBranches:
+                                                                      true,
+                                                                  selectedTab:
+                                                                      1))),
+                                                  title: tr('receiving'),
+                                                  assetPath:
+                                                      'type_receiving'.toSvg,
+                                                  textStyle: Theme.of(context)
+                                                      .textTheme
+                                                      .labelMedium!,
+                                                ),
+                                                OrderTypeCard(
+                                                  onTap: () => Navigator.push(
+                                                      context,
+                                                      CupertinoPageRoute(
+                                                          builder: (_) =>
+                                                              const RestaurantsScreen(
+                                                                  allTypesOfBranches:
+                                                                      true,
+                                                                  selectedTab:
+                                                                      2))),
+                                                  title: tr('car_deliver'),
+                                                  assetPath: 'type_car'.toSvg,
+                                                  textStyle: Theme.of(context)
+                                                      .textTheme
+                                                      .headlineSmall!,
+                                                ),
+                                                OrderTypeCard(
+                                                  onTap: () => Navigator.push(
+                                                      context,
+                                                      CupertinoPageRoute(
+                                                          builder: (_) =>
+                                                              const RestaurantsScreen(
+                                                                  allTypesOfBranches:
+                                                                      true,
+                                                                  selectedTab:
+                                                                      3))),
+                                                  title: tr('booking'),
+                                                  assetPath:
+                                                      'type_booking'.toSvg,
+                                                  textStyle: Theme.of(context)
+                                                      .textTheme
+                                                      .headlineMedium!,
+                                                ),
+                                              ],
+                                            ),
+                                          ],
                                         ),
                                       ),
-                                      13.ph,
-                                      SizedBox(
-                                        height: 210.h,
-                                        child: ListView(
-                                          physics:
-                                              const BouncingScrollPhysics(),
-                                          scrollDirection: Axis.horizontal,
+                                      if (branchesCubit.specialOfferBranches
+                                              ?.isNotEmpty ??
+                                          false) ...{
+                                        22.ph,
+                                        Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 8),
-                                          children: branchesCubit
-                                                  .specialOfferBranches
-                                                  ?.take(5)
-                                                  .map((branch) =>
-                                                      BlocProvider<BranchCubit>(
+                                              horizontal: 16),
+                                          child: TitleWidget(
+                                            onTap: () => Navigator.push(
+                                                context,
+                                                CupertinoPageRoute(
+                                                    builder: (_) =>
+                                                        const RestaurantsScreen(
+                                                            specialOffers:
+                                                                true))),
+                                            title: tr('special_offers'),
+                                          ),
+                                        ),
+                                        13.ph,
+                                        SizedBox(
+                                          height: 210.h,
+                                          child: ListView(
+                                            physics:
+                                                const BouncingScrollPhysics(),
+                                            scrollDirection: Axis.horizontal,
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 8),
+                                            children: branchesCubit
+                                                    .specialOfferBranches
+                                                    ?.take(5)
+                                                    .map((branch) =>
+                                                        BlocProvider<
+                                                            BranchCubit>(
+                                                          create: (_) =>
+                                                              BranchCubit(
+                                                                  branch),
+                                                          child:
+                                                              const RestaurantCard(),
+                                                        ))
+                                                    .toList() ??
+                                                [],
+                                          ),
+                                        ),
+                                      },
+                                      if (branchesCubit.branches?.isNotEmpty ??
+                                          false) ...{
+                                        22.ph,
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 16),
+                                          child: TitleWidget(
+                                            onTap: () => Navigator.push(
+                                                context,
+                                                CupertinoPageRoute(
+                                                    builder: (_) =>
+                                                        const RestaurantsScreen())),
+                                            title: tr('stores'),
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          height: 210.h,
+                                          child: ListView(
+                                            physics:
+                                                const BouncingScrollPhysics(),
+                                            scrollDirection: Axis.horizontal,
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 8),
+                                            children: branchesCubit.branches
+                                                    ?.take(5)
+                                                    .map((branch) => BlocProvider<
+                                                            BranchCubit>(
                                                         create: (_) =>
                                                             BranchCubit(branch),
                                                         child:
-                                                            const RestaurantCard(),
-                                                      ))
-                                                  .toList() ??
-                                              [],
+                                                            const RestaurantCard()))
+                                                    .toList() ??
+                                                [],
+                                          ),
                                         ),
-                                      ),
-                                    },
-                                    if (branchesCubit.branches?.isNotEmpty ??
-                                        false) ...{
-                                      22.ph,
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 16),
-                                        child: TitleWidget(
-                                          onTap: () => Navigator.push(
-                                              context,
-                                              CupertinoPageRoute(
-                                                  builder: (_) =>
-                                                      const RestaurantsScreen())),
-                                          title: tr('stores'),
-                                        ),
-                                      ),
-                                      SizedBox(
-                                        height: 210.h,
-                                        child: ListView(
-                                          physics:
-                                              const BouncingScrollPhysics(),
-                                          scrollDirection: Axis.horizontal,
+                                      },
+                                      if (ordersCubit.lastOrders
+                                              ?.where((order) =>
+                                                  order.statusId == 4)
+                                              .isNotEmpty ??
+                                          false) ...{
+                                        22.ph,
+                                        Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 8),
-                                          children: branchesCubit.branches
-                                                  ?.take(5)
-                                                  .map((branch) => BlocProvider<
-                                                          BranchCubit>(
-                                                      create: (_) =>
-                                                          BranchCubit(branch),
-                                                      child:
-                                                          const RestaurantCard()))
-                                                  .toList() ??
-                                              [],
+                                              horizontal: 16),
+                                          child:
+                                              TitleWidget(title: tr('reorder')),
                                         ),
-                                      ),
-                                    },
-                                    if (ordersCubit.lastOrders
-                                            ?.where(
-                                                (order) => order.statusId == 4)
-                                            .isNotEmpty ??
-                                        false) ...{
-                                      22.ph,
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 16),
-                                        child:
-                                            TitleWidget(title: tr('reorder')),
-                                      ),
-                                      14.ph,
-                                      SizedBox(
-                                        height: 74.h,
-                                        child: ListView(
-                                          physics:
-                                              const BouncingScrollPhysics(),
-                                          scrollDirection: Axis.horizontal,
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 8),
-                                          children: ordersCubit.lastOrders
-                                                  ?.where((order) =>
-                                                      order.statusId == 4)
-                                                  .map((order) => Row(
-                                                        children: [
-                                                          BlocProvider<
-                                                                  OrderCubit>(
-                                                              create: (_) =>
-                                                                  OrderCubit(
-                                                                      order),
-                                                              child:
-                                                                  const ReorderCard()),
-                                                          8.pw,
-                                                        ],
-                                                      ))
-                                                  .toList() ??
-                                              [],
+                                        14.ph,
+                                        SizedBox(
+                                          height: 74.h,
+                                          child: ListView(
+                                            physics:
+                                                const BouncingScrollPhysics(),
+                                            scrollDirection: Axis.horizontal,
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 8),
+                                            children: ordersCubit.lastOrders
+                                                    ?.where((order) =>
+                                                        order.statusId == 4)
+                                                    .map((order) => Row(
+                                                          children: [
+                                                            BlocProvider<
+                                                                    OrderCubit>(
+                                                                create: (_) =>
+                                                                    OrderCubit(
+                                                                        order),
+                                                                child:
+                                                                    const ReorderCard()),
+                                                            8.pw,
+                                                          ],
+                                                        ))
+                                                    .toList() ??
+                                                [],
+                                          ),
                                         ),
-                                      ),
-                                    },
-                                    30.ph,
-                                  ],
+                                      },
+                                      30.ph,
+                                    ],
+                                  ),
                                 ),
                               ),
                     ],
