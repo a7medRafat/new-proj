@@ -252,5 +252,6 @@
   "start": "Start",
   "stop": "Stop",
   "check_internet": "Please check your internet connection and try again",
-  "too_many_attempts": "Too many attempts please try again after a while"
+  "too_many_attempts": "Too many attempts please try again after a while",
+  "branch_not_available": "This branch not available in this time. Please try again when available"
 }

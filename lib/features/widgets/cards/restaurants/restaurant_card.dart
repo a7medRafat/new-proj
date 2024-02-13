@@ -68,12 +68,18 @@ class _RestaurantCardState extends State<RestaurantCard> {
       builder: (context, state) {
         final BranchCubit branchCubit = BranchCubit.get(context);
         return InkWell(
-          onTap: () => Navigator.push(
-              context,
-              CupertinoPageRoute(
-                  builder: (_) => BlocProvider<BranchCubit>.value(
-                      value: branchCubit,
-                      child: const RestaurantDetailsScreen()))),
+          onTap: () {
+            if (branchCubit.branch.status == 2) {
+              Navigator.push(
+                  context,
+                  CupertinoPageRoute(
+                      builder: (_) => BlocProvider<BranchCubit>.value(
+                          value: branchCubit,
+                          child: const RestaurantDetailsScreen())));
+            } else {
+              showCustomSnackBar(tr('branch_not_available'), context);
+            }
+          },
           child: Container(
             padding: const EdgeInsets.all(8),
             margin: const EdgeInsets.only(bottom: 8),
