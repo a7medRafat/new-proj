@@ -68,8 +68,7 @@ class _MenuViewState extends State<MenuView> {
         }
       },
       builder: (context, state) {
-        if (state is GetBranchMealCategoriesLoadingState ||
-            state is GetMealsLoadingState) {
+        if (state is GetBranchMealCategoriesLoadingState) {
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: Center(
@@ -105,7 +104,7 @@ class _MenuViewState extends State<MenuView> {
                       indicatorPadding: EdgeInsets.zero,
                       indicatorSize: TabBarIndicatorSize.label,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
-                      labelPadding: EdgeInsets.zero,
+                      labelPadding: const EdgeInsets.symmetric(horizontal: 8),
                       dividerColor: Colors.transparent,
                       dividerHeight: 0,
                       tabAlignment: TabAlignment.start,
@@ -139,7 +138,12 @@ class _MenuViewState extends State<MenuView> {
               22.ph,
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
+                child:
+                  state is GetMealsLoadingState?Center(
+                    child: Platform.isAndroid
+                        ? const CircularProgressIndicator()
+                        : const CupertinoActivityIndicator(),
+                  ): Column(
                   children: cubit.meals
                           ?.map(
                             (meal) => BlocProvider<MealCubit>(
