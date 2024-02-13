@@ -149,6 +149,62 @@ class BranchesCubit extends Cubit<BranchesStates> {
     });
   }
 
+  Future<void> getAllBranches(
+      {LatLng? location,
+      double? rates,
+      double? radius,
+      List<int>? categories}) async {
+    emit(GetBranchesLoadingState());
+    final token = await UserModel.getToken;
+    branches = null;
+
+    await _api
+        .getData(
+      ApiNames.getBranches,
+      query: {
+        'address_lat': location?.latitude,
+        'address_long': location?.longitude,
+        'rate': rates,
+        'radius': radius,
+        'categories': categories,
+      },
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        branches = [];
+
+        for (final branch in data['data']) {
+          branches?.add(BranchModel.fromJson(branch));
+        }
+
+        emit(GetBranchesSuccessState(
+          message: data['message'] ?? "",
+        ));
+      } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
+        emit(GetBranchesErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(GetBranchesErrorState(data['message']['errors'][0]));
+      } else if (value.statusCode == 442) {
+        emit(GetBranchesErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(GetBranchesErrorState('${data['message']}'));
+        } else {
+          emit(GetBranchesErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(GetBranchesErrorState(e.toString()));
+    });
+  }
+
   Future<void> getSpecialOfferBranches({LatLng? location}) async {
     emit(GetSpecialOfferBranchesLoadingState());
     final token = await UserModel.getToken;

@@ -386,6 +386,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
                                                             const RestaurantsScreen(
+                                                                allTypesOfBranches:
+                                                                    true,
                                                                 selectedTab:
                                                                     0))),
                                                 title: tr('all'),
@@ -400,6 +402,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
                                                             const RestaurantsScreen(
+                                                                allTypesOfBranches:
+                                                                    true,
                                                                 selectedTab:
                                                                     1))),
                                                 title: tr('receiving'),
@@ -415,6 +419,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
                                                             const RestaurantsScreen(
+                                                                allTypesOfBranches:
+                                                                    true,
                                                                 selectedTab:
                                                                     2))),
                                                 title: tr('car_deliver'),
@@ -429,6 +435,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
                                                             const RestaurantsScreen(
+                                                                allTypesOfBranches:
+                                                                    true,
                                                                 selectedTab:
                                                                     3))),
                                                 title: tr('booking'),

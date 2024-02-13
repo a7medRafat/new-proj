@@ -21,10 +21,12 @@ class RestaurantsScreen extends StatefulWidget {
   const RestaurantsScreen(
       {super.key,
       this.specialOffers = false,
+      this.allTypesOfBranches = false,
       this.fromFilter = false,
       this.selectedTab});
 
   final bool specialOffers;
+  final bool allTypesOfBranches;
   final int? selectedTab;
   final bool fromFilter;
 
@@ -56,6 +58,8 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
     if (widget.specialOffers) {
       branchesCubit.getSpecialOfferBranches(
           location: locationCubit.selectedLocation);
+    } else if (widget.allTypesOfBranches) {
+      branchesCubit.getAllBranches(location: locationCubit.selectedLocation);
     } else {
       branchesCubit.getBranches(location: locationCubit.selectedLocation);
     }
