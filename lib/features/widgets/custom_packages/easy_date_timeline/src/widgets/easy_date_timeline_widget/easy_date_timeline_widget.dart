@@ -75,6 +75,7 @@ class EasyDateTimeLine extends StatefulWidget {
 }
 
 class _EasyDateTimeLineState extends State<EasyDateTimeLine> {
+  List<DateTime> _disabledDates = [];
   late EasyMonth _easyMonth;
   late int _initialDay;
   int _year = DateTime.now().year;
@@ -98,14 +99,15 @@ class _EasyDateTimeLineState extends State<EasyDateTimeLine> {
   _getOldDays() {
     int today = DateTime.now().day - 1;
     final List<DateTime> oldDates = [];
-    for (int initDya = today; today >= 1; today--) {
+    for (int initDay = today; today >= 1; today--) {
       oldDates.add(DateTime(DateTime.now().year, DateTime.now().month, today));
     }
     if (widget.disabledDates != null) {
       widget.disabledDates!.addAll(oldDates);
     } else {
-      widget.disabledDates?.addAll(oldDates);
+      widget.disabledDates!.addAll(oldDates);
     }
+    _disabledDates = widget.disabledDates!;
     setState(() {});
   }
 
@@ -192,7 +194,7 @@ class _EasyDateTimeLineState extends State<EasyDateTimeLine> {
               month: _easyMonth.vale,
               day: _initialDay,
             ),
-            inactiveDates: widget.disabledDates,
+            inactiveDates: _disabledDates,
             focusedDate: focusedDate,
             onDateChange: _onFocusedDateChanged,
             timeLineProps: widget.timeLineProps,

@@ -105,10 +105,10 @@ class _TableBookingViewState extends State<TableBookingView> {
                 _selectedDate = date;
                 setState(() {});
               },
-              // disabledDates: [
-              // DateTime.now().add(const Duration(days: 1)),
-              // DateTime.now().add(const Duration(days: 5)),
-              // ],
+              disabledDates: [
+                // DateTime.now().add(const Duration(days: 1)),
+                // DateTime.now().add(const Duration(days: 5)),
+              ],
             ),
             16.ph,
             TimeWidget(
@@ -169,12 +169,12 @@ class _TableBookingViewState extends State<TableBookingView> {
                       rules: [
                         RequiredRule(
                             validationMessage: tr('full_name_validation')),
-                        MinLengthRule(
-                            3,
-                            validationMessage: tr('full_name_min_length_validation')),
-                        MaxLengthRule(
-                            50,
-                            validationMessage: tr('full_name_max_length_validation')),
+                        MinLengthRule(3,
+                            validationMessage:
+                                tr('full_name_min_length_validation')),
+                        MaxLengthRule(50,
+                            validationMessage:
+                                tr('full_name_max_length_validation')),
                       ],
                     ).call,
                   ),
