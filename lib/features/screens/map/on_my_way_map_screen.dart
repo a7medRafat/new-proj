@@ -7,6 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_google_maps_webservices/directions.dart' as direction;
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart' as poly;
 import 'package:flutter_svg/svg.dart';
 import 'package:geolocator/geolocator.dart';
@@ -249,13 +250,18 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
 
     // Create marker
     final Uint8List markerIcon = Uint8List.fromList(response.data!);
+
+    final Uint8List resizedMarkerIcon = await _resizeImage(markerIcon);
     final MarkerId markerId = MarkerId(branch.id.toString());
     final Marker marker = Marker(
       markerId: markerId,
+      // alpha: 0,
+      // anchor: const Offset(0.15, 0.5),
       infoWindow: InfoWindow(title: branch.name),
       position: LatLng(double.parse(branch.addressLat ?? '0'),
           double.parse(branch.addressLong ?? '0')),
-      icon: BitmapDescriptor.fromBytes(markerIcon),
+      // icon: BitmapDescriptor.fromBytes(markerIcon),
+      icon: BitmapDescriptor.fromBytes(resizedMarkerIcon),
       onTap: () {
         _selectedBranch = branch;
         setState(() {});
@@ -265,6 +271,17 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     setState(() {
       _myMarker.add(marker);
     });
+  }
+
+  Future<Uint8List> _resizeImage(Uint8List imageData) async {
+    // Resize the image to desired dimensions
+    List<int> compressedImage = await FlutterImageCompress.compressWithList(
+      imageData,
+      minHeight: 120, // Set your desired height
+      minWidth: 120, // Set your desired width
+      quality: 100, // Set quality factor
+    );
+    return Uint8List.fromList(compressedImage);
   }
 
   @override
