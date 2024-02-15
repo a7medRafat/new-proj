@@ -63,6 +63,13 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
 
+    if (_plateCharactersController.text.length < 2 ||
+        ((_carPlateNumbers?.length ?? 0) < 3) ||
+        (_carPlateNumbers?.length ?? 0) > 12) {
+      showCustomSnackBar(tr('car_plate_validation'), context, isToast: true);
+      return;
+    }
+
     CarsCubit cubit = CarsCubit.get(context);
     cubit.addCar(
         type: _carType ?? '',
@@ -258,10 +265,8 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                   pinBoxRadius: 8,
                                   pinBoxBorderWidth: 1,
                                   onTextChanged: (text) {
-                                    setState(() {
-                                      hasError = false;
-                                      _plateCharactersNotSet = false;
-                                    });
+                                    hasError = false;
+                                    _plateCharactersNotSet = false;
                                   },
                                   onDone: (text) {},
                                   pinBoxWidth: 60.w,

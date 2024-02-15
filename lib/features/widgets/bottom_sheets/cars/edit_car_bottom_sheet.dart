@@ -47,7 +47,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
 
   _submit() async {
     if (!_formKey.currentState!.validate() ||
-        _images.isEmpty ||
+        (_images.isEmpty && _uploadedImages.isEmpty) ||
         isBlank(_plateCharactersController.text)) {
       if (!_autoValidate) setState(() => _autoValidate = true);
       if (isBlank(_plateCharactersController.text)) {
@@ -55,7 +55,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
           setState(() => _plateCharactersNotSet = true);
         }
       }
-      if (_images.isEmpty) {
+      if (_images.isEmpty && _uploadedImages.isEmpty) {
         if (!_imagesNotSet) {
           setState(() => _imagesNotSet = true);
         }
@@ -65,6 +65,12 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
 
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
+    if (_plateCharactersController.text.length < 2 ||
+        ((_carPlateNumbers?.length ?? 0) < 3) ||
+        (_carPlateNumbers?.length ?? 0) > 12) {
+      showCustomSnackBar(tr('car_plate_validation'), context, isToast: true);
+      return;
+    }
 
     final CarCubit cubit = CarCubit.get(context);
     cubit.editCar(
@@ -153,6 +159,20 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   }
 
   @override
+  void initState() {
+    super.initState();
+
+    final CarCubit cubit = CarCubit.get(context);
+    _plateCharactersController.text = cubit.car.plate?.split(' ').first ?? '';
+    _carColor = cubit.car.color ?? '';
+    _carType = cubit.car.type ?? '';
+    _carPlateNumbers = cubit.car.plate?.split(' ').last ?? '';
+    if (_uploadedImages.isEmpty) {
+      _uploadedImages.addAll(cubit.car.images ?? []);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
@@ -174,15 +194,6 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
           }
         },
         builder: (context, state) {
-          final CarCubit cubit = CarCubit.get(context);
-          _plateCharactersController.text =
-              cubit.car.plate?.split(' ').first ?? '';
-          _carColor = cubit.car.color ?? '';
-          _carType = cubit.car.type ?? '';
-          _carPlateNumbers = cubit.car.plate?.split(' ').last ?? '';
-          if (_uploadedImages.isEmpty) {
-            _uploadedImages.addAll(cubit.car.images ?? []);
-          }
           return Form(
             key: _formKey,
             autovalidateMode: _autoValidate
@@ -290,10 +301,12 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                   pinBoxRadius: 8,
                                   pinBoxBorderWidth: 1,
                                   onTextChanged: (text) {
-                                    setState(() {
-                                      hasError = false;
-                                      _plateCharactersNotSet = false;
-                                    });
+                                    hasError = false;
+                                    _plateCharactersNotSet = false;
+                                    print(
+                                        'asjdlaskhdlk ${_plateCharactersController.text}');
+                                    // WidgetsBinding.instance.addPostFrameCallback((timeStamp) {setState(() {
+                                    // });});
                                   },
                                   onDone: (text) {},
                                   pinBoxWidth: 60.w,
