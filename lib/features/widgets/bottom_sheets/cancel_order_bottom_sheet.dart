@@ -152,7 +152,6 @@ class _CancelOrderBottomSheetState extends State<CancelOrderBottomSheet> {
                   listener: (context, state) {
                     if (state is CancelOrderErrorState) {
                       showCustomSnackBar(state.error, context, isToast: true);
-                      ordersCubit.getOrders();
                       if (state.statusCode == 401) {
                         Navigator.pushAndRemoveUntil(
                             context,

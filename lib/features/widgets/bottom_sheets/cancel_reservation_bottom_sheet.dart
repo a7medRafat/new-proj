@@ -154,7 +154,6 @@ class _CancelReservationBottomSheetState
                   listener: (context, state) {
                     if (state is CancelReservationErrorState) {
                       showCustomSnackBar(state.error, context, isToast: true);
-                      reservationsCubit.getReservations();
                       if (state.statusCode == 401) {
                         Navigator.pushAndRemoveUntil(
                             context,
