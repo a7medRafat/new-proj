@@ -53,7 +53,7 @@
   "card_number_validation": "Please enter the card number",
   "cart": "Cart",
   "cart_orders": "Orders in cart",
-  "ccv_length_validation": "You must enter 3 numbers",
+  "ccv_length_validation": "You must enter 3 numbers ccv",
   "ccv_validation": "Required",
   "change_language": "Change language",
   "edit_profile": "Edit My Profile",
@@ -253,5 +253,6 @@
   "stop": "Stop",
   "check_internet": "Please check your internet connection and try again",
   "too_many_attempts": "Too many attempts please try again after a while",
-  "branch_not_available": "This branch not available in this time. Please try again when available"
+  "branch_not_available": "This branch not available in this time. Please try again when available",
+  "refresh_completed": "Refresh Completed"
 }

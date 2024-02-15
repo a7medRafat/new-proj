@@ -48,7 +48,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
       if (!_autoValidate) setState(() => _autoValidate = true);
       return;
     }
-    if (_selectedCard != null && isBlank(_savedCardCvv)) {
+    if (_selectedCard != null && isBlank(_savedCardCvv) ||
+        _savedCardCvv?.length != 3) {
+      if (_savedCardCvv?.length != 3) {
+        showCustomSnackBar(tr('ccv_length_validation'), context);
+        return;
+      }
       showCustomSnackBar(tr('enter_cvv'), context, bottomPadding: 100);
       return;
     }

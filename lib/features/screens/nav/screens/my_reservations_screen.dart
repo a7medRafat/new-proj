@@ -92,7 +92,22 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
         body: SmartRefresher(
           enablePullDown: true,
           enablePullUp: false,
-          header: const WaterDropHeader(),
+          header: WaterDropHeader(
+            complete: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                const Icon(
+                  Icons.done,
+                  color: Colors.grey,
+                ),
+                15.pw,
+                Text(
+                  tr('refresh_completed'),
+                  style: const TextStyle(color: Colors.grey),
+                )
+              ],
+            ),
+          ),
           controller: _refreshController,
           onRefresh: _getData,
           child: BlocConsumer<ReservationsCubit, ReservationsStates>(
