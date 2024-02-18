@@ -255,5 +255,20 @@
   "too_many_attempts": "Too many attempts please try again after a while",
   "branch_not_available": "This branch not available in this time. Please try again when available",
   "refresh_completed": "Refresh Completed",
-  "car_plate_validation": "Enter a valid car plate"
+  "car_plate_validation": "Enter a valid car plate",
+  "have_problem": "Do you have a problem?",
+  "contact_us": "Contact Us",
+  "submit": "Submit",
+  "add_problem": "Tell us about your problem to help you.",
+  "problem": "Problem",
+  "enter_your_problem": "Describe your problem",
+  "problem_validation": "Please enter your problem",
+  "problem_min_length_validation": "The description consists of 20 letters or more",
+  "subject": "Subject",
+  "enter_subject": "Enter subject",
+  "subject_validation": "The description consists of 20 letters or more",
+  "subject_min_length_validation": "Subject consists of 3 letters or more",
+  "subject_max_length_validation": "Subject consists of only 50 letters",
+  "subject_invalid": "Please enter a valid subject with characters only",
+  "problem_successfully_sent": "Your problem successfully sent"
 }

@@ -56,7 +56,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
             statusCode: value.statusCode));
         return [];
       } else if (value.statusCode == 404) {
-        emit(SearchBranchesErrorState(data['message']['errors'][0]));
+        emit(SearchBranchesErrorState(data['message']));
         return [];
       } else if (value.statusCode == 442) {
         emit(SearchBranchesErrorState(data['message']));
@@ -133,7 +133,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         emit(GetBranchesErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(GetBranchesErrorState(data['message']['errors'][0]));
+        emit(GetBranchesErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(GetBranchesErrorState(data['message']));
       } else {
@@ -190,7 +190,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         emit(GetBranchesErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(GetBranchesErrorState(data['message']['errors'][0]));
+        emit(GetBranchesErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(GetBranchesErrorState(data['message']));
       } else {
@@ -239,7 +239,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         emit(GetSpecialOfferBranchesErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(GetSpecialOfferBranchesErrorState(data['message']['errors'][0]));
+        emit(GetSpecialOfferBranchesErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(GetSpecialOfferBranchesErrorState(data['message']));
       } else {
@@ -284,7 +284,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         emit(GetFavBranchesErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(GetFavBranchesErrorState(data['message']['errors'][0]));
+        emit(GetFavBranchesErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(GetFavBranchesErrorState(data['message']));
       } else {

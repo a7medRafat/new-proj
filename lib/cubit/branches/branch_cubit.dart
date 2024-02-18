@@ -42,7 +42,7 @@ class BranchCubit extends Cubit<BranchesStates> {
         emit(AddFavBranchErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(AddFavBranchErrorState(data['message']['errors'][0]));
+        emit(AddFavBranchErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(AddFavBranchErrorState(data['message']));
       } else {
@@ -80,7 +80,7 @@ class BranchCubit extends Cubit<BranchesStates> {
         emit(GetBranchDetailsErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(GetBranchDetailsErrorState(data['message']['errors'][0]));
+        emit(GetBranchDetailsErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(GetBranchDetailsErrorState(data['message']));
       } else {
@@ -121,7 +121,7 @@ class BranchCubit extends Cubit<BranchesStates> {
         emit(RateBranchErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(RateBranchErrorState(data['message']['errors'][0]));
+        emit(RateBranchErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(RateBranchErrorState(data['message']));
       } else {

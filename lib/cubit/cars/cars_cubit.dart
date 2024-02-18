@@ -60,7 +60,7 @@ class CarsCubit extends Cubit<CarsStates> {
         UserModel.deleteToken();
         emit(AddCarErrorState(data['message'], statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(AddCarErrorState(data['message']['errors'][0]));
+        emit(AddCarErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(AddCarErrorState(data['message']));
       } else {
@@ -103,7 +103,7 @@ class CarsCubit extends Cubit<CarsStates> {
         UserModel.deleteToken();
         emit(GetCarsErrorState(data['message'], statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(GetCarsErrorState(data['message']['errors'][0]));
+        emit(GetCarsErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(GetCarsErrorState(data['message']));
       } else {
@@ -140,7 +140,7 @@ class CarsCubit extends Cubit<CarsStates> {
         emit(
             DeleteCarErrorState(data['message'], statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(DeleteCarErrorState(data['message']['errors'][0]));
+        emit(DeleteCarErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(DeleteCarErrorState(data['message']));
       } else {

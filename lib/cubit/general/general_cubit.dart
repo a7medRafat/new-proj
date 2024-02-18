@@ -51,7 +51,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 404) {
-        emit(GetDataErrorState(data['message']['errors'][0]));
+        emit(GetDataErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(GetDataErrorState(data['message']));
       } else {
@@ -81,7 +81,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 404) {
-        emit(GetSettingsErrorState(data['message']['errors'][0]));
+        emit(GetSettingsErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(GetSettingsErrorState(data['message']));
       } else {
@@ -115,7 +115,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 404) {
-        emit(GetFaqErrorState(data['message']['errors'][0]));
+        emit(GetFaqErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(GetFaqErrorState(data['message']));
       } else {
@@ -149,7 +149,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 404) {
-        emit(GetSlidersErrorState(data['message']['errors'][0]));
+        emit(GetSlidersErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(GetSlidersErrorState(data['message']));
       } else {
@@ -237,7 +237,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
         emit(GetCategoriesErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(GetCategoriesErrorState(data['message']['errors'][0]));
+        emit(GetCategoriesErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(GetCategoriesErrorState(data['message']));
       } else {

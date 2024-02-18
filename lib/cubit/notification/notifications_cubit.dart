@@ -45,7 +45,7 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
         emit(GetNotificationsErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(GetNotificationsErrorState(data['message']['errors'][0]));
+        emit(GetNotificationsErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(GetNotificationsErrorState(data['message']));
       } else {
@@ -83,7 +83,7 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
         emit(DeleteNotificationErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(DeleteNotificationErrorState(data['message']['errors'][0]));
+        emit(DeleteNotificationErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(DeleteNotificationErrorState(data['message']));
       } else {
@@ -121,7 +121,7 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
         emit(DeleteNotificationErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(DeleteNotificationErrorState(data['message']['errors'][0]));
+        emit(DeleteNotificationErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(DeleteNotificationErrorState(data['message']));
       } else {

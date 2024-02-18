@@ -24,6 +24,7 @@ class ApiNames {
   ///======================== Auth ========================///
   static const String login = 'client/login';
   static const String resetPassword = 'client/reset-password';
+  static const String contactUs = 'client/contact-us';
   static const String logout = 'client/logout';
   static const String verifyOTP = 'client/verifyAccount';
   static const String resendOTP = 'client/resendVerifiyOtp';

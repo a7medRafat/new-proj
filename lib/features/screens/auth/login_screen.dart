@@ -9,6 +9,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/auth/auth_states.dart';
+import 'package:jai/features/screens/auth/contact_us_screen.dart';
 import 'package:jai/features/screens/auth/otp_screen.dart';
 import 'package:jai/features/screens/auth/signup_screen.dart';
 import 'package:jai/features/screens/nav/nav_screen.dart';
@@ -292,6 +293,44 @@ class _LoginScreenState extends State<LoginScreen> {
                               WidgetSpan(child: 4.pw),
                               TextSpan(
                                   text: tr('create_account'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelMedium
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w400,
+                                          decoration:
+                                              TextDecoration.underline)),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Center(
+                      child: TextButton(
+                        onPressed: () => Navigator.push(
+                          context,
+                          CupertinoPageRoute(
+                            fullscreenDialog: true,
+                            builder: (_) => const ContactUsScreen(),
+                          ),
+                        ),
+                        child: Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                  text: tr('have_problem'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w400)),
+                              WidgetSpan(child: 4.pw),
+                              TextSpan(
+                                  text: tr('contact_us'),
                                   style: Theme.of(context)
                                       .textTheme
                                       .labelMedium

@@ -39,7 +39,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
         emit(ApplyOrderErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(ApplyOrderErrorState(data['message']['errors'][0]));
+        emit(ApplyOrderErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(ApplyOrderErrorState(data['message']));
       } else {
@@ -76,7 +76,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
         emit(ApplyOrderErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(ApplyOrderErrorState(data['message']['errors'][0]));
+        emit(ApplyOrderErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(ApplyOrderErrorState(data['message']));
       } else {

@@ -39,7 +39,7 @@ class NotificationCubit extends Cubit<NotificationsStates> {
         emit(ReadNotificationsErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(ReadNotificationsErrorState(data['message']['errors'][0]));
+        emit(ReadNotificationsErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(ReadNotificationsErrorState(data['message']));
       } else {

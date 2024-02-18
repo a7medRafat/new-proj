@@ -52,7 +52,7 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
         emit(AddFavLocationErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(AddFavLocationErrorState(data['message']['errors'][0]));
+        emit(AddFavLocationErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(AddFavLocationErrorState(data['message']));
       } else {
@@ -91,7 +91,7 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
         emit(AddFavLocationErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(AddFavLocationErrorState(data['message']['errors'][0]));
+        emit(AddFavLocationErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(AddFavLocationErrorState(data['message']));
       } else {
@@ -134,7 +134,7 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
         emit(GetFavLocationErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(GetFavLocationErrorState(data['message']['errors'][0]));
+        emit(GetFavLocationErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(GetFavLocationErrorState(data['message']));
       } else {

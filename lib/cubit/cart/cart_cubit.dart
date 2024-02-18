@@ -61,7 +61,7 @@ class CartCubit extends Cubit<CartStates> {
         emit(
             AddToCartErrorState(data['message'], statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(AddToCartErrorState(data['message']['errors'][0]));
+        emit(AddToCartErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(AddToCartErrorState(data['message']));
       } else {
@@ -99,7 +99,7 @@ class CartCubit extends Cubit<CartStates> {
         emit(UpdateCartItemErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(UpdateCartItemErrorState(data['message']['errors'][0]));
+        emit(UpdateCartItemErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(UpdateCartItemErrorState(data['message']));
       } else {
@@ -136,7 +136,7 @@ class CartCubit extends Cubit<CartStates> {
         emit(DeleteCartItemErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(DeleteCartItemErrorState(data['message']['errors'][0]));
+        emit(DeleteCartItemErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(DeleteCartItemErrorState(data['message']));
       } else {
@@ -183,7 +183,7 @@ class CartCubit extends Cubit<CartStates> {
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         // appliedCoupon = null;
-        emit(UpdateDeliveryTypeErrorState(data['message']['errors'][0]));
+        emit(UpdateDeliveryTypeErrorState(data['message']));
       } else if (value.statusCode == 442) {
         // appliedCoupon = null;
         emit(UpdateDeliveryTypeErrorState(data['message']));
@@ -230,7 +230,7 @@ class CartCubit extends Cubit<CartStates> {
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         // appliedCoupon = null;
-        emit(ApplyCouponErrorState(data['message']['errors'][0]));
+        emit(ApplyCouponErrorState(data['message']));
       } else if (value.statusCode == 442) {
         // appliedCoupon = null;
         emit(ApplyCouponErrorState(data['message']));
@@ -277,7 +277,7 @@ class CartCubit extends Cubit<CartStates> {
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
         appliedCoupon = null;
-        emit(CheckCouponErrorState(data['message']['errors'][0]));
+        emit(CheckCouponErrorState(data['message']));
       } else if (value.statusCode == 442) {
         appliedCoupon = null;
         emit(CheckCouponErrorState(data['message']));

@@ -92,3 +92,16 @@ class UpdateProfileErrorState extends AuthStates {
 }
 
 class UpdateProfileLoadingState extends AuthStates {}
+
+class ContactUsSuccessState extends AuthStates {
+  ContactUsSuccessState({required this.message});
+  String message;
+}
+
+class ContactUsErrorState extends AuthStates {
+  ContactUsErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class ContactUsLoadingState extends AuthStates {}

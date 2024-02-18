@@ -44,7 +44,7 @@ class AuthCubit extends Cubit<AuthStates> {
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 404) {
-        emit(RegisterErrorState(data['message']['errors'][0]));
+        emit(RegisterErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(RegisterErrorState(data['message']));
       } else {
@@ -88,7 +88,7 @@ class AuthCubit extends Cubit<AuthStates> {
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 404) {
-        emit(LoginErrorState(data['message']['errors'][0]));
+        emit(LoginErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(LoginErrorState(data['message']));
       } else {
@@ -174,6 +174,44 @@ class AuthCubit extends Cubit<AuthStates> {
     });
   }
 
+  Future<void> contactUs({
+    required String phone,
+    required String name,
+    required String problem,
+    required String subject,
+  }) async {
+    emit(ContactUsLoadingState());
+    await _api.postData(
+      ApiNames.contactUs,
+      body: {
+        'phone': '966$phone',
+        'name': name,
+        'subject': subject,
+        'message': problem,
+      },
+    ).then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        emit(ContactUsSuccessState(message: tr('problem_successfully_sent')));
+      } else if (value.statusCode == 404) {
+        emit(ContactUsErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(ContactUsErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(ContactUsErrorState('${data['message']}'));
+        } else {
+          emit(ContactUsErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(ContactUsErrorState(e.toString()));
+    });
+  }
+
   Future<void> getProfile() async {
     emit(GetProfileLoadingState());
     final token = await UserModel.getToken;
@@ -241,7 +279,7 @@ class AuthCubit extends Cubit<AuthStates> {
         emit(UpdateProfileErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        emit(UpdateProfileErrorState(data['message']['errors'][0]));
+        emit(UpdateProfileErrorState(data['message']));
       } else if (value.statusCode == 442) {
         emit(UpdateProfileErrorState(data['message']));
       } else {
