@@ -51,10 +51,10 @@ class _CustomTabBarState extends State<CustomTabBar>
         indicatorPadding: EdgeInsets.zero,
         labelPadding: const EdgeInsets.symmetric(horizontal: 8),
         dividerColor: Colors.transparent,
-        dividerHeight: 0,
+        // dividerHeight: 0,
         padding: EdgeInsets.zero,
         indicatorColor: Colors.transparent,
-        tabAlignment: TabAlignment.fill,
+        // tabAlignment: TabAlignment.fill,
         indicatorSize: TabBarIndicatorSize.tab,
         onTap: (value) {
           widget.onTap(value);

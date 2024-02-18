@@ -106,8 +106,8 @@ class _MenuViewState extends State<MenuView> {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       labelPadding: const EdgeInsets.symmetric(horizontal: 8),
                       dividerColor: Colors.transparent,
-                      dividerHeight: 0,
-                      tabAlignment: TabAlignment.start,
+                      // dividerHeight: 0,
+                      // tabAlignment: TabAlignment.start,
                       indicatorColor:
                           Theme.of(context).textTheme.headlineSmall?.color,
                       onTap: (value) {
@@ -138,21 +138,22 @@ class _MenuViewState extends State<MenuView> {
               22.ph,
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child:
-                  state is GetMealsLoadingState?Center(
-                    child: Platform.isAndroid
-                        ? const CircularProgressIndicator()
-                        : const CupertinoActivityIndicator(),
-                  ): Column(
-                  children: cubit.meals
-                          ?.map(
-                            (meal) => BlocProvider<MealCubit>(
-                                create: (_) => MealCubit(meal),
-                                child: const MealCard()),
-                          )
-                          .toList() ??
-                      [],
-                ),
+                child: state is GetMealsLoadingState
+                    ? Center(
+                        child: Platform.isAndroid
+                            ? const CircularProgressIndicator()
+                            : const CupertinoActivityIndicator(),
+                      )
+                    : Column(
+                        children: cubit.meals
+                                ?.map(
+                                  (meal) => BlocProvider<MealCubit>(
+                                      create: (_) => MealCubit(meal),
+                                      child: const MealCard()),
+                                )
+                                .toList() ??
+                            [],
+                      ),
               ),
             ],
           ),
