@@ -30,7 +30,7 @@ class PaymentForm extends StatefulWidget {
 
 class _PaymentFormState extends State<PaymentForm> {
   final TextEditingController _dateController = TextEditingController();
-  String? _date = DateFormat('yyyy-MM-dd').format(DateTime.now());
+  String? _date = DateFormat('yyyy-MM-dd', 'en').format(DateTime.now());
   DateTime? date;
   bool _saveCard = false;
   String? _selectedMethod;
@@ -132,7 +132,7 @@ class _PaymentFormState extends State<PaymentForm> {
                     );
 
                     if (date != null) {
-                      _date = DateFormat('yy/MM').format(date!);
+                      _date = DateFormat('yy/MM', 'en').format(date!);
                       _dateController.text = _date ?? "";
                     }
                     setState(() {});

@@ -187,7 +187,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
                       if (date != null) {
                         _birthdateController.text =
-                            DateFormat('y-MM-dd').format(date);
+                            DateFormat('y-MM-dd', 'en').format(date);
                         setState(() {});
                       }
                     },

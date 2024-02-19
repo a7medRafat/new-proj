@@ -229,7 +229,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                       ),
                       4.pw,
                       Text(
-                        DateFormat('dd/MM/y')
+                        DateFormat('dd/MM/y', 'en')
                             .format(reservation.createdAt ?? DateTime.now()),
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_DEFAULT,

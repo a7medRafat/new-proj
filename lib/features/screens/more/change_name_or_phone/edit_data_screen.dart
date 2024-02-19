@@ -219,7 +219,8 @@ class _EditDataScreenState extends State<EditDataScreen> {
 
                                   if (date != null) {
                                     _birthdateController.text =
-                                        DateFormat('dd-MM-y').format(date);
+                                        DateFormat('dd-MM-y', 'en')
+                                            .format(date);
                                     setState(() {});
                                   }
                                 },

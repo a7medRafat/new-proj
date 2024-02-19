@@ -63,7 +63,7 @@ class _TableBookingViewState extends State<TableBookingView> {
     cubit.addReservation(
       name: _name,
       branchId: branchCubit.branch.id,
-      date: DateFormat('y-MM-dd').format(_selectedDate),
+      date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
       membersCount: _membersCount,
       note: _notes,
       phone: _phone,
