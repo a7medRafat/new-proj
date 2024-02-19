@@ -15,6 +15,7 @@ import 'package:jai/features/widgets/cards/base/empty_widget.dart';
 import 'package:jai/features/widgets/cards/notifications/notification_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:jai/features/widgets/pop_ups/confirm_cancel_popup.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class NotificationsScreen extends StatefulWidget {
@@ -69,46 +70,79 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             actions: [
               if (cubit.notifications?.isNotEmpty ?? false)
                 IconButton(
-                  onPressed: cubit.deleteNotifications,
+                  onPressed: () {
+                    showDialog(
+                        context: context,
+                        builder: (_) => ConfirmCancelPopUp(
+                            isDelete: true,
+                            onConfirm: () {
+                              cubit.deleteNotifications();
+
+                              if (!mounted) return;
+                              Navigator.pop(context);
+                            }));
+                  },
                   icon: SvgPicture.asset('delete'.toSvg),
                 ),
             ],
             elevation: 0,
           ),
-          body: SmartRefresher(
-            enablePullDown: true,
-            enablePullUp: false,
-            header: WaterDropHeader(
-              complete: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  const Icon(
-                    Icons.done,
-                    color: Colors.grey,
-                  ),
-                  15.pw,
-                  Text(
-                    tr('refresh_completed'),
-                    style: const TextStyle(color: Colors.grey),
-                  )
-                ],
-              ),
-            ),
-            controller: _refreshController,
-            onRefresh: _getData,
-            child: state is GetNotificationsLoadingState ||
-                    state is DeleteNotificationLoadingState
-                ? Center(
-                    child: Platform.isAndroid
-                        ? const CircularProgressIndicator()
-                        : const CupertinoActivityIndicator(),
-                  )
-                : cubit.notifications?.isEmpty ?? true
-                    ? EmptyWidget(
+          body: state is GetNotificationsLoadingState ||
+                  state is DeleteNotificationLoadingState
+              ? Center(
+                  child: Platform.isAndroid
+                      ? const CircularProgressIndicator()
+                      : const CupertinoActivityIndicator(),
+                )
+              : cubit.notifications?.isEmpty ?? true
+                  ? SmartRefresher(
+                      enablePullDown: true,
+                      enablePullUp: false,
+                      header: WaterDropHeader(
+                        complete: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            const Icon(
+                              Icons.done,
+                              color: Colors.grey,
+                            ),
+                            15.pw,
+                            Text(
+                              tr('refresh_completed'),
+                              style: const TextStyle(color: Colors.grey),
+                            )
+                          ],
+                        ),
+                      ),
+                      controller: _refreshController,
+                      onRefresh: _getData,
+                      child: EmptyWidget(
                         title: tr('notifications_empty'),
                         assetPath: 'notification_empty'.toSvg,
-                      )
-                    : SlidableAutoCloseBehavior(
+                      ),
+                    )
+                  : SlidableAutoCloseBehavior(
+                      child: SmartRefresher(
+                        enablePullDown: true,
+                        enablePullUp: false,
+                        header: WaterDropHeader(
+                          complete: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              const Icon(
+                                Icons.done,
+                                color: Colors.grey,
+                              ),
+                              15.pw,
+                              Text(
+                                tr('refresh_completed'),
+                                style: const TextStyle(color: Colors.grey),
+                              )
+                            ],
+                          ),
+                        ),
+                        controller: _refreshController,
+                        onRefresh: _getData,
                         child: ListView(
                           physics: const BouncingScrollPhysics(),
                           padding: const EdgeInsets.symmetric(
@@ -128,7 +162,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               [],
                         ),
                       ),
-          ),
+                    ),
         );
       },
     );

@@ -244,6 +244,8 @@
   "your_location": "Your Location",
   "fingerprint_login": "Put your fingerprint to login immediately",
   "sure_delete": "Are you sure you want delete your account?",
+  "sure_delete_notifications": "Are you sure you want delete your notifications?",
+  "yes": "Yes",
   "no_data": "There is no data to show",
   "server_error": "An error occurred, please try again",
   "wrong_code": "Wrong Coupon Code",
