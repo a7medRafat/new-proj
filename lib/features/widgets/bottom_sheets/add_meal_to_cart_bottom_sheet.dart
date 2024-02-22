@@ -234,16 +234,50 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                         FontWeight.w700),
                                           ),
                                           6.ph,
-                                          Text(
-                                            '${_selectedSize?.price ?? cubit.meal.price} ${tr('rs')}',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall
-                                                ?.copyWith(
-                                                    fontSize: Dimensions
-                                                        .FONT_SIZE_SMALL,
-                                                    fontWeight:
-                                                        FontWeight.w700),
+                                          Row(
+                                            children: [
+                                              Text(
+                                                '${_selectedSize?.price ?? cubit.meal.price} ${tr('rs')}',
+                                                style: (cubit.meal.offerPrice ??
+                                                            0) >
+                                                        0
+                                                    ? Theme.of(context)
+                                                        .textTheme
+                                                        .displayMedium
+                                                        ?.copyWith(
+                                                            fontSize: Dimensions
+                                                                .FONT_SIZE_SMALL,
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                            decoration:
+                                                                TextDecoration
+                                                                    .lineThrough)
+                                                    : Theme.of(context)
+                                                        .textTheme
+                                                        .bodySmall
+                                                        ?.copyWith(
+                                                            fontSize: Dimensions
+                                                                .FONT_SIZE_SMALL,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .w700),
+                                              ),
+                                              if ((cubit.meal.offerPrice ?? 0) >
+                                                  0) ...{
+                                                4.pw,
+                                                Text(
+                                                  '${cubit.meal.offerPrice} ${tr('rs')}',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .labelMedium
+                                                      ?.copyWith(
+                                                          fontSize: Dimensions
+                                                              .FONT_SIZE_SMALL,
+                                                          fontWeight:
+                                                              FontWeight.w700),
+                                                ),
+                                              },
+                                            ],
                                           ),
                                           Row(
                                             children: [

@@ -89,14 +89,38 @@ class _MealCardState extends State<MealCard> {
                         ],
                       ),
                       4.ph,
-                      Text(
-                        '${mealCubit.meal.price} ${tr('rs')}',
-                        style: Theme.of(context)
-                            .textTheme
-                            .labelMedium
-                            ?.copyWith(
-                                fontSize: Dimensions.FONT_SIZE_SMALL,
-                                fontWeight: FontWeight.w700),
+                      Row(
+                        children: [
+                          Text(
+                            '${mealCubit.meal.price} ${tr('rs')}',
+                            style: (mealCubit.meal.offerPrice ?? 0) > 0
+                                ? Theme.of(context)
+                                    .textTheme
+                                    .displayMedium
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                                        fontWeight: FontWeight.w700,
+                                        decoration: TextDecoration.lineThrough)
+                                : Theme.of(context)
+                                    .textTheme
+                                    .labelMedium
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                                        fontWeight: FontWeight.w700),
+                          ),
+                          if ((mealCubit.meal.offerPrice ?? 0) > 0) ...{
+                            4.pw,
+                            Text(
+                              '${mealCubit.meal.offerPrice} ${tr('rs')}',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelMedium
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                                      fontWeight: FontWeight.w700),
+                            ),
+                          }
+                        ],
                       ),
                     ],
                   ),
