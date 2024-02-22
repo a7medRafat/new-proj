@@ -59,7 +59,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
       mealId: mealCubit.meal.id!,
       quantity: _quantity,
       notes: _notes,
-      sizeId: _selectedSize!.id,
+      sizeId: _selectedSize?.id,
       extras: extrasData,
       orderTogethers: _selectedOrderTogetherMeals,
     );
@@ -117,7 +117,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
         } else if (mealState is meal_state.GetMealDetailsSuccessState) {
           final MealCubit cubit = MealCubit.get(context);
           _favourite = cubit.meal.favourite ?? false;
-          _selectedSize = cubit.meal.sizes?.first;
+          _selectedSize = cubit.meal.sizes?.firstOrNull;
         }
         if (mealState is meal_state.GetMealsErrorState) {
           showCustomSnackBar(mealState.error, context,
