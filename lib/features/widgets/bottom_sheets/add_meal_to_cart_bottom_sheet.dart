@@ -86,7 +86,9 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
     final MealCubit cubit = MealCubit.get(context);
     final totalPrice = _quantity *
         (_selectedSize?.price ??
-            (cubit.meal.offerPrice ?? cubit.meal.price ?? 0));
+            (cubit.meal.offerPrice == null || cubit.meal.offerPrice == 0
+                ? (cubit.meal.price ?? 0)
+                : (cubit.meal.offerPrice ?? 0)));
     num extrasPrice = 0;
     for (final selectedExtra in _selectedExtras) {
       extrasPrice += selectedExtra.price ?? 0;
