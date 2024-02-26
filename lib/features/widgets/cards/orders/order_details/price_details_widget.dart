@@ -11,7 +11,7 @@ class PriceDetailsWidget extends StatelessWidget {
   _calculateTotal(BuildContext context) {
     final cubit = OrderCubit.get(context);
     final order = cubit.order;
-    return (order.paymentSummary?.price ?? 0) +
+    return (order.paymentSummary?.price ?? 0) -
         (order.paymentSummary?.discount ?? 0) +
         (order.paymentSummary?.extras ?? 0) +
         (order.paymentSummary?.tax ?? 0);
