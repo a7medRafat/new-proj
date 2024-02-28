@@ -13,7 +13,7 @@ class CartPriceDetailsWidget extends StatelessWidget {
   _calculateAmount(BuildContext context) {
     final cart = CartCubit.get(context).cart;
 
-    return (cart?.amount ?? 0) + (cart?.discountAmount ?? 0);
+    return (cart?.amount ?? 0) - (cart?.discountAmount ?? 0);
   }
 
   _calculateCouponAmount(BuildContext context) {
@@ -60,7 +60,7 @@ class CartPriceDetailsWidget extends StatelessWidget {
         const Divider(),
         DetailsRow(
           title: tr('total'),
-          data: '${cart?.amount} ${tr('rs')}',
+          data: '${_calculateAmount(context)} ${tr('rs')}',
           isSecondaryColor: true,
           withBackground: true,
         ),

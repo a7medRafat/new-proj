@@ -31,13 +31,15 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
   }) async {
     emit(AddReservationLoadingState());
     final token = await UserModel.getToken;
-
+    if (phone?.startsWith('0') ?? false) {
+      phone = phone?.replaceFirst('0', '');
+    }
     await _api
         .postData(
       ApiNames.addReservation,
       body: {
         'name': name,
-        'phone': phone,
+        'phone': '966$phone',
         'members_count': membersCount,
         'date': date,
         'table_position': tablePosition,

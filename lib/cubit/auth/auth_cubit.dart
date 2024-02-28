@@ -25,6 +25,9 @@ class AuthCubit extends Cubit<AuthStates> {
     bool isRegistration = false,
   }) async {
     emit(RegisterLoadingState());
+    if (phone.startsWith('0')) {
+      phone = phone.replaceFirst('0', '');
+    }
     await _api.postData(
       ApiNames.login,
       body: {
@@ -69,6 +72,9 @@ class AuthCubit extends Cubit<AuthStates> {
     bool isRegistration = false,
   }) async {
     emit(LoginLoadingState());
+    if (phone.startsWith('0')) {
+      phone = phone.replaceFirst('0', '');
+    }
     await _api.postData(
       ApiNames.login,
       body: {
@@ -181,6 +187,9 @@ class AuthCubit extends Cubit<AuthStates> {
     required String subject,
   }) async {
     emit(ContactUsLoadingState());
+    if (phone.startsWith('0')) {
+      phone = phone.replaceFirst('0', '');
+    }
     await _api.postData(
       ApiNames.contactUs,
       body: {
