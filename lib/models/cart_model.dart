@@ -7,6 +7,7 @@ class CartModel {
   int? id;
   int? branchId;
   int? deliveryTypeId;
+  bool? isBranchCarDelivering;
   String? deliveryType;
   int? carId;
   String? processingTime;
@@ -22,6 +23,7 @@ class CartModel {
       this.branchId,
       this.deliveryTypeId,
       this.deliveryType,
+      this.isBranchCarDelivering,
       this.carId,
       this.processingTime,
       this.amount,
@@ -36,6 +38,7 @@ class CartModel {
     branchId = json['branchId'];
     deliveryTypeId = json['delivery_type_id'];
     deliveryType = json['delivery_type'];
+    isBranchCarDelivering = json['is_branch_car_delivering'];
     carId = json['car_id'];
     processingTime = json['processing_time'];
     amount = json['amount'];

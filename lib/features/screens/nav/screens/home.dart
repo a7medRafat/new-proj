@@ -360,9 +360,24 @@ class _HomeScreenState extends State<HomeScreen> {
                                               CarouselSlider.builder(
                                                 options: CarouselOptions(
                                                   height: 140,
-                                                  viewportFraction: 5 / 6,
-                                                  enableInfiniteScroll: true,
-                                                  autoPlay: true,
+                                                  viewportFraction: generalCubit
+                                                              .sliders!
+                                                              .length ==
+                                                          1
+                                                      ? 1
+                                                      : 5 / 6,
+                                                  enableInfiniteScroll:
+                                                      generalCubit.sliders!
+                                                              .isNotEmpty &&
+                                                          generalCubit.sliders!
+                                                                  .length !=
+                                                              1,
+                                                  autoPlay: generalCubit
+                                                          .sliders!
+                                                          .isNotEmpty &&
+                                                      generalCubit.sliders!
+                                                              .length !=
+                                                          1,
                                                   scrollDirection:
                                                       Axis.horizontal,
                                                   onPageChanged: (index, _) {
@@ -377,7 +392,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                         int index, int i) {
                                                   return Container(
                                                     margin: const EdgeInsets
-                                                        .symmetric(
+                                                            .symmetric(
                                                         horizontal: 4),
                                                     child: ClipRRect(
                                                       borderRadius:

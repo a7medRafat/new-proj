@@ -140,7 +140,11 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                                   SvgPicture.asset('booking'.toSvg),
                                   6.pw,
                                 },
-                                SvgPicture.asset('car'.toSvg),
+                                if (branchCubit.branch.carDelivering ??
+                                    false) ...{
+                                  SvgPicture.asset('car'.toSvg),
+                                  6.pw,
+                                },
                               ],
                             ),
                           ],

@@ -58,10 +58,12 @@ class _CartMealCardState extends State<CartMealCard> {
           Expanded(
             child: InkWell(
               onTap: () async {
+                final CartCubit cubit = CartCubit.get(context);
                 if (await Vibration.hasVibrator() ?? false) {
                   Vibration.vibrate(duration: 100);
                 }
                 widget.onDelete(widget.cartDetails.id!);
+                cubit.getCartCounts(withoutReload: true);
               },
               child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
@@ -185,7 +187,7 @@ class _CartMealCardState extends State<CartMealCard> {
                       (extra) => Padding(
                         padding: EdgeInsets.symmetric(horizontal: 64.w),
                         child: Text(
-                          extra.name ?? '',
+                          '${extra.name ?? ''} (${extra.quantity ?? 0})',
                           style: Theme.of(context)
                               .textTheme
                               .labelLarge

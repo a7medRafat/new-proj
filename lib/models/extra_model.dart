@@ -3,12 +3,14 @@ class ExtraModel {
   String? name;
   num? price;
   int? branchId;
+  int? quantity;
 
   ExtraModel({
     this.id,
     this.name,
     this.price,
     this.branchId,
+    this.quantity,
   });
 
   ExtraModel.fromJson(Map<String, dynamic> json) {
@@ -16,5 +18,6 @@ class ExtraModel {
     name = json['name'];
     price = json['price'];
     branchId = json['branch_id'];
+    quantity = json['quantity'];
   }
 }

@@ -193,59 +193,65 @@ class _CartScreenState extends State<CartScreen> {
                         ),
                       ),
                       24.ph,
-                      Text(
-                        tr('receive_way'),
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w700),
-                      ),
-                      6.ph,
-                      Row(
-                        children: [
-                          Expanded(
-                            child: ReceiveTypeSelector(
-                              onTap: () {
-                                if (_selectedTab == 0) return;
-                                _selectedTab = 0;
-                                _carSelected = null;
-                                setState(() {});
-                                cubit.updateDeliveryType(deliveryType: 1);
-                              },
-                              title: tr('from_store'),
-                              assetPath: 'type_receiving'.toSvg,
-                              selected: _selectedTab == 0,
-                            ),
-                          ),
-                          10.pw,
-                          Expanded(
-                            child: ReceiveTypeSelector(
-                              onTap: () async {
-                                if (_selectedTab == 1) return;
-                                _selectedTab = 1;
-                                _carSelected = await Navigator.push(
-                                    context,
-                                    CupertinoPageRoute(
-                                        builder: (_) => const MyCarsScreen(
-                                            selector: true)));
-                                if (_carSelected == null) {
+                      if (cubit.cart?.isBranchCarDelivering ?? false) ...{
+                        Text(
+                          tr('receive_way'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelLarge
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                  fontWeight: FontWeight.w700),
+                        ),
+                        6.ph,
+                        Row(
+                          children: [
+                            Expanded(
+                              child: ReceiveTypeSelector(
+                                onTap: () {
+                                  if (_selectedTab == 0) return;
                                   _selectedTab = 0;
-                                  return;
-                                }
-                                cubit.updateDeliveryType(
-                                    deliveryType: 2, carId: _carSelected!.id!);
-                                setState(() {});
-                              },
-                              title: _carSelected != null ||
-                                      cubit.cart?.car != null
-                                  ? '(${_carSelected?.type ?? cubit.cart?.car?.type})'
-                                  : tr('to_car'),
-                              assetPath: 'type_car'.toSvg,
-                              selected: _selectedTab == 1,
+                                  _carSelected = null;
+                                  setState(() {});
+                                  cubit.updateDeliveryType(deliveryType: 1);
+                                },
+                                title: tr('from_store'),
+                                assetPath: 'type_receiving'.toSvg,
+                                selected: _selectedTab == 0,
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                      24.ph,
+                            10.pw,
+                            Expanded(
+                              child: ReceiveTypeSelector(
+                                onTap: () async {
+                                  if (_selectedTab == 1) return;
+                                  _selectedTab = 1;
+                                  _carSelected = await Navigator.push(
+                                      context,
+                                      CupertinoPageRoute(
+                                          builder: (_) => const MyCarsScreen(
+                                              selector: true)));
+                                  if (_carSelected == null) {
+                                    _selectedTab = 0;
+                                    return;
+                                  }
+                                  cubit.updateDeliveryType(
+                                      deliveryType: 2,
+                                      carId: _carSelected!.id!);
+                                  setState(() {});
+                                },
+                                title: _carSelected != null ||
+                                        cubit.cart?.car != null
+                                    ? '(${_carSelected?.type ?? cubit.cart?.car?.type})'
+                                    : tr('to_car'),
+                                assetPath: 'type_car'.toSvg,
+                                selected: _selectedTab == 1,
+                              ),
+                            ),
+                          ],
+                        ),
+                        24.ph,
+                      },
                       InputFormField(
                         controller: _couponController,
                         above: true,
