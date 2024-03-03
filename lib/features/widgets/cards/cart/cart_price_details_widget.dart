@@ -42,6 +42,10 @@ class CartPriceDetailsWidget extends StatelessWidget {
           title: tr('product_price'),
           data: '${cart?.paymentSummary?.price ?? 0} ${tr('rs')}',
         ),
+        DetailsRow(
+          title: tr('extras'),
+          data: '${cart?.paymentSummary?.extras ?? 0} ${tr('rs')}',
+        ),
         if (cart?.paymentSummary?.discount != 0 &&
             cart?.paymentSummary?.discount != null)
           DetailsRow(
@@ -49,10 +53,6 @@ class CartPriceDetailsWidget extends StatelessWidget {
             data: '- ${cart?.paymentSummary?.discount ?? 0} ${tr('rs')}',
             isGreenColor: true,
           ),
-        DetailsRow(
-          title: tr('extras'),
-          data: '${cart?.paymentSummary?.extras ?? 0} ${tr('rs')}',
-        ),
         DetailsRow(
           title: tr('tax'),
           data: '${cart?.paymentSummary?.tax ?? 0} ${tr('rs')}',
