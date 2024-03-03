@@ -58,7 +58,7 @@ class PriceDetailsWidget extends StatelessWidget {
         const Divider(),
         DetailsRow(
           title: tr('total'),
-          data: '${_calculateTotal(context)} ${tr('rs')}',
+          data: '${_calculateTotal(context).toStringAsFixed(2)} ${tr('rs')}',
           isSecondaryColor: true,
           withBackground: true,
           languageCode: languageCode,
