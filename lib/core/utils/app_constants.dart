@@ -65,6 +65,7 @@ class ApiNames {
   static const String deleteCartItem = 'client/cart/details/delete';
   static const String checkCoupon = 'client/cart/check-coupon';
   static const String applyCoupon = 'client/cart/apply-coupon';
+  static const String deleteCoupon = 'client/cart/delete-coupon';
   static const String updateDeliveryType = 'client/cart/delivery-type';
   static const String getCart = 'client/cart';
   static const String getCartCounts = 'client/cart/simpleCartTotal';

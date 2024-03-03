@@ -54,6 +54,19 @@ class ApplyCouponErrorState extends CartStates {
 
 class ApplyCouponLoadingState extends CartStates {}
 
+class DeleteCouponSuccessState extends CartStates {
+  DeleteCouponSuccessState({required this.message});
+  String message;
+}
+
+class DeleteCouponErrorState extends CartStates {
+  DeleteCouponErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class DeleteCouponLoadingState extends CartStates {}
+
 class UpdateDeliveryTypeSuccessState extends CartStates {
   UpdateDeliveryTypeSuccessState({required this.message});
   String message;

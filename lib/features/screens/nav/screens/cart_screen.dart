@@ -58,6 +58,12 @@ class _CartScreenState extends State<CartScreen> {
     cubit.getCart();
   }
 
+  _deleteCoupon() {
+    final CartCubit cubit = CartCubit.get(context);
+
+    cubit.deleteCoupon();
+  }
+
   _submitCoupon() {
     if (!_formKey.currentState!.validate()) {
       if (!_autoValidate) setState(() => _autoValidate = true);
@@ -312,26 +318,58 @@ class _CartScreenState extends State<CartScreen> {
                         ),
                       } else if (cubit.appliedCoupon?.id != null) ...{
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Icon(
-                              Icons.check,
-                              color: Theme.of(context)
-                                  .textTheme
-                                  .headlineMedium!
-                                  .color,
-                              size: 16,
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Icon(
+                                  Icons.check,
+                                  color: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium!
+                                      .color,
+                                  size: 16,
+                                ),
+                                4.pw,
+                                Text(
+                                  cubit.appliedCoupon?.code ?? '',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w700),
+                                ),
+                              ],
                             ),
-                            4.pw,
-                            Text(
-                              cubit.appliedCoupon?.code ?? '',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .headlineMedium
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                      fontWeight: FontWeight.w700),
-                            ),
+                            state is DeleteCouponLoadingState
+                                ? Center(
+                                    child: Platform.isAndroid
+                                        ? const CircularProgressIndicator()
+                                        : const CupertinoActivityIndicator(),
+                                  )
+                                : TextButton(
+                                    onPressed: _deleteCoupon,
+                                    style: ButtonStyle(
+                                        overlayColor: MaterialStateProperty.all(
+                                            Theme.of(context)
+                                                .textTheme
+                                                .labelMedium!
+                                                .color!
+                                                .withOpacity(0.1))),
+                                    child: Text(
+                                      tr('delete'),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium
+                                          ?.copyWith(
+                                              fontSize:
+                                                  Dimensions.FONT_SIZE_DEFAULT,
+                                              fontWeight: FontWeight.w700),
+                                    ),
+                                  ),
                           ],
                         ),
                       },

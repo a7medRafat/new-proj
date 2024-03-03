@@ -250,6 +250,46 @@ class CartCubit extends Cubit<CartStates> {
     });
   }
 
+  Future<void> deleteCoupon() async {
+    emit(DeleteCouponLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .postData(
+      ApiNames.deleteCoupon,
+      body: {'id': appliedCoupon?.id},
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        appliedCoupon = CouponModel();
+        cart = CartModel.fromJson(data['data']);
+
+        emit(DeleteCouponSuccessState(message: data['message'] ?? ""));
+      } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
+        emit(DeleteCouponErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(DeleteCouponErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(DeleteCouponErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(DeleteCouponErrorState('${data['message']}'));
+        } else {
+          emit(DeleteCouponErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(DeleteCouponErrorState(e.toString()));
+    });
+  }
+
   Future<void> checkCoupon({required String coupon}) async {
     emit(CheckCouponLoadingState());
     final token = await UserModel.getToken;

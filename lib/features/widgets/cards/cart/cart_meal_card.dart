@@ -62,8 +62,8 @@ class _CartMealCardState extends State<CartMealCard> {
                 if (await Vibration.hasVibrator() ?? false) {
                   Vibration.vibrate(duration: 100);
                 }
-                widget.onDelete(widget.cartDetails.id!);
                 cubit.getCartCounts(withoutReload: true);
+                widget.onDelete(widget.cartDetails.id!);
               },
               child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
