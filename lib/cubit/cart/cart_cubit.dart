@@ -225,17 +225,17 @@ class CartCubit extends Cubit<CartStates> {
         emit(ApplyCouponSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
         UserModel.deleteToken();
-        appliedCoupon = null;
+        appliedCoupon = CouponModel();
         emit(ApplyCouponErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
-        appliedCoupon = null;
+        appliedCoupon = CouponModel();
         emit(ApplyCouponErrorState(data['message']));
       } else if (value.statusCode == 442) {
-        appliedCoupon = null;
+        appliedCoupon = CouponModel();
         emit(ApplyCouponErrorState(data['message']));
       } else {
-        appliedCoupon = null;
+        appliedCoupon = CouponModel();
         if (data['message'] != null) {
           emit(ApplyCouponErrorState('${data['message']}'));
         } else {
@@ -243,7 +243,7 @@ class CartCubit extends Cubit<CartStates> {
         }
       }
     }).catchError((e, s) {
-      appliedCoupon = null;
+      appliedCoupon = CouponModel();
       print(e);
       print(s);
       emit(ApplyCouponErrorState(e.toString()));
