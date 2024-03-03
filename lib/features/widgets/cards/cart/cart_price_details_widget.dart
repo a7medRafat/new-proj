@@ -10,10 +10,20 @@ class CartPriceDetailsWidget extends StatelessWidget {
   const CartPriceDetailsWidget({super.key, this.coupon});
   final CouponModel? coupon;
 
+  _calculateTaxAmount(BuildContext context) {
+    final cart = CartCubit.get(context).cart;
+
+    return ((cart?.paymentSummary?.tax ?? 0) / 100) * (cart?.amount ?? 0);
+  }
+
   _calculateAmount(BuildContext context) {
     final cart = CartCubit.get(context).cart;
 
-    return (cart?.amount ?? 0) - (cart?.discountAmount ?? 0);
+    return ((cart?.amount ?? 0) - (cart?.discountAmount ?? 0));
+  }
+
+  _calculateTotalAmount(BuildContext context) {
+    return _calculateAmount(context) + _calculateTaxAmount(context);
   }
 
   _calculateCouponAmount(BuildContext context) {
@@ -55,12 +65,12 @@ class CartPriceDetailsWidget extends StatelessWidget {
           ),
         DetailsRow(
           title: tr('tax'),
-          data: '${cart?.paymentSummary?.tax ?? 0} ${tr('rs')}',
+          data: '${_calculateTaxAmount(context)} ${tr('rs')}',
         ),
         const Divider(),
         DetailsRow(
           title: tr('total'),
-          data: '${_calculateAmount(context)} ${tr('rs')}',
+          data: '${_calculateTotalAmount(context)} ${tr('rs')}',
           isSecondaryColor: true,
           withBackground: true,
         ),

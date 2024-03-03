@@ -8,13 +8,19 @@ class PriceDetailsWidget extends StatelessWidget {
 
   final String? languageCode;
 
+  _calculateTaxAmount(BuildContext context) {
+    final order = OrderCubit.get(context).order;
+
+    return ((order.paymentSummary?.tax ?? 0) / 100) * (order.amount ?? 0);
+  }
+
   _calculateTotal(BuildContext context) {
     final cubit = OrderCubit.get(context);
     final order = cubit.order;
     return (order.paymentSummary?.price ?? 0) -
         (order.paymentSummary?.discount ?? 0) +
         (order.paymentSummary?.extras ?? 0) +
-        (order.paymentSummary?.tax ?? 0);
+        _calculateTaxAmount(context);
   }
 
   @override
@@ -29,6 +35,11 @@ class PriceDetailsWidget extends StatelessWidget {
           data: '${order.paymentSummary?.price} ${tr('rs')}',
           languageCode: languageCode,
         ),
+        DetailsRow(
+          title: tr('extras'),
+          data: '${order.paymentSummary?.extras} ${tr('rs')}',
+          languageCode: languageCode,
+        ),
         if (order.paymentSummary?.discount != 0)
           DetailsRow(
             title: tr('discounts'),
@@ -36,15 +47,10 @@ class PriceDetailsWidget extends StatelessWidget {
             languageCode: languageCode,
             isGreenColor: true,
           ),
-        DetailsRow(
-          title: tr('extras'),
-          data: '${order.paymentSummary?.extras} ${tr('rs')}',
-          languageCode: languageCode,
-        ),
         if (order.paymentSummary?.tax != 0)
           DetailsRow(
             title: tr('tax'),
-            data: '${order.paymentSummary?.tax} ${tr('rs')}',
+            data: '${_calculateTaxAmount(context)} ${tr('rs')}',
             languageCode: languageCode,
           ),
         const Divider(),
