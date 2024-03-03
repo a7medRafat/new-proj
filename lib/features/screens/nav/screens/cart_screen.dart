@@ -137,6 +137,9 @@ class _CartScreenState extends State<CartScreen> {
           if (state is ApplyCouponSuccessState) {
             _couponController.text = '';
             _autoValidate = false;
+          } else if (state is ApplyCouponErrorState) {
+            showCustomSnackBar(state.error, context,
+                isError: true, isToast: true);
           }
         },
         builder: (context, state) {
