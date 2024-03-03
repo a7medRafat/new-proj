@@ -373,7 +373,7 @@ class _CartScreenState extends State<CartScreen> {
                           ],
                         ),
                       },
-                      24.ph,
+                      12.ph,
                       CartPriceDetailsWidget(
                         coupon: cubit.appliedCoupon,
                       ),
