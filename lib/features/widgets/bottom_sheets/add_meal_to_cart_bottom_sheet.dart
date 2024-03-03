@@ -85,7 +85,8 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   _calculatePrice() {
     final MealCubit cubit = MealCubit.get(context);
     final totalPrice = _quantity *
-        (_selectedSize?.price ??
+        (_selectedSize?.offerPrice ??
+            _selectedSize?.price ??
             (cubit.meal.offerPrice == null || cubit.meal.offerPrice == 0
                 ? (cubit.meal.price ?? 0)
                 : (cubit.meal.offerPrice ?? 0)));
@@ -265,10 +266,13 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                                     .w700),
                                               ),
                                               if ((cubit.meal.offerPrice ?? 0) >
-                                                  0) ...{
+                                                      0 ||
+                                                  (_selectedSize?.offerPrice ??
+                                                          0) >
+                                                      0) ...{
                                                 4.pw,
                                                 Text(
-                                                  '${cubit.meal.offerPrice} ${tr('rs')}',
+                                                  '${_selectedSize?.offerPrice ?? cubit.meal.offerPrice} ${tr('rs')}',
                                                   style: Theme.of(context)
                                                       .textTheme
                                                       .labelMedium
