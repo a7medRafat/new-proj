@@ -140,6 +140,10 @@ class _CartScreenState extends State<CartScreen> {
           } else if (state is ApplyCouponErrorState) {
             showCustomSnackBar(state.error, context,
                 isError: true, isToast: true);
+          } else if (state is DeleteCartItemSuccessState) {
+            final CartCubit cubit = CartCubit.get(context);
+            cubit.getCart(withoutReload: true);
+            cubit.getCartCounts(withoutReload: true);
           }
         },
         builder: (context, state) {
@@ -152,7 +156,8 @@ class _CartScreenState extends State<CartScreen> {
                   : const CupertinoActivityIndicator(),
             );
           }
-          return (_meals?.isEmpty ?? true)
+
+          return ((_meals?.isEmpty ?? true) || cubit.cart == null)
               ? Column(
                   children: [
                     Expanded(
@@ -186,16 +191,13 @@ class _CartScreenState extends State<CartScreen> {
                           children: _meals
                                   ?.map(
                                     (meal) => CartMealCard(
-                                      onDelete: (id) async {
+                                      onDelete: (id) {
                                         _meals?.removeWhere(
                                             (meal) => meal.id == id);
                                         setState(() {});
                                         CartCubit cubit =
                                             CartCubit.get(context);
-                                        await cubit.deleteCartItem(itemId: id);
-                                        cubit.getCart(withoutReload: true);
-                                        cubit.getCartCounts(
-                                            withoutReload: true);
+                                        cubit.deleteCartItem(itemId: id);
                                       },
                                       cartDetails: meal,
                                     ),

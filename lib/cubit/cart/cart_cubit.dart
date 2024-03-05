@@ -380,7 +380,6 @@ class CartCubit extends Cubit<CartStates> {
   Future<void> getCart({bool withoutReload = false}) async {
     if (!withoutReload) emit(GetCartLoadingState());
     final token = await UserModel.getToken;
-
     if (!withoutReload) cart = null;
 
     await _api
@@ -396,6 +395,8 @@ class CartCubit extends Cubit<CartStates> {
           cart = CartModel.fromJson(data['data']);
 
           appliedCoupon = cart?.coupon ?? CouponModel();
+        } else {
+          cart = null;
         }
         emit(GetCartSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
