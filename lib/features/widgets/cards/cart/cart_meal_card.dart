@@ -147,6 +147,17 @@ class _CartMealCardState extends State<CartMealCard> {
                           ),
                         ),
                         8.pw,
+                        Text(
+                          '${widget.cartDetails.price ?? ''} ${tr('rs')}',
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelLarge
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_SMALL,
+                                  fontWeight: FontWeight.w400),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        8.pw,
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
