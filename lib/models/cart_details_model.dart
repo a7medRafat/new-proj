@@ -7,6 +7,7 @@ class CartDetails {
   int? quantity;
   int? sizeId;
   String? size;
+  String? notes;
   num? price;
   List<ExtraModel>? extras;
 
@@ -16,6 +17,7 @@ class CartDetails {
       this.price,
       this.quantity,
       this.sizeId,
+      this.notes,
       this.size,
       this.extras});
 
@@ -24,6 +26,7 @@ class CartDetails {
     meal = json['meal'] != null ? MealModel.fromJson(json['meal']) : null;
     quantity = json['quantity'];
     price = json['price'];
+    notes = json['notes'];
     size = json['size'];
     sizeId = json['size_id'];
     if (json['extras'] != null) {

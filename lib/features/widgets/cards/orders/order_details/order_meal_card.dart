@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/models/cart_details_model.dart';
+import 'package:quiver/strings.dart';
 
 class OrderMealCard extends StatelessWidget {
   const OrderMealCard(
@@ -110,6 +111,14 @@ class MealDesc extends StatelessWidget {
                       fontWeight: FontWeight.w400),
                 ),
               ),
+              if (isNotBlank(orderDetail.notes))
+                Text(
+                  orderDetail.notes ?? '',
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                      fontWeight: FontWeight.w700),
+                  overflow: TextOverflow.ellipsis,
+                ),
             ],
           ),
         ),

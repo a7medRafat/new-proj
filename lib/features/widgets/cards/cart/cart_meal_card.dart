@@ -14,6 +14,7 @@ import 'package:jai/cubit/cart/cart_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/cart_details_model.dart';
+import 'package:quiver/strings.dart';
 import 'package:vibration/vibration.dart';
 
 class CartMealCard extends StatefulWidget {
@@ -215,6 +216,20 @@ class _CartMealCardState extends State<CartMealCard> {
                         ),
                       ),
                     ),
+                    if (isNotBlank(widget.cartDetails.notes))
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 64.w),
+                        child: Text(
+                          widget.cartDetails.notes ?? '',
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelLarge
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_SMALL,
+                                  fontWeight: FontWeight.w700),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                   ],
                 ),
               ),
