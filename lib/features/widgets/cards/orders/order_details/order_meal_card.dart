@@ -117,7 +117,6 @@ class MealDesc extends StatelessWidget {
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_SMALL,
                       fontWeight: FontWeight.w700),
-                  overflow: TextOverflow.ellipsis,
                 ),
             ],
           ),

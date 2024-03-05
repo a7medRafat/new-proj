@@ -227,7 +227,6 @@ class _CartMealCardState extends State<CartMealCard> {
                               ?.copyWith(
                                   fontSize: Dimensions.FONT_SIZE_SMALL,
                                   fontWeight: FontWeight.w700),
-                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                   ],
