@@ -85,8 +85,9 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   _calculatePrice() {
     final MealCubit cubit = MealCubit.get(context);
     final totalPrice = _quantity *
-        (_selectedSize?.offerPrice ??
-            _selectedSize?.price ??
+        ((_selectedSize?.offerPrice == null || _selectedSize?.offerPrice == 0
+                ? _selectedSize?.price
+                : _selectedSize?.offerPrice) ??
             (cubit.meal.offerPrice == null || cubit.meal.offerPrice == 0
                 ? (cubit.meal.price ?? 0)
                 : (cubit.meal.offerPrice ?? 0)));
@@ -241,9 +242,12 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                             children: [
                                               Text(
                                                 '${_selectedSize?.price ?? cubit.meal.price} ${tr('rs')}',
-                                                style: (cubit.meal.offerPrice ??
-                                                            0) >
-                                                        0
+                                                style: ((cubit.meal.offerPrice ?? 0) > 0 &&
+                                                            _selectedSize ==
+                                                                null) ||
+                                                        ((_selectedSize?.offerPrice ?? 0) > 0 &&
+                                                            _selectedSize !=
+                                                                null)
                                                     ? Theme.of(context)
                                                         .textTheme
                                                         .displayMedium
@@ -262,14 +266,17 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                             fontSize: Dimensions
                                                                 .FONT_SIZE_SMALL,
                                                             fontWeight:
-                                                                FontWeight
-                                                                    .w700),
+                                                                FontWeight.w700),
                                               ),
-                                              if ((cubit.meal.offerPrice ?? 0) >
-                                                      0 ||
-                                                  (_selectedSize?.offerPrice ??
-                                                          0) >
-                                                      0) ...{
+                                              if (((cubit.meal.offerPrice ??
+                                                              0) >
+                                                          0 &&
+                                                      _selectedSize == null) ||
+                                                  ((_selectedSize?.offerPrice ??
+                                                              0) >
+                                                          0 &&
+                                                      _selectedSize !=
+                                                          null)) ...{
                                                 4.pw,
                                                 Text(
                                                   '${_selectedSize?.offerPrice ?? cubit.meal.offerPrice} ${tr('rs')}',

@@ -186,13 +186,16 @@ class _CartScreenState extends State<CartScreen> {
                           children: _meals
                                   ?.map(
                                     (meal) => CartMealCard(
-                                      onDelete: (id) {
+                                      onDelete: (id) async {
                                         _meals?.removeWhere(
                                             (meal) => meal.id == id);
                                         setState(() {});
                                         CartCubit cubit =
                                             CartCubit.get(context);
-                                        cubit.deleteCartItem(itemId: id);
+                                        await cubit.deleteCartItem(itemId: id);
+                                        cubit.getCart(withoutReload: true);
+                                        cubit.getCartCounts(
+                                            withoutReload: true);
                                       },
                                       cartDetails: meal,
                                     ),

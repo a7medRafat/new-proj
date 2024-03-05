@@ -58,11 +58,9 @@ class _CartMealCardState extends State<CartMealCard> {
           Expanded(
             child: InkWell(
               onTap: () async {
-                final CartCubit cubit = CartCubit.get(context);
                 if (await Vibration.hasVibrator() ?? false) {
                   Vibration.vibrate(duration: 100);
                 }
-                cubit.getCartCounts(withoutReload: true);
                 widget.onDelete(widget.cartDetails.id!);
               },
               child: Container(
@@ -138,7 +136,7 @@ class _CartMealCardState extends State<CartMealCard> {
                         64.pw,
                         Expanded(
                           child: Text(
-                            widget.cartDetails.meal?.name ?? '',
+                            '${widget.cartDetails.meal?.name ?? ' '} ${widget.cartDetails.sizeId != 0 ? '(${widget.cartDetails.size ?? ''})' : ''}',
                             style: Theme.of(context)
                                 .textTheme
                                 .labelLarge
