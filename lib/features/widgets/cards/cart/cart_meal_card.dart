@@ -48,6 +48,10 @@ class _CartMealCardState extends State<CartMealCard> {
     });
   }
 
+  num _getMealPrice() {
+    return (widget.cartDetails.price ?? 0) / (widget.cartDetails.quantity ?? 1);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Slidable(
@@ -135,27 +139,31 @@ class _CartMealCardState extends State<CartMealCard> {
                       children: [
                         64.pw,
                         Expanded(
-                          child: Text(
-                            '${widget.cartDetails.meal?.name ?? ' '} ${widget.cartDetails.sizeId != 0 ? '(${widget.cartDetails.size ?? ''})' : ''}',
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelLarge
-                                ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_SMALL,
-                                    fontWeight: FontWeight.w400),
-                            overflow: TextOverflow.ellipsis,
+                          child: Row(
+                            children: [
+                              Text(
+                                '${widget.cartDetails.meal?.name ?? ' '} ${widget.cartDetails.sizeId != 0 ? '(${widget.cartDetails.size ?? ''})' : ''}',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelLarge
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                                        fontWeight: FontWeight.w400),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              4.pw,
+                              Text(
+                                '(${_getMealPrice()} ${tr('rs')})',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineSmall
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                                        fontWeight: FontWeight.w400),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
                           ),
-                        ),
-                        8.pw,
-                        Text(
-                          '${widget.cartDetails.price ?? ''} ${tr('rs')}',
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelLarge
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_SMALL,
-                                  fontWeight: FontWeight.w400),
-                          overflow: TextOverflow.ellipsis,
                         ),
                         8.pw,
                         Row(
