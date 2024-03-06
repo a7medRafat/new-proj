@@ -114,97 +114,100 @@ class _RestaurantCardState extends State<RestaurantCard> {
                             const Icon(Icons.error),
                       ),
                       12.pw,
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            branchCubit.branch.name ?? '',
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelLarge
-                                ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_SMALL,
-                                    fontWeight: FontWeight.w400),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          8.ph,
-                          Row(
-                            children: [
-                              // SvgPicture.asset('clock'.toSvg),
-                              // 4.pw,
-                              // Text(
-                              //   '${widget.branch.processingTime} ${tr('minute')}',
-                              //   style: Theme.of(context)
-                              //       .textTheme
-                              //       .displayMedium
-                              //       ?.copyWith(
-                              //           fontSize:
-                              //               Dimensions.FONT_SIZE_EXTRA_SMALL,
-                              //           fontWeight: FontWeight.w400),
-                              // ),
-                              // 14.pw,
-                              SvgPicture.asset('location'.toSvg),
-                              4.pw,
-                              Text(
-                                '${_distance.toStringAsFixed(2)} ${tr('km')}',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displayMedium
-                                    ?.copyWith(
-                                        fontSize:
-                                            Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                        fontWeight: FontWeight.w400),
-                              ),
-                            ],
-                          ),
-                          8.ph,
-                          Row(
-                            children: [
-                              RatingBar(
-                                initialRating:
-                                    branchCubit.branch.rates?.toDouble() ?? 0,
-                                direction: Axis.horizontal,
-                                allowHalfRating: true,
-                                itemSize: 10,
-                                itemCount: 5,
-                                ratingWidget: RatingWidget(
-                                  full: SvgPicture.asset('star_filled'.toSvg),
-                                  half: SvgPicture.asset('star_half'.toSvg),
-                                  empty: SvgPicture.asset('star'.toSvg),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              branchCubit.branch.name ?? '',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelLarge
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                                      fontWeight: FontWeight.w400),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            8.ph,
+                            Row(
+                              children: [
+                                // SvgPicture.asset('clock'.toSvg),
+                                // 4.pw,
+                                // Text(
+                                //   '${widget.branch.processingTime} ${tr('minute')}',
+                                //   style: Theme.of(context)
+                                //       .textTheme
+                                //       .displayMedium
+                                //       ?.copyWith(
+                                //           fontSize:
+                                //               Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                //           fontWeight: FontWeight.w400),
+                                // ),
+                                // 14.pw,
+                                SvgPicture.asset('location'.toSvg),
+                                4.pw,
+                                Text(
+                                  '${_distance.toStringAsFixed(2)} ${tr('km')}',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayMedium
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                          fontWeight: FontWeight.w400),
                                 ),
-                                ignoreGestures: true,
-                                itemPadding:
-                                    const EdgeInsets.symmetric(horizontal: 1),
-                                onRatingUpdate: (rating) {},
-                              ),
-                              4.pw,
-                              Text(
-                                '(${branchCubit.branch.ratesCount ?? 0})',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displayMedium
-                                    ?.copyWith(
-                                        fontSize:
-                                            Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                        fontWeight: FontWeight.w400),
-                              ),
-                              12.pw,
-                              Row(
-                                children: [
-                                  SvgPicture.asset('restaurant'.toSvg),
-                                  6.pw,
-                                  if (branchCubit.branch.tableBooking ??
-                                      false) ...{
-                                    SvgPicture.asset('booking'.toSvg),
+                              ],
+                            ),
+                            8.ph,
+                            Row(
+                              children: [
+                                RatingBar(
+                                  initialRating:
+                                      branchCubit.branch.rates?.toDouble() ?? 0,
+                                  direction: Axis.horizontal,
+                                  allowHalfRating: true,
+                                  itemSize: 10,
+                                  itemCount: 5,
+                                  ratingWidget: RatingWidget(
+                                    full: SvgPicture.asset('star_filled'.toSvg),
+                                    half: SvgPicture.asset('star_half'.toSvg),
+                                    empty: SvgPicture.asset('star'.toSvg),
+                                  ),
+                                  ignoreGestures: true,
+                                  itemPadding:
+                                      const EdgeInsets.symmetric(horizontal: 1),
+                                  onRatingUpdate: (rating) {},
+                                ),
+                                4.pw,
+                                Text(
+                                  '(${branchCubit.branch.ratesCount ?? 0})',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayMedium
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                          fontWeight: FontWeight.w400),
+                                ),
+                                12.pw,
+                                Row(
+                                  children: [
+                                    SvgPicture.asset('restaurant'.toSvg),
                                     6.pw,
-                                  },
-                                  if (branchCubit.branch.carDelivering ?? false)
-                                    SvgPicture.asset('car'.toSvg),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ],
+                                    if (branchCubit.branch.tableBooking ??
+                                        false) ...{
+                                      SvgPicture.asset('booking'.toSvg),
+                                      6.pw,
+                                    },
+                                    if (branchCubit.branch.carDelivering ??
+                                        false)
+                                      SvgPicture.asset('car'.toSvg),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),

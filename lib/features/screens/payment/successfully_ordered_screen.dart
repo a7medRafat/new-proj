@@ -9,7 +9,10 @@ import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 
 class SuccessfullyOrderedScreen extends StatefulWidget {
-  const SuccessfullyOrderedScreen({super.key});
+  const SuccessfullyOrderedScreen(
+      {super.key, this.isReservation = false, this.members});
+  final bool isReservation;
+  final String? members;
 
   @override
   State<SuccessfullyOrderedScreen> createState() =>
@@ -52,15 +55,17 @@ class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
                 100.h.ph,
                 SvgPicture.asset('success'.toSvg),
                 Text(
-                  tr('ordered_successfully'),
+                  tr(widget.isReservation
+                      ? 'reserved_successfully'
+                      : 'ordered_successfully'),
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_OVER_LARGE,
                       fontWeight: FontWeight.w700),
                 ),
                 14.ph,
                 Text(
-                  tr('ordered_successfully_desc',
-                      namedArgs: {'ordered_successfully_desc': '20'}),
+                  tr('table_reserved_successfully',
+                      namedArgs: {'members': widget.members ?? ''}),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_DEFAULT,

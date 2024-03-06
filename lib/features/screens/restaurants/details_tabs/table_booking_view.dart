@@ -60,19 +60,43 @@ class _TableBookingViewState extends State<TableBookingView> {
     final cubit = ReservationsCubit.get(context);
     final branchCubit = BranchCubit.get(context);
 
-    cubit.addReservation(
-      name: _name,
-      branchId: branchCubit.branch.id,
-      date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
-      membersCount: _membersCount,
-      note: _notes,
-      phone: _phone,
-      shift: _selectedShift,
-      tablePosition: _tablePosition,
-      timeFrom: _selectedShift == 1
-          ? _selectedTime
-          : ('${int.parse(_selectedTime!.split(':').first)}:00:00'),
-    );
+    if (branchCubit.branch.bookingFees != null &&
+        branchCubit.branch.bookingFees != 0) {
+      Navigator.push(
+          context,
+          CupertinoPageRoute(
+              builder: (_) => PaymentScreen(
+                    isReservation: true,
+                    members: _membersCount,
+                    submitReservation: () => cubit.addReservation(
+                      name: _name,
+                      branchId: branchCubit.branch.id,
+                      date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
+                      membersCount: _membersCount,
+                      note: _notes,
+                      phone: _phone,
+                      shift: _selectedShift,
+                      tablePosition: _tablePosition,
+                      timeFrom: _selectedShift == 1
+                          ? _selectedTime
+                          : ('${int.parse(_selectedTime!.split(':').first)}:00:00'),
+                    ),
+                  )));
+    } else {
+      cubit.addReservation(
+        name: _name,
+        branchId: branchCubit.branch.id,
+        date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
+        membersCount: _membersCount,
+        note: _notes,
+        phone: _phone,
+        shift: _selectedShift,
+        tablePosition: _tablePosition,
+        timeFrom: _selectedShift == 1
+            ? _selectedTime
+            : ('${int.parse(_selectedTime!.split(':').first)}:00:00'),
+      );
+    }
   }
 
   _getData() async {
@@ -265,23 +289,11 @@ class _TableBookingViewState extends State<TableBookingView> {
             BlocConsumer<ReservationsCubit, ReservationsStates>(
               listener: (context, state) {
                 if (state is AddReservationSuccessState) {
-                  if (cubit.branch.bookingFees != null &&
-                      cubit.branch.bookingFees != 0) {
-                    Navigator.push(
-                        context,
-                        CupertinoPageRoute(
-                            builder: (_) => const PaymentScreen()));
-                    showDialog(
-                        context: context,
-                        builder: (_) => ActionDonePopUp(
-                            title: tr('table_reserved_successfully')));
-                  } else {
-                    Navigator.pop(context);
-                    showDialog(
-                        context: context,
-                        builder: (_) => ActionDonePopUp(
-                            title: tr('table_reserved_successfully')));
-                  }
+                  Navigator.pop(context);
+                  showDialog(
+                      context: context,
+                      builder: (_) => ActionDonePopUp(
+                          title: tr('table_reserved_successfully')));
                 } else if (state is AddReservationErrorState) {
                   showCustomSnackBar(state.error, context, isError: true);
                   if (state.statusCode == 401) {

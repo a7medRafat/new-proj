@@ -10,6 +10,8 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
+import 'package:jai/cubit/reservations/reservations_cubit.dart';
+import 'package:jai/cubit/reservations/reservations_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
@@ -23,9 +25,18 @@ import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:quiver/strings.dart';
 
 class PaymentScreen extends StatefulWidget {
-  const PaymentScreen({super.key, this.reorder = false, this.id});
+  const PaymentScreen(
+      {super.key,
+      this.reorder = false,
+      this.isReservation = false,
+      this.id,
+      this.members,
+      this.submitReservation});
   final bool reorder;
+  final bool isReservation;
+  final VoidCallback? submitReservation;
   final int? id;
+  final String? members;
 
   @override
   State<PaymentScreen> createState() => _PaymentScreenState();
@@ -60,11 +71,15 @@ class _PaymentScreenState extends State<PaymentScreen> {
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
 
-    OrdersCubit cubit = OrdersCubit.get(context);
-    if (widget.reorder) {
-      cubit.reorder(widget.id!);
+    if (widget.isReservation) {
+      widget.submitReservation!();
     } else {
-      cubit.applyOrder();
+      OrdersCubit cubit = OrdersCubit.get(context);
+      if (widget.reorder) {
+        cubit.reorder(widget.id!);
+      } else {
+        cubit.applyOrder();
+      }
     }
   }
 
@@ -300,41 +315,84 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           24.ph,
                         ],
                       ),
-                      BlocConsumer<OrdersCubit, OrdersStates>(
-                        listener: (context, state) async {
-                          if (state is ApplyOrderErrorState) {
-                            showCustomSnackBar(state.error, context,
-                                isError: true, isToast: true);
-                            if (state.statusCode == 401) {
-                              Navigator.pushAndRemoveUntil(
-                                  context,
-                                  CupertinoPageRoute(
-                                      builder: (_) => const LoginScreen()),
-                                  (route) => false);
-                            }
-                          } else if (state is ApplyOrderSuccessState) {
-                            Navigator.push(
-                                context,
-                                CupertinoPageRoute(
-                                    builder: (_) =>
-                                        const SuccessfullyOrderedScreen()));
-                          }
-                        },
-                        builder: (context, state) {
-                          if (state is ApplyOrderLoadingState) {
-                            return Center(
-                              child: Platform.isAndroid
-                                  ? const CircularProgressIndicator()
-                                  : const CupertinoActivityIndicator(),
-                            );
-                          }
-                          return CustomButton(
-                            onTap: _submit,
-                            hasVibration: true,
-                            title: tr('confirm_pay'),
-                          );
-                        },
-                      ),
+                      widget.isReservation
+                          ? BlocConsumer<ReservationsCubit, ReservationsStates>(
+                              listener: (context, state) async {
+                                if (state is AddReservationErrorState) {
+                                  showCustomSnackBar(state.error, context,
+                                      isError: true, isToast: true);
+                                  if (state.statusCode == 401) {
+                                    Navigator.pushAndRemoveUntil(
+                                        context,
+                                        CupertinoPageRoute(
+                                            builder: (_) =>
+                                                const LoginScreen()),
+                                        (route) => false);
+                                  }
+                                } else if (state
+                                    is AddReservationSuccessState) {
+                                  Navigator.push(
+                                      context,
+                                      CupertinoPageRoute(
+                                          builder: (_) =>
+                                              SuccessfullyOrderedScreen(
+                                                isReservation:
+                                                    widget.isReservation,
+                                                members: widget.members,
+                                              )));
+                                }
+                              },
+                              builder: (context, state) {
+                                if (state is AddReservationLoadingState) {
+                                  return Center(
+                                    child: Platform.isAndroid
+                                        ? const CircularProgressIndicator()
+                                        : const CupertinoActivityIndicator(),
+                                  );
+                                }
+                                return CustomButton(
+                                  onTap: _submit,
+                                  hasVibration: true,
+                                  title: tr('confirm_pay'),
+                                );
+                              },
+                            )
+                          : BlocConsumer<OrdersCubit, OrdersStates>(
+                              listener: (context, state) async {
+                                if (state is ApplyOrderErrorState) {
+                                  showCustomSnackBar(state.error, context,
+                                      isError: true, isToast: true);
+                                  if (state.statusCode == 401) {
+                                    Navigator.pushAndRemoveUntil(
+                                        context,
+                                        CupertinoPageRoute(
+                                            builder: (_) =>
+                                                const LoginScreen()),
+                                        (route) => false);
+                                  }
+                                } else if (state is ApplyOrderSuccessState) {
+                                  Navigator.push(
+                                      context,
+                                      CupertinoPageRoute(
+                                          builder: (_) =>
+                                              const SuccessfullyOrderedScreen()));
+                                }
+                              },
+                              builder: (context, state) {
+                                if (state is ApplyOrderLoadingState) {
+                                  return Center(
+                                    child: Platform.isAndroid
+                                        ? const CircularProgressIndicator()
+                                        : const CupertinoActivityIndicator(),
+                                  );
+                                }
+                                return CustomButton(
+                                  onTap: _submit,
+                                  hasVibration: true,
+                                  title: tr('confirm_pay'),
+                                );
+                              },
+                            ),
                     ],
                   ),
                 ),
