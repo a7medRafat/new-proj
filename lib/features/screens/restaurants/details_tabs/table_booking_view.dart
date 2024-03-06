@@ -293,7 +293,8 @@ class _TableBookingViewState extends State<TableBookingView> {
                   showDialog(
                       context: context,
                       builder: (_) => ActionDonePopUp(
-                          title: tr('table_reserved_successfully')));
+                          title: tr('table_reserved_successfully',
+                              namedArgs: {'members': _membersCount ?? ''})));
                 } else if (state is AddReservationErrorState) {
                   showCustomSnackBar(state.error, context, isError: true);
                   if (state.statusCode == 401) {
