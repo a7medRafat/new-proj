@@ -127,7 +127,9 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                             padding: const EdgeInsets.symmetric(vertical: 20),
                             children: (widget.specialOffers
                                         ? cubit.specialOfferBranches
-                                        : cubit.branches)
+                                        : widget.fromFilter
+                                            ? cubit.filterBranches
+                                            : cubit.branches)
                                     ?.map((branch) {
                                   if (_selectedTab == 0 ||
                                       (_selectedTab == 1 &&

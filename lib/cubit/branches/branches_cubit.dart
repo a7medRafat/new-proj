@@ -158,7 +158,11 @@ class BranchesCubit extends Cubit<BranchesStates> {
       List<int>? categories}) async {
     emit(GetBranchesLoadingState());
     final token = await UserModel.getToken;
-    branches = null;
+    if (isFilter) {
+      filterBranches = null;
+    } else {
+      branches = null;
+    }
 
     await _api
         .getData(
@@ -176,12 +180,20 @@ class BranchesCubit extends Cubit<BranchesStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        branches = [];
+        if (isFilter) {
+          print('kokokokoko');
+          filterBranches = [];
 
-        for (final branch in data['data']) {
-          branches?.add(BranchModel.fromJson(branch));
+          for (final branch in data['data']) {
+            filterBranches?.add(BranchModel.fromJson(branch));
+          }
+        } else {
+          branches = [];
+
+          for (final branch in data['data']) {
+            branches?.add(BranchModel.fromJson(branch));
+          }
         }
-
         emit(GetBranchesSuccessState(
           message: data['message'] ?? "",
         ));

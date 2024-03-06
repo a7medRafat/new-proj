@@ -292,6 +292,13 @@ class _FilterScreenState extends State<FilterScreen> {
                                             builder: (_) =>
                                                 const RestaurantsScreen(
                                                     fromFilter: true)));
+                                  } else {
+                                    Navigator.pushReplacement(
+                                        context,
+                                        CupertinoPageRoute(
+                                            builder: (_) =>
+                                                const RestaurantsScreen(
+                                                    fromFilter: true)));
                                   }
                                 },
                                 title: tr('apply'),

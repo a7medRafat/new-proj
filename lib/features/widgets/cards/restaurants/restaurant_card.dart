@@ -213,6 +213,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                   ),
                 ),
                 Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     if (branchCubit.branch.hasSpecialOffer ?? false)
                       Container(
