@@ -25,6 +25,7 @@ import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/models/car_model.dart';
 import 'package:jai/models/cart_details_model.dart';
+import 'package:quiver/strings.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key, this.fromNav = false});
@@ -314,7 +315,9 @@ class _CartScreenState extends State<CartScreen> {
                             ),
                             4.pw,
                             Text(
-                              tr('wrong_code'),
+                              isNotBlank(cubit.couponValidation)
+                                  ? cubit.couponValidation ?? ''
+                                  : tr('wrong_code'),
                               style: Theme.of(context)
                                   .textTheme
                                   .labelMedium
