@@ -55,8 +55,9 @@ class MealModel {
     }
     if (json['extras'] != null) {
       extras = [];
-      json['extras']
-          .forEach((extra) => extras!.add(ExtraModel.fromJson(extra)));
+      json['extras'].forEach((extra) {
+        if (extra != null) extras!.add(ExtraModel.fromJson(extra));
+      });
     }
   }
 
