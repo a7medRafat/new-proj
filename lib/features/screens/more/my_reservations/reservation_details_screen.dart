@@ -104,6 +104,8 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
     takeAndShareScreenshot(
         context: context,
         child: child,
+        link:
+            'https://www.google.com/maps/search/?api=1&query=${reservation.branch?.addressLong},${reservation.branch?.addressLat}',
         screenshotController: _screenshotController);
   }
 

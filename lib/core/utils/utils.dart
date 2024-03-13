@@ -86,6 +86,7 @@ Future<bool> onWillPop() {
 Future<void> takeAndShareScreenshot(
     {required BuildContext context,
     required Widget child,
+    required String link,
     required ScreenshotController screenshotController}) async {
   try {
     ///
@@ -128,7 +129,7 @@ Future<void> takeAndShareScreenshot(
       await imagePath.writeAsBytes(capturedImage);
 
       //     /// Share Plugin
-      await Share.shareXFiles([XFile(imagePath.path)]);
+      await Share.shareXFiles([XFile(imagePath.path)], text: link);
     }).onError((error, stackTrace) {
       print('$error $stackTrace');
     });
