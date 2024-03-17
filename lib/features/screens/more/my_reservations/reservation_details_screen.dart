@@ -105,7 +105,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
         context: context,
         child: child,
         link:
-            'https://www.google.com/maps/search/?api=1&query=${reservation.branch?.addressLong},${reservation.branch?.addressLat}',
+            'https://www.google.com/maps/search/?api=1&query=${reservation.branch?.addressLat},${reservation.branch?.addressLong}',
         screenshotController: _screenshotController);
   }
 
