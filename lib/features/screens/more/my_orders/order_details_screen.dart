@@ -148,7 +148,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
         context: context,
         child: child,
         link:
-            'https://www.google.com/maps/search/?api=1&query=${order.branch?.addressLong},${order.branch?.addressLat}',
+            'https://www.google.com/maps/search/?api=1&query=${order.branch?.addressLat},${order.branch?.addressLong}',
         screenshotController: _screenshotController);
   }
 
