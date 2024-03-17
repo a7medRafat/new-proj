@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:collection/collection.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flrx_validator/flrx_validator.dart';
 import 'package:flutter/cupertino.dart';
@@ -75,7 +76,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
     _birthdateController.text = cubit.currentUser?.birthDate ?? '';
     if (cubit.currentUser?.gender != null) {
       _gender = generalCubit.generalsData
-          ?.firstWhere((data) => data.id == cubit.currentUser!.gender!);
+          ?.firstWhereOrNull((data) => data.id == cubit.currentUser!.gender!);
     }
   }
 
