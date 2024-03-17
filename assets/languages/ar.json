@@ -35,7 +35,7 @@
   "car_color": "لون السيارة",
   "car_color_validation": "برجاء إدخال لون السيارة",
   "car_color_min_length_validation": "اللون يتكون من 3 حروف أو أكثر",
-  "car_deliver": "التوصيل للسيارة",
+  "drive_thru": "التوصيل للسيارة",
   "car_images": "صور السيارة",
   "car_images_validation": "برجاء إدخال صور للسيارة",
   "delete_car_images_validation": "لا يمكنك حذف جميع صور السيارة",
