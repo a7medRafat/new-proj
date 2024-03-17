@@ -9,6 +9,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
@@ -74,7 +75,9 @@ class _TableBookingViewState extends State<TableBookingView> {
                       date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
                       membersCount: _membersCount,
                       note: _notes,
-                      phone: _phone,
+                      phone: _phone!.startsWith('966')
+                          ? _phone?.replaceRange(0, 3, '')
+                          : _phone,
                       shift: _selectedShift,
                       tablePosition: _tablePosition,
                       timeFrom: _selectedShift == 1
@@ -89,7 +92,8 @@ class _TableBookingViewState extends State<TableBookingView> {
         date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
         membersCount: _membersCount,
         note: _notes,
-        phone: _phone,
+        phone:
+            _phone!.startsWith('966') ? _phone?.replaceRange(0, 3, '') : _phone,
         shift: _selectedShift,
         tablePosition: _tablePosition,
         timeFrom: _selectedShift == 1
@@ -100,8 +104,10 @@ class _TableBookingViewState extends State<TableBookingView> {
   }
 
   _getData() async {
+    final user = AuthCubit.get(context).currentUser;
+    _name = user?.name;
+    _phone = user?.phone;
     final GeneralCubit cubit = GeneralCubit.get(context);
-
     await cubit.getGeneralData(endpoint: ApiNames.shiftTypes);
     _selectedShift = cubit.generalsData?.first.id;
   }
@@ -185,6 +191,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                   InputFormField(
                     above: true,
                     readOnly: _isLoading,
+                    initialValue: _name,
                     labelText: tr('full_name'),
                     hintText: tr('enter_full_name'),
                     suffixIcon: SvgPicture.asset('user'.toSvg),
@@ -208,6 +215,10 @@ class _TableBookingViewState extends State<TableBookingView> {
                   InputFormField(
                     above: true,
                     readOnly: _isLoading,
+                    initialValue: ((_phone?.startsWith('966') ?? false)
+                            ? _phone?.replaceRange(0, 3, '')
+                            : _phone) ??
+                        '',
                     labelText: tr('phone'),
                     hintText: '543543543',
                     suffixIcon: SvgPicture.asset('phone'.toSvg),
