@@ -6,7 +6,7 @@ class LightAppTheme {
     return ThemeData(
       brightness: Brightness.light,
       fontFamily: 'STC',
-      scaffoldBackgroundColor: const Color(0xFFF9F9F9),
+      scaffoldBackgroundColor: const Color(0xFFF4F4F4),
       splashColor: Colors.transparent,
       highlightColor: Colors.transparent,
       shadowColor: const Color(0xFF000000),
