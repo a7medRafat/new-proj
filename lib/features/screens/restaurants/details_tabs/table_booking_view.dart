@@ -150,10 +150,11 @@ class _TableBookingViewState extends State<TableBookingView> {
                 _selectedShift = shift;
                 setState(() {});
               },
-              // disabledDates: const [
-              // '12:00',
-              // '4:00',
-              // '1:00',
+              selectedDate: _selectedDate,
+              // disabledTimes: const [
+              //   '12:00',
+              //   '4:00',
+              //   '1:00',
               // ],
             ),
             24.ph,

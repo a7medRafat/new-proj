@@ -13,11 +13,16 @@ import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 
 class TimeWidget extends StatefulWidget {
   const TimeWidget(
-      {super.key, this.onChanged, this.onShiftChanged, this.disabledDates});
+      {super.key,
+      this.onChanged,
+      this.onShiftChanged,
+      this.disabledTimes,
+      this.selectedDate});
 
   final Function(String)? onChanged;
   final Function(int)? onShiftChanged;
-  final List<String>? disabledDates;
+  final List<String>? disabledTimes;
+  final DateTime? selectedDate;
 
   @override
   State<TimeWidget> createState() => _TimeWidgetState();
@@ -25,7 +30,7 @@ class TimeWidget extends StatefulWidget {
 
 class _TimeWidgetState extends State<TimeWidget> {
   List<String>? tabs;
-
+  int? _tmpShiftId;
   final List<String> _times = [];
   final List<String> _selectedTimes = [];
 
@@ -36,6 +41,43 @@ class _TimeWidgetState extends State<TimeWidget> {
       _times.add('$time:00');
     }
     _times.insert(0, '12:00');
+  }
+
+  bool _validationOnTime(String time) {
+    final DateTime now = DateTime.now();
+    // Parse the time string into a DateTime object, assuming it's for today.
+    final DateFormat formatter = DateFormat('h');
+    DateTime timeToCompare;
+
+    try {
+      timeToCompare =
+          formatter.parse(time, true).toUtc(); // Parse without a date
+      // If a selectedDate is provided, use its date with the time's hour and minute
+      if (widget.selectedDate != null) {
+        timeToCompare = DateTime(
+            widget.selectedDate!.year,
+            widget.selectedDate!.month,
+            widget.selectedDate!.day,
+            timeToCompare.hour,
+            timeToCompare.minute);
+      } else {
+        // No selectedDate provided, use today's date
+        timeToCompare = DateTime(now.year, now.month, now.day,
+            timeToCompare.hour, timeToCompare.minute);
+      }
+
+      // Adjust for shift, if necessary. For example, you might need to add 12 hours if your shift starts in the afternoon.
+      if (_tmpShiftId == 2) {
+        // Assuming _tmpShiftId == 2 is for PM times
+        timeToCompare = timeToCompare.add(const Duration(hours: 12));
+      }
+    } catch (e) {
+      // Handle parsing error, if necessary
+      return false;
+    }
+
+    // Disable the time if it's in the past
+    return timeToCompare.isBefore(now);
   }
 
   @override
@@ -88,12 +130,13 @@ class _TimeWidgetState extends State<TimeWidget> {
                         child: CustomTabBar(
                           onTap: (value) {
                             final tmpShiftName = tabs![value];
-                            final tmpShiftId = generalCubit.generalsData
+                            _tmpShiftId = generalCubit.generalsData
                                 ?.firstWhere((shift) =>
                                     shift.data?.toLowerCase() ==
                                     tmpShiftName.toLowerCase())
                                 .id;
-                            widget.onShiftChanged!(tmpShiftId!);
+                            setState(() {});
+                            widget.onShiftChanged!(_tmpShiftId!);
                           },
                           tabs: tabs!,
                           isSmall: true,
@@ -112,8 +155,8 @@ class _TimeWidgetState extends State<TimeWidget> {
                   children: _times
                       .map((time) => TimeCard(
                             time: time,
-                            isDisabled:
-                                widget.disabledDates?.contains(time) ?? false,
+                            isDisabled: widget.disabledTimes?.contains(time) ??
+                                false || _validationOnTime(time),
                             selected: _selectedTimes.contains(time),
                             onSelect: (selectedTime) {
                               if (_selectedTimes.contains(selectedTime)) {
