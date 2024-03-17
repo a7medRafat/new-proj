@@ -39,7 +39,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
 
   final List<String> _tabs = [
     tr('all'),
-    tr('receiving'),
+    tr('pick_up'),
     tr('car_deliver'),
     tr('booking'),
   ];

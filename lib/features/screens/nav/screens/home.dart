@@ -451,7 +451,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                       true,
                                                                   selectedTab:
                                                                       1))),
-                                                  title: tr('receiving'),
+                                                  title: tr('pick_up'),
                                                   assetPath:
                                                       'type_receiving'.toSvg,
                                                   textStyle: Theme.of(context)
