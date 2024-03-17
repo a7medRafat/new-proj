@@ -178,6 +178,11 @@ class LightAppTheme {
         //   minHeight: 50.0,
         //   maxHeight: 70.0,
         // ),
+        errorStyle: TextStyle(
+          color: Color(0xFFD90505),
+          fontSize: Dimensions.FONT_SIZE_SMALL,
+          fontWeight: FontWeight.w700,
+        ),
         hintStyle: TextStyle(
           color: Color(0xFFA6A6A6),
           fontSize: Dimensions.FONT_SIZE_DEFAULT,

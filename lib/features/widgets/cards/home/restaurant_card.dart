@@ -109,7 +109,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                         imageUrl: branchCubit.branch.logo ?? '',
                         width: 200.w,
                         height: 100.h,
-                        fit: BoxFit.cover,
+                        fit: BoxFit.fill,
                         progressIndicatorBuilder:
                             (context, url, downloadProgress) =>
                                 const CupertinoActivityIndicator(),
