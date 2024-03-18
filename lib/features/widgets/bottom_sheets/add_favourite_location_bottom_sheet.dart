@@ -127,6 +127,7 @@ class _AddFavouriteLocationBottomSheetState
                       children: [
                         InputFormField(
                           above: true,
+                          isShowRequired: true,
                           // readOnly: _isLoading,
                           labelText: tr('name'),
                           hintText: tr('enter_location_name'),

@@ -117,6 +117,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                   InputFormField(
                     above: true,
                     isPhone: true,
+                    isShowRequired: true,
                     controller: _phoneController,
                     // readOnly: _isLoading,
                     labelText: tr('phone'),
@@ -144,6 +145,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                   12.ph,
                   InputFormField(
                     above: true,
+                    isShowRequired: true,
                     // readOnly: _isLoading,
                     labelText: tr('full_name'),
                     hintText: tr('enter_full_name'),
@@ -170,6 +172,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                   12.ph,
                   InputFormField(
                     above: true,
+                    isShowRequired: true,
                     // readOnly: _isLoading,
                     labelText: tr('subject'),
                     hintText: tr('enter_subject'),
@@ -196,6 +199,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                   12.ph,
                   InputFormField(
                     above: true,
+                    isShowRequired: true,
                     // readOnly: _isLoading,
                     labelText: tr('problem'),
                     hintText: tr('enter_your_problem'),

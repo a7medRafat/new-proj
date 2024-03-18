@@ -86,11 +86,22 @@ class _TimeWidgetState extends State<TimeWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          tr('booking_time'),
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              fontSize: Dimensions.FONT_SIZE_DEFAULT,
-              fontWeight: FontWeight.w700),
+        Row(
+          children: [
+            Text(
+              tr('booking_time'),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                  fontWeight: FontWeight.w700),
+            ),
+            2.pw,
+            Text(
+              '*',
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                  fontWeight: FontWeight.w400),
+            ),
+          ],
         ),
         12.pw,
         Container(

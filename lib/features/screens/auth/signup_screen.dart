@@ -123,6 +123,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   InputFormField(
                     above: true,
                     isPhone: true,
+                    isShowRequired: true,
                     controller: _phoneController,
                     // readOnly: _isLoading,
                     labelText: tr('phone'),
@@ -150,6 +151,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   12.ph,
                   InputFormField(
                     above: true,
+                    isShowRequired: true,
                     // readOnly: _isLoading,
                     labelText: tr('full_name'),
                     hintText: tr('enter_full_name'),

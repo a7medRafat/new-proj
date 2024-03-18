@@ -170,6 +170,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     InputFormField(
                       above: true,
                       isPhone: true,
+                      isShowRequired: true,
                       controller: _phoneController,
                       // readOnly: _isLoading,
                       labelText: tr('phone'),

@@ -26,6 +26,7 @@ class InputFormField extends StatelessWidget {
   final Iterable<String>? autofillHints;
   final TextInputAction? textInputAction;
   final String? initialValue;
+  final bool isShowRequired;
   final Color? borderColor;
   final Color? fillColor;
   final bool filled;
@@ -44,6 +45,7 @@ class InputFormField extends StatelessWidget {
     this.suffixIcon,
     this.fontSize,
     this.isSearch = false,
+    this.isShowRequired = false,
     this.isPhone = false,
     this.textDirection,
     this.labelText,
@@ -79,11 +81,27 @@ class InputFormField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (labelText != null && above) ...{
-          Text(
-            labelText!,
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                fontWeight: FontWeight.w700),
+          Row(
+            children: [
+              Text(
+                labelText!,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                    fontWeight: FontWeight.w700),
+              ),
+              if (isShowRequired)
+                Row(
+                  children: [
+                    2.pw,
+                    Text(
+                      '*',
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          fontWeight: FontWeight.w400),
+                    ),
+                  ],
+                ),
+            ],
           ),
           4.ph,
         },

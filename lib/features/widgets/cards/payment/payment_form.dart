@@ -102,6 +102,7 @@ class _PaymentFormState extends State<PaymentForm> {
           16.ph,
           InputFormField(
             above: true,
+            isShowRequired: true,
             labelText: tr('card_number'),
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -139,6 +140,7 @@ class _PaymentFormState extends State<PaymentForm> {
                   },
                   above: true,
                   readOnly: true,
+                  isShowRequired: true,
                   onSaved: widget.onExpiryDateSaved,
                   labelText: tr('expiry_date'),
                   validator: Validator(
@@ -154,6 +156,7 @@ class _PaymentFormState extends State<PaymentForm> {
                 flex: 1,
                 child: InputFormField(
                   above: true,
+                  isShowRequired: true,
                   labelText: 'CCV',
                   onSaved: widget.onCCVSaved,
                   maxLength: 3,

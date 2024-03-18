@@ -235,6 +235,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                       children: [
                         InputFormField(
                           above: true,
+                          isShowRequired: true,
                           readOnly: state is EditCarLoadingState,
                           initialValue: _carType,
                           labelText: tr('car_type'),
@@ -253,6 +254,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                         12.ph,
                         InputFormField(
                           above: true,
+                          isShowRequired: true,
                           readOnly: state is EditCarLoadingState,
                           initialValue: _carColor,
                           labelText: tr('car_color'),
@@ -275,14 +277,28 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                           ).call,
                         ),
                         12.ph,
-                        Text(
-                          tr('car_plate'),
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                  fontWeight: FontWeight.w700),
+                        Row(
+                          children: [
+                            Text(
+                              tr('car_plate'),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                      fontWeight: FontWeight.w700),
+                            ),
+                            2.pw,
+                            Text(
+                              '*',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelMedium
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                      fontWeight: FontWeight.w400),
+                            ),
+                          ],
                         ),
                         4.ph,
                         Row(
@@ -370,14 +386,30 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              tr('car_images'),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyLarge
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                      fontWeight: FontWeight.w700),
+                            Row(
+                              children: [
+                                Text(
+                                  tr('car_images'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w700),
+                                ),
+                                2.pw,
+                                Text(
+                                  '*',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelMedium
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w400),
+                                ),
+                              ],
                             ),
                             Text(
                               '${tr('count')}: ${5 - _images.length - _uploadedImages.length}',

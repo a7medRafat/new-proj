@@ -135,6 +135,7 @@
   "members": "أفراد",
   "members_count": "عدد الأفراد",
   "members_count_validation": "برجاء إدخال عدد الأفراد",
+  "members_count_zero_validation": "عدد الأفراد يجب أن يكون أكبر من الصفر",
   "members_number": "عدد الأفراد",
   "menu": "قائمة الطعام",
   "minute": "دقيقة",

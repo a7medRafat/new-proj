@@ -191,6 +191,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                   9.ph,
                   InputFormField(
                     above: true,
+                    isShowRequired: true,
                     readOnly: _isLoading,
                     initialValue: _name,
                     labelText: tr('full_name'),
@@ -215,6 +216,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                   12.ph,
                   InputFormField(
                     above: true,
+                    isShowRequired: true,
                     readOnly: _isLoading,
                     initialValue: ((_phone?.startsWith('966') ?? false)
                             ? _phone?.replaceRange(0, 3, '')
@@ -271,19 +273,23 @@ class _TableBookingViewState extends State<TableBookingView> {
                   12.ph,
                   InputFormField(
                     above: true,
+                    isShowRequired: true,
                     readOnly: _isLoading,
                     labelText: tr('members_count'),
-                    hintText: '0',
+                    hintText: '1',
                     suffixIcon: SvgPicture.asset('members'.toSvg),
                     keyboardType: TextInputType.number,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     onChanged: (membersCount) => _membersCount = membersCount,
-                    validator: Validator(
-                      rules: [
-                        RequiredRule(
-                            validationMessage: tr('members_count_validation')),
-                      ],
-                    ).call,
+                    validator: (v) {
+                      if (isBlank(v)) {
+                        return tr('members_count_validation');
+                      } else if (num.parse(v ?? '0') == 0) {
+                        return tr('members_count_zero_validation');
+                      } else {
+                        return null;
+                      }
+                    },
                   ),
                   12.ph,
                   InputFormField(

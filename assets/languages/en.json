@@ -135,6 +135,7 @@
   "members": "Customers",
   "members_count": "Number of customers",
   "members_count_validation": "Please enter the number of customers",
+  "members_count_zero_validation": "The number of members must be greater than zero",
   "members_number": "Members number",
   "menu": "Food Menu",
   "minute": "Minute",
