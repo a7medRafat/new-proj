@@ -169,8 +169,10 @@ class _TimeWidgetState extends State<TimeWidget> {
                               } else {
                                 _selectedTimes.add(selectedTime);
                               }
-                              widget.onChanged!(_selectedTimes.first);
                               setState(() {});
+                              if (_selectedTimes.isNotEmpty) {
+                                widget.onChanged!(_selectedTimes.first);
+                              }
                             },
                           ))
                       .toList(),
