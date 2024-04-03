@@ -85,7 +85,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               alignment: Alignment.topCenter,
               children: [
                 Image.asset(
-                  'background_circles'.toImage,
+                  'background_circles'.toPng,
                   height: 450.h,
                   width: double.infinity,
                   color: Theme.of(context).cardColor,

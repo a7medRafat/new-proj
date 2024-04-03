@@ -67,7 +67,7 @@ class _PaymentFormState extends State<PaymentForm> {
                     setState(() {});
                   },
                   selected: _selectedMethod == 'visa',
-                  assetPath: 'visa'.toImage,
+                  assetPath: 'visa'.toPng,
                 ),
                 AvailablePaymentWayCard(
                   onTap: () {
@@ -76,7 +76,7 @@ class _PaymentFormState extends State<PaymentForm> {
                     setState(() {});
                   },
                   selected: _selectedMethod == 'mastercard',
-                  assetPath: 'mastercard'.toImage,
+                  assetPath: 'mastercard'.toPng,
                 ),
                 AvailablePaymentWayCard(
                   onTap: () {
@@ -85,7 +85,7 @@ class _PaymentFormState extends State<PaymentForm> {
                     setState(() {});
                   },
                   selected: _selectedMethod == 'mada',
-                  assetPath: 'mada'.toImage,
+                  assetPath: 'mada'.toPng,
                 ),
                 AvailablePaymentWayCard(
                   onTap: () {
@@ -94,7 +94,7 @@ class _PaymentFormState extends State<PaymentForm> {
                     setState(() {});
                   },
                   selected: _selectedMethod == 'applepay',
-                  assetPath: 'applepay'.toImage,
+                  assetPath: 'applepay'.toPng,
                 ),
               ],
             ),

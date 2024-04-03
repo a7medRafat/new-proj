@@ -80,9 +80,9 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
             desiredAccuracy: LocationAccuracy.high);
         _currentLocation = LatLng(position.latitude, position.longitude);
         _startLocationMarkerIcon =
-            (await getBytesFromAsset('start_location'.toImage, 24))!;
+            (await getBytesFromAsset('start_location'.toPng, 24))!;
         _endLocationMarkerIcon =
-            (await getBytesFromAsset('end_location'.toImage, 24))!;
+            (await getBytesFromAsset('end_location'.toPng, 24))!;
 
         await _loadMarkers();
         // _handleTap(_currentLocation!);

@@ -67,7 +67,7 @@ class _MoreScreenState extends State<MoreScreen> {
         return Stack(
           children: [
             Image.asset(
-              'more_top'.toImage,
+              'more_top'.toPng,
               width: double.infinity,
               fit: BoxFit.cover,
             ),

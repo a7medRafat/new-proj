@@ -44,7 +44,7 @@ extension EmptySpace on num {
 }
 
 extension ImagePath on String {
-  String get toImage => 'assets/images/$this.png';
+  String get toPng => 'assets/images/$this.png';
   String get toJpg => 'assets/images/$this.jpg';
   String get toSvg => 'assets/svg/$this.svg';
 }
