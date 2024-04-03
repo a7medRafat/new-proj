@@ -120,7 +120,8 @@ class InputFormField extends StatelessWidget {
                         fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE),
                     cursorColor: Theme.of(context).primaryColor,
                     validator: (_) {
-                      if (isBlank(controller?.text ?? '')) {
+                      if (isBlank(controller?.text ?? '') ||
+                          PhoneChecker.isNotValid(controller?.text ?? '')) {
                         return '';
                       }
                       return null;
