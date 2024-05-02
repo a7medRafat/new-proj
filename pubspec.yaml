@@ -1,7 +1,7 @@
 name: jai
 description: A new Flutter project.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
-version: 1.0.38+038
+version: 1.0.39+039
 
 environment:
   sdk: '>=3.0.5 <4.0.0'
