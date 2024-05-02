@@ -1,9 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jai/core/const.dart';
 import 'package:jai/core/theme/light_theme.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/notification_helper.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/cars/cars_cubit.dart';
@@ -16,10 +18,14 @@ import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
 import 'package:jai/features/screens/splash/splash_screen.dart';
+import 'package:jai/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
   runApp(EasyLocalization(
     supportedLocales: const [Locale('en'), Locale('ar')],
@@ -62,11 +68,11 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  // @override
-  // void initState() {
-  //   super.initState();
-  // NotificationHelper();
-  // }
+  @override
+  void initState() {
+    super.initState();
+    NotificationHelper();
+  }
 
   // This widget is the root of your application.
   @override
