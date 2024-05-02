@@ -93,6 +93,16 @@ class UpdateProfileErrorState extends AuthStates {
 
 class UpdateProfileLoadingState extends AuthStates {}
 
+class UpdateFCMSuccessState extends AuthStates {}
+
+class UpdateFCMErrorState extends AuthStates {
+  UpdateFCMErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class UpdateFCMLoadingState extends AuthStates {}
+
 class ContactUsSuccessState extends AuthStates {
   ContactUsSuccessState({required this.message});
   String message;
