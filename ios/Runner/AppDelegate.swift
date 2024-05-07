@@ -12,7 +12,7 @@ import flutter_local_notifications
   ) -> Bool {
      FirebaseApp.configure()
 
-    if #available(iOS 10.0, *) {
+    if #available(iOS 12.0, *) {
       UNUserNotificationCenter.current().delegate = self as? UNUserNotificationCenterDelegate
     }
     application.registerForRemoteNotifications()
