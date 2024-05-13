@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
+import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
@@ -108,6 +109,82 @@ class DioHelper {
         url,
         queryParameters: query,
         data: data,
+      );
+    } on DioError catch (e) {
+      if (e.type == DioErrorType.other ||
+          e.type == DioErrorType.connectTimeout) {
+        return Response(data: {
+          'message': tr('check_internet'),
+        }, requestOptions: RequestOptions(path: ''));
+      }
+      return e.response!;
+    }
+  }
+}
+
+class MoyasarDioHelper {
+  static final instance = MoyasarDioHelper._();
+
+  static Dio dio = Dio(
+    BaseOptions(
+      baseUrl: ApiNames.moyasarApiURL,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'publish_key': publishKey,
+        'Authorization': 'Basic $secretKey',
+      },
+      receiveDataWhenStatusError: true,
+    ),
+  );
+
+  //Singleton
+  MoyasarDioHelper._() {
+    // Attach Logger
+    if (kDebugMode) dio.interceptors.add(_logger);
+  }
+
+  // Logger
+  static final PrettyDioLogger _logger = PrettyDioLogger(
+    requestBody: true,
+    responseBody: true,
+    requestHeader: true,
+    error: true,
+  );
+
+  Future<Response> getData(String url, {Map<String, dynamic>? query}) async {
+    try {
+      return await dio.get(
+        url,
+        queryParameters: query,
+        options: Options(
+          headers: {
+            'lang': AppConstants.LANGUAGE,
+          },
+        ),
+      );
+    } on DioError catch (e) {
+      if (e.type == DioErrorType.other ||
+          e.type == DioErrorType.connectTimeout) {
+        return Response(data: {
+          'message': tr('check_internet'),
+        }, requestOptions: RequestOptions(path: ''));
+      }
+      return e.response!;
+    }
+  }
+
+  Future<Response> postData(
+    String url, {
+    Map<String, dynamic>? query,
+    required Map<String, dynamic> body,
+    FormData? multiPartBody,
+  }) async {
+    try {
+      return await dio.post(
+        url,
+        queryParameters: query,
+        data: multiPartBody ?? body,
       );
     } on DioError catch (e) {
       if (e.type == DioErrorType.other ||

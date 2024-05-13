@@ -14,6 +14,10 @@ class AppConstants {
 }
 
 class ApiNames {
+  ///======================== Moyasar ========================///
+  static const String moyasarApiURL = 'https://api.moyasar.com/v1/';
+  static const String payment = 'payments';
+
   ///======================== General ========================///
   static const String genders = 'general/genders';
   static const String faqs = 'general/faqs';

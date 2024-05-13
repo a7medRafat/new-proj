@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:dotted_border/dotted_border.dart';
@@ -10,6 +11,8 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
+import 'package:jai/cubit/payments/payments_cubit.dart';
+import 'package:jai/cubit/payments/payments_states.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
@@ -23,6 +26,7 @@ import 'package:jai/features/widgets/cards/payment/payment_form.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:quiver/strings.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class PaymentScreen extends StatefulWidget {
   const PaymentScreen(
@@ -31,11 +35,13 @@ class PaymentScreen extends StatefulWidget {
       this.isReservation = false,
       this.id,
       this.members,
+      this.total,
       this.submitReservation});
   final bool reorder;
   final bool isReservation;
   final VoidCallback? submitReservation;
   final int? id;
+  final num? total;
   final String? members;
 
   @override
@@ -54,6 +60,39 @@ class _PaymentScreenState extends State<PaymentScreen> {
   int? _selectedCard;
   late List<CreditCard> _creditCards;
 
+  int _counter = 5;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _setTimer();
+  }
+
+  _setTimer() {
+    _timer?.cancel();
+    _counter = 5;
+    if (mounted) setState(() {});
+
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (_counter > 0) {
+        _counter--;
+      } else if (_counter == 0) {
+        final PaymentsCubit paymentsCubit = PaymentsCubit.get(context);
+        paymentsCubit.getPayment();
+        _setTimer();
+      }
+
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
   _submit() {
     if (!_formKey.currentState!.validate()) {
       if (!_autoValidate) setState(() => _autoValidate = true);
@@ -71,16 +110,19 @@ class _PaymentScreenState extends State<PaymentScreen> {
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
 
-    if (widget.isReservation) {
-      widget.submitReservation!();
-    } else {
-      OrdersCubit cubit = OrdersCubit.get(context);
-      if (widget.reorder) {
-        cubit.reorder(widget.id!);
-      } else {
-        cubit.applyOrder();
-      }
-    }
+    final PaymentsCubit paymentsCubit = PaymentsCubit.get(context);
+    paymentsCubit.applyPayment(
+        amount: Utils().formaterDoubleToInteger(widget.total ?? 0));
+    // if (widget.isReservation) {
+    //   widget.submitReservation!();
+    // } else {
+    //   OrdersCubit cubit = OrdersCubit.get(context);
+    //   if (widget.reorder) {
+    //     cubit.reorder(widget.id!);
+    //   } else {
+    //     cubit.applyOrder();
+    //   }
+    // }
   }
 
   @override
@@ -315,84 +357,149 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           24.ph,
                         ],
                       ),
-                      widget.isReservation
-                          ? BlocConsumer<ReservationsCubit, ReservationsStates>(
-                              listener: (context, state) async {
-                                if (state is AddReservationErrorState) {
-                                  showCustomSnackBar(state.error, context,
-                                      isError: true, isToast: true);
-                                  if (state.statusCode == 401) {
-                                    Navigator.pushAndRemoveUntil(
-                                        context,
-                                        CupertinoPageRoute(
-                                            builder: (_) =>
-                                                const LoginScreen()),
-                                        (route) => false);
-                                  }
-                                } else if (state
-                                    is AddReservationSuccessState) {
-                                  Navigator.push(
-                                      context,
-                                      CupertinoPageRoute(
-                                          builder: (_) =>
-                                              SuccessfullyOrderedScreen(
-                                                isReservation:
-                                                    widget.isReservation,
-                                                members: widget.members,
-                                              )));
-                                }
-                              },
-                              builder: (context, state) {
-                                if (state is AddReservationLoadingState) {
-                                  return Center(
-                                    child: Platform.isAndroid
-                                        ? const CircularProgressIndicator()
-                                        : const CupertinoActivityIndicator(),
-                                  );
-                                }
-                                return CustomButton(
-                                  onTap: _submit,
-                                  hasVibration: true,
-                                  title: tr('confirm_pay'),
+                      BlocConsumer<PaymentsCubit, PaymentsStates>(
+                        listener: (context, state) async {
+                          if (state is ApplyPaymentErrorState) {
+                            showCustomSnackBar(state.error, context,
+                                isError: true, isToast: true);
+                          } else if (state is ApplyPaymentSuccessState) {
+                            final PaymentsCubit paymentsCubit =
+                                PaymentsCubit.get(context);
+                            paymentsCubit.getPayment();
+                          }
+                          // else if (state is ApplyPaymentPendingState ||
+                          //     _counter == 0) {
+                          //   print('kokokokokokokok ');
+                          //
+                          //   if (_counter == 0) {
+                          //     final PaymentsCubit paymentsCubit =
+                          //         PaymentsCubit.get(context);
+                          //     paymentsCubit.getPayment();
+                          //     _setTimer();
+                          //     setState(() {});
+                          //   }
+                          // }
+                          // else if (state is ApplyPaymentSuccessState) {
+                          //   final PaymentsCubit paymentsCubit =
+                          //       PaymentsCubit.get(context);
+                          //   paymentsCubit.getPayment();
+                          // }
+                          else if (state is GetPaymentSuccessState) {
+                            final OrdersCubit cubit = OrdersCubit.get(context);
+                            final PaymentsCubit paymentsCubit =
+                                PaymentsCubit.get(context);
+                            await closeInAppWebView();
+
+                            if (widget.isReservation) {
+                              widget.submitReservation!();
+                            } else {
+                              if (widget.reorder) {
+                                await cubit.reorder(widget.id!);
+                              } else {
+                                await cubit.applyOrder();
+                              }
+                            }
+                            paymentsCubit.lastPaymentId = null;
+                          } else if (state is GetPaymentErrorState) {
+                            final PaymentsCubit cubit =
+                                PaymentsCubit.get(context);
+                            cubit.lastPaymentId = null;
+
+                            showCustomSnackBar(tr('payment_failed'), context,
+                                isError: true, isToast: true);
+                            await closeInAppWebView();
+                          }
+                        },
+                        builder: (context, state) {
+                          if (state is ApplyPaymentLoadingState) {
+                            return Center(
+                              child: Platform.isAndroid
+                                  ? const CircularProgressIndicator()
+                                  : const CupertinoActivityIndicator(),
+                            );
+                          }
+                          return widget.isReservation
+                              ? BlocConsumer<ReservationsCubit,
+                                  ReservationsStates>(
+                                  listener: (context, state) async {
+                                    if (state is AddReservationErrorState) {
+                                      showCustomSnackBar(state.error, context,
+                                          isError: true, isToast: true);
+                                      if (state.statusCode == 401) {
+                                        Navigator.pushAndRemoveUntil(
+                                            context,
+                                            CupertinoPageRoute(
+                                                builder: (_) =>
+                                                    const LoginScreen()),
+                                            (route) => false);
+                                      }
+                                    } else if (state
+                                        is AddReservationSuccessState) {
+                                      Navigator.push(
+                                          context,
+                                          CupertinoPageRoute(
+                                              builder: (_) =>
+                                                  SuccessfullyOrderedScreen(
+                                                    isReservation:
+                                                        widget.isReservation,
+                                                    members: widget.members,
+                                                  )));
+                                    }
+                                  },
+                                  builder: (context, state) {
+                                    if (state is AddReservationLoadingState) {
+                                      return Center(
+                                        child: Platform.isAndroid
+                                            ? const CircularProgressIndicator()
+                                            : const CupertinoActivityIndicator(),
+                                      );
+                                    }
+                                    return CustomButton(
+                                      onTap: _submit,
+                                      hasVibration: true,
+                                      title: tr('confirm_pay'),
+                                    );
+                                  },
+                                )
+                              : BlocConsumer<OrdersCubit, OrdersStates>(
+                                  listener: (context, state) async {
+                                    if (state is ApplyOrderErrorState) {
+                                      showCustomSnackBar(state.error, context,
+                                          isError: true, isToast: true);
+                                      if (state.statusCode == 401) {
+                                        Navigator.pushAndRemoveUntil(
+                                            context,
+                                            CupertinoPageRoute(
+                                                builder: (_) =>
+                                                    const LoginScreen()),
+                                            (route) => false);
+                                      }
+                                    } else if (state
+                                        is ApplyOrderSuccessState) {
+                                      Navigator.push(
+                                          context,
+                                          CupertinoPageRoute(
+                                              builder: (_) =>
+                                                  const SuccessfullyOrderedScreen()));
+                                    }
+                                  },
+                                  builder: (context, state) {
+                                    if (state is ApplyOrderLoadingState) {
+                                      return Center(
+                                        child: Platform.isAndroid
+                                            ? const CircularProgressIndicator()
+                                            : const CupertinoActivityIndicator(),
+                                      );
+                                    }
+                                    return CustomButton(
+                                      onTap: _submit,
+                                      hasVibration: true,
+                                      title: tr('confirm_pay'),
+                                    );
+                                  },
                                 );
-                              },
-                            )
-                          : BlocConsumer<OrdersCubit, OrdersStates>(
-                              listener: (context, state) async {
-                                if (state is ApplyOrderErrorState) {
-                                  showCustomSnackBar(state.error, context,
-                                      isError: true, isToast: true);
-                                  if (state.statusCode == 401) {
-                                    Navigator.pushAndRemoveUntil(
-                                        context,
-                                        CupertinoPageRoute(
-                                            builder: (_) =>
-                                                const LoginScreen()),
-                                        (route) => false);
-                                  }
-                                } else if (state is ApplyOrderSuccessState) {
-                                  Navigator.push(
-                                      context,
-                                      CupertinoPageRoute(
-                                          builder: (_) =>
-                                              const SuccessfullyOrderedScreen()));
-                                }
-                              },
-                              builder: (context, state) {
-                                if (state is ApplyOrderLoadingState) {
-                                  return Center(
-                                    child: Platform.isAndroid
-                                        ? const CircularProgressIndicator()
-                                        : const CupertinoActivityIndicator(),
-                                  );
-                                }
-                                return CustomButton(
-                                  onTap: _submit,
-                                  hasVibration: true,
-                                  title: tr('confirm_pay'),
-                                );
-                              },
-                            ),
+                        },
+                      ),
                     ],
                   ),
                 ),

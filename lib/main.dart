@@ -16,6 +16,7 @@ import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/cubit/meals/meals_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
+import 'package:jai/cubit/payments/payments_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
 import 'package:jai/features/screens/splash/splash_screen.dart';
 import 'package:jai/firebase_options.dart';
@@ -54,6 +55,8 @@ void main() async {
             create: (BuildContext context) => ReservationsCubit()),
         BlocProvider<NotificationsCubit>(
             create: (BuildContext context) => NotificationsCubit()),
+        BlocProvider<PaymentsCubit>(
+            create: (BuildContext context) => PaymentsCubit()),
       ],
       child: const MyApp(),
     ),

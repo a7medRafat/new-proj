@@ -19,6 +19,11 @@ class Utils {
     return spacing;
   }
 
+  formaterDoubleToInteger(num value) {
+    final str = value.toString();
+    return int.parse(str.replaceAll('.', '00'));
+  }
+
   static num calculateDistance(
       {required String myLat,
       required String myLng,

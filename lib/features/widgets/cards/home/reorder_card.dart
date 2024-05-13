@@ -22,7 +22,11 @@ class ReorderCard extends StatelessWidget {
       onTap: () => Navigator.push(
           context,
           CupertinoPageRoute(
-              builder: (_) => PaymentScreen(reorder: true, id: order.id))),
+              builder: (_) => PaymentScreen(
+                    reorder: true,
+                    id: order.id,
+                    total: order.amount,
+                  ))),
       child: SizedBox(
         width: 230.w,
         child: Stack(

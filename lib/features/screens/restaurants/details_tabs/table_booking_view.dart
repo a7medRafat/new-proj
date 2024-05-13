@@ -69,6 +69,7 @@ class _TableBookingViewState extends State<TableBookingView> {
               builder: (_) => PaymentScreen(
                     isReservation: true,
                     members: _membersCount,
+                    total: 15,
                     submitReservation: () => cubit.addReservation(
                       name: _name,
                       branchId: branchCubit.branch.id,
