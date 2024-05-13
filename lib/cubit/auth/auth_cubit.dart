@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:quiver/strings.dart';
 
 import 'auth_states.dart';
 
@@ -31,6 +32,7 @@ class AuthCubit extends Cubit<AuthStates> {
     required String phone,
     String? name,
     String? birthDate,
+    String? lang,
     int? gender,
     bool isRegistration = false,
   }) async {
@@ -48,6 +50,7 @@ class AuthCubit extends Cubit<AuthStates> {
           'gender': gender,
         },
         'is_registration': isRegistration,
+        'lang': lang,
       },
     ).then((value) async {
       final data = value.data;
@@ -274,9 +277,10 @@ class AuthCubit extends Cubit<AuthStates> {
   }
 
   Future<void> updateProfile(
-      {required String phone,
+      {String? phone,
       String? name,
       String? birthDate,
+      String? lang,
       int? gender}) async {
     emit(UpdateProfileLoadingState());
     final token = await UserModel.getToken;
@@ -284,10 +288,11 @@ class AuthCubit extends Cubit<AuthStates> {
     await _api
         .postData(ApiNames.updateProfile,
             body: {
-              'phone': '966$phone',
-              'name': name,
-              'birth_date': birthDate,
-              'gender': gender,
+              if (isNotBlank(phone)) 'phone': '966$phone',
+              if (isNotBlank(name)) 'name': name,
+              if (isNotBlank(birthDate)) 'birth_date': birthDate,
+              if (isNotBlank(lang)) 'lang': lang,
+              if (gender != null) 'gender': gender,
             },
             token: token)
         .then((value) async {
