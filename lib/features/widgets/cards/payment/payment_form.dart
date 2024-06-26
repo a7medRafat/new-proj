@@ -13,6 +13,7 @@ class PaymentForm extends StatefulWidget {
   const PaymentForm(
       {super.key,
       this.onSaveCard,
+      required this.onCardHolderNameSaved,
       required this.onCardNumbersSaved,
       required this.onExpiryDateSaved,
       required this.onPayMethodSelected,
@@ -20,6 +21,7 @@ class PaymentForm extends StatefulWidget {
 
   final Function(bool)? onSaveCard;
   final String? Function(String?) onCardNumbersSaved;
+  final String? Function(String?) onCardHolderNameSaved;
   final String? Function(String?) onExpiryDateSaved;
   final String? Function(String?) onCCVSaved;
   final String? Function(String?) onPayMethodSelected;
@@ -100,6 +102,20 @@ class _PaymentFormState extends State<PaymentForm> {
             ),
           ),
           16.ph,
+          InputFormField(
+            above: true,
+            isShowRequired: true,
+            labelText: tr('card_holder_name'),
+            keyboardType: TextInputType.text,
+            onSaved: widget.onCardHolderNameSaved,
+            validator: Validator(
+              rules: [
+                RequiredRule(
+                    validationMessage: tr('card_holder_name_validation')),
+              ],
+            ).call,
+          ),
+          12.ph,
           InputFormField(
             above: true,
             isShowRequired: true,

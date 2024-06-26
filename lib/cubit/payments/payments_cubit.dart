@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'payments_states.dart';
@@ -11,6 +13,42 @@ export 'package:flutter_bloc/flutter_bloc.dart';
 
 class PaymentsCubit extends Cubit<PaymentsStates> {
   PaymentsCubit() : super(PaymentsInitState());
+
+  executeDirectPayment({
+    required int paymentMethodId,
+    required double amount,
+    required String cardHolderName,
+    required String cardNumber,
+    required String expiryMonth,
+    required String expiryYear,
+    required String securityCode,
+  }) async {
+    var executePaymentRequest = MFExecutePaymentRequest(invoiceValue: amount);
+    executePaymentRequest.paymentMethodId = paymentMethodId;
+    var mfCardRequest = MFCard(
+      cardHolderName: cardHolderName,
+      number: cardNumber,
+      expiryMonth: expiryMonth,
+      expiryYear: expiryYear,
+      securityCode: securityCode,
+    );
+
+    var directPaymentRequest = MFDirectPaymentRequest(
+      executePaymentRequest: executePaymentRequest,
+      token: null,
+      card: mfCardRequest,
+      bypass3DS: false,
+    );
+
+    await MFSDK
+        .executeDirectPayment(directPaymentRequest, MFLanguage.ENGLISH,
+            (invoiceId) {
+          debugPrint(invoiceId);
+        })
+        .then((MFDirectPaymentResponse value) =>
+            debugPrint('theeeeen ' + value.toString()))
+        .catchError((error) => {debugPrint('erooooor ' + error.message)});
+  }
 
   final _api = MoyasarDioHelper.instance;
 

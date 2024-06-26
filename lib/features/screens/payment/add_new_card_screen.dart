@@ -20,6 +20,7 @@ class AddNewCardScreen extends StatefulWidget {
 class _AddNewCardScreenState extends State<AddNewCardScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _autoValidate = false;
+  String? _cardHolderName;
   String? _cardNumber;
   String? _date;
   String? _ccv;
@@ -94,6 +95,8 @@ class _AddNewCardScreenState extends State<AddNewCardScreen> {
                         children: [
                           PaymentForm(
                             onCardNumbersSaved: (value) => _cardNumber = value,
+                            onCardHolderNameSaved: (value) =>
+                                _cardHolderName = value,
                             onExpiryDateSaved: (value) => _date = value,
                             onCCVSaved: (value) => _ccv = value,
                             onPayMethodSelected: (value) =>

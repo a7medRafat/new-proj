@@ -7,6 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
@@ -25,7 +26,7 @@ import 'package:jai/features/widgets/cards/payment/credit_card.dart';
 import 'package:jai/features/widgets/cards/payment/payment_form.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
-import 'package:quiver/strings.dart';
+import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class PaymentScreen extends StatefulWidget {
@@ -52,6 +53,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _autoValidate = false;
   String? _cardNumber;
+  String? _cardHolderName;
   String? _date;
   String? _ccv;
   String? _savedCardCvv;
@@ -66,6 +68,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
   @override
   void initState() {
     super.initState();
+    final data = MFSDK.init(
+        myFatoorahApiToken, MFCountry.SAUDIARABIA, MFEnvironment.TEST);
+    debugPrint(data.toString());
     _setTimer();
   }
 
@@ -94,25 +99,46 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   _submit() {
-    if (!_formKey.currentState!.validate()) {
-      if (!_autoValidate) setState(() => _autoValidate = true);
-      return;
-    }
-    if (_selectedCard != null && isBlank(_savedCardCvv) ||
-        _savedCardCvv?.length != 3) {
-      if (_savedCardCvv?.length != 3) {
-        showCustomSnackBar(tr('ccv_length_validation'), context);
-        return;
-      }
-      showCustomSnackBar(tr('enter_cvv'), context, bottomPadding: 100);
-      return;
-    }
+    // if (!_formKey.currentState!.validate()) {
+    //   if (!_autoValidate) setState(() => _autoValidate = true);
+    //   return;
+    // }
+    // if ((_selectedCard != null && isBlank(_savedCardCvv)) ||
+    //     _savedCardCvv?.length != 3) {
+    //   if (_savedCardCvv?.length != 3) {
+    //     showCustomSnackBar(tr('ccv_length_validation'), context);
+    //     return;
+    //   }
+    //   showCustomSnackBar(tr('enter_cvv'), context, bottomPadding: 100);
+    //   return;
+    // }
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
-
+    // print(_date);
+    // return;
     final PaymentsCubit paymentsCubit = PaymentsCubit.get(context);
-    paymentsCubit.applyPayment(
-        amount: Utils().formaterDoubleToInteger(widget.total ?? 0));
+    // paymentsCubit.applyPayment(
+    //     amount: Utils().formaterDoubleToInteger(widget.total ?? 0));
+
+    paymentsCubit.executeDirectPayment(
+      amount: 10,
+      cardHolderName: 'test',
+      cardNumber: '5453010000095539',
+      expiryMonth: '12',
+      expiryYear: '25',
+      securityCode: '300',
+      paymentMethodId: 20,
+    );
+
+    // paymentsCubit.executeDirectPayment(
+    //   amount: widget.total?.toDouble() ?? 10,
+    //   cardHolderName: _cardHolderName ?? 'test',
+    //   cardNumber: _cardNumber ?? '5453010000095539',
+    //   expiryMonth: _date ?? '12',
+    //   expiryYear: _date ?? '25',
+    //   securityCode: _savedCardCvv ?? '300',
+    //   paymentMethodId: 2,
+    // );
     // if (widget.isReservation) {
     //   widget.submitReservation!();
     // } else {
@@ -343,6 +369,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           ),
                           if (_selectedCard == null)
                             PaymentForm(
+                              onCardHolderNameSaved: (value) =>
+                                  _cardHolderName = value,
                               onCardNumbersSaved: (value) =>
                                   _cardNumber = value,
                               onExpiryDateSaved: (value) => _date = value,
