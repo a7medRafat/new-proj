@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
@@ -83,6 +84,26 @@ Future<bool> onWillPop() {
   return Future.value(true);
 }
 
+// Future<String> getShortenedMapLink(String link) async {
+//   final _api = DioHelper.instance;
+//
+//   String apiUrl =
+//       'https://www.googleapis.com/urlshortener/v1/url?key=YOUR_API_KEY';
+//   Map<String, String> headers = {'Content-Type': 'application/json'};
+//   String body = json.encode({'longUrl': link});
+//
+//   // Make the HTTP POST request to shorten the URL
+//   var response = await http.post(apiUrl, headers: headers, body: body);
+//
+//   // Parse the response to extract the shortened URL
+//   if (response.statusCode == 200) {
+//     Map<String, dynamic> data = json.decode(response.body);
+//     return data['id'];
+//   } else {
+//     throw Exception('Failed to shorten URL');
+//   }
+// }
+
 Future<void> takeAndShareScreenshot(
     {required BuildContext context,
     required Widget child,
@@ -92,6 +113,7 @@ Future<void> takeAndShareScreenshot(
     ///
     /// Step 1: Create Long widget using Column.
     ///
+    final cubit = LocationCubit.get(context);
 
     var myLongWidget = Builder(builder: (context) {
       return MediaQuery(
@@ -129,6 +151,7 @@ Future<void> takeAndShareScreenshot(
       await imagePath.writeAsBytes(capturedImage);
 
       //     /// Share Plugin
+      link = await cubit.getShortMapLink(link);
       await Share.shareXFiles([XFile(imagePath.path)], text: link);
     }).onError((error, stackTrace) {
       print('$error $stackTrace');

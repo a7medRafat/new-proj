@@ -1,3 +1,4 @@
+import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -18,5 +19,67 @@ class LocationCubit extends Cubit<LocationStates> {
   updateLocation(LatLng newLocation) {
     selectedLocation = newLocation;
     emit(state);
+  }
+
+  Future<String> getShortMapLink(String link) async {
+    final DynamicLinkParameters parameters = DynamicLinkParameters(
+      uriPrefix: 'https://kabret.page.link',
+      link: Uri.parse(link),
+      androidParameters: AndroidParameters(
+        packageName: 'com.google.maps',
+        fallbackUrl: Uri.parse(link),
+      ),
+      iosParameters: IOSParameters(
+        bundleId: 'com.google.maps',
+        fallbackUrl: Uri.parse(link),
+      ),
+    );
+
+    final ShortDynamicLink shortLink =
+        await FirebaseDynamicLinks.instance.buildShortLink(parameters);
+
+    return shortLink.shortUrl.toString();
+    // final Uri shortUrl = shortLink.shortUrl;
+    // print('Short link: $shortUrl');
+    //
+    // final Uri dynamicUrl = await parameters.buildShortLink();
+    // final ShortDynamicLink shortLink = await DynamicLinkParameters.shortenUrl(
+    //   dynamicUrl,
+    //   DynamicLinkParametersOptions(
+    //     shortDynamicLinkPathLength: ShortDynamicLinkPathLength.short,
+    //   ),
+    // );
+
+    print('Short link: ${shortLink.shortUrl}');
+    // emit(GetShortLinkLoadingState());
+    // final api = MapDioHelper.instance;
+    //
+    // await api.postData(link).then((value) async {
+    //   final data = value.data;
+    //
+    //   if (value.statusCode == 200 && data['status']) {
+    //     emit(GetShortLinkSuccessState());
+    //     return data['link'];
+    //   } else if (value.statusCode == 404) {
+    //     emit(GetShortLinkErrorState());
+    //     return link;
+    //   } else if (value.statusCode == 442) {
+    //     emit(GetShortLinkErrorState());
+    //     return link;
+    //   } else {
+    //     if (data['message'] != null) {
+    //       emit(GetShortLinkErrorState());
+    //     } else {
+    //       emit(GetShortLinkErrorState());
+    //     }
+    //     return link;
+    //   }
+    // }).catchError((e, s) {
+    //   print(e);
+    //   print(s);
+    //   emit(GetShortLinkErrorState());
+    //   return link;
+    // });
+    // return link;
   }
 }

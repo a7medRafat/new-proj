@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "975855405654",
+    "project_id": "jai-app-c0d84",
+    "storage_bucket": "jai-app-c0d84.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:975855405654:android:9a09279b89f5880fefc9f7",
+        "android_client_info": {
+          "package_name": "com.kabret.jai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAfUg7CeQncuFAaniGRmIMSeF8hwMq8RJI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
