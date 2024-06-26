@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:quiver/strings.dart';
 
 import 'auth_states.dart';
 
@@ -17,10 +19,20 @@ class AuthCubit extends Cubit<AuthStates> {
 
   UserModel? currentUser;
 
+  Future<String?> getFCMToken() async {
+    String? fcmToken;
+    FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
+    await firebaseMessaging.getToken().then((token) {
+      fcmToken = token;
+    });
+    return fcmToken;
+  }
+
   Future<void> signup({
     required String phone,
     String? name,
     String? birthDate,
+    String? lang,
     int? gender,
     bool isRegistration = false,
   }) async {
@@ -38,6 +50,7 @@ class AuthCubit extends Cubit<AuthStates> {
           'gender': gender,
         },
         'is_registration': isRegistration,
+        'lang': lang,
       },
     ).then((value) async {
       final data = value.data;
@@ -125,6 +138,8 @@ class AuthCubit extends Cubit<AuthStates> {
 
       if (value.statusCode == 200 && data['status']) {
         currentUser = UserModel.fromJson(data['client'], token: data['token']);
+        final String fcmToken = await getFCMToken() ?? '';
+        updateFCM(fcmToken);
         emit(VerifyOtpSuccessState());
       } else if (value.statusCode == 404) {
         emit(VerifyOtpErrorState(data['message']));
@@ -236,6 +251,8 @@ class AuthCubit extends Cubit<AuthStates> {
       if (value.statusCode == 200) {
         currentUser = UserModel.fromJson(data['client']);
 
+        final String fcmToken = await getFCMToken() ?? '';
+        updateFCM(fcmToken);
         emit(GetProfileSuccessState());
       } else if (value.statusCode == 401) {
         UserModel.deleteToken();
@@ -260,9 +277,10 @@ class AuthCubit extends Cubit<AuthStates> {
   }
 
   Future<void> updateProfile(
-      {required String phone,
+      {String? phone,
       String? name,
       String? birthDate,
+      String? lang,
       int? gender}) async {
     emit(UpdateProfileLoadingState());
     final token = await UserModel.getToken;
@@ -270,10 +288,11 @@ class AuthCubit extends Cubit<AuthStates> {
     await _api
         .postData(ApiNames.updateProfile,
             body: {
-              'phone': '966$phone',
-              'name': name,
-              'birth_date': birthDate,
-              'gender': gender,
+              if (isNotBlank(phone)) 'phone': '966$phone',
+              if (isNotBlank(name)) 'name': name,
+              if (isNotBlank(birthDate)) 'birth_date': birthDate,
+              if (isNotBlank(lang)) 'lang': lang,
+              if (gender != null) 'gender': gender,
             },
             token: token)
         .then((value) async {
@@ -302,6 +321,40 @@ class AuthCubit extends Cubit<AuthStates> {
       print(e);
       print(s);
       emit(UpdateProfileErrorState(e.toString()));
+    });
+  }
+
+  Future<void> updateFCM(String fcmToken) async {
+    emit(UpdateFCMLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .postData(ApiNames.updateFCM,
+            body: {'fcm_token': fcmToken}, token: token)
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        emit(UpdateFCMSuccessState());
+      } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
+        emit(
+            UpdateFCMErrorState(data['message'], statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(UpdateFCMErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(UpdateFCMErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(UpdateFCMErrorState('${data['message']}'));
+        } else {
+          emit(UpdateFCMErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      print(e);
+      print(s);
+      emit(UpdateFCMErrorState(e.toString()));
     });
   }
 

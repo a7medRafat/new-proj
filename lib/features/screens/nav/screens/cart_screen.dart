@@ -84,6 +84,22 @@ class _CartScreenState extends State<CartScreen> {
     // cubit.applyCoupon(coupon: _couponController.text);
   }
 
+  _calculateTaxAmount() {
+    final cart = CartCubit.get(context).cart;
+
+    return ((cart?.paymentSummary?.tax ?? 0) / 100) * (cart?.amount ?? 0);
+  }
+
+  _calculateAmount() {
+    final cart = CartCubit.get(context).cart;
+
+    return ((cart?.amount ?? 0) - (cart?.discountAmount ?? 0));
+  }
+
+  _calculateTotalAmount() {
+    return _calculateAmount() + _calculateTaxAmount();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -393,7 +409,8 @@ class _CartScreenState extends State<CartScreen> {
                         onTap: () => Navigator.push(
                             context,
                             CupertinoPageRoute(
-                                builder: (_) => const PaymentScreen())),
+                                builder: (_) => PaymentScreen(
+                                    total: _calculateTotalAmount()))),
                         title: tr('pay'),
                       ),
                       100.ph,

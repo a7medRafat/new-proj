@@ -52,6 +52,7 @@ class _SignupScreenState extends State<SignupScreen> {
         phone: _phoneController.text,
         isRegistration: true,
         name: _name,
+        lang: context.locale.languageCode,
         gender: _gender?.id,
         birthDate: _birthdateController.text);
   }

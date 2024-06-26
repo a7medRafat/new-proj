@@ -274,5 +274,6 @@
   "subject_min_length_validation": "Subject consists of 3 letters or more",
   "subject_max_length_validation": "Subject consists of only 50 letters",
   "subject_invalid": "Please enter a valid subject with characters only",
-  "problem_successfully_sent": "Your problem successfully sent"
+  "problem_successfully_sent": "Your problem successfully sent",
+  "payment_failed": "Your payment failed please order again to proceed"
 }

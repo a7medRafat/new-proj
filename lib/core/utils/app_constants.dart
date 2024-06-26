@@ -14,6 +14,10 @@ class AppConstants {
 }
 
 class ApiNames {
+  ///======================== Moyasar ========================///
+  static const String moyasarApiURL = 'https://api.moyasar.com/v1/';
+  static const String payment = 'payments';
+
   ///======================== General ========================///
   static const String genders = 'general/genders';
   static const String faqs = 'general/faqs';
@@ -30,6 +34,7 @@ class ApiNames {
   static const String resendOTP = 'client/resendVerifiyOtp';
   static const String getProfile = 'client/getProfile';
   static const String updateProfile = 'client/updateProfile';
+  static const String updateFCM = 'client/update-fcm';
   static const String deleteAccount = 'client/delete-account';
 
   ///======================= Branches =======================///

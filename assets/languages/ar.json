@@ -274,5 +274,6 @@
   "subject_min_length_validation": "الموضوع يتكون من 3 حروف أو أكثر",
   "subject_max_length_validation": "الموضوع يتكون من 50 حرفا فقط",
   "subject_invalid": "الرجاء إدخال موضوع صالح بأحرف فقط",
-  "problem_successfully_sent": "تم إرسال مشكلتك بنجاح"
+  "problem_successfully_sent": "تم إرسال مشكلتك بنجاح",
+  "payment_failed": "فشلت عملية الدفع، يرجى الطلب مرة أخرى للمتابعة"
 }
