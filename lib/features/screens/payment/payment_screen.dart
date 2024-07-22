@@ -1,15 +1,14 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:dotted_border/dotted_border.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
 import 'package:jai/cubit/payments/payments_cubit.dart';
@@ -19,11 +18,9 @@ import 'package:jai/cubit/reservations/reservations_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
-import 'package:jai/features/screens/payment/add_new_card_screen.dart';
 import 'package:jai/features/screens/payment/successfully_ordered_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/payment/credit_card.dart';
-import 'package:jai/features/widgets/cards/payment/payment_form.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
@@ -36,6 +33,7 @@ class PaymentScreen extends StatefulWidget {
       this.isReservation = false,
       this.id,
       this.members,
+      this.mfCardView,
       this.total,
       this.submitReservation});
   final bool reorder;
@@ -44,6 +42,7 @@ class PaymentScreen extends StatefulWidget {
   final int? id;
   final num? total;
   final String? members;
+  final MFCardPaymentView? mfCardView;
 
   @override
   State<PaymentScreen> createState() => _PaymentScreenState();
@@ -68,10 +67,19 @@ class _PaymentScreenState extends State<PaymentScreen> {
   @override
   void initState() {
     super.initState();
-    final data = MFSDK.init(
-        myFatoorahApiToken, MFCountry.SAUDIARABIA, MFEnvironment.TEST);
-    debugPrint(data.toString());
+    _initiateMyFatoorah();
     _setTimer();
+  }
+
+  _initiateMyFatoorah() async {
+    _isLoading = true;
+    setState(() {});
+    await MFSDK.init(
+        myFatoorahApiToken, MFCountry.SAUDIARABIA, MFEnvironment.LIVE);
+
+    await initiateSession();
+    _isLoading = false;
+    setState(() {});
   }
 
   _setTimer() {
@@ -99,6 +107,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   _submit() {
+    pay();
     // if (!_formKey.currentState!.validate()) {
     //   if (!_autoValidate) setState(() => _autoValidate = true);
     //   return;
@@ -116,19 +125,20 @@ class _PaymentScreenState extends State<PaymentScreen> {
     FocusScope.of(context).unfocus();
     // print(_date);
     // return;
-    final PaymentsCubit paymentsCubit = PaymentsCubit.get(context);
-    // paymentsCubit.applyPayment(
-    //     amount: Utils().formaterDoubleToInteger(widget.total ?? 0));
-
-    paymentsCubit.executeDirectPayment(
-      amount: 10,
-      cardHolderName: 'test',
-      cardNumber: '5453010000095539',
-      expiryMonth: '12',
-      expiryYear: '25',
-      securityCode: '300',
-      paymentMethodId: 20,
-    );
+    // pay();
+    // final PaymentsCubit paymentsCubit = PaymentsCubit.get(context);
+    // // paymentsCubit.applyPayment(
+    // //     amount: Utils().formaterDoubleToInteger(widget.total ?? 0));
+    //
+    // paymentsCubit.executeDirectPayment(
+    //   amount: 10,
+    //   cardHolderName: 'test',
+    //   cardNumber: '5453010000095539',
+    //   expiryMonth: '12',
+    //   expiryYear: '25',
+    //   securityCode: '300',
+    //   paymentMethodId: 20,
+    // );
 
     // paymentsCubit.executeDirectPayment(
     //   amount: widget.total?.toDouble() ?? 10,
@@ -151,8 +161,314 @@ class _PaymentScreenState extends State<PaymentScreen> {
     // }
   }
 
+  bool _isLoading = false;
+  // late MFCardPaymentView mfCardView;
+  late String sessionId;
+  //
+  // MFCardViewStyle cardViewStyle() {
+  //   MFCardViewStyle cardViewStyle = MFCardViewStyle();
+  //   cardViewStyle.cardHeight = 200;
+  //   cardViewStyle.hideCardIcons = false;
+  //   cardViewStyle.input?.inputMargin = 5;
+  //   cardViewStyle.label?.display = true;
+  //   cardViewStyle.input?.fontFamily = MFFontFamily.Monaco;
+  //   cardViewStyle.label?.fontWeight = MFFontWeight.Heavy;
+  //   return cardViewStyle;
+  // }
+
+  pay() async {
+    var executePaymentRequest = MFExecutePaymentRequest(
+        invoiceValue: widget.total, sessionId: sessionId);
+
+    // final savedTokenRequest = MFPaymentWithSavedTokenRequest(
+    //     executePaymentRequest: executePaymentRequest,
+    //     securityCode: '123',
+    //     token: 'Token010523577832');
+    //
+    // await MFSDK.executePaymentWithSavedToken(
+    //     savedTokenRequest, MFLanguage.ENGLISH, (invoiceId) => null);
+    await widget.mfCardView!
+        .pay(executePaymentRequest, MFLanguage.ENGLISH, (invoiceId) {
+          debugPrint('kokowawa ${invoiceId}');
+        })
+        .then((value) => print('kokokokok ${value.invoiceStatus}')) //Paid
+        .catchError((error) => print('kokokokok ${error.message}'));
+  }
+
+  // initiateSession() async {
+  //   final cubit = AuthCubit.get(context);
+  //   MFInitiateSessionRequest initiateSessionRequest = MFInitiateSessionRequest(
+  //     customerIdentifier: cubit.currentUser?.id.toString(),
+  //     saveToken: true,
+  //   );
+  //   await MFSDK
+  //       .initiateSession(initiateSessionRequest, (bin) {
+  //         debugPrint('hohohoho ${bin.toString()}');
+  //       })
+  //       .then((value) => {
+  //             // loadEmbeddedPayment(value),
+  //             sessionId = value.sessionId,
+  //             setState(() {}),
+  //             debugPrint('kokokokok ${value.toString()}'),
+  //           })
+  //       .catchError(
+  //           (error) => {debugPrint('eroooooor ${error?.message ?? ''}')});
+  // }
+
+  initiateSession() async {
+    final cubit = AuthCubit.get(context);
+    print('lelolelolelo ${cubit.currentUser?.id}');
+    MFInitiateSessionRequest initiateSessionRequest = MFInitiateSessionRequest(
+      saveToken: true,
+      customerIdentifier: // 'First-Payment',
+          cubit.currentUser?.id.toString(), // //
+    );
+
+    await MFSDK
+        .initiateSession(initiateSessionRequest, (bin) {
+          debugPrint('hohohoho ${bin.toString()}');
+        })
+        .then((value) => {
+              // loadEmbeddedPayment(value),
+              sessionId = value.sessionId,
+              debugPrint(
+                  'kokokokok ${value.customerTokens?.first.cardBrand.toString()}'),
+            })
+        .catchError(
+            (error) => {debugPrint('eroooooor ${error?.message ?? ''}')});
+  }
+
+  // loadEmbeddedPayment(MFInitiateSessionResponse session) {
+  //   print(
+  //       'sesionnnnn ${session.customerTokens} ${session.sessionId} ${session.countryCode}');
+  //   loadCardView(session);
+  // }
+  //
+  // loadCardView(MFInitiateSessionResponse session) {
+  //   widget.mfCardView!.load(session, (bin) {
+  //     debugPrint('binnnnnnn ${bin.toString()}');
+  //   });
+  // }
+
+  Widget embeddedCardView() {
+    // setState(() {});
+    // print('kokokokkoasdak ${mfCardView.cardViewStyle?.cardHeight}');
+    return Stack(
+      children: [
+        SingleChildScrollView(
+          child: Column(
+            children: [
+              // Container(
+              //   height: 200,
+              //   width: 200,
+              //   color: Colors.redAccent,
+              // ),
+              // DottedBorder(
+              //   borderType: BorderType.RRect,
+              //   dashPattern: const [8],
+              //   color: Theme.of(context).primaryColor.withOpacity(0.2),
+              //   radius: const Radius.circular(10),
+              //   child: Container(
+              //     padding: const EdgeInsets.all(16),
+              //     decoration: BoxDecoration(
+              //       borderRadius: BorderRadius.circular(10),
+              //       color: Theme.of(context).cardColor,
+              //     ),
+              //     child: Column(
+              //       crossAxisAlignment: CrossAxisAlignment.start,
+              //       children: [
+              //         Text(
+              //           tr('my_cards'),
+              //           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              //               fontSize: Dimensions.FONT_SIZE_DEFAULT,
+              //               fontWeight: FontWeight.w700),
+              //         ),
+              //         16.ph,
+              //         if (_creditCards.isEmpty)
+              //           Center(
+              //             child: Text(
+              //               tr('no_cards'),
+              //               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              //                   fontSize: Dimensions.FONT_SIZE_DEFAULT,
+              //                   fontWeight: FontWeight.w400),
+              //             ),
+              //           )
+              //         else
+              //           SlidableAutoCloseBehavior(
+              //             child: Column(
+              //               children: _creditCards
+              //                   .map((creditCard) => creditCard)
+              //                   .toList(),
+              //             ),
+              //           ),
+              //       ],
+              //     ),
+              //   ),
+              // ),
+              // 20.ph,
+              SizedBox(
+                height: 600,
+                width: double.maxFinite,
+                child: widget.mfCardView,
+              ),
+
+              BlocConsumer<PaymentsCubit, PaymentsStates>(
+                listener: (context, state) async {
+                  if (state is ApplyPaymentErrorState) {
+                    showCustomSnackBar(state.error, context,
+                        isError: true, isToast: true);
+                  } else if (state is ApplyPaymentSuccessState) {
+                    final PaymentsCubit paymentsCubit =
+                        PaymentsCubit.get(context);
+                    paymentsCubit.getPayment();
+                  }
+                  // else if (state is ApplyPaymentPendingState ||
+                  //     _counter == 0) {
+                  //   print('kokokokokokokok ');
+                  //
+                  //   if (_counter == 0) {
+                  //     final PaymentsCubit paymentsCubit =
+                  //         PaymentsCubit.get(context);
+                  //     paymentsCubit.getPayment();
+                  //     _setTimer();
+                  //     setState(() {});
+                  //   }
+                  // }
+                  // else if (state is ApplyPaymentSuccessState) {
+                  //   final PaymentsCubit paymentsCubit =
+                  //       PaymentsCubit.get(context);
+                  //   paymentsCubit.getPayment();
+                  // }
+                  else if (state is GetPaymentSuccessState) {
+                    final OrdersCubit cubit = OrdersCubit.get(context);
+                    final PaymentsCubit paymentsCubit =
+                        PaymentsCubit.get(context);
+                    await closeInAppWebView();
+
+                    if (widget.isReservation) {
+                      widget.submitReservation!();
+                    } else {
+                      if (widget.reorder) {
+                        await cubit.reorder(widget.id!);
+                      } else {
+                        await cubit.applyOrder();
+                      }
+                    }
+                    paymentsCubit.lastPaymentId = null;
+                  } else if (state is GetPaymentErrorState) {
+                    final PaymentsCubit cubit = PaymentsCubit.get(context);
+                    cubit.lastPaymentId = null;
+
+                    showCustomSnackBar(tr('payment_failed'), context,
+                        isError: true, isToast: true);
+                    await closeInAppWebView();
+                  }
+                },
+                builder: (context, state) {
+                  if (state is ApplyPaymentLoadingState) {
+                    return Center(
+                      child: Platform.isAndroid
+                          ? const CircularProgressIndicator()
+                          : const CupertinoActivityIndicator(),
+                    );
+                  }
+                  return widget.isReservation
+                      ? BlocConsumer<ReservationsCubit, ReservationsStates>(
+                          listener: (context, state) async {
+                            if (state is AddReservationErrorState) {
+                              showCustomSnackBar(state.error, context,
+                                  isError: true, isToast: true);
+                              if (state.statusCode == 401) {
+                                Navigator.pushAndRemoveUntil(
+                                    context,
+                                    CupertinoPageRoute(
+                                        builder: (_) => const LoginScreen()),
+                                    (route) => false);
+                              }
+                            } else if (state is AddReservationSuccessState) {
+                              Navigator.push(
+                                  context,
+                                  CupertinoPageRoute(
+                                      builder: (_) => SuccessfullyOrderedScreen(
+                                            isReservation: widget.isReservation,
+                                            members: widget.members,
+                                          )));
+                            }
+                          },
+                          builder: (context, state) {
+                            if (state is AddReservationLoadingState) {
+                              return Center(
+                                child: Platform.isAndroid
+                                    ? const CircularProgressIndicator()
+                                    : const CupertinoActivityIndicator(),
+                              );
+                            }
+                            return CustomButton(
+                              onTap: _submit,
+                              hasVibration: true,
+                              title: tr('confirm_pay'),
+                            );
+                          },
+                        )
+                      : BlocConsumer<OrdersCubit, OrdersStates>(
+                          listener: (context, state) async {
+                            if (state is ApplyOrderErrorState) {
+                              showCustomSnackBar(state.error, context,
+                                  isError: true, isToast: true);
+                              if (state.statusCode == 401) {
+                                Navigator.pushAndRemoveUntil(
+                                    context,
+                                    CupertinoPageRoute(
+                                        builder: (_) => const LoginScreen()),
+                                    (route) => false);
+                              }
+                            } else if (state is ApplyOrderSuccessState) {
+                              Navigator.push(
+                                  context,
+                                  CupertinoPageRoute(
+                                      builder: (_) =>
+                                          const SuccessfullyOrderedScreen()));
+                            }
+                          },
+                          builder: (context, state) {
+                            if (state is ApplyOrderLoadingState) {
+                              return Center(
+                                child: Platform.isAndroid
+                                    ? const CircularProgressIndicator()
+                                    : const CupertinoActivityIndicator(),
+                              );
+                            }
+                            return Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 12),
+                              child: CustomButton(
+                                onTap: _submit,
+                                hasVibration: true,
+                                title: tr('confirm_pay'),
+                              ),
+                            );
+                          },
+                        );
+                },
+              ),
+            ],
+          ),
+        ),
+        if (_isLoading)
+          Center(
+            child: Platform.isAndroid
+                ? const CircularProgressIndicator()
+                : const CupertinoActivityIndicator(),
+          ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    // mfCardView = MFCardPaymentView(cardViewStyle: cardViewStyle());
+    // setState(() {});
+
     _creditCards = [
       CreditCard(
         onTap: () {
@@ -263,279 +579,296 @@ class _PaymentScreenState extends State<PaymentScreen> {
           8.pw,
         ],
       ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          return SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                  minWidth: constraints.maxWidth,
-                  minHeight: constraints.maxHeight),
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                child: Form(
-                  key: _formKey,
-                  autovalidateMode: _autoValidate
-                      ? AutovalidateMode.always
-                      : AutovalidateMode.disabled,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          DottedBorder(
-                            borderType: BorderType.RRect,
-                            dashPattern: const [8],
-                            color:
-                                Theme.of(context).primaryColor.withOpacity(0.2),
-                            radius: const Radius.circular(10),
-                            child: Container(
-                              padding: const EdgeInsets.all(16),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                color: Theme.of(context).cardColor,
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    tr('my_cards'),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodyLarge
-                                        ?.copyWith(
-                                            fontSize:
-                                                Dimensions.FONT_SIZE_DEFAULT,
-                                            fontWeight: FontWeight.w700),
-                                  ),
-                                  16.ph,
-                                  if (_creditCards.isEmpty)
-                                    Center(
-                                      child: Text(
-                                        tr('no_cards'),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodyLarge
-                                            ?.copyWith(
-                                                fontSize: Dimensions
-                                                    .FONT_SIZE_DEFAULT,
-                                                fontWeight: FontWeight.w400),
-                                      ),
-                                    )
-                                  else
-                                    SlidableAutoCloseBehavior(
-                                      child: Column(
-                                        children: _creditCards
-                                            .map((creditCard) => creditCard)
-                                            .toList(),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              TextButton(
-                                onPressed: () => Navigator.push(
-                                    context,
-                                    CupertinoPageRoute(
-                                        builder: (_) =>
-                                            const AddNewCardScreen())),
-                                child: Row(
-                                  children: [
-                                    Icon(Icons.add,
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .secondary),
-                                    4.pw,
-                                    Text(
-                                      tr('add_new_card'),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall
-                                          ?.copyWith(
-                                              fontSize:
-                                                  Dimensions.FONT_SIZE_DEFAULT,
-                                              fontWeight: FontWeight.w700),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                          if (_selectedCard == null)
-                            PaymentForm(
-                              onCardHolderNameSaved: (value) =>
-                                  _cardHolderName = value,
-                              onCardNumbersSaved: (value) =>
-                                  _cardNumber = value,
-                              onExpiryDateSaved: (value) => _date = value,
-                              onCCVSaved: (value) => _ccv = value,
-                              onSaveCard: (value) {
-                                _saveCard = value;
-                                setState(() {});
-                              },
-                              onPayMethodSelected: (value) =>
-                                  _selectedPayMethod = value,
-                            ),
-                          24.ph,
-                        ],
-                      ),
-                      BlocConsumer<PaymentsCubit, PaymentsStates>(
-                        listener: (context, state) async {
-                          if (state is ApplyPaymentErrorState) {
-                            showCustomSnackBar(state.error, context,
-                                isError: true, isToast: true);
-                          } else if (state is ApplyPaymentSuccessState) {
-                            final PaymentsCubit paymentsCubit =
-                                PaymentsCubit.get(context);
-                            paymentsCubit.getPayment();
-                          }
-                          // else if (state is ApplyPaymentPendingState ||
-                          //     _counter == 0) {
-                          //   print('kokokokokokokok ');
-                          //
-                          //   if (_counter == 0) {
-                          //     final PaymentsCubit paymentsCubit =
-                          //         PaymentsCubit.get(context);
-                          //     paymentsCubit.getPayment();
-                          //     _setTimer();
-                          //     setState(() {});
-                          //   }
-                          // }
-                          // else if (state is ApplyPaymentSuccessState) {
-                          //   final PaymentsCubit paymentsCubit =
-                          //       PaymentsCubit.get(context);
-                          //   paymentsCubit.getPayment();
-                          // }
-                          else if (state is GetPaymentSuccessState) {
-                            final OrdersCubit cubit = OrdersCubit.get(context);
-                            final PaymentsCubit paymentsCubit =
-                                PaymentsCubit.get(context);
-                            await closeInAppWebView();
-
-                            if (widget.isReservation) {
-                              widget.submitReservation!();
-                            } else {
-                              if (widget.reorder) {
-                                await cubit.reorder(widget.id!);
-                              } else {
-                                await cubit.applyOrder();
-                              }
-                            }
-                            paymentsCubit.lastPaymentId = null;
-                          } else if (state is GetPaymentErrorState) {
-                            final PaymentsCubit cubit =
-                                PaymentsCubit.get(context);
-                            cubit.lastPaymentId = null;
-
-                            showCustomSnackBar(tr('payment_failed'), context,
-                                isError: true, isToast: true);
-                            await closeInAppWebView();
-                          }
-                        },
-                        builder: (context, state) {
-                          if (state is ApplyPaymentLoadingState) {
-                            return Center(
-                              child: Platform.isAndroid
-                                  ? const CircularProgressIndicator()
-                                  : const CupertinoActivityIndicator(),
-                            );
-                          }
-                          return widget.isReservation
-                              ? BlocConsumer<ReservationsCubit,
-                                  ReservationsStates>(
-                                  listener: (context, state) async {
-                                    if (state is AddReservationErrorState) {
-                                      showCustomSnackBar(state.error, context,
-                                          isError: true, isToast: true);
-                                      if (state.statusCode == 401) {
-                                        Navigator.pushAndRemoveUntil(
-                                            context,
-                                            CupertinoPageRoute(
-                                                builder: (_) =>
-                                                    const LoginScreen()),
-                                            (route) => false);
-                                      }
-                                    } else if (state
-                                        is AddReservationSuccessState) {
-                                      Navigator.push(
-                                          context,
-                                          CupertinoPageRoute(
-                                              builder: (_) =>
-                                                  SuccessfullyOrderedScreen(
-                                                    isReservation:
-                                                        widget.isReservation,
-                                                    members: widget.members,
-                                                  )));
-                                    }
-                                  },
-                                  builder: (context, state) {
-                                    if (state is AddReservationLoadingState) {
-                                      return Center(
-                                        child: Platform.isAndroid
-                                            ? const CircularProgressIndicator()
-                                            : const CupertinoActivityIndicator(),
-                                      );
-                                    }
-                                    return CustomButton(
-                                      onTap: _submit,
-                                      hasVibration: true,
-                                      title: tr('confirm_pay'),
-                                    );
-                                  },
-                                )
-                              : BlocConsumer<OrdersCubit, OrdersStates>(
-                                  listener: (context, state) async {
-                                    if (state is ApplyOrderErrorState) {
-                                      showCustomSnackBar(state.error, context,
-                                          isError: true, isToast: true);
-                                      if (state.statusCode == 401) {
-                                        Navigator.pushAndRemoveUntil(
-                                            context,
-                                            CupertinoPageRoute(
-                                                builder: (_) =>
-                                                    const LoginScreen()),
-                                            (route) => false);
-                                      }
-                                    } else if (state
-                                        is ApplyOrderSuccessState) {
-                                      Navigator.push(
-                                          context,
-                                          CupertinoPageRoute(
-                                              builder: (_) =>
-                                                  const SuccessfullyOrderedScreen()));
-                                    }
-                                  },
-                                  builder: (context, state) {
-                                    if (state is ApplyOrderLoadingState) {
-                                      return Center(
-                                        child: Platform.isAndroid
-                                            ? const CircularProgressIndicator()
-                                            : const CupertinoActivityIndicator(),
-                                      );
-                                    }
-                                    return CustomButton(
-                                      onTap: _submit,
-                                      hasVibration: true,
-                                      title: tr('confirm_pay'),
-                                    );
-                                  },
-                                );
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
+      // body: MyFatoorah(
+      //   onResult: (response) {
+      //     print('kokokokoko ${response.status}');
+      //   },
+      //   // afterPaymentBehaviour: AfterPaymentBehaviour.AfterCallbackExecution,
+      //   request: MyfatoorahRequest.test(
+      //     currencyIso: Country.SaudiArabia,
+      //     successUrl: 'https://www.facebook.com',
+      //     errorUrl: 'https://www.google.com',
+      //     invoiceAmount: 10,
+      //     language: context.locale.languageCode == 'ar'
+      //         ? ApiLanguage.Arabic
+      //         : ApiLanguage.English,
+      //     token: myFatoorahApiToken,
+      //   ),
+      // ),
+      body: embeddedCardView(),
+      // body: LayoutBuilder(
+      //   builder: (context, constraints) {
+      //     return SingleChildScrollView(
+      //       physics: const BouncingScrollPhysics(),
+      //       child: ConstrainedBox(
+      //         constraints: BoxConstraints(
+      //             minWidth: constraints.maxWidth,
+      //             minHeight: constraints.maxHeight),
+      //         child: Padding(
+      //           padding:
+      //               const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      //           child: Form(
+      //             key: _formKey,
+      //             autovalidateMode: _autoValidate
+      //                 ? AutovalidateMode.always
+      //                 : AutovalidateMode.disabled,
+      //             child: Column(
+      //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      //               children: [
+      //                 Column(
+      //                   crossAxisAlignment: CrossAxisAlignment.start,
+      //                   children: [
+      //                     DottedBorder(
+      //                       borderType: BorderType.RRect,
+      //                       dashPattern: const [8],
+      //                       color:
+      //                           Theme.of(context).primaryColor.withOpacity(0.2),
+      //                       radius: const Radius.circular(10),
+      //                       child: Container(
+      //                         padding: const EdgeInsets.all(16),
+      //                         decoration: BoxDecoration(
+      //                           borderRadius: BorderRadius.circular(10),
+      //                           color: Theme.of(context).cardColor,
+      //                         ),
+      //                         child: Column(
+      //                           crossAxisAlignment: CrossAxisAlignment.start,
+      //                           children: [
+      //                             Text(
+      //                               tr('my_cards'),
+      //                               style: Theme.of(context)
+      //                                   .textTheme
+      //                                   .bodyLarge
+      //                                   ?.copyWith(
+      //                                       fontSize:
+      //                                           Dimensions.FONT_SIZE_DEFAULT,
+      //                                       fontWeight: FontWeight.w700),
+      //                             ),
+      //                             16.ph,
+      //                             if (_creditCards.isEmpty)
+      //                               Center(
+      //                                 child: Text(
+      //                                   tr('no_cards'),
+      //                                   style: Theme.of(context)
+      //                                       .textTheme
+      //                                       .bodyLarge
+      //                                       ?.copyWith(
+      //                                           fontSize: Dimensions
+      //                                               .FONT_SIZE_DEFAULT,
+      //                                           fontWeight: FontWeight.w400),
+      //                                 ),
+      //                               )
+      //                             else
+      //                               SlidableAutoCloseBehavior(
+      //                                 child: Column(
+      //                                   children: _creditCards
+      //                                       .map((creditCard) => creditCard)
+      //                                       .toList(),
+      //                                 ),
+      //                               ),
+      //                           ],
+      //                         ),
+      //                       ),
+      //                     ),
+      //                     Row(
+      //                       mainAxisSize: MainAxisSize.min,
+      //                       children: [
+      //                         TextButton(
+      //                           onPressed: () => Navigator.push(
+      //                               context,
+      //                               CupertinoPageRoute(
+      //                                   builder: (_) =>
+      //                                       const AddNewCardScreen())),
+      //                           child: Row(
+      //                             children: [
+      //                               Icon(Icons.add,
+      //                                   color: Theme.of(context)
+      //                                       .colorScheme
+      //                                       .secondary),
+      //                               4.pw,
+      //                               Text(
+      //                                 tr('add_new_card'),
+      //                                 style: Theme.of(context)
+      //                                     .textTheme
+      //                                     .bodySmall
+      //                                     ?.copyWith(
+      //                                         fontSize:
+      //                                             Dimensions.FONT_SIZE_DEFAULT,
+      //                                         fontWeight: FontWeight.w700),
+      //                               ),
+      //                             ],
+      //                           ),
+      //                         ),
+      //                       ],
+      //                     ),
+      //                     if (_selectedCard == null)
+      //                       PaymentForm(
+      //                         onCardHolderNameSaved: (value) =>
+      //                             _cardHolderName = value,
+      //                         onCardNumbersSaved: (value) =>
+      //                             _cardNumber = value,
+      //                         onExpiryDateSaved: (value) => _date = value,
+      //                         onCCVSaved: (value) => _ccv = value,
+      //                         onSaveCard: (value) {
+      //                           _saveCard = value;
+      //                           setState(() {});
+      //                         },
+      //                         onPayMethodSelected: (value) =>
+      //                             _selectedPayMethod = value,
+      //                       ),
+      //                     24.ph,
+      //                   ],
+      //                 ),
+      //                 BlocConsumer<PaymentsCubit, PaymentsStates>(
+      //                   listener: (context, state) async {
+      //                     if (state is ApplyPaymentErrorState) {
+      //                       showCustomSnackBar(state.error, context,
+      //                           isError: true, isToast: true);
+      //                     } else if (state is ApplyPaymentSuccessState) {
+      //                       final PaymentsCubit paymentsCubit =
+      //                           PaymentsCubit.get(context);
+      //                       paymentsCubit.getPayment();
+      //                     }
+      //                     // else if (state is ApplyPaymentPendingState ||
+      //                     //     _counter == 0) {
+      //                     //   print('kokokokokokokok ');
+      //                     //
+      //                     //   if (_counter == 0) {
+      //                     //     final PaymentsCubit paymentsCubit =
+      //                     //         PaymentsCubit.get(context);
+      //                     //     paymentsCubit.getPayment();
+      //                     //     _setTimer();
+      //                     //     setState(() {});
+      //                     //   }
+      //                     // }
+      //                     // else if (state is ApplyPaymentSuccessState) {
+      //                     //   final PaymentsCubit paymentsCubit =
+      //                     //       PaymentsCubit.get(context);
+      //                     //   paymentsCubit.getPayment();
+      //                     // }
+      //                     else if (state is GetPaymentSuccessState) {
+      //                       final OrdersCubit cubit = OrdersCubit.get(context);
+      //                       final PaymentsCubit paymentsCubit =
+      //                           PaymentsCubit.get(context);
+      //                       await closeInAppWebView();
+      //
+      //                       if (widget.isReservation) {
+      //                         widget.submitReservation!();
+      //                       } else {
+      //                         if (widget.reorder) {
+      //                           await cubit.reorder(widget.id!);
+      //                         } else {
+      //                           await cubit.applyOrder();
+      //                         }
+      //                       }
+      //                       paymentsCubit.lastPaymentId = null;
+      //                     } else if (state is GetPaymentErrorState) {
+      //                       final PaymentsCubit cubit =
+      //                           PaymentsCubit.get(context);
+      //                       cubit.lastPaymentId = null;
+      //
+      //                       showCustomSnackBar(tr('payment_failed'), context,
+      //                           isError: true, isToast: true);
+      //                       await closeInAppWebView();
+      //                     }
+      //                   },
+      //                   builder: (context, state) {
+      //                     if (state is ApplyPaymentLoadingState) {
+      //                       return Center(
+      //                         child: Platform.isAndroid
+      //                             ? const CircularProgressIndicator()
+      //                             : const CupertinoActivityIndicator(),
+      //                       );
+      //                     }
+      //                     return widget.isReservation
+      //                         ? BlocConsumer<ReservationsCubit,
+      //                             ReservationsStates>(
+      //                             listener: (context, state) async {
+      //                               if (state is AddReservationErrorState) {
+      //                                 showCustomSnackBar(state.error, context,
+      //                                     isError: true, isToast: true);
+      //                                 if (state.statusCode == 401) {
+      //                                   Navigator.pushAndRemoveUntil(
+      //                                       context,
+      //                                       CupertinoPageRoute(
+      //                                           builder: (_) =>
+      //                                               const LoginScreen()),
+      //                                       (route) => false);
+      //                                 }
+      //                               } else if (state
+      //                                   is AddReservationSuccessState) {
+      //                                 Navigator.push(
+      //                                     context,
+      //                                     CupertinoPageRoute(
+      //                                         builder: (_) =>
+      //                                             SuccessfullyOrderedScreen(
+      //                                               isReservation:
+      //                                                   widget.isReservation,
+      //                                               members: widget.members,
+      //                                             )));
+      //                               }
+      //                             },
+      //                             builder: (context, state) {
+      //                               if (state is AddReservationLoadingState) {
+      //                                 return Center(
+      //                                   child: Platform.isAndroid
+      //                                       ? const CircularProgressIndicator()
+      //                                       : const CupertinoActivityIndicator(),
+      //                                 );
+      //                               }
+      //                               return CustomButton(
+      //                                 onTap: _submit,
+      //                                 hasVibration: true,
+      //                                 title: tr('confirm_pay'),
+      //                               );
+      //                             },
+      //                           )
+      //                         : BlocConsumer<OrdersCubit, OrdersStates>(
+      //                             listener: (context, state) async {
+      //                               if (state is ApplyOrderErrorState) {
+      //                                 showCustomSnackBar(state.error, context,
+      //                                     isError: true, isToast: true);
+      //                                 if (state.statusCode == 401) {
+      //                                   Navigator.pushAndRemoveUntil(
+      //                                       context,
+      //                                       CupertinoPageRoute(
+      //                                           builder: (_) =>
+      //                                               const LoginScreen()),
+      //                                       (route) => false);
+      //                                 }
+      //                               } else if (state
+      //                                   is ApplyOrderSuccessState) {
+      //                                 Navigator.push(
+      //                                     context,
+      //                                     CupertinoPageRoute(
+      //                                         builder: (_) =>
+      //                                             const SuccessfullyOrderedScreen()));
+      //                               }
+      //                             },
+      //                             builder: (context, state) {
+      //                               if (state is ApplyOrderLoadingState) {
+      //                                 return Center(
+      //                                   child: Platform.isAndroid
+      //                                       ? const CircularProgressIndicator()
+      //                                       : const CupertinoActivityIndicator(),
+      //                                 );
+      //                               }
+      //                               return CustomButton(
+      //                                 onTap: _submit,
+      //                                 hasVibration: true,
+      //                                 title: tr('confirm_pay'),
+      //                               );
+      //                             },
+      //                           );
+      //                   },
+      //                 ),
+      //               ],
+      //             ),
+      //           ),
+      //         ),
+      //       ),
+      //     );
+      //   },
+      // ),
     );
   }
 }

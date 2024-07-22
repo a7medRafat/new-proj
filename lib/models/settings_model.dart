@@ -3,8 +3,8 @@ class SettingsModel {
   String? phone;
   String? email;
   String? nameEn;
-  String? acceptBookingDurationMinites;
-  String? pointForOneRiyal;
+  int? acceptBookingDurationMinites;
+  int? pointForOneRiyal;
   String? nameAr;
   String? noteEn;
   String? noteAr;

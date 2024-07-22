@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/features/widgets/buttons/checkbox_titled.dart';
 import 'package:jai/features/widgets/cards/payment/available_payment_way_card.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
@@ -89,15 +88,15 @@ class _PaymentFormState extends State<PaymentForm> {
                   selected: _selectedMethod == 'mada',
                   assetPath: 'mada'.toPng,
                 ),
-                AvailablePaymentWayCard(
-                  onTap: () {
-                    _selectedMethod = 'applepay';
-                    widget.onPayMethodSelected(_selectedMethod);
-                    setState(() {});
-                  },
-                  selected: _selectedMethod == 'applepay',
-                  assetPath: 'applepay'.toPng,
-                ),
+                // AvailablePaymentWayCard(
+                //   onTap: () {
+                //     _selectedMethod = 'applepay';
+                //     widget.onPayMethodSelected(_selectedMethod);
+                //     setState(() {});
+                //   },
+                //   selected: _selectedMethod == 'applepay',
+                //   assetPath: 'applepay'.toPng,
+                // ),
               ],
             ),
           ),
@@ -190,16 +189,16 @@ class _PaymentFormState extends State<PaymentForm> {
             ],
           ),
           10.ph,
-          if (widget.onSaveCard != null)
-            CheckboxTitled(
-              onTap: () {
-                _saveCard = !_saveCard;
-                setState(() {});
-                widget.onSaveCard!(_saveCard);
-              },
-              title: tr('save_card'),
-              selected: _saveCard,
-            ),
+          // if (widget.onSaveCard != null)
+          //   CheckboxTitled(
+          //     onTap: () {
+          //       _saveCard = !_saveCard;
+          //       setState(() {});
+          //       widget.onSaveCard!(_saveCard);
+          //     },
+          //     title: tr('save_card'),
+          //     selected: _saveCard,
+          //   ),
         ],
       ),
     );

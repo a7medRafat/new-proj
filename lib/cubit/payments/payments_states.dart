@@ -17,6 +17,8 @@ class ApplyPaymentLoadingState extends PaymentsStates {}
 
 class ApplyPaymentPendingState extends PaymentsStates {}
 
+class ApplyPaymentDoneState extends PaymentsStates {}
+
 class GetPaymentSuccessState extends PaymentsStates {
   GetPaymentSuccessState({required this.message});
   String message;

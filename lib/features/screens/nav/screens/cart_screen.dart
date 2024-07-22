@@ -25,6 +25,8 @@ import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/models/car_model.dart';
 import 'package:jai/models/cart_details_model.dart';
+import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
+// import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 import 'package:quiver/strings.dart';
 
 class CartScreen extends StatefulWidget {
@@ -46,11 +48,29 @@ class _CartScreenState extends State<CartScreen> {
   // String? _coupon;
 
   List<CartDetails>? _meals;
+  late MFCardPaymentView mfPaymentFormView;
+  late MFCardPaymentView mfCardView;
+  late String sessionId;
 
   @override
   void initState() {
     super.initState();
+    // initiateSession();
+    mfCardView = MFCardPaymentView(cardViewStyle: cardViewStyle());
+    // mfPaymentFormView = MFCardPaymentView(cardViewStyle: cardViewStyle());
     _getData();
+  }
+
+  MFCardViewStyle cardViewStyle() {
+    MFCardViewStyle cardViewStyle = MFCardViewStyle();
+    cardViewStyle.cardHeight = 200;
+    cardViewStyle.hideCardIcons = false;
+    cardViewStyle.input?.inputMargin = 5;
+    cardViewStyle.label?.fontFamily = MFFontFamily.SansSerif;
+    cardViewStyle.label?.display = true;
+    cardViewStyle.input?.fontFamily = MFFontFamily.SansSerif;
+    cardViewStyle.label?.fontWeight = MFFontWeight.Medium;
+    return cardViewStyle;
   }
 
   _getData() {
@@ -406,11 +426,15 @@ class _CartScreenState extends State<CartScreen> {
                       ),
                       24.ph,
                       CustomButton(
-                        onTap: () => Navigator.push(
-                            context,
-                            CupertinoPageRoute(
-                                builder: (_) => PaymentScreen(
-                                    total: _calculateTotalAmount()))),
+                        onTap: () {
+                          Navigator.push(
+                              context,
+                              CupertinoPageRoute(
+                                  builder: (_) => PaymentScreen(
+                                        total: _calculateTotalAmount(),
+                                        mfCardView: mfCardView,
+                                      )));
+                        },
                         title: tr('pay'),
                       ),
                       100.ph,

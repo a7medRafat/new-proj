@@ -977,10 +977,10 @@ packages:
     dependency: "direct main"
     description:
       name: myfatoorah_flutter
-      sha256: e09784099d13f001c8cdab94c95d443fc1fe979a64662f087580fbccc1730f9c
+      sha256: "28b1fbb41b747cb213683b31e3f6d1bf32831a8b875f5a48fd990892a4024ef3"
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.13"
+    version: "3.0.14"
   nested:
     dependency: transitive
     description:

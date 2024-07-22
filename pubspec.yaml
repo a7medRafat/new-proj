@@ -61,7 +61,8 @@ dependencies:
   flutter_image_compress: ^2.1.0
   collection: ^1.17.1
   firebase_dynamic_links: ^5.4.8
-  myfatoorah_flutter: ^3.0.13
+#  my_fatoorah: ^3.3.0
+  myfatoorah_flutter: ^3.0.14
 
 dev_dependencies:
   flutter_test:
