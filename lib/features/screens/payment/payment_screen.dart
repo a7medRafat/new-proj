@@ -187,12 +187,23 @@ class _PaymentScreenState extends State<PaymentScreen> {
     //
     // await MFSDK.executePaymentWithSavedToken(
     //     savedTokenRequest, MFLanguage.ENGLISH, (invoiceId) => null);
-    await widget.mfCardView!
-        .pay(executePaymentRequest, MFLanguage.ENGLISH, (invoiceId) {
-          debugPrint('kokowawa ${invoiceId}');
-        })
-        .then((value) => print('kokokokok ${value.invoiceStatus}')) //Paid
-        .catchError((error) => print('kokokokok ${error.message}'));
+    await widget.mfCardView!.pay(executePaymentRequest, MFLanguage.ENGLISH,
+        (invoiceId) {
+      debugPrint('kokowawa ${invoiceId}');
+    }).then((value) {
+      if (widget.isReservation) {
+        widget.submitReservation!();
+      } else {
+        OrdersCubit cubit = OrdersCubit.get(context);
+        if (widget.reorder) {
+          cubit.reorder(widget.id!);
+        } else {
+          cubit.applyOrder();
+        }
+      }
+    }).catchError((error) {
+      print('kokokokok ${error.message}');
+    });
   }
 
   // initiateSession() async {
