@@ -50,8 +50,8 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      _getLocation(
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
+      await _getLocation(
           searchedLocation: context.read<LocationCubit>().selectedLocation,
           isStart: true);
       _getData();
@@ -63,7 +63,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
     final FavouriteLocationsCubit locationsCubit =
         FavouriteLocationsCubit.get(context);
 
-    cubit.getBranches(isMap: true);
+    cubit.getBranches(isMap: true, location: _startLocation);
     locationsCubit.getFavLocations();
   }
 
