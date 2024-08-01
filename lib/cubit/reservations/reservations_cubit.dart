@@ -4,6 +4,7 @@ import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/reservation_model.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:quiver/strings.dart';
 
 import 'reservations_states.dart';
 
@@ -28,6 +29,8 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
     int? branchId,
     String? timeFrom,
     String? note,
+    String? invoiceId,
+    String? paymentId,
   }) async {
     emit(AddReservationLoadingState());
     final token = await UserModel.getToken;
@@ -47,6 +50,10 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
         'branch_id': branchId,
         'time_from': timeFrom,
         'note': note,
+        if (isNotBlank(invoiceId) && isNotBlank(paymentId)) ...{
+          'invoice_id': invoiceId,
+          'payment_id': paymentId,
+        },
       },
       token: token,
     )

@@ -19,14 +19,18 @@ class OrdersCubit extends Cubit<OrdersStates> {
   List<OrderModel>? orders;
   List<OrderModel>? lastOrders;
 
-  Future<void> applyOrder() async {
+  Future<void> applyOrder(
+      {required String invoiceId, required String paymentId}) async {
     emit(ApplyOrderLoadingState());
     final token = await UserModel.getToken;
 
     await _api
         .postData(
       ApiNames.applyOrder,
-      body: {},
+      body: {
+        'invoice_id': invoiceId,
+        'payment_id': paymentId,
+      },
       token: token,
     )
         .then((value) async {
@@ -56,14 +60,18 @@ class OrdersCubit extends Cubit<OrdersStates> {
     });
   }
 
-  Future<void> reorder(int id) async {
+  Future<void> reorder(int id, String invoiceId, String paymentId) async {
     emit(ApplyOrderLoadingState());
     final token = await UserModel.getToken;
 
     await _api
         .postData(
       ApiNames.reorder,
-      body: {'id': id},
+      body: {
+        'id': id,
+        'invoice_id': invoiceId,
+        'payment_id': paymentId,
+      },
       token: token,
     )
         .then((value) async {

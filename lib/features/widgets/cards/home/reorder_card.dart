@@ -24,6 +24,7 @@ class ReorderCard extends StatelessWidget {
           CupertinoPageRoute(
               builder: (_) => PaymentScreen(
                     reorder: true,
+                    supplierDetails: order.branch?.supplierDetails,
                     id: order.id,
                     total: order.amount,
                   ))),

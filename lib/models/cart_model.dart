@@ -2,9 +2,11 @@ import 'package:jai/models/car_model.dart';
 import 'package:jai/models/cart_details_model.dart';
 import 'package:jai/models/coupon_model.dart';
 import 'package:jai/models/payment_summary_model.dart';
+import 'package:jai/models/supplier_model.dart';
 
 class CartModel {
   int? id;
+  SupplierModel? supplierDetails;
   int? branchId;
   int? deliveryTypeId;
   bool? isBranchCarDelivering;
@@ -20,6 +22,7 @@ class CartModel {
 
   CartModel(
       {this.id,
+      this.supplierDetails,
       this.branchId,
       this.deliveryTypeId,
       this.deliveryType,
@@ -35,6 +38,9 @@ class CartModel {
 
   CartModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
+    if (json['supplier_details'] != null) {
+      supplierDetails = SupplierModel.fromJson(json['supplier_details']);
+    }
     branchId = json['branchId'];
     deliveryTypeId = json['delivery_type_id'];
     deliveryType = json['delivery_type'];

@@ -1,4 +1,5 @@
 import 'package:jai/models/image_model.dart';
+import 'package:jai/models/supplier_model.dart';
 
 class BranchModel {
   int? id;
@@ -21,6 +22,7 @@ class BranchModel {
   num? rates;
   int? ratesCount;
   int? processingTime;
+  SupplierModel? supplierDetails;
   List<ImageModel>? coverImages;
 
   BranchModel(
@@ -29,6 +31,7 @@ class BranchModel {
       this.email,
       this.phone,
       this.logo,
+      this.supplierDetails,
       this.description,
       this.addressLat,
       this.addressLong,
@@ -52,6 +55,9 @@ class BranchModel {
     email = json['email'];
     phone = json['phone'];
     logo = json['logo'];
+    if (json['supplier_details'] != null) {
+      supplierDetails = SupplierModel.fromJson(json['supplier_details']);
+    }
     description = json['description'];
     addressLat = json['address_lat'];
     addressLong = json['address_long'];

@@ -69,22 +69,27 @@ class _TableBookingViewState extends State<TableBookingView> {
               builder: (_) => PaymentScreen(
                     isReservation: true,
                     members: _membersCount,
+                    supplierDetails: branchCubit.branch.supplierDetails,
                     total: 15,
-                    submitReservation: () => cubit.addReservation(
-                      name: _name,
-                      branchId: branchCubit.branch.id,
-                      date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
-                      membersCount: _membersCount,
-                      note: _notes,
-                      phone: _phone!.startsWith('966')
-                          ? _phone?.replaceRange(0, 3, '')
-                          : _phone,
-                      shift: _selectedShift,
-                      tablePosition: _tablePosition,
-                      timeFrom: _selectedShift == 1
-                          ? _selectedTime
-                          : ('${int.parse(_selectedTime!.split(':').first)}:00:00'),
-                    ),
+                    submitReservation: (invoiceId, paymentId) {
+                      cubit.addReservation(
+                        name: _name,
+                        branchId: branchCubit.branch.id,
+                        date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
+                        membersCount: _membersCount,
+                        note: _notes,
+                        phone: _phone!.startsWith('966')
+                            ? _phone?.replaceRange(0, 3, '')
+                            : _phone,
+                        shift: _selectedShift,
+                        tablePosition: _tablePosition,
+                        invoiceId: invoiceId,
+                        paymentId: paymentId,
+                        timeFrom: _selectedShift == 1
+                            ? _selectedTime
+                            : ('${int.parse(_selectedTime!.split(':').first)}:00:00'),
+                      );
+                    },
                   )));
     } else {
       cubit.addReservation(

@@ -432,6 +432,8 @@ class _CartScreenState extends State<CartScreen> {
                               CupertinoPageRoute(
                                   builder: (_) => PaymentScreen(
                                         total: _calculateTotalAmount(),
+                                        supplierDetails:
+                                            cubit.cart?.supplierDetails,
                                         mfCardView: mfCardView,
                                       )));
                         },

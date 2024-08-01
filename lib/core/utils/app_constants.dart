@@ -1,6 +1,6 @@
 abstract class Connection {
   Connection._();
-  static const base = 'kabret.info/jai/public';
+  static const base = 'backend.jai.sa';
   static const baseURL = 'https://$base/';
   static const storage = '${baseURL}uploads/labs/';
   static const apiURL = '${baseURL}api/v1/';
@@ -94,5 +94,5 @@ class ApiNames {
   static const String deleteNotification = 'client/notifications/delete';
 
   ///======================= Payment =======================///
-  static const String stripe = 'payment_intents';
+  static const String addPayment = 'client/payments/add';
 }
