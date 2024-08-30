@@ -18,6 +18,7 @@ import 'package:jai/cubit/branches/branches_states.dart' as branches_state;
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/general/general_states.dart' as general_state;
 import 'package:jai/cubit/location/location_cubit.dart';
+import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
@@ -64,7 +65,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final BranchesCubit branchesCubit = BranchesCubit.get(context);
     final LocationCubit locationCubit = LocationCubit.get(context);
     final OrdersCubit ordersCubit = OrdersCubit.get(context);
+    final NotificationsCubit cubit = NotificationsCubit.get(context);
 
+    cubit.getNotifications();
     generalCubit.getSliders();
     await _getLocation(searchedLocation: locationCubit.selectedLocation);
 
@@ -140,6 +143,8 @@ class _HomeScreenState extends State<HomeScreen> {
             return BlocBuilder<OrdersCubit, OrdersStates>(
               builder: (context, ordersState) {
                 final ordersCubit = OrdersCubit.get(context);
+                final NotificationsCubit notificationsCubit =
+                    NotificationsCubit.get(context);
                 return SafeArea(
                   child: Column(
                     children: [
@@ -240,7 +245,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                               builder: (_) =>
                                                   const NotificationsScreen())),
                                       child: SvgPicture.asset(
-                                          'notifications'.toSvg),
+                                          (notificationsCubit.unreadMessages
+                                                  ? 'notifications'
+                                                  : 'bell-notification')
+                                              .toSvg),
                                     ),
                                   ],
                                 ),

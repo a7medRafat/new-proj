@@ -122,30 +122,49 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                                 ? const CircularProgressIndicator()
                                 : const CupertinoActivityIndicator(),
                           )
-                        : ListView(
-                            physics: const BouncingScrollPhysics(),
-                            padding: const EdgeInsets.symmetric(vertical: 20),
-                            children: (widget.specialOffers
+                        : (widget.specialOffers
                                         ? cubit.specialOfferBranches
                                         : widget.fromFilter
                                             ? cubit.filterBranches
                                             : cubit.branches)
-                                    ?.map((branch) {
-                                  if (_selectedTab == 0 ||
-                                      (_selectedTab == 1 &&
-                                          (branch.receiving ?? false)) ||
-                                      _selectedTab == 2 &&
-                                          (branch.carDelivering ?? false) ||
-                                      _selectedTab == 3 &&
-                                          (branch.tableBooking ?? false)) {
-                                    return BlocProvider<BranchCubit>(
-                                        create: (_) => BranchCubit(branch),
-                                        child: const RestaurantCard());
-                                  }
-                                  return const SizedBox();
-                                }).toList() ??
-                                [],
-                          ),
+                                    ?.isEmpty ??
+                                true
+                            ? Center(
+                                child: Text(
+                                  tr('no_data'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.copyWith(
+                                          fontSize: Dimensions.FONT_SIZE_LARGE,
+                                          fontWeight: FontWeight.w700),
+                                ),
+                              )
+                            : ListView(
+                                physics: const BouncingScrollPhysics(),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 20),
+                                children: (widget.specialOffers
+                                            ? cubit.specialOfferBranches
+                                            : widget.fromFilter
+                                                ? cubit.filterBranches
+                                                : cubit.branches)
+                                        ?.map((branch) {
+                                      if (_selectedTab == 0 ||
+                                          (_selectedTab == 1 &&
+                                              (branch.receiving ?? false)) ||
+                                          _selectedTab == 2 &&
+                                              (branch.carDelivering ?? false) ||
+                                          _selectedTab == 3 &&
+                                              (branch.tableBooking ?? false)) {
+                                        return BlocProvider<BranchCubit>(
+                                            create: (_) => BranchCubit(branch),
+                                            child: const RestaurantCard());
+                                      }
+                                      return const SizedBox();
+                                    }).toList() ??
+                                    [],
+                              ),
                   ),
                 ],
               ),

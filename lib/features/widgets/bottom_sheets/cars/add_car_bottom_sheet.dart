@@ -87,14 +87,21 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
     final pFile = await ImagePicker().pickMultiImage(imageQuality: 10);
     if (pFile.isNotEmpty) {
       for (int i = 0; i < pFile.length; i++) {
-        if (_isImageSizeValid(File(pFile[i].path))) {
-          _images.add(XFile(pFile[i].path));
+        if (_images.length < 5) {
+          if (_isImageSizeValid(File(pFile[i].path))) {
+            _images.add(XFile(pFile[i].path));
 
-          _imagesNotSet = false;
-          if (mounted) setState(() {});
+            _imagesNotSet = false;
+            if (mounted) setState(() {});
+          } else {
+            if (!mounted) return;
+            showCustomSnackBar(tr('image_size_validation'), context,
+                isError: true, isToast: true);
+            return;
+          }
         } else {
           if (!mounted) return;
-          showCustomSnackBar(tr('image_size_validation'), context,
+          showCustomSnackBar(tr('image_count_validation'), context,
               isError: true, isToast: true);
           return;
         }

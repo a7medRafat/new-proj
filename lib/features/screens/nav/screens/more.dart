@@ -10,6 +10,7 @@ import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/auth/auth_states.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
+import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/favourite_destinations_screen.dart';
 import 'package:jai/features/screens/more/change_name_or_phone/edit_data_screen.dart';
@@ -64,6 +65,8 @@ class _MoreScreenState extends State<MoreScreen> {
       },
       builder: (context, state) {
         final cubit = AuthCubit.get(context);
+        final NotificationsCubit notificationsCubit =
+            NotificationsCubit.get(context);
         return Stack(
           children: [
             Image.asset(
@@ -139,7 +142,11 @@ class _MoreScreenState extends State<MoreScreen> {
                               context,
                               CupertinoPageRoute(
                                   builder: (_) => const NotificationsScreen())),
-                          child: SvgPicture.asset('notifications_more'.toSvg)),
+                          child: SvgPicture.asset(
+                              (notificationsCubit.unreadMessages
+                                      ? 'notifications_more'
+                                      : 'bell-notification-more')
+                                  .toSvg)),
                     ],
                   ),
                   27.ph,

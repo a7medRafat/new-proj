@@ -17,6 +17,7 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
   static NotificationsCubit get(context) => BlocProvider.of(context);
 
   List<NotificationModel>? notifications;
+  bool unreadMessages = false;
 
   Future<void> getNotifications() async {
     emit(GetNotificationsLoadingState());
@@ -36,6 +37,9 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
         notifications = [];
 
         for (final notification in data['data']['notifications']) {
+          if (!notification['read']) {
+            unreadMessages = true;
+          }
           notifications?.add(NotificationModel.fromJson(notification));
         }
 
