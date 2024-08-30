@@ -54,7 +54,7 @@ class DioHelper {
         options: Options(
           headers: {
             if (token != null) 'Authorization': 'Bearer $token',
-            'lang': AppConstants.LANGUAGE,
+            'locale': AppConstants.LANGUAGE,
           },
         ),
       );
@@ -84,7 +84,7 @@ class DioHelper {
         options: Options(
           headers: {
             if (token != null) 'Authorization': 'Bearer $token',
-            'lang': AppConstants.LANGUAGE,
+            'locale': AppConstants.LANGUAGE,
           },
         ),
       );
@@ -159,7 +159,7 @@ class MoyasarDioHelper {
         queryParameters: query,
         options: Options(
           headers: {
-            'lang': AppConstants.LANGUAGE,
+            'locale': AppConstants.LANGUAGE,
           },
         ),
       );

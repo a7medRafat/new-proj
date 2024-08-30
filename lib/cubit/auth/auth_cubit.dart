@@ -51,7 +51,7 @@ class AuthCubit extends Cubit<AuthStates> {
           'gender': gender,
         },
         'is_registration': isRegistration,
-        'lang': lang,
+        'locale': lang,
       },
     ).then((value) async {
       final data = value.data;
@@ -292,7 +292,7 @@ class AuthCubit extends Cubit<AuthStates> {
               if (isNotBlank(phone)) 'phone': '966$phone',
               if (isNotBlank(name)) 'name': name,
               if (isNotBlank(birthDate)) 'birth_date': birthDate,
-              if (isNotBlank(lang)) 'lang': lang,
+              if (isNotBlank(lang)) 'locale': lang,
               if (gender != null) 'gender': gender,
             },
             token: token)

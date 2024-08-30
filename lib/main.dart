@@ -82,6 +82,8 @@ class _MyAppState extends State<MyApp> {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    AppConstants.LANGUAGE = context.locale.languageCode;
+
     return ScreenUtilInit(
         designSize: const Size(375, 812),
         builder: (BuildContext context, Widget? child) {
