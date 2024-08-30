@@ -331,7 +331,13 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                   setState(() {});
                                                 },
                                                 icon: SvgPicture.asset(
-                                                    'minus'.toSvg),
+                                                  'minus'.toSvg,
+                                                  color: _quantity == 1
+                                                      ? null
+                                                      : Theme.of(context)
+                                                          .colorScheme
+                                                          .secondary,
+                                                ),
                                               ),
                                             ],
                                           ),

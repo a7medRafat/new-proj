@@ -174,7 +174,7 @@ class _TableBookingViewState extends State<TableBookingView> {
               child: Column(
                 children: [
                   if (cubit.branch.bookingFees != null &&
-                      cubit.branch.bookingFees != 0)
+                      cubit.branch.bookingFees != 0) ...{
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 4),
@@ -194,6 +194,14 @@ class _TableBookingViewState extends State<TableBookingView> {
                             fontWeight: FontWeight.w400),
                       ),
                     ),
+                    2.ph,
+                    Text(
+                      tr('table_refund'),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                          fontWeight: FontWeight.w400),
+                    ),
+                  },
                   9.ph,
                   InputFormField(
                     above: true,

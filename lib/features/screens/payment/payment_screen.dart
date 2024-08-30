@@ -422,6 +422,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         );
                       },
                     ),
+              20.ph,
               // BlocConsumer<PaymentsCubit, PaymentsStates>(
               //   listener: (context, state) async {
               //     if (state is ApplyPaymentErrorState) {

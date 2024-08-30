@@ -42,6 +42,7 @@ class _CartScreenState extends State<CartScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _couponController = TextEditingController();
   bool _autoValidate = false;
+  bool _couponAdded = false;
 
   int _selectedTab = 0;
   CarModel? _carSelected;
@@ -101,6 +102,8 @@ class _CartScreenState extends State<CartScreen> {
       return;
     }
     cubit.checkCoupon(coupon: _couponController.text);
+    _couponAdded = true;
+    setState(() {});
     // cubit.applyCoupon(coupon: _couponController.text);
   }
 
@@ -309,6 +312,10 @@ class _CartScreenState extends State<CartScreen> {
                         labelText: tr('coupon'),
                         hintText: tr('enter_coupon_code'),
                         fillColor: Theme.of(context).cardColor,
+                        onChanged: (v) {
+                          _couponAdded = false;
+                          setState(() {});
+                        },
                         prefixIcon: SvgPicture.asset('coupon'.toSvg),
                         suffixIcon: state is ApplyCouponLoadingState ||
                                 state is CheckCouponLoadingState
@@ -340,7 +347,7 @@ class _CartScreenState extends State<CartScreen> {
                         ).call,
                       ),
                       8.ph,
-                      if (cubit.appliedCoupon == null) ...{
+                      if (cubit.appliedCoupon == null && _couponAdded) ...{
                         Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [

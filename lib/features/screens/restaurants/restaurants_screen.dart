@@ -73,7 +73,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
         appBar: AppBar(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           title: Text(
-            tr('stores'),
+            widget.specialOffers ? tr('special_offers') : tr('stores'),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
                 fontWeight: FontWeight.w700),

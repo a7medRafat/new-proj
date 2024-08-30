@@ -84,7 +84,7 @@
   "distance": "Distance",
   "edit": "Edit",
   "empty_cars": "You have no cars at the moment",
-  "empty_cart": "You have no meals cart at the moment",
+  "empty_cart": "Your cart is currently empty",
   "enter_birthdate": "Enter Birthdate",
   "enter_car_color": "Enter car color",
   "enter_car_type": "Enter car type",
@@ -237,7 +237,7 @@
   "terms_conditions": "Terms And Conditions",
   "the_table": "Table",
   "time": "Time",
-  "to_car": "To the car",
+  "to_car": "Car Delivery",
   "too_much_time_deliver": "Delivery time is too much",
   "total": "Total amount",
   "total_price": "Total price",
@@ -279,5 +279,6 @@
   "subject_invalid": "Please enter a valid subject with characters only",
   "problem_successfully_sent": "Your problem successfully sent",
   "payment_failed": "Your payment failed please order again to proceed",
-  "otp_validation": "OTP field cannot be empty."
+  "otp_validation": "OTP field cannot be empty.",
+  "table_refund": "Table reservation fees in non refundable"
 }

@@ -12,8 +12,12 @@ import 'package:quiver/strings.dart';
 
 class OrderDetailRestaurantWidget extends StatefulWidget {
   const OrderDetailRestaurantWidget(
-      {super.key, required this.orderStatus, this.onShare});
+      {super.key,
+      required this.orderStatus,
+      this.onShare,
+      this.isReservation = false});
 
+  final bool isReservation;
   final int orderStatus;
   final VoidCallback? onShare;
 
@@ -86,7 +90,9 @@ class _OrderDetailRestaurantWidgetState
                         fontWeight: FontWeight.w400),
                   ),
                 },
-                if (widget.orderStatus == 4 && !_rated)
+                if (((widget.isReservation && widget.orderStatus == 2) ||
+                        (!widget.isReservation && widget.orderStatus == 4)) &&
+                    !_rated)
                   TextButton(
                     onPressed: () async {
                       _rated = await showModalBottomSheet(
