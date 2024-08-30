@@ -3,6 +3,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/utils.dart';
 import 'package:jai/models/user_model.dart';
 import 'package:quiver/strings.dart';
 
@@ -65,7 +66,7 @@ class AuthCubit extends Cubit<AuthStates> {
         emit(RegisterErrorState(data['message']));
       } else {
         if (data['message'] != null) {
-          emit(RegisterErrorState('${data['message']}'));
+          emit(RegisterErrorState('${Utils.getMessageValue(data['message'])}'));
         } else {
           emit(RegisterErrorState(tr('server_error')));
         }

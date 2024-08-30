@@ -42,6 +42,23 @@ class Utils {
         c(lat1 * p) * c(lat2 * p) * (1 - c((lng2 - lng1) * p)) / 2;
     return 12742 * asin(sqrt(a));
   }
+
+  static String? getMessageValue(Map<String, dynamic> data) {
+    final message = data.toString();
+    int colonIndex = message.indexOf(':');
+    if (colonIndex != -1) {
+      String valueSubstring = message.substring(colonIndex + 1);
+
+      int startIndex = valueSubstring.indexOf('[') + 1;
+      int endIndex = valueSubstring.indexOf(']');
+
+      String firstValue = valueSubstring.substring(startIndex, endIndex).trim();
+
+      return firstValue;
+    } else {
+      return null;
+    }
+  }
 }
 
 extension EmptySpace on num {
