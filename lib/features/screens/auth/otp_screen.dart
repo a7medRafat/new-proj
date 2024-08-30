@@ -102,7 +102,7 @@ class _OTPScreenState extends State<OTPScreen> {
             Text(
               tr(
                 'otp_desc',
-                namedArgs: {'phone': widget.phone},
+                namedArgs: {'phone': Utils.starConvert(widget.phone)},
               ),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -181,6 +181,11 @@ class _OTPScreenState extends State<OTPScreen> {
                   children: [
                     CustomButton(
                       onTap: () {
+                        if (_controller.text.isEmpty) {
+                          showCustomSnackBar(tr('otp_validation'), context,
+                              isError: true);
+                          return;
+                        }
                         if (_tries == 4) {
                           Navigator.pop(context);
                           return;

@@ -43,6 +43,10 @@ class Utils {
     return 12742 * asin(sqrt(a));
   }
 
+  static String starConvert(String number) {
+    return '*' * (number.length - 4) + number.substring(number.length - 4);
+  }
+
   static String? getMessageValue(Map<String, dynamic> data) {
     final message = data.toString();
     int colonIndex = message.indexOf(':');
