@@ -10,6 +10,8 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/cart/cart_states.dart';
+import 'package:jai/cubit/notification/notifications_cubit.dart';
+import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/more/my_cars/my_cars_screen.dart';
@@ -135,12 +137,20 @@ class _CartScreenState extends State<CartScreen> {
           //     CupertinoPageRoute(builder: (_) => const MapScreen())),
           // child: SvgPicture.asset('map'.toSvg)),
           8.pw,
-          InkWell(
-              onTap: () => Navigator.push(
-                  context,
-                  CupertinoPageRoute(
-                      builder: (_) => const NotificationsScreen())),
-              child: SvgPicture.asset('notifications'.toSvg)),
+          BlocBuilder<NotificationsCubit, NotificationsStates>(
+              builder: (context, state) {
+            final NotificationsCubit notificationsCubit =
+                NotificationsCubit.get(context);
+            return InkWell(
+                onTap: () => Navigator.push(
+                    context,
+                    CupertinoPageRoute(
+                        builder: (_) => const NotificationsScreen())),
+                child: SvgPicture.asset((notificationsCubit.unreadMessages
+                        ? 'notifications'
+                        : 'bell-notification')
+                    .toSvg));
+          }),
           8.pw,
         ],
       ),
