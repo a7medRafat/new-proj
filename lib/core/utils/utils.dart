@@ -5,6 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
+import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
@@ -185,5 +186,19 @@ Future<void> takeAndShareScreenshot(
   } catch (e, s) {
     print(e);
     print(s);
+  }
+}
+
+class CardView {
+  static MFCardViewStyle cardViewStyle() {
+    MFCardViewStyle cardViewStyle = MFCardViewStyle();
+    cardViewStyle.cardHeight = 200;
+    cardViewStyle.hideCardIcons = false;
+    cardViewStyle.input?.inputMargin = 5;
+    cardViewStyle.label?.fontFamily = MFFontFamily.SansSerif;
+    cardViewStyle.label?.display = true;
+    cardViewStyle.input?.fontFamily = MFFontFamily.SansSerif;
+    cardViewStyle.label?.fontWeight = MFFontWeight.Medium;
+    return cardViewStyle;
   }
 }

@@ -23,6 +23,7 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_details/bookin
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
+import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 import 'package:quiver/strings.dart';
 
 class TableBookingView extends StatefulWidget {
@@ -44,6 +45,7 @@ class _TableBookingViewState extends State<TableBookingView> {
   String? _selectedTime;
   int? _selectedShift;
   int _tablePosition = 1;
+  late MFCardPaymentView mfCardView;
 
   _submit() async {
     if (!_formKey.currentState!.validate()) {
@@ -69,6 +71,7 @@ class _TableBookingViewState extends State<TableBookingView> {
               builder: (_) => PaymentScreen(
                     isReservation: true,
                     members: _membersCount,
+                    mfCardView: mfCardView,
                     supplierDetails: branchCubit.branch.supplierDetails,
                     total: 15,
                     submitReservation: (invoiceId, paymentId) {
@@ -121,6 +124,8 @@ class _TableBookingViewState extends State<TableBookingView> {
   @override
   void initState() {
     super.initState();
+    mfCardView = MFCardPaymentView(cardViewStyle: CardView.cardViewStyle());
+
     _getData();
   }
 

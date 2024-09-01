@@ -9,9 +9,24 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/features/screens/payment/payment_screen.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
+import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 
-class ReorderCard extends StatelessWidget {
+class ReorderCard extends StatefulWidget {
   const ReorderCard({super.key});
+
+  @override
+  State<ReorderCard> createState() => _ReorderCardState();
+}
+
+class _ReorderCardState extends State<ReorderCard> {
+  late MFCardPaymentView mfCardView;
+
+  @override
+  void initState() {
+    mfCardView = MFCardPaymentView(cardViewStyle: CardView.cardViewStyle());
+
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +42,7 @@ class ReorderCard extends StatelessWidget {
                     supplierDetails: order.branch?.supplierDetails,
                     id: order.id,
                     total: order.amount,
+                    mfCardView: mfCardView,
                   ))),
       child: SizedBox(
         width: 230.w,
