@@ -209,6 +209,9 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                   // },
                   child: SvgPicture.asset(
                     'minus'.toSvg,
+                    color: _quantity == 1
+                        ? null
+                        : Theme.of(context).colorScheme.secondary,
                     height: 24,
                     width: 24,
                   ),

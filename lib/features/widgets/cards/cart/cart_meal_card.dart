@@ -195,7 +195,12 @@ class _CartMealCardState extends State<CartMealCard> {
                                 setState(() {});
                                 _updateItem();
                               },
-                              icon: SvgPicture.asset('minus'.toSvg),
+                              icon: SvgPicture.asset(
+                                'minus'.toSvg,
+                                color: _quantity == 1
+                                    ? null
+                                    : Theme.of(context).colorScheme.secondary,
+                              ),
                             ),
                           ],
                         ),
