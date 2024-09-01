@@ -476,7 +476,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                       true,
                                                                   selectedTab:
                                                                       2))),
-                                                  title: tr('drive_thru'),
+                                                  title: tr('to_car'),
                                                   assetPath: 'type_car'.toSvg,
                                                   textStyle: Theme.of(context)
                                                       .textTheme
