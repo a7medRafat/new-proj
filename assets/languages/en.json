@@ -165,7 +165,7 @@
   "order_details": "Order details",
   "order_number": "Order number",
   "order_together": "Order together",
-  "ordered_successfully": "The order was completed successfully",
+  "ordered_successfully": "Your order was completed successfully",
   "ordered_successfully_desc": "Your order is being prepared and is expected to arrive within a maximum of {minutes} minutes",
   "orders": "Orders",
   "other_reasons": "Other reasons",

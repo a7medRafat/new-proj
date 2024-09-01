@@ -7,6 +7,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
+import 'package:jai/cubit/notification/notifications_cubit.dart';
+import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/cubit/reservations/reservation_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_states.dart';
@@ -149,12 +151,20 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
             //     CupertinoPageRoute(builder: (_) => const MapScreen())),
             // child: SvgPicture.asset('map'.toSvg)),
             8.pw,
-            InkWell(
-                onTap: () => Navigator.push(
-                    context,
-                    CupertinoPageRoute(
-                        builder: (_) => const NotificationsScreen())),
-                child: SvgPicture.asset('notifications'.toSvg)),
+            BlocBuilder<NotificationsCubit, NotificationsStates>(
+                builder: (context, state) {
+              final NotificationsCubit notificationsCubit =
+                  NotificationsCubit.get(context);
+              return InkWell(
+                  onTap: () => Navigator.push(
+                      context,
+                      CupertinoPageRoute(
+                          builder: (_) => const NotificationsScreen())),
+                  child: SvgPicture.asset((notificationsCubit.unreadMessages
+                          ? 'notifications'
+                          : 'bell-notification')
+                      .toSvg));
+            }),
             8.pw,
           ],
         ),

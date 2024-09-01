@@ -61,16 +61,19 @@ class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_OVER_LARGE,
                       fontWeight: FontWeight.w700),
-                ),
-                14.ph,
-                Text(
-                  tr('table_reserved_successfully',
-                      namedArgs: {'members': widget.members ?? ''}),
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                      fontWeight: FontWeight.w400),
                 ),
+                if (widget.isReservation) ...{
+                  14.ph,
+                  Text(
+                    tr('table_reserved_successfully',
+                        namedArgs: {'members': widget.members ?? ''}),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        fontWeight: FontWeight.w400),
+                  ),
+                },
                 120.h.ph,
                 CustomButton(
                   onTap: () {

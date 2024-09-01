@@ -90,25 +90,26 @@ class _NavScreenState extends State<NavScreen> {
                               : Theme.of(context).textTheme.labelSmall!.color!,
                         ),
                       ),
-                      Container(
-                        height: 20,
-                        width: 20,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Theme.of(context).colorScheme.secondary,
+                      if ((cartCubit.cartCounts?.itemsCount ?? 0) != 0)
+                        Container(
+                          height: 20,
+                          width: 20,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Theme.of(context).colorScheme.secondary,
+                          ),
+                          child: Text(
+                            cartCubit.cartCounts?.itemsCount.toString() ?? '0',
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_SMALL,
+                                    fontWeight: FontWeight.w400),
+                          ),
                         ),
-                        child: Text(
-                          cartCubit.cartCounts?.itemsCount.toString() ?? '0',
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_SMALL,
-                                  fontWeight: FontWeight.w400),
-                        ),
-                      ),
                     ],
                   );
                 }),

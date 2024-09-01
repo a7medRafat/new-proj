@@ -10,6 +10,8 @@ import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
+import 'package:jai/cubit/notification/notifications_cubit.dart';
+import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
@@ -88,12 +90,20 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                         builder: (_) => const YourDestinationScreen())),
                 child: SvgPicture.asset('route'.toSvg)),
             8.pw,
-            InkWell(
-                onTap: () => Navigator.push(
-                    context,
-                    CupertinoPageRoute(
-                        builder: (_) => const NotificationsScreen())),
-                child: SvgPicture.asset('notifications'.toSvg)),
+            BlocBuilder<NotificationsCubit, NotificationsStates>(
+                builder: (context, state) {
+              final NotificationsCubit notificationsCubit =
+                  NotificationsCubit.get(context);
+              return InkWell(
+                  onTap: () => Navigator.push(
+                      context,
+                      CupertinoPageRoute(
+                          builder: (_) => const NotificationsScreen())),
+                  child: SvgPicture.asset((notificationsCubit.unreadMessages
+                          ? 'notifications'
+                          : 'bell-notification')
+                      .toSvg));
+            }),
             8.pw,
           ],
         ),
