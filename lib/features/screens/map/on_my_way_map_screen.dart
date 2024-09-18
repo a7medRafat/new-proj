@@ -262,7 +262,10 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
           double.parse(branch.addressLong ?? '0')),
       // icon: BitmapDescriptor.fromBytes(markerIcon),
       icon: BitmapDescriptor.fromBytes(resizedMarkerIcon),
-      onTap: () {
+      onTap: () async {
+        _selectedBranch = null;
+        setState(() {});
+        await Future.delayed(const Duration(milliseconds: 500));
         _selectedBranch = branch;
         setState(() {});
       },
@@ -271,6 +274,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     setState(() {
       _myMarker.add(marker);
     });
+    print('mqrkererer ${_myMarker.length}');
   }
 
   Future<Uint8List> _resizeImage(Uint8List imageData) async {
@@ -340,7 +344,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                         ),
 
                     ///TODO: make it 15.0
-                    zoom: 10,
+                    zoom: 1,
                   ),
                   onMapCreated: _onMapCreated,
                 ),
