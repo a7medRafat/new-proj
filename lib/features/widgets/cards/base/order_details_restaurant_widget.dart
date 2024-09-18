@@ -46,77 +46,89 @@ class _OrderDetailRestaurantWidgetState
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            CachedNetworkImage(
-              imageUrl: branchCubit.branch.logo ?? '',
-              width: 88.w,
-              height: 88.h,
-              fit: BoxFit.cover,
-              imageBuilder: (context, imageProvider) => CircleAvatar(
-                radius: 56,
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-                child: Container(
-                  margin: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    image: DecorationImage(
-                      image: imageProvider,
-                      fit: BoxFit.cover,
+        Expanded(
+          child: Row(
+            children: [
+              CachedNetworkImage(
+                imageUrl: branchCubit.branch.logo ?? '',
+                width: 88.w,
+                height: 88.h,
+                fit: BoxFit.cover,
+                imageBuilder: (context, imageProvider) => CircleAvatar(
+                  radius: 56,
+                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                  child: Container(
+                    margin: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      image: DecorationImage(
+                        image: imageProvider,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
+                progressIndicatorBuilder: (context, url, downloadProgress) =>
+                    const CupertinoActivityIndicator(),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
               ),
-              progressIndicatorBuilder: (context, url, downloadProgress) =>
-                  const CupertinoActivityIndicator(),
-              errorWidget: (context, url, error) => const Icon(Icons.error),
-            ),
-            8.pw,
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  branchCubit.branch.name ?? '',
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                      fontWeight: FontWeight.w400),
-                ),
-                if (isNotBlank(branchCubit.branch.description)) ...{
-                  2.ph,
-                  Text(
-                    branchCubit.branch.description ?? '',
-                    style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_SMALL,
-                        fontWeight: FontWeight.w400),
-                  ),
-                },
-                if (((widget.isReservation && widget.orderStatus == 2) ||
-                        (!widget.isReservation && widget.orderStatus == 4)) &&
-                    !_rated)
-                  TextButton(
-                    onPressed: () async {
-                      _rated = await showModalBottomSheet(
-                            context: context,
-                            backgroundColor: Colors.transparent,
-                            isScrollControlled: true,
-                            builder: (builder) =>
-                                BlocProvider<BranchCubit>.value(
-                                    value: branchCubit,
-                                    child: const RateRestaurantBottomSheet()),
-                          ) ??
-                          false;
-                      setState(() {});
-                    },
-                    child: Text(
-                      tr('rate_store'),
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: Dimensions.FONT_SIZE_SMALL,
+              8.pw,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      branchCubit.branch.name ?? '',
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
                           fontWeight: FontWeight.w400),
                     ),
-                  ),
-              ],
-            ),
-          ],
+                    if (isNotBlank(branchCubit.branch.description)) ...{
+                      2.ph,
+                      Text(
+                        branchCubit.branch.description ?? '',
+                        style: Theme.of(context)
+                            .textTheme
+                            .displayMedium
+                            ?.copyWith(
+                                fontSize: Dimensions.FONT_SIZE_SMALL,
+                                fontWeight: FontWeight.w400),
+                      ),
+                    },
+                    if (((widget.isReservation && widget.orderStatus == 2) ||
+                            (!widget.isReservation &&
+                                widget.orderStatus == 4)) &&
+                        !_rated)
+                      TextButton(
+                        onPressed: () async {
+                          _rated = await showModalBottomSheet(
+                                context: context,
+                                backgroundColor: Colors.transparent,
+                                isScrollControlled: true,
+                                builder: (builder) =>
+                                    BlocProvider<BranchCubit>.value(
+                                        value: branchCubit,
+                                        child:
+                                            const RateRestaurantBottomSheet()),
+                              ) ??
+                              false;
+                          setState(() {});
+                        },
+                        child: Text(
+                          tr('rate_store'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_SMALL,
+                                  fontWeight: FontWeight.w400),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
         IconContainer(
           onTap: widget.onShare,

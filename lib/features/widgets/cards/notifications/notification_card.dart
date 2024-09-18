@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/notification/notification_cubit.dart';
+import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/cubit/reservations/reservation_cubit.dart';
@@ -71,8 +72,7 @@ class NotificationCard extends StatelessWidget {
           ],
         ),
         child: InkWell(
-          onTap: () {
-            cubit.readNotification();
+          onTap: () async {
             notification.type == 1
                 ? Navigator.push(
                     context,
@@ -88,6 +88,11 @@ class NotificationCard extends StatelessWidget {
                             create: (_) => ReservationCubit(
                                 ReservationModel(id: notification.orderId)),
                             child: const ReservationDetailsScreen())));
+
+            final notificationsCubit = NotificationsCubit.get(context);
+
+            await cubit.readNotification();
+            notificationsCubit.getNotifications();
           },
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
