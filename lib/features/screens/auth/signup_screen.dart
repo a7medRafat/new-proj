@@ -88,31 +88,10 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
               child: Column(
                 children: [
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                            text: tr('welcome'),
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyLarge
-                                ?.copyWith(
-                                    fontSize:
-                                        Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
-                                    fontWeight: FontWeight.w700)),
-                        WidgetSpan(child: 4.pw),
-                        TextSpan(
-                            text: tr('dear_user'),
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyLarge
-                                ?.copyWith(
-                                    fontSize:
-                                        Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
-                                    fontWeight: FontWeight.w400)),
-                      ],
-                    ),
-                  ),
+                  Text(tr('hello'),
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                          fontWeight: FontWeight.w700)),
                   10.ph,
                   Text(
                     tr('enter_data'),
