@@ -37,6 +37,7 @@ class AddMealToCartBottomSheet extends StatefulWidget {
 }
 
 class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
+  final ScrollController _scrollController = ScrollController();
   bool _favourite = false;
   MealSizeModel? _selectedSize;
   String? _notes;
@@ -175,6 +176,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   return SingleChildScrollView(
+                    controller: _scrollController,
                     physics: const BouncingScrollPhysics(),
                     child: ConstrainedBox(
                       constraints: BoxConstraints(
@@ -542,6 +544,25 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                               maxLines: 3,
                                               labelText: tr('notes'),
                                               hintText: tr('add_notes'),
+                                              onTap: () async {
+                                                await _scrollController
+                                                    .animateTo(
+                                                  _scrollController.position
+                                                          .maxScrollExtent +
+                                                      38,
+                                                  duration: const Duration(
+                                                      milliseconds: 500),
+                                                  curve: Curves.linear,
+                                                );
+                                                _scrollController.animateTo(
+                                                  _scrollController.position
+                                                          .maxScrollExtent +
+                                                      38,
+                                                  duration: const Duration(
+                                                      milliseconds: 100),
+                                                  curve: Curves.linear,
+                                                );
+                                              },
                                               onChanged: (notes) =>
                                                   _notes = notes,
                                             ),
