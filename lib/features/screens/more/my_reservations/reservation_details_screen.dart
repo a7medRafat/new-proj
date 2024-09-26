@@ -172,6 +172,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
           listener: (context, state) {
             if (state is GetReservationDetailsErrorState) {
               showCustomSnackBar(state.error, context, isError: true);
+              Navigator.pop(context);
               if (state.statusCode == 401) {
                 Navigator.pushAndRemoveUntil(
                     context,
