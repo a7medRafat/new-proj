@@ -22,7 +22,7 @@ class MoreCircleCard extends StatelessWidget {
             height: 58,
             width: 58,
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.background,
+              color: Theme.of(context).colorScheme.surface,
               shape: BoxShape.circle,
             ),
             alignment: Alignment.center,

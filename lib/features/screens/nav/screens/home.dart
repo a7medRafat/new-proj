@@ -400,7 +400,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                         int index, int i) {
                                                   return Container(
                                                     margin: const EdgeInsets
-                                                            .symmetric(
+                                                        .symmetric(
                                                         horizontal: 4),
                                                     child: ClipRRect(
                                                       borderRadius:

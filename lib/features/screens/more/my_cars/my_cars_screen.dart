@@ -140,7 +140,7 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                             ),
                             title: tr('add_new_car'),
                             color: widget.selector
-                                ? Theme.of(context).colorScheme.background
+                                ? Theme.of(context).colorScheme.surface
                                 : null,
                             textStyle: widget.selector
                                 ? Theme.of(context)

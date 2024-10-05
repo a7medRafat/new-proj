@@ -494,9 +494,8 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                   CustomButton(
                                     onTap: () => Navigator.pop(context),
                                     title: tr('cancel'),
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .background,
+                                    color:
+                                        Theme.of(context).colorScheme.surface,
                                     textStyle: Theme.of(context)
                                         .textTheme
                                         .bodyLarge

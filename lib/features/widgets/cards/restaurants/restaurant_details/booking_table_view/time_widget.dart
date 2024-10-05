@@ -222,10 +222,10 @@ class TimeCard extends StatelessWidget {
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(15),
                 color: isDisabled
-                    ? Theme.of(context).colorScheme.background.withOpacity(0.2)
+                    ? Theme.of(context).colorScheme.surface.withOpacity(0.2)
                     : selected
                         ? Theme.of(context).colorScheme.secondary
-                        : Theme.of(context).colorScheme.background),
+                        : Theme.of(context).colorScheme.surface),
             alignment: Alignment.center,
             child: Text(
               time,

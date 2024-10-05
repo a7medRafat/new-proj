@@ -108,7 +108,7 @@ class NotificationHelper {
       //     builder: (context) => const NotificationScreen(),
       //   ),
       // );
-    } catch (e, s) {}
+    } catch (e) {}
   }
 
   static Future<void> onNotificationOpen(NotificationResponse? x) async {
@@ -119,7 +119,7 @@ class NotificationHelper {
       //     builder: (context) => const NotificationScreen(),
       //   ),
       // );
-    } catch (e, s) {}
+    } catch (e) {}
   }
 
   // Helper Functions

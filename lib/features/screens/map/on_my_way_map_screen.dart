@@ -202,13 +202,14 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       if (response.isOkay) {
         poly.PolylineResult result =
             await poly.PolylinePoints().getRouteBetweenCoordinates(
-          mapKey,
-          poly.PointLatLng(
-              widget.startLocation.latitude, widget.startLocation.longitude),
-          poly.PointLatLng(
-              widget.endLocation.latitude, widget.endLocation.longitude),
-          travelMode: poly.TravelMode.driving,
-        );
+                googleApiKey: mapKey,
+                request: poly.PolylineRequest(
+                  origin: poly.PointLatLng(widget.startLocation.latitude,
+                      widget.startLocation.longitude),
+                  destination: poly.PointLatLng(widget.endLocation.latitude,
+                      widget.endLocation.longitude),
+                  mode: poly.TravelMode.driving,
+                ));
 
         if (result.points.isNotEmpty) {
           for (var point in result.points) {
@@ -322,14 +323,13 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                       markerId: const MarkerId('Start'),
                       position: widget.startLocation,
                       infoWindow: InfoWindow(title: tr('starting_point')),
-                      icon:
-                          BitmapDescriptor.fromBytes(_startLocationMarkerIcon),
+                      icon: BitmapDescriptor.bytes(_startLocationMarkerIcon),
                     ),
                     Marker(
                       markerId: const MarkerId('End'),
                       position: widget.endLocation, // End point coordinates
                       infoWindow: InfoWindow(title: tr('arrival_point')),
-                      icon: BitmapDescriptor.fromBytes(_endLocationMarkerIcon),
+                      icon: BitmapDescriptor.bytes(_endLocationMarkerIcon),
                     ),
                   },
                   zoomControlsEnabled: false,

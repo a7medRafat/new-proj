@@ -299,7 +299,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                             },
                             hasVibration: true,
                             title: tr('cancel_reservation'),
-                            color: Theme.of(context).colorScheme.background,
+                            color: Theme.of(context).colorScheme.surface,
                             textStyle: Theme.of(context)
                                 .textTheme
                                 .bodyLarge

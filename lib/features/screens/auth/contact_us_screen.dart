@@ -153,6 +153,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                     onChanged: (name) {
                       _name = name;
                       setState(() {});
+                      return null;
                     },
                     validator: Validator(
                       rules: [
@@ -180,6 +181,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                     onChanged: (subject) {
                       _subject = subject;
                       setState(() {});
+                      return null;
                     },
                     validator: Validator(
                       rules: [
@@ -207,6 +209,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                     onChanged: (problem) {
                       _problem = problem;
                       setState(() {});
+                      return null;
                     },
                     validator: Validator(
                       rules: [

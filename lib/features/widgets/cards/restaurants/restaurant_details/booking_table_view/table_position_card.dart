@@ -20,7 +20,7 @@ class TablePositionCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected
                 ? Theme.of(context).colorScheme.secondary.withOpacity(0.1)
-                : Theme.of(context).colorScheme.background.withOpacity(0.4),
+                : Theme.of(context).colorScheme.surface.withOpacity(0.4),
             borderRadius: BorderRadius.circular(10),
             border: selected
                 ? Border.all(

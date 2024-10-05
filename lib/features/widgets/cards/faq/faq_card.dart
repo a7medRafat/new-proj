@@ -49,7 +49,7 @@ class _FaqCardState extends State<FaqCard> {
                         'help'.toSvg,
                         height: 20,
                         width: 20,
-                        color: Theme.of(context).colorScheme.background,
+                        color: Theme.of(context).colorScheme.surface,
                       ),
                       12.pw,
                       Text(
@@ -87,7 +87,8 @@ class _FaqCardState extends State<FaqCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Divider(
-                    color: Theme.of(context).dividerTheme.color?.withOpacity(0.5),
+                    color:
+                        Theme.of(context).dividerTheme.color?.withOpacity(0.5),
                   ),
                   Padding(
                     padding: const EdgeInsets.all(16),

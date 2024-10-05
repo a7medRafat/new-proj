@@ -210,7 +210,7 @@ class _CancelReservationBottomSheetState
                           child: CustomButton(
                             onTap: () => Navigator.pop(context, false),
                             title: tr('back'),
-                            color: Theme.of(context).colorScheme.background,
+                            color: Theme.of(context).colorScheme.surface,
                             textStyle: Theme.of(context)
                                 .textTheme
                                 .bodyLarge

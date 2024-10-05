@@ -7,7 +7,7 @@ import '../../utils/utils.dart';
 
 /// A widget that displays a button for switching to the previous or next month.
 class EasyMonthSwitcher extends StatefulWidget {
-  EasyMonthSwitcher({
+  const EasyMonthSwitcher({
     super.key,
     required this.locale,
     required this.value,

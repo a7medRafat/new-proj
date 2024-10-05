@@ -403,7 +403,7 @@ class _CartScreenState extends State<CartScreen> {
                                 : TextButton(
                                     onPressed: _deleteCoupon,
                                     style: ButtonStyle(
-                                        overlayColor: MaterialStateProperty.all(
+                                        overlayColor: WidgetStateProperty.all(
                                             Theme.of(context)
                                                 .textTheme
                                                 .labelMedium!

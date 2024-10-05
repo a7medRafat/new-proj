@@ -17,7 +17,7 @@ class LightAppTheme {
         primary: Color(0xFF1E3B4B),
         secondary: Color(0xFFEB1700),
         error: Color(0xFFDB1D1D),
-        background: Color(0xFFE8EBEC),
+        surface: Color(0xFFE8EBEC),
       ),
       dividerTheme: const DividerThemeData(
         color: Color(0xFFCCD2E3),
@@ -66,28 +66,28 @@ class LightAppTheme {
         hourMinuteShape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(10)),
         ),
-        dayPeriodColor: MaterialStateColor.resolveWith(
-          (states) => states.contains(MaterialState.selected)
+        dayPeriodColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
               ? const Color(0xFFFBB040)
               : Colors.white,
         ),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(10)),
         ),
-        dayPeriodTextColor: MaterialStateColor.resolveWith(
-          (states) => states.contains(MaterialState.selected)
+        dayPeriodTextColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
               ? const Color(0xFF754C24)
               : const Color(0xFF797979),
         ),
         dayPeriodShape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(10)),
         ),
-        hourMinuteColor: MaterialStateColor.resolveWith((states) =>
-            states.contains(MaterialState.selected)
+        hourMinuteColor: WidgetStateColor.resolveWith((states) =>
+            states.contains(WidgetState.selected)
                 ? const Color(0xFFF6F6F6)
                 : const Color(0xFFF6F6F6)),
-        hourMinuteTextColor: MaterialStateColor.resolveWith(
-          (states) => states.contains(MaterialState.selected)
+        hourMinuteTextColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
               ? const Color(0xFF754C24)
               : const Color(0xFF000000),
         ),
@@ -106,22 +106,22 @@ class LightAppTheme {
           border: InputBorder.none,
           contentPadding: EdgeInsets.all(0),
         ),
-        dialTextColor: MaterialStateColor.resolveWith((states) =>
-            states.contains(MaterialState.selected)
+        dialTextColor: WidgetStateColor.resolveWith((states) =>
+            states.contains(WidgetState.selected)
                 ? const Color(0xFFFFFFFF)
                 : const Color(0xFF4B4B4B)),
         entryModeIconColor: const Color(0xFF754C24),
         confirmButtonStyle: const ButtonStyle(
-          padding: MaterialStatePropertyAll<EdgeInsetsGeometry>(
+          padding: WidgetStatePropertyAll<EdgeInsetsGeometry>(
             EdgeInsets.symmetric(vertical: 16, horizontal: 50),
           ),
-          backgroundColor: MaterialStatePropertyAll<Color>(Color(0xFF754C24)),
-          shape: MaterialStatePropertyAll<RoundedRectangleBorder>(
+          backgroundColor: WidgetStatePropertyAll<Color>(Color(0xFF754C24)),
+          shape: WidgetStatePropertyAll<RoundedRectangleBorder>(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(10)),
             ),
           ),
-          textStyle: MaterialStatePropertyAll<TextStyle>(
+          textStyle: WidgetStatePropertyAll<TextStyle>(
             TextStyle(
               color: Color(0xFFFFFFFF),
               fontSize: 14,

@@ -52,14 +52,14 @@ class PaymentScreen extends StatefulWidget {
 
 class _PaymentScreenState extends State<PaymentScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  bool _autoValidate = false;
+  final bool _autoValidate = false;
   String? _cardNumber;
   String? _cardHolderName;
   String? _date;
   String? _ccv;
   String? _savedCardCvv;
   String? _selectedPayMethod;
-  bool _saveCard = false;
+  final bool _saveCard = false;
   int? _selectedCard;
   late List<CreditCard> _creditCards;
 
@@ -203,7 +203,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         context.locale.languageCode == 'en'
             ? MFLanguage.ENGLISH
             : MFLanguage.ARABIC, (invoiceId) {
-      debugPrint('kokowawa ${invoiceId}');
+      debugPrint('kokowawa $invoiceId');
     }).then((value) {
       print(
           'asdasdasdas ${value.invoiceId} ${value.invoiceValue} ${value.invoiceTransactions?.first.paymentId}');
@@ -529,6 +529,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         onCVVChanged: (cvv) {
           _savedCardCvv = cvv;
           setState(() {});
+          return null;
         },
         index: 0,
         selected: _selectedCard == 0,
@@ -554,6 +555,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         onCVVChanged: (cvv) {
           _savedCardCvv = cvv;
           setState(() {});
+          return null;
         },
         index: 1,
         selected: _selectedCard == 1,
@@ -579,6 +581,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         onCVVChanged: (cvv) {
           _savedCardCvv = cvv;
           setState(() {});
+          return null;
         },
         index: 2,
         selected: _selectedCard == 2,

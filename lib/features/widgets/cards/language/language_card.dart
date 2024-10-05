@@ -27,7 +27,7 @@ class LanguageCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(15),
           color: Theme.of(context)
               .colorScheme
-              .background
+              .surface
               .withOpacity(selected ? 1 : 0.3),
         ),
         child: Row(

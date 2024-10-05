@@ -33,7 +33,7 @@ class _PaymentFormState extends State<PaymentForm> {
   final TextEditingController _dateController = TextEditingController();
   String? _date = DateFormat('yyyy-MM-dd', 'en').format(DateTime.now());
   DateTime? date;
-  bool _saveCard = false;
+  final bool _saveCard = false;
   String? _selectedMethod;
 
   @override
@@ -137,15 +137,19 @@ class _PaymentFormState extends State<PaymentForm> {
                   controller: _dateController,
                   onTap: () async {
                     date = await showMonthPicker(
-                      context: context,
-                      initialDate: DateTime.now(),
-                      firstDate: DateTime.now(),
-                      lastDate: DateTime(DateTime.now().year + 10),
-                      selectedMonthBackgroundColor:
-                          Theme.of(context).primaryColor,
-                      selectedMonthTextColor: Theme.of(context).cardColor,
-                      locale: context.locale,
-                    );
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime.now(),
+                        lastDate: DateTime(DateTime.now().year + 10),
+                        monthPickerDialogSettings: MonthPickerDialogSettings(
+                          dialogSettings:
+                              PickerDialogSettings(locale: context.locale),
+                          buttonsSettings: PickerButtonsSettings(
+                            selectedMonthBackgroundColor:
+                                Theme.of(context).primaryColor,
+                            selectedMonthTextColor: Theme.of(context).cardColor,
+                          ),
+                        ));
 
                     if (date != null) {
                       _date = DateFormat('yy/MM', 'en').format(date!);

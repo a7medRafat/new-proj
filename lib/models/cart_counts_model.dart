@@ -1,6 +1,3 @@
-import 'package:jai/models/extra_model.dart';
-import 'package:jai/models/meal_size_model.dart';
-
 class CartCountsModel {
   int? itemsCount;
   num? amount;

@@ -92,7 +92,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     TextSpan(
                       children: [
                         TextSpan(
-                            text: tr('welcome'),
+                            text: tr('hello'),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyLarge
@@ -102,7 +102,8 @@ class _SignupScreenState extends State<SignupScreen> {
                                     fontWeight: FontWeight.w700)),
                         WidgetSpan(child: 4.pw),
                         TextSpan(
-                            text: tr('dear_user'),
+                            // text: tr('dear_user'),
+                            text: 'ツ',
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyLarge
@@ -133,6 +134,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     onChanged: (phone) {
                       setState(() {});
+                      return null;
                     },
                     validator: (phone) {
                       if (isBlank(phone)) {
@@ -160,6 +162,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     onChanged: (name) {
                       _name = name;
                       setState(() {});
+                      return null;
                     },
                     validator: Validator(
                       rules: [

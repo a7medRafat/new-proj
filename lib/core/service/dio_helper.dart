@@ -58,9 +58,9 @@ class DioHelper {
           },
         ),
       );
-    } on DioError catch (e) {
-      if (e.type == DioErrorType.other ||
-          e.type == DioErrorType.connectTimeout) {
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.connectionTimeout) {
         return Response(data: {
           'message': tr('check_internet'),
         }, requestOptions: RequestOptions(path: ''));
@@ -88,9 +88,9 @@ class DioHelper {
           },
         ),
       );
-    } on DioError catch (e) {
-      if (e.type == DioErrorType.other ||
-          e.type == DioErrorType.connectTimeout) {
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.connectionTimeout) {
         return Response(data: {
           'message': tr('check_internet'),
         }, requestOptions: RequestOptions(path: ''));
@@ -110,9 +110,9 @@ class DioHelper {
         queryParameters: query,
         data: data,
       );
-    } on DioError catch (e) {
-      if (e.type == DioErrorType.other ||
-          e.type == DioErrorType.connectTimeout) {
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.connectionTimeout) {
         return Response(data: {
           'message': tr('check_internet'),
         }, requestOptions: RequestOptions(path: ''));
@@ -163,9 +163,9 @@ class MoyasarDioHelper {
           },
         ),
       );
-    } on DioError catch (e) {
-      if (e.type == DioErrorType.other ||
-          e.type == DioErrorType.connectTimeout) {
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.connectionTimeout) {
         return Response(data: {
           'message': tr('check_internet'),
         }, requestOptions: RequestOptions(path: ''));
@@ -186,9 +186,9 @@ class MoyasarDioHelper {
         queryParameters: query,
         data: multiPartBody ?? body,
       );
-    } on DioError catch (e) {
-      if (e.type == DioErrorType.other ||
-          e.type == DioErrorType.connectTimeout) {
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.unknown ||
+          e.type == DioExceptionType.connectionTimeout) {
         return Response(data: {
           'message': tr('check_internet'),
         }, requestOptions: RequestOptions(path: ''));

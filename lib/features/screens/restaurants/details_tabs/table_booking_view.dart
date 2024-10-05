@@ -36,7 +36,7 @@ class TableBookingView extends StatefulWidget {
 class _TableBookingViewState extends State<TableBookingView> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _autoValidate = false;
-  bool _isLoading = false;
+  final bool _isLoading = false;
   String? _name;
   String? _phone;
   String? _membersCount;
@@ -146,7 +146,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                 _selectedDate = date;
                 setState(() {});
               },
-              disabledDates: [
+              disabledDates: const [
                 // DateTime.now().add(const Duration(days: 1)),
                 // DateTime.now().add(const Duration(days: 5)),
               ],

@@ -17,7 +17,8 @@ class RestaurantImagesCarouselSlidersWidget extends StatefulWidget {
 
 class _RestaurantImagesCarouselSlidersWidgetState
     extends State<RestaurantImagesCarouselSlidersWidget> {
-  final CarouselController _carouselController = CarouselController();
+  final CarouselSliderController _carouselController =
+      CarouselSliderController();
 
   int _currentIndex = 0;
 

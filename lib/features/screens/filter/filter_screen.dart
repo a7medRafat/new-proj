@@ -219,7 +219,7 @@ class _FilterScreenState extends State<FilterScreen> {
                             ),
                             12.ph,
                             Slider(
-                              value: _value,
+                              value: _value ?? 0.0,
                               onChanged: (value) {
                                 _value = value;
                                 setState(() {});
@@ -309,7 +309,7 @@ class _FilterScreenState extends State<FilterScreen> {
                               child: CustomButton(
                                 onTap: () => Navigator.pop(context),
                                 title: tr('cancel'),
-                                color: Theme.of(context).colorScheme.background,
+                                color: Theme.of(context).colorScheme.surface,
                                 textStyle: Theme.of(context)
                                     .textTheme
                                     .bodyLarge

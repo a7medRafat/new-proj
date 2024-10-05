@@ -21,7 +21,7 @@ class SearchScreen extends SearchDelegate<String> {
       final cubit = BranchesCubit.get(context);
       if (isBlank(query)) return null;
       return await cubit.searchBranches(query);
-    } on DioError catch (e, s) {
+    } on DioException catch (e) {
       // if (e.is500) {
       //   FirebaseCrashlytics.instance
       //       .recordError('Api Crash ${e.response?.data}', s);
@@ -30,7 +30,7 @@ class SearchScreen extends SearchDelegate<String> {
       //   context: context!,
       //   builder: (_) => ErrorPopUp(message: e.readableError),
       // );
-    } catch (e, s) {
+    } catch (e) {
       // FirebaseCrashlytics.instance.recordError('Manuel Reporting Crash $e', s);
       // showDialog(
       //   context: context!,

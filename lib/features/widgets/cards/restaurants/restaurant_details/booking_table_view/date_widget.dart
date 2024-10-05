@@ -61,7 +61,7 @@ class DateWidget extends StatelessWidget {
               inactiveDayStyle: DayStyle(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: Theme.of(context).colorScheme.background,
+                  color: Theme.of(context).colorScheme.surface,
                 ),
                 dayNumStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
@@ -76,8 +76,7 @@ class DateWidget extends StatelessWidget {
               disabledDayStyle: DayStyle(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color:
-                      Theme.of(context).colorScheme.background.withOpacity(0.2),
+                  color: Theme.of(context).colorScheme.surface.withOpacity(0.2),
                 ),
                 dayNumStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
@@ -92,7 +91,7 @@ class DateWidget extends StatelessWidget {
               todayStyle: DayStyle(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: Theme.of(context).colorScheme.background,
+                  color: Theme.of(context).colorScheme.surface,
                   border: Border.all(
                       color: Theme.of(context).colorScheme.secondary),
                 ),
