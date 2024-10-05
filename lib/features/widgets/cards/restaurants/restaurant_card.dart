@@ -243,22 +243,18 @@ class _RestaurantCardState extends State<RestaurantCard> {
                           setState(() {});
                         },
                         icon: CustomAnimatedSwitcher(
-                          asset: _favourite
-                              ? SvgPicture.asset(
-                                  'favourite_filled'.toSvg,
-                                  height: 16,
-                                  width: 16,
-                                  key: const ValueKey('icon1'),
-                                  fit: BoxFit.cover,
-                                )
-                              : SvgPicture.asset(
-                                  'favourite'.toSvg,
-                                  height: 16,
-                                  width: 16,
-                                  color: Theme.of(context).primaryColor,
-                                  key: const ValueKey('icon2'),
-                                  fit: BoxFit.cover,
-                                ),
+                          asset: SvgPicture.asset(
+                            _favourite
+                                ? 'favourite_filled'.toSvg
+                                : 'favourite'.toSvg,
+                            height: 16,
+                            width: 16,
+                            key: ValueKey(_favourite),
+                            color: _favourite
+                                ? null
+                                : Theme.of(context).primaryColor,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       ),
                   ],
