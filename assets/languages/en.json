@@ -281,5 +281,5 @@
   "problem_successfully_sent": "Your problem successfully sent",
   "payment_failed": "Your payment failed please order again to proceed",
   "otp_validation": "OTP field cannot be empty.",
-  "table_refund": "Table reservation fees in non refundable"
+  "table_refund": "Table reservation fee is non-refundable."
 }

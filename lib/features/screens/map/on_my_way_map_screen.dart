@@ -262,7 +262,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       position: LatLng(double.parse(branch.addressLat ?? '0'),
           double.parse(branch.addressLong ?? '0')),
       // icon: BitmapDescriptor.fromBytes(markerIcon),
-      icon: BitmapDescriptor.fromBytes(resizedMarkerIcon),
+      icon: BitmapDescriptor.bytes(resizedMarkerIcon),
       onTap: () async {
         _selectedBranch = null;
         setState(() {});
@@ -344,7 +344,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                         ),
 
                     ///TODO: make it 15.0
-                    zoom: 1,
+                    zoom: 7.0,
                   ),
                   onMapCreated: _onMapCreated,
                 ),
