@@ -29,8 +29,8 @@ class FilterScreen extends StatefulWidget {
 
 class _FilterScreenState extends State<FilterScreen> {
   final List<int> _types = [];
-  double _rating = 0;
-  double _value = 0;
+  double? _rating;
+  double? _distanceValue;
 
   @override
   void initState() {
@@ -196,7 +196,7 @@ class _FilterScreenState extends State<FilterScreen> {
                                 ),
                                 10.pw,
                                 Text(
-                                  '$_rating ${tr('stars')}',
+                                  '${_rating ?? 0} ${tr('stars')}',
                                   style: Theme.of(context)
                                       .textTheme
                                       .labelLarge
@@ -219,15 +219,15 @@ class _FilterScreenState extends State<FilterScreen> {
                             ),
                             12.ph,
                             Slider(
-                              value: _value ?? 0.0,
+                              value: _distanceValue ?? 0.0,
                               onChanged: (value) {
-                                _value = value;
+                                _distanceValue = value;
                                 setState(() {});
                               },
                               min: 0,
                               max: 10,
                               divisions: 10,
-                              label: '$_value ${tr('km')}',
+                              label: '${_distanceValue ?? 0} ${tr('km')}',
                             ),
                             Padding(
                               padding:
@@ -247,7 +247,7 @@ class _FilterScreenState extends State<FilterScreen> {
                                             fontWeight: FontWeight.w700),
                                   ),
                                   Text(
-                                    '$_value ${tr('km')}',
+                                    '${_distanceValue ?? 0} ${tr('km')}',
                                     style: Theme.of(context)
                                         .textTheme
                                         .labelLarge
@@ -279,7 +279,7 @@ class _FilterScreenState extends State<FilterScreen> {
                                   branchCubit.getAllBranches(
                                       isFilter: true,
                                       location: locationCubit.selectedLocation,
-                                      radius: _value,
+                                      radius: _distanceValue,
                                       rates: _rating,
                                       categories: _types);
 
