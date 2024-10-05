@@ -103,7 +103,7 @@ class _MealCardState extends State<MealCard> {
                                         decoration: TextDecoration.lineThrough)
                                 : Theme.of(context)
                                     .textTheme
-                                    .labelMedium
+                                    .displayMedium
                                     ?.copyWith(
                                         fontSize: Dimensions.FONT_SIZE_SMALL,
                                         fontWeight: FontWeight.w700),
