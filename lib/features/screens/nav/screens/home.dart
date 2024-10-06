@@ -219,13 +219,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                                 Row(
                                   children: [
-                                    InkWell(
-                                        onTap: () => Navigator.push(
-                                            context,
-                                            CupertinoPageRoute(
-                                                builder: (_) =>
-                                                    const YourDestinationScreen())),
-                                        child: SvgPicture.asset('route'.toSvg)),
                                     // 8.pw,
                                     // InkWell(
                                     // onTap: () async {
@@ -254,7 +247,20 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ],
                             ),
-                            13.ph,
+                            16.ph,
+                            InkWell(
+                                onTap: () => Navigator.push(
+                                    context,
+                                    CupertinoPageRoute(
+                                        builder: (_) =>
+                                            const YourDestinationScreen())),
+                                child: Image.asset(
+                                  context.locale.languageCode == 'ar'
+                                      ? 'on_your_way_ar_img'.toPng
+                                      : 'on_your_way_img'.toPng,
+                                  width: double.infinity,
+                                )),
+                            16.ph,
                             Row(
                               children: [
                                 Expanded(
