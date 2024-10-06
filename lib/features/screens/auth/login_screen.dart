@@ -176,7 +176,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       labelText: tr('phone'),
                       hintText: '543543543',
                       keyboardType: TextInputType.phone,
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(9)
+                      ],
                       onChanged: (phone) {
                         setState(() {});
                       },

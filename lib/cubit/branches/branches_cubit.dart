@@ -171,7 +171,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         'address_lat': location?.latitude,
         'address_long': location?.longitude,
         if (rates != null && rates != 0) 'rate': rates,
-        if (radius != null) 'radius': radius,
+        if (radius != null && rates != 0) 'radius': radius,
         if (categories?.isNotEmpty ?? false) 'categories': categories,
       },
       token: token,
