@@ -45,6 +45,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
     return SizedBox(
       width: 140,
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Container(
             height: 120,
