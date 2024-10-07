@@ -42,11 +42,9 @@ class _MealCardState extends State<MealCard> {
         children: [
           Container(
             margin: EdgeInsets.only(
-              right: context.locale.languageCode == 'ar' ? 32 : 0,
-              left: context.locale.languageCode == 'en' ? 32 : 0,
-              bottom: 8,
-            ),
-            padding: const EdgeInsets.symmetric(vertical: 8),
+                right: context.locale.languageCode == 'ar' ? 32 : 0,
+                left: context.locale.languageCode == 'en' ? 32 : 0),
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
               color: Theme.of(context).cardColor,
