@@ -21,6 +21,7 @@ import 'package:jai/models/general_model.dart';
 import 'package:quiver/strings.dart';
 
 import '../../../cubit/general/general_states.dart';
+import '../more/terms_conditions/terms_conditions_screen.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -274,7 +275,31 @@ class _SignupScreenState extends State<SignupScreen> {
                       );
                     },
                   ),
-                  20.ph,
+                  8.ph,
+                  Center(
+                    child: TextButton(
+                      onPressed: () => Navigator.push(
+                          context,
+                          CupertinoPageRoute(
+                            builder: (_) => const TermsConditionsScreen(),
+                          )),
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                                text: tr('terms_conditions'),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelMedium
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                        fontWeight: FontWeight.w400,
+                                        decoration: TextDecoration.underline)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                   Center(
                     child: TextButton(
                       onPressed: () => Navigator.pop(context),
