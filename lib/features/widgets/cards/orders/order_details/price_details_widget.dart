@@ -46,7 +46,7 @@ class PriceDetailsWidget extends StatelessWidget {
             data:
                 '- ${(order.paymentSummary?.discount ?? 0).toStringAsFixed(2)} ${tr('rs')}',
             languageCode: languageCode,
-            isGreenColor: true,
+            isSecondaryColor: true,
           ),
         if (order.paymentSummary?.tax != 0)
           DetailsRow(
