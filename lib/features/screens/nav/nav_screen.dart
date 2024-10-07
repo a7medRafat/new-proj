@@ -33,8 +33,8 @@ class _NavScreenState extends State<NavScreen> {
     _widgetOptions = <Widget>[
       const HomeScreen(),
       const CartScreen(fromNav: true),
-      const MyReservationsScreen(fromNav: true),
       const MyOrdersScreen(fromNav: true),
+      const MyReservationsScreen(fromNav: true),
       const MoreScreen(),
     ];
   }
@@ -122,6 +122,20 @@ class _NavScreenState extends State<NavScreen> {
                         fontWeight: FontWeight.w700)),
             CurvedNavigationBarItem(
                 child: SvgPicture.asset(
+                  'orders'.toSvg,
+                  color: _selectedIndex == 3
+                      ? Theme.of(context).primaryColor
+                      : Theme.of(context).textTheme.labelSmall!.color!,
+                ),
+                label: tr('orders'),
+                labelStyle: (_selectedIndex == 3
+                        ? Theme.of(context).textTheme.labelLarge
+                        : Theme.of(context).textTheme.labelSmall)
+                    ?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w700)),
+            CurvedNavigationBarItem(
+                child: SvgPicture.asset(
                   'reservations'.toSvg,
                   height: 24,
                   width: 24,
@@ -131,20 +145,6 @@ class _NavScreenState extends State<NavScreen> {
                 ),
                 label: tr('reservations'),
                 labelStyle: (_selectedIndex == 2
-                        ? Theme.of(context).textTheme.labelLarge
-                        : Theme.of(context).textTheme.labelSmall)
-                    ?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_SMALL,
-                        fontWeight: FontWeight.w700)),
-            CurvedNavigationBarItem(
-                child: SvgPicture.asset(
-                  'orders'.toSvg,
-                  color: _selectedIndex == 3
-                      ? Theme.of(context).primaryColor
-                      : Theme.of(context).textTheme.labelSmall!.color!,
-                ),
-                label: tr('orders'),
-                labelStyle: (_selectedIndex == 3
                         ? Theme.of(context).textTheme.labelLarge
                         : Theme.of(context).textTheme.labelSmall)
                     ?.copyWith(
