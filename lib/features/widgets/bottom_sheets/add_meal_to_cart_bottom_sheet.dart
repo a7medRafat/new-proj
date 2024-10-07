@@ -261,7 +261,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                                     .lineThrough)
                                                     : Theme.of(context)
                                                         .textTheme
-                                                        .bodySmall
+                                                        .displayMedium
                                                         ?.copyWith(
                                                             fontSize: Dimensions
                                                                 .FONT_SIZE_SMALL,
@@ -576,7 +576,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                   '${_calculatePrice()} ${tr('rs')}',
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .bodySmall
+                                                      .labelLarge
                                                       ?.copyWith(
                                                           fontSize: Dimensions
                                                               .FONT_SIZE_DEFAULT,

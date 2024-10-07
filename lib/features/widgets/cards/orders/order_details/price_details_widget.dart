@@ -59,7 +59,7 @@ class PriceDetailsWidget extends StatelessWidget {
         DetailsRow(
           title: tr('total'),
           data: '${_calculateTotal(context).toStringAsFixed(2)} ${tr('rs')}',
-          isSecondaryColor: true,
+          isSecondaryColor: false,
           withBackground: true,
           languageCode: languageCode,
         ),
