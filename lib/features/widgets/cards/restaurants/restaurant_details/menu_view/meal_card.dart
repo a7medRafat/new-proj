@@ -58,7 +58,7 @@ class _MealCardState extends State<MealCard> {
             ),
             child: Row(
               children: [
-                64.pw,
+                68.w.pw,
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

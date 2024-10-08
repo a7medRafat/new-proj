@@ -43,7 +43,7 @@ class ReservationCubit extends Cubit<ReservationsStates> {
       } else if (value.statusCode == 442) {
         emit(GetReservationDetailsErrorState(data['message']));
       } else if (value.statusCode == 402) {
-        emit(GetReservationDetailsErrorState(data['message']));
+        emit(GetReservationDetailsErrorState(data['errors']));
       } else {
         if (data['message'] != null) {
           emit(GetReservationDetailsErrorState('${data['message']}'));
