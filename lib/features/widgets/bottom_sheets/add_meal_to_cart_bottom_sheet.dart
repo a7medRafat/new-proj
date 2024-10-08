@@ -549,18 +549,12 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                     .animateTo(
                                                   _scrollController.position
                                                           .maxScrollExtent +
-                                                      38,
+                                                      100, // Adjust as needed
                                                   duration: const Duration(
-                                                      milliseconds: 500),
-                                                  curve: Curves.linear,
-                                                );
-                                                _scrollController.animateTo(
-                                                  _scrollController.position
-                                                          .maxScrollExtent +
-                                                      38,
-                                                  duration: const Duration(
-                                                      milliseconds: 100),
-                                                  curve: Curves.linear,
+                                                      milliseconds:
+                                                          700), // Smooth and slow duration
+                                                  curve: Curves
+                                                      .easeInOut, // Smooth easing curve
                                                 );
                                               },
                                               onChanged: (notes) =>
