@@ -60,8 +60,8 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetNotificationsErrorState(e.toString()));
     });
   }
@@ -98,8 +98,8 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(DeleteNotificationErrorState(e.toString()));
     });
   }
@@ -136,8 +136,8 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(DeleteNotificationErrorState(e.toString()));
     });
   }

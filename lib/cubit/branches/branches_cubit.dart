@@ -71,8 +71,8 @@ class BranchesCubit extends Cubit<BranchesStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(SearchBranchesErrorState(e.toString()));
       return [];
     });
@@ -144,8 +144,8 @@ class BranchesCubit extends Cubit<BranchesStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetBranchesErrorState(e.toString()));
     });
   }
@@ -181,7 +181,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
 
       if (value.statusCode == 200 && data['status']) {
         if (isFilter) {
-          print('kokokokoko');
+          debugPrint('kokokokoko');
           filterBranches = [];
 
           for (final branch in data['data']) {
@@ -213,8 +213,8 @@ class BranchesCubit extends Cubit<BranchesStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetBranchesErrorState(e.toString()));
     });
   }
@@ -262,8 +262,8 @@ class BranchesCubit extends Cubit<BranchesStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetSpecialOfferBranchesErrorState(e.toString()));
     });
   }
@@ -307,8 +307,8 @@ class BranchesCubit extends Cubit<BranchesStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetFavBranchesErrorState(e.toString()));
     });
   }
@@ -325,7 +325,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
   //     emit(GetSpecialOfferBranchesSuccessState());
   //     await Future.delayed(const Duration(milliseconds: 500));
   //     specialOfferBranches = List.of(tmpData);
-  //     print('helloooooo $tmpIndex $fav');
+  //     debugPrint('helloooooo $tmpIndex $fav');
   //     emit(GetSpecialOfferBranchesSuccessState());
   //   }
   //   // emit(GetSpecialOfferBranchesSuccessState());

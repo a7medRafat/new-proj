@@ -40,7 +40,7 @@ class LocationCubit extends Cubit<LocationStates> {
 
     return shortLink.shortUrl.toString();
     // final Uri shortUrl = shortLink.shortUrl;
-    // print('Short link: $shortUrl');
+    // debugPrint('Short link: $shortUrl');
     //
     // final Uri dynamicUrl = await parameters.buildShortLink();
     // final ShortDynamicLink shortLink = await DynamicLinkParameters.shortenUrl(
@@ -50,7 +50,7 @@ class LocationCubit extends Cubit<LocationStates> {
     //   ),
     // );
 
-    print('Short link: ${shortLink.shortUrl}');
+    debugPrint('Short link: ${shortLink.shortUrl}');
     // emit(GetShortLinkLoadingState());
     // final api = MapDioHelper.instance;
     //
@@ -75,8 +75,8 @@ class LocationCubit extends Cubit<LocationStates> {
     //     return link;
     //   }
     // }).catchError((e, s) {
-    //   print(e);
-    //   print(s);
+    //   debugPrint(e.toString());
+    //   debugPrint(s.toString());
     //   emit(GetShortLinkErrorState());
     //   return link;
     // });

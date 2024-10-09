@@ -145,7 +145,7 @@
 //
 //       if (value.statusCode == 201) {
 //         lastPaymentId = data['id'];
-//         print(
+//         debugPrint(
 //             'lokokokok ${data['source']['transaction_url']} $lastPaymentId ${Uri.parse(data['source']['transaction_url'])}');
 //         await launchUrl(Uri.parse(data['source']['transaction_url']),
 //             mode: LaunchMode.inAppWebView);
@@ -166,8 +166,8 @@
 //         }
 //       }
 //     }).catchError((e, s) {
-//       print(e);
-//       print(s);
+//       debugPrint(e.toString());
+//       debugPrint(s.toString());
 //       emit(ApplyPaymentErrorState(e.toString()));
 //     });
 //   }
@@ -201,8 +201,8 @@
 //         }
 //       }
 //     }).catchError((e, s) {
-//       print(e);
-//       print(s);
+//       debugPrint(e.toString());
+//       debugPrint(s.toString());
 //       emit(GetPaymentErrorState(e.toString()));
 //     });
 //   }

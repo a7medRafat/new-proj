@@ -72,8 +72,8 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(RegisterErrorState(e.toString()));
     });
   }
@@ -119,8 +119,8 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(LoginErrorState(e.toString()));
     });
   }
@@ -157,8 +157,8 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(VerifyOtpErrorState(e.toString()));
     });
   }
@@ -190,8 +190,8 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(ResendOtpErrorState(e.toString()));
     });
   }
@@ -231,8 +231,8 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(ContactUsErrorState(e.toString()));
     });
   }
@@ -271,8 +271,8 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetProfileErrorState(e.toString()));
     });
   }
@@ -319,8 +319,8 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(UpdateProfileErrorState(e.toString()));
     });
   }
@@ -353,8 +353,8 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(UpdateFCMErrorState(e.toString()));
     });
   }
@@ -389,8 +389,8 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(LogoutErrorState(e.toString()));
     });
   }
@@ -427,8 +427,8 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(DeleteAccountErrorState(e.toString()));
     });
   }

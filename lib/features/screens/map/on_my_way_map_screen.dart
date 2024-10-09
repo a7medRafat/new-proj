@@ -275,7 +275,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     setState(() {
       _myMarker.add(marker);
     });
-    print('mqrkererer ${_myMarker.length}');
+    debugPrint('mqrkererer ${_myMarker.length}');
   }
 
   Future<Uint8List> _resizeImage(Uint8List imageData) async {

@@ -50,8 +50,8 @@ class NotificationCubit extends Cubit<NotificationsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(ReadNotificationsErrorState(e.toString()));
     });
   }

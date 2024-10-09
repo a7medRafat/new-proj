@@ -63,8 +63,8 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(AddFavLocationErrorState(e.toString()));
     });
   }
@@ -102,8 +102,8 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(AddFavLocationErrorState(e.toString()));
     });
   }
@@ -145,8 +145,8 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetFavLocationErrorState(e.toString()));
     });
   }

@@ -181,11 +181,11 @@ Future<void> takeAndShareScreenshot(
       link = await cubit.getShortMapLink(link);
       await Share.shareXFiles([XFile(imagePath.path)], text: link);
     }).onError((error, stackTrace) {
-      print('$error $stackTrace');
+      debugPrint('$error $stackTrace');
     });
   } catch (e, s) {
-    print(e);
-    print(s);
+    debugPrint(e.toString());
+    debugPrint(s.toString());
   }
 }
 

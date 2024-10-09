@@ -73,8 +73,8 @@ class CartCubit extends Cubit<CartStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(AddToCartErrorState(e.toString()));
     });
   }
@@ -111,8 +111,8 @@ class CartCubit extends Cubit<CartStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(UpdateCartItemErrorState(e.toString()));
     });
   }
@@ -148,8 +148,8 @@ class CartCubit extends Cubit<CartStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(DeleteCartItemErrorState(e.toString()));
     });
   }
@@ -198,8 +198,8 @@ class CartCubit extends Cubit<CartStates> {
       }
     }).catchError((e, s) {
       // appliedCoupon = null;
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(UpdateDeliveryTypeErrorState(e.toString()));
     });
   }
@@ -245,8 +245,8 @@ class CartCubit extends Cubit<CartStates> {
       }
     }).catchError((e, s) {
       appliedCoupon = CouponModel();
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(ApplyCouponErrorState(e.toString()));
     });
   }
@@ -285,8 +285,8 @@ class CartCubit extends Cubit<CartStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(DeleteCouponErrorState(e.toString()));
     });
   }
@@ -334,8 +334,8 @@ class CartCubit extends Cubit<CartStates> {
       }
     }).catchError((e, s) {
       appliedCoupon = null;
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(CheckCouponErrorState(e.toString()));
     });
   }
@@ -374,8 +374,8 @@ class CartCubit extends Cubit<CartStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetCartCountsErrorState(e.toString()));
     });
   }
@@ -419,8 +419,8 @@ class CartCubit extends Cubit<CartStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetCartErrorState(e.toString()));
     });
   }

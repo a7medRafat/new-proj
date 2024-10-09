@@ -327,7 +327,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                   onTextChanged: (text) {
                                     hasError = false;
                                     _plateCharactersNotSet = false;
-                                    print(
+                                    debugPrint(
                                         'asjdlaskhdlk ${_plateCharactersController.text}');
                                     // WidgetsBinding.instance.addPostFrameCallback((timeStamp) {setState(() {
                                     // });});

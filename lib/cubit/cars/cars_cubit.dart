@@ -71,8 +71,8 @@ class CarsCubit extends Cubit<CarsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(AddCarErrorState(e.toString()));
     });
   }
@@ -114,8 +114,8 @@ class CarsCubit extends Cubit<CarsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetCarsErrorState(e.toString()));
     });
   }
@@ -151,8 +151,8 @@ class CarsCubit extends Cubit<CarsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(DeleteCarErrorState(e.toString()));
     });
   }

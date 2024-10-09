@@ -53,8 +53,8 @@ class BranchCubit extends Cubit<BranchesStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(AddFavBranchErrorState(e.toString()));
     });
   }
@@ -91,8 +91,8 @@ class BranchCubit extends Cubit<BranchesStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetBranchDetailsErrorState(e.toString()));
     });
   }
@@ -132,8 +132,8 @@ class BranchCubit extends Cubit<BranchesStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(RateBranchErrorState(e.toString()));
     });
   }

@@ -124,7 +124,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   // }
   // _formKey.currentState?.save();
   // FocusScope.of(context).unfocus();
-  // print(_date);
+  // debugPrint(_date);
   // return;
   // pay();
   // final PaymentsCubit paymentsCubit = PaymentsCubit.get(context);
@@ -188,7 +188,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       // ],
     );
 
-    print(
+    debugPrint(
         'sadjaskdahsj ${executePaymentRequest.suppliers?.first.supplierName}');
 
     // final savedTokenRequest = MFPaymentWithSavedTokenRequest(
@@ -205,7 +205,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             : MFLanguage.ARABIC, (invoiceId) {
       debugPrint('kokowawa $invoiceId');
     }).then((value) {
-      print(
+      debugPrint(
           'asdasdasdas ${value.invoiceId} ${value.invoiceValue} ${value.invoiceTransactions?.first.paymentId}');
       if (widget.isReservation) {
         widget.submitReservation!(value.invoiceId?.toString() ?? '',
@@ -252,7 +252,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   initiateSession() async {
     final cubit = AuthCubit.get(context);
-    print('lelolelolelo ${cubit.currentUser?.id}');
+    debugPrint('lelolelolelo ${cubit.currentUser?.id}');
     MFInitiateSessionRequest initiateSessionRequest = MFInitiateSessionRequest(
       saveToken: true,
       customerIdentifier: // 'First-Payment',
@@ -276,7 +276,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   // loadEmbeddedPayment(MFInitiateSessionResponse session) {
-  //   print(
+  //   debugPrint(
   //       'sesionnnnn ${session.customerTokens} ${session.sessionId} ${session.countryCode}');
   //   loadCardView(session);
   // }
@@ -289,7 +289,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   Widget embeddedCardView() {
     // setState(() {});
-    // print('kokokokkoasdak ${mfCardView.cardViewStyle?.cardHeight}');
+    // debugPrint('kokokokkoasdak ${mfCardView.cardViewStyle?.cardHeight}');
     return Stack(
       children: [
         SingleChildScrollView(
@@ -438,7 +438,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               //     // }
               //     // else if (state is ApplyPaymentPendingState ||
               //     //     _counter == 0) {
-              //     //   print('kokokokokokokok ');
+              //     //   debugPrint('kokokokokokokok ');
               //     //
               //     //   if (_counter == 0) {
               //     //     final PaymentsCubit paymentsCubit =
@@ -630,7 +630,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       ),
       // body: MyFatoorah(
       //   onResult: (response) {
-      //     print('kokokokoko ${response.status}');
+      //     debugPrint('kokokokoko ${response.status}');
       //   },
       //   // afterPaymentBehaviour: AfterPaymentBehaviour.AfterCallbackExecution,
       //   request: MyfatoorahRequest.test(
@@ -779,7 +779,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       //                     }
       //                     // else if (state is ApplyPaymentPendingState ||
       //                     //     _counter == 0) {
-      //                     //   print('kokokokokokokok ');
+      //                     //   debugPrint('kokokokokokokok ');
       //                     //
       //                     //   if (_counter == 0) {
       //                     //     final PaymentsCubit paymentsCubit =

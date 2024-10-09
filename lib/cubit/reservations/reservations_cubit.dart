@@ -78,8 +78,8 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(AddReservationErrorState(e.toString()));
     });
   }
@@ -123,8 +123,8 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetReservationsErrorState(e.toString()));
     });
   }

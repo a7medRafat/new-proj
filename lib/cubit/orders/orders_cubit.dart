@@ -54,8 +54,8 @@ class OrdersCubit extends Cubit<OrdersStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(ApplyOrderErrorState(e.toString()));
     });
   }
@@ -95,8 +95,8 @@ class OrdersCubit extends Cubit<OrdersStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(ApplyOrderErrorState(e.toString()));
     });
   }
@@ -156,8 +156,8 @@ class OrdersCubit extends Cubit<OrdersStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetOrdersErrorState(e.toString()));
     });
   }

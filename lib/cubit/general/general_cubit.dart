@@ -62,8 +62,8 @@ class GeneralCubit extends Cubit<GeneralStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetDataErrorState(e.toString()));
     });
   }
@@ -92,8 +92,8 @@ class GeneralCubit extends Cubit<GeneralStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetSettingsErrorState(e.toString()));
     });
   }
@@ -126,8 +126,8 @@ class GeneralCubit extends Cubit<GeneralStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetFaqErrorState(e.toString()));
     });
   }
@@ -160,8 +160,8 @@ class GeneralCubit extends Cubit<GeneralStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetSlidersErrorState(e.toString()));
     });
   }
@@ -205,8 +205,8 @@ class GeneralCubit extends Cubit<GeneralStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetCancelReasonsErrorState(e.toString()));
     });
   }
@@ -248,8 +248,8 @@ class GeneralCubit extends Cubit<GeneralStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetCategoriesErrorState(e.toString()));
     });
   }

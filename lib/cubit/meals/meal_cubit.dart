@@ -51,8 +51,8 @@ class MealCubit extends Cubit<MealsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetMealDetailsErrorState(e.toString()));
     });
   }
@@ -90,8 +90,8 @@ class MealCubit extends Cubit<MealsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(AddFavMealErrorState(e.toString()));
     });
   }
@@ -137,8 +137,8 @@ class MealCubit extends Cubit<MealsStates> {
         }
       }
     }).catchError((e, s) {
-      print(e);
-      print(s);
+      debugPrint(e.toString());
+      debugPrint(s.toString());
       emit(GetMealsErrorState(e.toString()));
     });
   }
