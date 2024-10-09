@@ -130,7 +130,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                             //               Dimensions.FONT_SIZE_EXTRA_SMALL,
                             //           fontWeight: FontWeight.w400),
                             // ),
-                            12.pw,
+                            // 12.pw,
                             Row(
                               children: [
                                 SvgPicture.asset('restaurant'.toSvg),
