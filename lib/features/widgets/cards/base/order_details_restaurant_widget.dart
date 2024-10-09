@@ -95,35 +95,35 @@ class _OrderDetailRestaurantWidgetState
                                 fontWeight: FontWeight.w400),
                       ),
                     },
-                    if (((widget.isReservation && widget.orderStatus == 2) ||
-                            (!widget.isReservation &&
-                                widget.orderStatus == 4)) &&
-                        !_rated)
-                      TextButton(
-                        onPressed: () async {
-                          _rated = await showModalBottomSheet(
-                                context: context,
-                                backgroundColor: Colors.transparent,
-                                isScrollControlled: true,
-                                builder: (builder) =>
-                                    BlocProvider<BranchCubit>.value(
-                                        value: branchCubit,
-                                        child:
-                                            const RateRestaurantBottomSheet()),
-                              ) ??
-                              false;
-                          setState(() {});
-                        },
-                        child: Text(
-                          tr('rate_store'),
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodySmall
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_SMALL,
-                                  fontWeight: FontWeight.w400),
-                        ),
-                      ),
+                    // if (((widget.isReservation && widget.orderStatus == 2) ||
+                    //         (!widget.isReservation &&
+                    //             widget.orderStatus == 4)) &&
+                    //     !_rated)
+                    //   TextButton(
+                    //     onPressed: () async {
+                    //       _rated = await showModalBottomSheet(
+                    //             context: context,
+                    //             backgroundColor: Colors.transparent,
+                    //             isScrollControlled: true,
+                    //             builder: (builder) =>
+                    //                 BlocProvider<BranchCubit>.value(
+                    //                     value: branchCubit,
+                    //                     child:
+                    //                         const RateRestaurantBottomSheet()),
+                    //           ) ??
+                    //           false;
+                    //       setState(() {});
+                    //     },
+                    //     child: Text(
+                    //       tr('rate_store'),
+                    //       style: Theme.of(context)
+                    //           .textTheme
+                    //           .bodySmall
+                    //           ?.copyWith(
+                    //               fontSize: Dimensions.FONT_SIZE_SMALL,
+                    //               fontWeight: FontWeight.w400),
+                    //     ),
+                    //   ),
                   ],
                 ),
               ),

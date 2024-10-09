@@ -148,66 +148,66 @@ class _FilterScreenState extends State<FilterScreen> {
                                         ],
                                       ),
                             26.ph,
-                            Text(
-                              tr('rate'),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelLarge
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                                      fontWeight: FontWeight.w700),
-                            ),
-                            12.ph,
-                            Row(
-                              children: [
-                                RatingBar(
-                                  initialRating: 0,
-                                  direction: Axis.horizontal,
-                                  allowHalfRating: true,
-                                  itemSize: 20,
-                                  itemCount: 5,
-                                  glow: false,
-                                  ratingWidget: RatingWidget(
-                                    full: SvgPicture.asset(
-                                      'star_filled'.toSvg,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .secondary,
-                                    ),
-                                    half: SvgPicture.asset(
-                                      'star_half'.toSvg,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .secondary,
-                                    ),
-                                    empty: SvgPicture.asset(
-                                      'star'.toSvg,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .secondary,
-                                    ),
-                                  ),
-                                  itemPadding:
-                                      const EdgeInsets.symmetric(horizontal: 5),
-                                  onRatingUpdate: (rating) {
-                                    _rating = rating;
-                                    setState(() {});
-                                  },
-                                ),
-                                10.pw,
-                                Text(
-                                  '${_rating ?? 0} ${tr('stars')}',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelLarge
-                                      ?.copyWith(
-                                          fontSize:
-                                              Dimensions.FONT_SIZE_DEFAULT,
-                                          fontWeight: FontWeight.w400),
-                                ),
-                              ],
-                            ),
-                            26.ph,
+                            // Text(
+                            //   tr('rate'),
+                            //   style: Theme.of(context)
+                            //       .textTheme
+                            //       .labelLarge
+                            //       ?.copyWith(
+                            //           fontSize: Dimensions.FONT_SIZE_LARGE,
+                            //           fontWeight: FontWeight.w700),
+                            // ),
+                            // 12.ph,
+                            // Row(
+                            //   children: [
+                            //     RatingBar(
+                            //       initialRating: 0,
+                            //       direction: Axis.horizontal,
+                            //       allowHalfRating: true,
+                            //       itemSize: 20,
+                            //       itemCount: 5,
+                            //       glow: false,
+                            //       ratingWidget: RatingWidget(
+                            //         full: SvgPicture.asset(
+                            //           'star_filled'.toSvg,
+                            //           color: Theme.of(context)
+                            //               .colorScheme
+                            //               .secondary,
+                            //         ),
+                            //         half: SvgPicture.asset(
+                            //           'star_half'.toSvg,
+                            //           color: Theme.of(context)
+                            //               .colorScheme
+                            //               .secondary,
+                            //         ),
+                            //         empty: SvgPicture.asset(
+                            //           'star'.toSvg,
+                            //           color: Theme.of(context)
+                            //               .colorScheme
+                            //               .secondary,
+                            //         ),
+                            //       ),
+                            //       itemPadding:
+                            //           const EdgeInsets.symmetric(horizontal: 5),
+                            //       onRatingUpdate: (rating) {
+                            //         _rating = rating;
+                            //         setState(() {});
+                            //       },
+                            //     ),
+                            //     10.pw,
+                            //     Text(
+                            //       '${_rating ?? 0} ${tr('stars')}',
+                            //       style: Theme.of(context)
+                            //           .textTheme
+                            //           .labelLarge
+                            //           ?.copyWith(
+                            //               fontSize:
+                            //                   Dimensions.FONT_SIZE_DEFAULT,
+                            //               fontWeight: FontWeight.w400),
+                            //     ),
+                            //   ],
+                            // ),
+                            // 26.ph,
                             Text(
                               tr('distance'),
                               style: Theme.of(context)
