@@ -227,34 +227,34 @@ class _RestaurantCardState extends State<RestaurantCard> {
                         children: [
                           Row(
                             children: [
-                              RatingBar(
-                                initialRating:
-                                    branchCubit.branch.rates?.toDouble() ?? 0,
-                                direction: Axis.horizontal,
-                                allowHalfRating: true,
-                                itemSize: 10,
-                                itemCount: 5,
-                                ratingWidget: RatingWidget(
-                                  full: SvgPicture.asset('star_filled'.toSvg),
-                                  half: SvgPicture.asset('star_half'.toSvg),
-                                  empty: SvgPicture.asset('star'.toSvg),
-                                ),
-                                ignoreGestures: true,
-                                itemPadding:
-                                    const EdgeInsets.symmetric(horizontal: 1),
-                                onRatingUpdate: (rating) {},
-                              ),
-                              4.pw,
-                              Text(
-                                '(${branchCubit.branch.ratesCount ?? 0})',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displayMedium
-                                    ?.copyWith(
-                                        fontSize:
-                                            Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                        fontWeight: FontWeight.w400),
-                              ),
+                              // RatingBar(
+                              //   initialRating:
+                              //       branchCubit.branch.rates?.toDouble() ?? 0,
+                              //   direction: Axis.horizontal,
+                              //   allowHalfRating: true,
+                              //   itemSize: 10,
+                              //   itemCount: 5,
+                              //   ratingWidget: RatingWidget(
+                              //     full: SvgPicture.asset('star_filled'.toSvg),
+                              //     half: SvgPicture.asset('star_half'.toSvg),
+                              //     empty: SvgPicture.asset('star'.toSvg),
+                              //   ),
+                              //   ignoreGestures: true,
+                              //   itemPadding:
+                              //       const EdgeInsets.symmetric(horizontal: 1),
+                              //   onRatingUpdate: (rating) {},
+                              // ),
+                              // 4.pw,
+                              // Text(
+                              //   '(${branchCubit.branch.ratesCount ?? 0})',
+                              //   style: Theme.of(context)
+                              //       .textTheme
+                              //       .displayMedium
+                              //       ?.copyWith(
+                              //           fontSize:
+                              //               Dimensions.FONT_SIZE_EXTRA_SMALL,
+                              //           fontWeight: FontWeight.w400),
+                              // ),
                             ],
                           ),
                           Row(

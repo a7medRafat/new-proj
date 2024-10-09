@@ -71,40 +71,40 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
                 child: Column(
                   children: [
                     4.ph,
-                    Text(
-                      tr('rate_store'),
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                          fontWeight: FontWeight.w700),
-                    ),
+                    // Text(
+                    //   tr('rate_store'),
+                    //   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    //       fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                    //       fontWeight: FontWeight.w700),
+                    // ),
                     18.ph,
-                    RatingBar(
-                      initialRating: 3,
-                      direction: Axis.horizontal,
-                      allowHalfRating: true,
-                      itemSize: 26,
-                      itemCount: 5,
-                      ratingWidget: RatingWidget(
-                        full: SvgPicture.asset(
-                          'star_filled'.toSvg,
-                          color: Theme.of(context).colorScheme.secondary,
-                        ),
-                        half: SvgPicture.asset(
-                          'star_half'.toSvg,
-                          color: Theme.of(context).colorScheme.secondary,
-                        ),
-                        empty: SvgPicture.asset(
-                          'star'.toSvg,
-                          color: Theme.of(context).colorScheme.secondary,
-                        ),
-                      ),
-                      itemPadding: const EdgeInsets.symmetric(horizontal: 4),
-                      onRatingUpdate: (rating) {
-                        _rating = rating;
-                        setState(() {});
-                      },
-                    ),
-                    26.ph,
+                    // RatingBar(
+                    //   initialRating: 3,
+                    //   direction: Axis.horizontal,
+                    //   allowHalfRating: true,
+                    //   itemSize: 26,
+                    //   itemCount: 5,
+                    //   ratingWidget: RatingWidget(
+                    //     full: SvgPicture.asset(
+                    //       'star_filled'.toSvg,
+                    //       color: Theme.of(context).colorScheme.secondary,
+                    //     ),
+                    //     half: SvgPicture.asset(
+                    //       'star_half'.toSvg,
+                    //       color: Theme.of(context).colorScheme.secondary,
+                    //     ),
+                    //     empty: SvgPicture.asset(
+                    //       'star'.toSvg,
+                    //       color: Theme.of(context).colorScheme.secondary,
+                    //     ),
+                    //   ),
+                    //   itemPadding: const EdgeInsets.symmetric(horizontal: 4),
+                    //   onRatingUpdate: (rating) {
+                    //     _rating = rating;
+                    //     setState(() {});
+                    //   },
+                    // ),
+                    // 26.ph,
                     InputFormField(
                       above: true,
                       // readOnly: _isLoading,
