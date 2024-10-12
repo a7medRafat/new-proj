@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
@@ -42,7 +44,11 @@ class _RestaurantImagesCarouselSlidersWidgetState
           itemCount: widget.data.length,
           itemBuilder: (BuildContext context, int index, int i) =>
               CachedNetworkImage(
-            imageUrl: widget.data[index].imagePath ?? '',
+            imageUrl: (widget.data.isNotEmpty &&
+                    widget.data[index].imagePath != null &&
+                    widget.data[index].imagePath!.isNotEmpty)
+                ? widget.data[index].imagePath!
+                : '',
             width: double.maxFinite,
             height: double.maxFinite,
             fit: BoxFit.cover,
@@ -54,27 +60,37 @@ class _RestaurantImagesCarouselSlidersWidgetState
                 ),
               ),
             ),
-            progressIndicatorBuilder: (context, url, downloadProgress) =>
-                const CupertinoActivityIndicator(),
+            progressIndicatorBuilder: (context, url, downloadProgress) {
+              return Center(
+                child: SizedBox(
+                  height: 40.0,
+                  width: 40.0,
+                  child: Platform.isAndroid
+                      ? const CircularProgressIndicator()
+                      : const CupertinoActivityIndicator(),
+                ),
+              );
+            },
             errorWidget: (context, url, error) => const Icon(Icons.error),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.all(24),
-          child: DotsIndicator(
-            dotsCount: widget.data.length,
-            position: _currentIndex,
-            decorator: DotsDecorator(
-              spacing: const EdgeInsets.symmetric(horizontal: 2),
-              size: const Size(5.0, 5.0),
-              activeSize: const Size(15.0, 5.0),
-              activeColor: Theme.of(context).primaryColor,
-              color: Theme.of(context).primaryColor.withOpacity(0.5),
-              activeShape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(5.0)),
+        if (widget.data.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.all(24),
+            child: DotsIndicator(
+              dotsCount: widget.data.length,
+              position: _currentIndex,
+              decorator: DotsDecorator(
+                spacing: const EdgeInsets.symmetric(horizontal: 2),
+                size: const Size(5.0, 5.0),
+                activeSize: const Size(15.0, 5.0),
+                activeColor: Theme.of(context).primaryColor,
+                color: Theme.of(context).primaryColor.withOpacity(0.5),
+                activeShape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5.0)),
+              ),
             ),
           ),
-        ),
       ],
     );
   }
