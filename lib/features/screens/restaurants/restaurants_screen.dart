@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
@@ -128,9 +129,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                     child: state is GetBranchesLoadingState ||
                             state is GetSpecialOfferBranchesLoadingState
                         ? Center(
-                            child: Platform.isAndroid
-                                ? const CircularProgressIndicator()
-                                : const CupertinoActivityIndicator(),
+                            child: AppProgressBar(),
                           )
                         : (widget.specialOffers
                                         ? cubit.specialOfferBranches

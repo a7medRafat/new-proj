@@ -9,6 +9,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/auth/auth_states.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
@@ -222,9 +223,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     builder: (context, state) {
                       if (state is GetDataLoadingState) {
                         return Center(
-                          child: Platform.isAndroid
-                              ? const CircularProgressIndicator()
-                              : const CupertinoActivityIndicator(),
+                          child: AppProgressBar(),
                         );
                       }
                       return SimpleDropDown<GeneralModel>(
@@ -264,9 +263,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     builder: (context, state) {
                       if (state is RegisterLoadingState) {
                         return Center(
-                          child: Platform.isAndroid
-                              ? const CircularProgressIndicator()
-                              : const CupertinoActivityIndicator(),
+                          child: AppProgressBar(),
                         );
                       }
                       return CustomButton(

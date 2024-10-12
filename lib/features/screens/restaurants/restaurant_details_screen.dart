@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart' as branches_states;
 import 'package:jai/cubit/cart/cart_cubit.dart';
@@ -168,9 +169,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                     builder: (context, cartState) {
                       if (cartState is cart_states.GetCartCountsLoadingState) {
                         return Center(
-                          child: Platform.isAndroid
-                              ? const CircularProgressIndicator()
-                              : const CupertinoActivityIndicator(),
+                          child: AppProgressBar(),
                         );
                       }
                       return InkWell(

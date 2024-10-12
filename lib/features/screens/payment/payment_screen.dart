@@ -8,6 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
@@ -374,9 +375,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       builder: (context, state) {
                         if (state is AddReservationLoadingState) {
                           return Center(
-                            child: Platform.isAndroid
-                                ? const CircularProgressIndicator()
-                                : const CupertinoActivityIndicator(),
+                            child: AppProgressBar(),
                           );
                         }
                         return CustomButton(
@@ -409,9 +408,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       builder: (context, state) {
                         if (state is ApplyOrderLoadingState) {
                           return Center(
-                            child: Platform.isAndroid
-                                ? const CircularProgressIndicator()
-                                : const CupertinoActivityIndicator(),
+                            child: AppProgressBar(),
                           );
                         }
                         return Padding(

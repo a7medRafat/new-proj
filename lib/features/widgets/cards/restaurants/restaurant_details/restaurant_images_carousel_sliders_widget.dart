@@ -5,6 +5,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/models/image_model.dart';
 
 class RestaurantImagesCarouselSlidersWidget extends StatefulWidget {
@@ -65,9 +66,7 @@ class _RestaurantImagesCarouselSlidersWidgetState
                 child: SizedBox(
                   height: 40.0,
                   width: 40.0,
-                  child: Platform.isAndroid
-                      ? const CircularProgressIndicator()
-                      : const CupertinoActivityIndicator(),
+                  child: AppProgressBar(),
                 ),
               );
             },

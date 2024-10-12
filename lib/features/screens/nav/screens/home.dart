@@ -12,6 +12,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart' as branches_state;
@@ -189,9 +190,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 ? SizedBox(
                                                     height: 20,
                                                     width: 20,
-                                                    child: Platform.isAndroid
-                                                        ? const CircularProgressIndicator()
-                                                        : const CupertinoActivityIndicator(),
+                                                    child: AppProgressBar(),
                                                   )
                                                 : Text(
                                                     _selectedLocation == null
@@ -303,9 +302,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ordersState is GetOrdersLoadingState)
                         Expanded(
                           child: Center(
-                            child: Platform.isAndroid
-                                ? const CircularProgressIndicator()
-                                : const CupertinoActivityIndicator(),
+                            child: AppProgressBar(),
                           ),
                         )
                       else

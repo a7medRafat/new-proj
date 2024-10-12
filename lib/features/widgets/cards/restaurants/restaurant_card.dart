@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
@@ -108,8 +109,11 @@ class _RestaurantCardState extends State<RestaurantCard> {
                           ),
                         ),
                         progressIndicatorBuilder:
-                            (context, url, downloadProgress) =>
-                                const CupertinoActivityIndicator(),
+                            (context, url, downloadProgress) => Center(
+                                child: SizedBox(
+                                    height: 20.0,
+                                    width: 20.0,
+                                    child: AppProgressBar())),
                         errorWidget: (context, url, error) =>
                             const Icon(Icons.error),
                       ),

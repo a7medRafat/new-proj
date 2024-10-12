@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
@@ -379,9 +380,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       builder: (context, state) {
                         if (state is ConfirmArrivalLoadingState) {
                           return Center(
-                            child: Platform.isAndroid
-                                ? const CircularProgressIndicator()
-                                : const CupertinoActivityIndicator(),
+                            child: AppProgressBar(),
                           );
                         }
                         return Row(

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/auth/auth_states.dart';
 import 'package:jai/features/screens/auth/contact_us_screen.dart';
@@ -231,9 +232,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         if (state is LoginLoadingState ||
                             state is GetProfileLoadingState) {
                           return Center(
-                            child: Platform.isAndroid
-                                ? const CircularProgressIndicator()
-                                : const CupertinoActivityIndicator(),
+                            child: AppProgressBar(),
                           );
                         }
                         return Row(

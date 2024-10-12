@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
@@ -148,9 +149,7 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
                   Expanded(
                     child: state is GetReservationsLoadingState
                         ? Center(
-                            child: Platform.isAndroid
-                                ? const CircularProgressIndicator()
-                                : const CupertinoActivityIndicator(),
+                            child: AppProgressBar(),
                           )
                         : cubit.reservations?.isEmpty ?? true
                             ? Center(
