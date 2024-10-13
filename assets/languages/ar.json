@@ -229,7 +229,7 @@
   "tab_again_leave": "انقر مرة أخرى للمغادرة",
   "table": "طاولة",
   "table_booking": "حجز طاولة",
-  "table_fees": "رسوم حجز الطاولة ({amount} ريال)",
+  "table_fees": "رسوم حجز الطاولة ({amount} {currency})",
   "table_position": "مكان الطاولة",
   "reserved_successfully": "تم الحجز بنجاح",
   "table_reserved_successfully": "تم حجز الطاولة ل {members} فرد بنجاح",

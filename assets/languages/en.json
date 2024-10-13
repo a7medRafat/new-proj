@@ -229,7 +229,7 @@
   "tab_again_leave": "Tap back again to leave",
   "table": "Table",
   "table_booking": "Table Reservation",
-  "table_fees": "Table reservation fee ({amount} riyals)",
+  "table_fees": "Table reservation fee ({amount} {currency})",
   "table_position": "Table position",
   "reserved_successfully": "Reserved successfully",
   "table_reserved_successfully": "Table reserved for {members} members successfully",

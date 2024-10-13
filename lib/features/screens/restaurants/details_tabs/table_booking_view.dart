@@ -192,7 +192,8 @@ class _TableBookingViewState extends State<TableBookingView> {
                       ),
                       child: Text(
                         tr('table_fees', namedArgs: {
-                          'amount': '${cubit.branch.bookingFees}'
+                          'amount': '${cubit.branch.bookingFees}',
+                          'currency': tr('rs')
                         }),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_DEFAULT,
