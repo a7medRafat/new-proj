@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/models/add_meal_to_cart_params.dart';
 
 class OrderTogetherCard extends StatefulWidget {
@@ -66,16 +67,18 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
               height: 95.h,
               fit: BoxFit.cover,
               progressIndicatorBuilder: (context, url, downloadProgress) =>
-                  const CupertinoActivityIndicator(),
+                  Center(
+                      child: SizedBox(
+                          height: 20.0, width: 40, child: AppProgressBar())),
               errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
           ),
           8.ph,
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
                   child: Text(
