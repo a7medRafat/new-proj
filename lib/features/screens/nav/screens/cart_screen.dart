@@ -8,6 +8,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/cart/cart_states.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
@@ -187,9 +188,7 @@ class _CartScreenState extends State<CartScreen> {
           if (state is GetCartLoadingState ||
               state is DeleteCartItemLoadingState) {
             return Center(
-              child: Platform.isAndroid
-                  ? const CircularProgressIndicator()
-                  : const CupertinoActivityIndicator(),
+              child: AppProgressBar(),
             );
           }
 

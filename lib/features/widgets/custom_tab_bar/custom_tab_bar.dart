@@ -35,7 +35,6 @@ class _CustomTabBarState extends State<CustomTabBar>
 
   @override
   Widget build(BuildContext context) {
-    final double width = MediaQuery.of(context).size.width;
     return Container(
       height: 44,
       padding: const EdgeInsets.all(2),

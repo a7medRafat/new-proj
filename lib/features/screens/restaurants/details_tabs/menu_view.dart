@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/meals/meal_cubit.dart';
 import 'package:jai/cubit/meals/meals_cubit.dart';
 import 'package:jai/cubit/meals/meals_states.dart';
@@ -72,9 +73,7 @@ class _MenuViewState extends State<MenuView> {
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: Center(
-              child: Platform.isAndroid
-                  ? const CircularProgressIndicator()
-                  : const CupertinoActivityIndicator(),
+              child: AppProgressBar(),
             ),
           );
         } else if (tabs.isEmpty) {

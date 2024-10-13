@@ -145,9 +145,7 @@ class _FavouriteDestinationsScreenState
               FavouriteLocationsCubit.get(context);
           if (state is GetFavLocationLoadingState || _isLoading) {
             return Center(
-              child: Platform.isAndroid
-                  ? const CircularProgressIndicator()
-                  : const CupertinoActivityIndicator(),
+              child: AppProgressBar(),
             );
           }
           return LayoutBuilder(

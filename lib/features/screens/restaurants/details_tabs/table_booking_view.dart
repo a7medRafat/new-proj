@@ -245,7 +245,10 @@ class _TableBookingViewState extends State<TableBookingView> {
                     hintText: '543543543',
                     suffixIcon: SvgPicture.asset('phone'.toSvg),
                     keyboardType: TextInputType.phone,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(9)
+                    ],
                     onChanged: (phone) => _phone = phone,
                     validator: (phone) {
                       if (isBlank(phone)) {

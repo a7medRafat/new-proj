@@ -12,6 +12,7 @@ import 'package:google_places_flutter/model/prediction.dart';
 import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/favourite_locations/favourite_locations_cubit.dart';
 import 'package:jai/cubit/favourite_locations/favourite_locations_states.dart';
@@ -164,9 +165,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
               FavouriteLocationsCubit.get(context);
           if (state is GetFavLocationLoadingState || _isLoading) {
             return Center(
-              child: Platform.isAndroid
-                  ? const CircularProgressIndicator()
-                  : const CupertinoActivityIndicator(),
+              child: AppProgressBar(),
             );
           }
           return LayoutBuilder(
