@@ -317,9 +317,7 @@ class _CartScreenState extends State<CartScreen> {
                             ? SizedBox(
                                 height: 24,
                                 width: 24,
-                                child: Platform.isAndroid
-                                    ? const CircularProgressIndicator()
-                                    : const CupertinoActivityIndicator(),
+                                child: AppProgressBar(),
                               )
                             : InkWell(
                                 onTap: _submitCoupon,
@@ -395,9 +393,7 @@ class _CartScreenState extends State<CartScreen> {
                             ),
                             state is DeleteCouponLoadingState
                                 ? Center(
-                                    child: Platform.isAndroid
-                                        ? const CircularProgressIndicator()
-                                        : const CupertinoActivityIndicator(),
+                                    child: AppProgressBar(),
                                   )
                                 : TextButton(
                                     onPressed: _deleteCoupon,

@@ -92,7 +92,7 @@ class _ReorderCardState extends State<ReorderCard> {
                               '${order.amount ?? 0} ${tr('rs')}',
                               style: Theme.of(context)
                                   .textTheme
-                                  .labelMedium
+                                  .labelLarge
                                   ?.copyWith(
                                       fontSize: Dimensions.FONT_SIZE_SMALL,
                                       fontWeight: FontWeight.w700),

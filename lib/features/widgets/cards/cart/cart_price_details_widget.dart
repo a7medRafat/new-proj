@@ -74,7 +74,7 @@ class CartPriceDetailsWidget extends StatelessWidget {
           title: tr('total'),
           data:
               '${_calculateTotalAmount(context).toStringAsFixed(2)} ${tr('rs')}',
-          isSecondaryColor: true,
+          isSecondaryColor: false,
           withBackground: true,
         ),
       ],
