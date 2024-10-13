@@ -97,6 +97,7 @@ class _MenuViewState extends State<MenuView> {
                 children: [
                   16.pw,
                   SvgPicture.asset('menu_circle'.toSvg),
+                  4.pw,
                   Expanded(
                     child: TabBar(
                       isScrollable: true,

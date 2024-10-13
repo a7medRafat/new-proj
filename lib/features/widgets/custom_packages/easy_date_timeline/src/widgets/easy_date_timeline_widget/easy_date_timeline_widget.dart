@@ -103,9 +103,9 @@ class _EasyDateTimeLineState extends State<EasyDateTimeLine> {
       oldDates.add(DateTime(DateTime.now().year, DateTime.now().month, today));
     }
     if (widget.disabledDates != null) {
-      widget.disabledDates!.addAll(oldDates);
+      _disabledDates!.addAll(oldDates);
     } else {
-      widget.disabledDates!.addAll(oldDates);
+      _disabledDates!.addAll(oldDates);
     }
     _disabledDates = widget.disabledDates!;
     setState(() {});
