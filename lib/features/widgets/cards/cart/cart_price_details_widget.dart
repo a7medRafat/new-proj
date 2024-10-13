@@ -62,7 +62,7 @@ class CartPriceDetailsWidget extends StatelessWidget {
             title: tr('discounts'),
             data:
                 '- ${(cart?.paymentSummary?.discount ?? 0).toStringAsFixed(2)} ${tr('rs')}',
-            isGreenColor: true,
+            isSecondaryColor: true,
           ),
         DetailsRow(
           title: tr('tax'),
