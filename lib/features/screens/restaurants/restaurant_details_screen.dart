@@ -81,6 +81,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
             }
 
             final BranchCubit branchCubit = BranchCubit.get(context);
+
             return Stack(
               alignment: Alignment.bottomCenter,
               children: [

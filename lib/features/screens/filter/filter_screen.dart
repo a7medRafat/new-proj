@@ -30,7 +30,7 @@ class FilterScreen extends StatefulWidget {
 class _FilterScreenState extends State<FilterScreen> {
   final List<int> _types = [];
   double? _rating;
-  double? _distanceValue;
+  double _distanceValue = 4.0;
 
   @override
   void initState() {
@@ -219,7 +219,7 @@ class _FilterScreenState extends State<FilterScreen> {
                             ),
                             12.ph,
                             Slider(
-                              value: _distanceValue ?? 0.0,
+                              value: _distanceValue,
                               onChanged: (value) {
                                 _distanceValue = value;
                                 setState(() {});
@@ -227,7 +227,7 @@ class _FilterScreenState extends State<FilterScreen> {
                               min: 0,
                               max: 10,
                               divisions: 10,
-                              label: '${_distanceValue ?? 0} ${tr('km')}',
+                              label: '$_distanceValue ${tr('km')}',
                             ),
                             Padding(
                               padding:
@@ -247,7 +247,7 @@ class _FilterScreenState extends State<FilterScreen> {
                                             fontWeight: FontWeight.w700),
                                   ),
                                   Text(
-                                    '${_distanceValue ?? 0} ${tr('km')}',
+                                    '$_distanceValue ${tr('km')}',
                                     style: Theme.of(context)
                                         .textTheme
                                         .labelLarge

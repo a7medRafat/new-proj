@@ -110,20 +110,15 @@ class BranchesCubit extends Cubit<BranchesStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
+        final branchData = data['data'] as List;
         if (isMap) {
-          mapBranches = [];
-
-          for (final branch in data['data']) {
-            mapBranches?.add(BranchModel.fromJson(branch));
-          }
+          mapBranches =
+              branchData.map((branch) => BranchModel.fromJson(branch)).toList();
         } else {
-          branches = [];
-
-          for (final branch in data['data']) {
-            if (!branch['has_special_offer']) {
-              branches?.add(BranchModel.fromJson(branch));
-            }
-          }
+          branches = branchData
+              .where((branch) => !branch['has_special_offer'])
+              .map((branch) => BranchModel.fromJson(branch))
+              .toList();
         }
 
         emit(GetBranchesSuccessState(
