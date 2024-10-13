@@ -13,6 +13,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/const.dart';
+import 'package:jai/core/utils/bitDescription.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
@@ -252,17 +253,17 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     // Create marker
     final Uint8List markerIcon = Uint8List.fromList(response.data!);
 
-    final Uint8List resizedMarkerIcon = await _resizeImage(markerIcon);
+    // final Uint8List resizedMarkerIcon = await _resizeImage(markerIcon);
+    final Uint8List circularMarkerIcon =
+        await _fetchAndResizeCircularImage(markerIcon);
     final MarkerId markerId = MarkerId(branch.id.toString());
     final Marker marker = Marker(
       markerId: markerId,
-      // alpha: 0,
-      // anchor: const Offset(0.15, 0.5),
       infoWindow: InfoWindow(title: branch.name),
       position: LatLng(double.parse(branch.addressLat ?? '0'),
           double.parse(branch.addressLong ?? '0')),
       // icon: BitmapDescriptor.fromBytes(markerIcon),
-      icon: BitmapDescriptor.bytes(resizedMarkerIcon),
+      icon: BitmapDescriptor.bytes(circularMarkerIcon),
       onTap: () async {
         _selectedBranch = null;
         setState(() {});
@@ -276,6 +277,59 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       _myMarker.add(marker);
     });
     debugPrint('mqrkererer ${_myMarker.length}');
+  }
+
+  Future<Uint8List> _fetchAndResizeCircularImage(Uint8List imageData) async {
+    List<int> resizedImage = await FlutterImageCompress.compressWithList(
+      imageData,
+      minWidth: 120, // Width of your marker
+      minHeight: 120, // Height of your marker
+      quality: 100, // Image quality
+    );
+
+    return _convertToCircle(Uint8List.fromList(resizedImage));
+  }
+
+  Future<Uint8List> _convertToCircle(Uint8List imageData) async {
+    // Load the image from the imageData
+    final ui.Codec codec = await ui.instantiateImageCodec(imageData);
+    final ui.FrameInfo frame = await codec.getNextFrame();
+    final ui.Image image = frame.image;
+
+    final double size = 60.0; // Ensure the marker fits within 120x120
+
+    // Create a circular canvas
+    final ui.PictureRecorder pictureRecorder = ui.PictureRecorder();
+    final Canvas canvas = Canvas(pictureRecorder);
+    final Paint paint = Paint()..isAntiAlias = true;
+
+    // Draw the image inside a circular clip
+    final Rect rect = Rect.fromLTWH(0, 0, size, size);
+    canvas.drawCircle(
+      Offset(size / 2, size / 2),
+      size / 2,
+      paint,
+    );
+
+    // Clip the circle and draw the image into the circular area
+    canvas.clipPath(Path()..addOval(rect));
+    paintImage(
+      canvas: canvas,
+      rect: rect,
+      image: image,
+      fit: BoxFit.cover,
+    );
+
+    // Convert the circular canvas to an image
+    final ui.Image circularImage = await pictureRecorder.endRecording().toImage(
+          size.toInt(),
+          size.toInt(),
+        );
+
+    // Convert the ui.Image to bytes (Uint8List)
+    final ByteData? byteData =
+        await circularImage.toByteData(format: ui.ImageByteFormat.png);
+    return byteData!.buffer.asUint8List();
   }
 
   Future<Uint8List> _resizeImage(Uint8List imageData) async {
@@ -344,7 +398,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                         ),
 
                     ///TODO: make it 15.0
-                    zoom: 7.0,
+                    zoom: 10.0,
                   ),
                   onMapCreated: _onMapCreated,
                 ),
