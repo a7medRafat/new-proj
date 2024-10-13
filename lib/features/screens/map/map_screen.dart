@@ -15,6 +15,7 @@ import 'package:google_places_flutter/model/prediction.dart';
 import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 
 class MapScreen extends StatefulWidget {
@@ -248,9 +249,7 @@ class _MapScreenState extends State<MapScreen> {
                 if (_isLocationChangeLoading)
                   Expanded(
                     child: Center(
-                      child: Platform.isAndroid
-                          ? const CircularProgressIndicator()
-                          : const CupertinoActivityIndicator(),
+                      child: AppProgressBar(),
                     ),
                   )
                 else

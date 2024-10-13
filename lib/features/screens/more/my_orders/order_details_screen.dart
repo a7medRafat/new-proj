@@ -231,9 +231,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
             if (order.branch == null) {
               return Center(
-                child: Platform.isAndroid
-                    ? const CircularProgressIndicator()
-                    : const CupertinoActivityIndicator(),
+                child: AppProgressBar(),
               );
             }
             return ListView(

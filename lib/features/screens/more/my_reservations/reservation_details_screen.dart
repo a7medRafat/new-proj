@@ -265,9 +265,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
                     child: Center(
-                      child: Platform.isAndroid
-                          ? const CircularProgressIndicator()
-                          : const CupertinoActivityIndicator(),
+                      child: AppProgressBar(),
                     ),
                   ),
                 } else ...{

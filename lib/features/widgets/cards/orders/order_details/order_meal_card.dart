@@ -30,7 +30,7 @@ class OrderMealCard extends StatelessWidget {
                 (languageCode ?? context.locale.languageCode) == 'en' ? 32 : 0,
             bottom: 8,
           ),
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             color: Theme.of(context).cardColor,

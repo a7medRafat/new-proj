@@ -7,6 +7,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/notification/notification_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
@@ -90,9 +91,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           body: state is GetNotificationsLoadingState ||
                   state is DeleteNotificationLoadingState
               ? Center(
-                  child: Platform.isAndroid
-                      ? const CircularProgressIndicator()
-                      : const CupertinoActivityIndicator(),
+                  child: AppProgressBar(),
                 )
               : cubit.notifications?.isEmpty ?? true
                   ? SmartRefresher(
