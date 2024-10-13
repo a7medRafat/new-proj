@@ -45,7 +45,7 @@ class _ReorderCardState extends State<ReorderCard> {
                     mfCardView: mfCardView,
                   ))),
       child: SizedBox(
-        width: 230.w,
+        width: 240.w,
         child: Stack(
           alignment: context.locale.languageCode == 'ar'
               ? Alignment.centerRight
@@ -56,7 +56,7 @@ class _ReorderCardState extends State<ReorderCard> {
                 right: context.locale.languageCode == 'ar' ? 32 : 0,
                 left: context.locale.languageCode == 'en' ? 32 : 0,
               ),
-              padding: const EdgeInsets.symmetric(vertical: 8),
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
                 color: Theme.of(context).cardColor,
@@ -133,10 +133,10 @@ class _ReorderCardState extends State<ReorderCard> {
               height: 68.h,
               fit: BoxFit.cover,
               imageBuilder: (context, imageProvider) => CircleAvatar(
-                radius: 56,
+                radius: 42,
                 backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                 child: Container(
-                  margin: const EdgeInsets.all(8),
+                  margin: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     image: DecorationImage(
