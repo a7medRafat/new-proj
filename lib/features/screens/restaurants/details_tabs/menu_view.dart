@@ -102,9 +102,10 @@ class _MenuViewState extends State<MenuView> {
                       isScrollable: true,
                       indicatorPadding: EdgeInsets.zero,
                       indicatorSize: TabBarIndicatorSize.label,
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
                       labelPadding: const EdgeInsets.symmetric(horizontal: 8),
                       dividerColor: Colors.transparent,
+                      tabAlignment: TabAlignment.start,
                       // dividerHeight: 0,
                       // tabAlignment: TabAlignment.start,
                       indicatorColor:
