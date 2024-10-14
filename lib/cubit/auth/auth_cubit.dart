@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/models/user_model.dart';
 import 'package:quiver/strings.dart';
 
@@ -56,21 +55,19 @@ class AuthCubit extends Cubit<AuthStates> {
       },
     ).then((value) async {
       final data = value.data;
-
-      if (value.statusCode == 200 && data['status']) {
-        emit(RegisterSuccessState(
-          message: data['message'] ?? "",
-        ));
-      } else if (value.statusCode == 404) {
-        emit(RegisterErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(RegisterErrorState(data['message']));
-      } else {
-        if (data['message'] != null) {
-          emit(RegisterErrorState('${Utils.getMessageValue(data['message'])}'));
-        } else {
-          emit(RegisterErrorState(tr('server_error')));
-        }
+      String? message = data['message'];
+      switch (value.statusCode) {
+        case 200:
+          emit(RegisterSuccessState(
+            message: message ?? "",
+          ));
+          break;
+        case 404:
+        case 422:
+          emit(RegisterErrorState(message ?? tr('server_error')));
+          break;
+        default:
+          emit(RegisterErrorState(message ?? tr('server_error')));
       }
     }).catchError((e, s) {
       debugPrint(e.toString());
@@ -108,10 +105,8 @@ class AuthCubit extends Cubit<AuthStates> {
         emit(LoginSuccessState(
           message: data['message'] ?? "",
         ));
-      } else if (value.statusCode == 404) {
-        emit(LoginErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(LoginErrorState(data['message']));
+      } else if (value.statusCode == 404 || value.statusCode == 422) {
+        emit(RegisterErrorState(data['message'] ?? tr('server_error')));
       } else {
         if (data['message'] != null) {
           emit(LoginErrorState('${data['message']}'));
