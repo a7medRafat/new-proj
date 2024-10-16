@@ -96,7 +96,7 @@ class _FilterScreenState extends State<FilterScreen> {
                                         : const CupertinoActivityIndicator(),
                                   )
                                 : cubit.categories?.isEmpty ?? true
-                                    ? const SizedBox()
+                                    ? const SizedBox.shrink()
                                     : Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,

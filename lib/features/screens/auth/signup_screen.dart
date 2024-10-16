@@ -262,15 +262,42 @@ class _SignupScreenState extends State<SignupScreen> {
                           });
                         },
                       ),
-                      Text(tr('terms_and_conditions_agree'),
-                          style: (_checkboxError
-                              ? Theme.of(context)
-                                  .textTheme
-                                  .labelMedium
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                                      fontWeight: FontWeight.w600)
-                              : Theme.of(context).textTheme.bodyLarge)),
+                      TextButton(
+                        onPressed: () => Navigator.push(
+                            context,
+                            CupertinoPageRoute(
+                              builder: (_) => const TermsConditionsScreen(),
+                            )),
+                        child: Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                  text: tr('i_agree'),
+                                  style: _checkboxError
+                                      ? Theme.of(context)
+                                          .textTheme
+                                          .labelMedium
+                                          ?.copyWith(
+                                              fontSize:
+                                                  Dimensions.FONT_SIZE_LARGE,
+                                              fontWeight: FontWeight.w600)
+                                      : Theme.of(context).textTheme.bodyLarge),
+                              WidgetSpan(child: 4.pw),
+                              TextSpan(
+                                  text: tr('terms_conditions'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelMedium
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w400,
+                                          decoration:
+                                              TextDecoration.underline)),
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                   BlocConsumer<AuthCubit, AuthStates>(

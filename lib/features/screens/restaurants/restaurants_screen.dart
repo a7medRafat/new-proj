@@ -170,7 +170,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                                             create: (_) => BranchCubit(branch),
                                             child: const RestaurantCard());
                                       }
-                                      return const SizedBox();
+                                      return const SizedBox.shrink();
                                     }).toList() ??
                                     [],
                               ),
