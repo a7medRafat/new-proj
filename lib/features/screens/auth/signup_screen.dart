@@ -36,12 +36,19 @@ class _SignupScreenState extends State<SignupScreen> {
   final TextEditingController _birthdateController = TextEditingController();
   bool _autoValidate = false;
   final TextEditingController _phoneController = TextEditingController();
+  bool _isTermsChecked = false; // Terms And Condition Checkbox state
+  bool _checkboxError = false; // Terms And Condition Checkbox validation error
   String? _name;
   GeneralModel? _gender;
 
   _submit() async {
     if (!_formKey.currentState!.validate()) {
       if (!_autoValidate) setState(() => _autoValidate = true);
+      if (!_isTermsChecked) {
+        setState(() {
+          _checkboxError = true; // Show checkbox error
+        });
+      }
       return;
     }
 
@@ -244,6 +251,28 @@ class _SignupScreenState extends State<SignupScreen> {
                     },
                   ),
                   16.ph,
+                  Row(
+                    children: [
+                      Checkbox(
+                        value: _isTermsChecked,
+                        onChanged: (bool? value) {
+                          setState(() {
+                            _isTermsChecked = value ?? false;
+                            _checkboxError = false;
+                          });
+                        },
+                      ),
+                      Text(tr('terms_and_conditions_agree'),
+                          style: (_checkboxError
+                              ? Theme.of(context)
+                                  .textTheme
+                                  .labelMedium
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                                      fontWeight: FontWeight.w600)
+                              : Theme.of(context).textTheme.bodyLarge)),
+                    ],
+                  ),
                   BlocConsumer<AuthCubit, AuthStates>(
                     listener: (context, state) {
                       if (state is RegisterSuccessState) {
@@ -273,30 +302,6 @@ class _SignupScreenState extends State<SignupScreen> {
                     },
                   ),
                   8.ph,
-                  Center(
-                    child: TextButton(
-                      onPressed: () => Navigator.push(
-                          context,
-                          CupertinoPageRoute(
-                            builder: (_) => const TermsConditionsScreen(),
-                          )),
-                      child: Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(
-                                text: tr('terms_conditions'),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .labelMedium
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                        fontWeight: FontWeight.w400,
-                                        decoration: TextDecoration.underline)),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
                   Center(
                     child: TextButton(
                       onPressed: () => Navigator.pop(context),

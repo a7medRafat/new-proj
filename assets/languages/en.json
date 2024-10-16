@@ -235,6 +235,8 @@
   "table_reserved_successfully": "Table reserved for {members} members successfully",
   "tax": "Tax",
   "terms_conditions": "Terms And Conditions",
+  "terms_and_conditions_agree": "I agree to the Terms and Conditions",
+  "terms_and_conditions_validation": "You must agree to the terms and conditions",
   "the_table": "Table",
   "time": "Time",
   "to_car": "Car Delivery",

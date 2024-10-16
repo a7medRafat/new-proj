@@ -235,6 +235,8 @@
   "table_reserved_successfully": "تم حجز الطاولة ل {members} فرد بنجاح",
   "tax": "الضريبة",
   "terms_conditions": "الأحكام والشروط",
+  "terms_and_conditions_agree": "أوافق على الشروط والأحكام",
+  "terms_and_conditions_validation": "يجب أن توافق على الشروط والأحكام",
   "the_table": "الطاولة",
   "time": "الساعة",
   "to_car": "تسليم للسيارة",
