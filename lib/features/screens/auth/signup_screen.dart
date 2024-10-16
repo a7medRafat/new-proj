@@ -228,18 +228,18 @@ class _SignupScreenState extends State<SignupScreen> {
                       }
                       return SimpleDropDown<GeneralModel>(
                         list: context.read<GeneralCubit>().generalsData,
-                        above: true,
+                        // above: true,
                         labelText: tr('gender'),
                         hintText: tr('select_gender'),
                         onChanged: (v) {},
                         onSaved: (gender) => _gender = gender,
-                        validator: null,
-                        // validator: Validator(
-                        //   rules: [
-                        //     RequiredRule(
-                        //         validationMessage: tr('gender_validation')),
-                        //   ],
-                        // ).call,
+                        //  validator: null,
+                        validator: Validator(
+                          rules: [
+                            RequiredRule(
+                                validationMessage: tr('gender_validation')),
+                          ],
+                        ).call,
                       );
                     },
                   ),
