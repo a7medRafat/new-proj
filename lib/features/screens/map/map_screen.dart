@@ -123,7 +123,6 @@ class _MapScreenState extends State<MapScreen> {
     final List<Placemark> placeMarks = await placemarkFromCoordinates(
       position!.latitude,
       position.longitude,
-      localeIdentifier: context.locale.languageCode,
     );
 
     if (placeMarks.isNotEmpty) {

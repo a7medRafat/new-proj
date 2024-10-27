@@ -63,7 +63,6 @@ class _FavouriteDestinationsScreenState
         final placeMarks = await placemarkFromCoordinates(
           _startLocation?.latitude ?? 29.9728896,
           _startLocation?.longitude ?? 31.2377344,
-          localeIdentifier: context.locale.languageCode,
         );
         _location =
             '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
@@ -83,7 +82,6 @@ class _FavouriteDestinationsScreenState
         final placeMarks = await placemarkFromCoordinates(
           _startLocation?.latitude ?? 29.9728896,
           _startLocation?.longitude ?? 31.2377344,
-          localeIdentifier: context.locale.languageCode,
         );
         _location =
             '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';

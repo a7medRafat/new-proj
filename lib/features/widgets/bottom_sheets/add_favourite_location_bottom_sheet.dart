@@ -162,7 +162,7 @@ class _AddFavouriteLocationBottomSheetState
                     ),
                   ),
                   38.ph,
-                  MediaQuery.of(context).viewInsets.bottom.ph,
+                  MediaQuery.viewInsetsOf(context).bottom.ph,
                 ],
               ),
             ),

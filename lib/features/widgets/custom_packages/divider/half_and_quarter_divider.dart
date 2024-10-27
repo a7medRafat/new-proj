@@ -6,7 +6,7 @@ class HalfAndQuarterDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: MediaQuery.of(context).size.width * 3 / 4,
+      width: MediaQuery.sizeOf(context).width * 3 / 4,
       child: const Divider(height: 0),
     );
   }

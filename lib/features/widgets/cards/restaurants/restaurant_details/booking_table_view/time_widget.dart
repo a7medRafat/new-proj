@@ -136,7 +136,7 @@ class _TimeWidgetState extends State<TimeWidget> {
                   }
                   return Center(
                     child: SizedBox(
-                        width: MediaQuery.of(context).size.width / 2,
+                        width: MediaQuery.sizeOf(context).width / 2,
                         child: CustomTabBar(
                           onTap: (value) {
                             final tmpShiftName = tabs![value];

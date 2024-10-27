@@ -56,6 +56,7 @@ class ApiNames {
   static const String editCar = 'client/cars/edit';
   static const String deleteCarImage = 'client/cars/image/delete';
   static const String deleteCar = 'client/cars/delete';
+  static const String getCarColor = 'general/colors';
 
   ///======================= Meals =======================///
   static const String getBranchMealCategories = 'client/branches/categories';

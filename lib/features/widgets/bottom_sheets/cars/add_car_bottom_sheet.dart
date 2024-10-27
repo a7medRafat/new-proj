@@ -21,6 +21,9 @@ import 'package:jai/features/widgets/pop_ups/take_photo_pop_up.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
 import 'package:quiver/strings.dart';
 
+import '../../../../models/general_model.dart';
+import '../../form_widgets/simple_dropdown.dart';
+
 class AddCarBottomSheet extends StatefulWidget {
   const AddCarBottomSheet({super.key});
 
@@ -41,6 +44,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   String? _carColor;
   String? _carPlateNumbers;
   String? _carPlateLatter;
+  int? _gender;
 
   final List<XFile> _images = [];
 
@@ -225,6 +229,22 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                           ).call,
                         ),
                         12.ph,
+                        // SimpleDropDown<int>(
+                        //   list: [1, 2, 3, 4, 5, 6],
+                        //   above: true,
+                        //   labelText: tr('car_color'),
+                        //   hintText: tr('enter_car_color'),
+                        //   onChanged: (v) {},
+                        //   onSaved: (gender) => _gender = gender,
+                        //   //  validator: null,
+                        //   validator: Validator(
+                        //     rules: [
+                        //       RequiredRule(
+                        //           validationMessage:
+                        //               tr('car_color_validation')),
+                        //     ],
+                        //   ).call,
+                        // ),
                         InputFormField(
                           above: true,
                           isShowRequired: true,
@@ -494,7 +514,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                     ),
                   ),
                   38.ph,
-                  MediaQuery.of(context).viewInsets.bottom.ph,
+                  MediaQuery.viewInsetsOf(context).bottom.ph,
                 ],
               ),
             ),

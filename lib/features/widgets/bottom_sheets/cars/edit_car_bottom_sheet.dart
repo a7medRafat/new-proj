@@ -616,7 +616,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                     ),
                   ),
                   38.ph,
-                  MediaQuery.of(context).viewInsets.bottom.ph,
+                  MediaQuery.viewInsetsOf(context).bottom.ph,
                 ],
               ),
             ),

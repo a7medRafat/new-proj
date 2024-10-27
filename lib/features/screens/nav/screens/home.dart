@@ -100,7 +100,6 @@ class _HomeScreenState extends State<HomeScreen> {
       final placeMarks = await placemarkFromCoordinates(
         _selectedLocation?.latitude ?? 29.9728896,
         _selectedLocation?.longitude ?? 31.2377344,
-        localeIdentifier: context.locale.languageCode,
       );
 
       if (!mounted) return;

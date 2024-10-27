@@ -91,7 +91,7 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
                   ?.map(
                     (e) => widget.small
                         ? SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.22,
+                            width: MediaQuery.sizeOf(context).width * 0.22,
                             child: Text(
                               '$e',
                               style: Theme.of(context)

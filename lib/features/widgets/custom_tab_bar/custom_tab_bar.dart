@@ -65,27 +65,6 @@ class _CustomTabBarState extends State<CustomTabBar>
         ),
         tabs: widget.tabs
             .map((tab) => SizedBox(
-                  // width: widget.tabs.length == 2 && widget.takeFullSize
-                  //     ? widget.isSmall
-                  //         ? width * 0.15
-                  //         : width * 0.35
-                  //     : widget.tabs.length == 1 && widget.takeFullSize
-                  //         ? width * 0.15
-                  //         : width / widget.tabs.length,
-                  /////////////////////////////////
-                  // width: widget.tabs.length == 2 && widget.takeFullSize
-                  //     //     // ? widget.isSmall
-                  //     //     //     ? width * 0.15
-                  //     //     //     : width * 0.35
-                  //     //     // : widget.tabs.length == 1 && widget.takeFullSize
-                  //     //     //     ? width * 0.15
-                  //     //     //     : width * 0.35,
-                  //     ? widget.isSmall
-                  //         ? (width - 24) * 0.5 //width * 0.15
-                  //         : (width - 28) * 0.5
-                  //     : widget.tabs.length == 1 && widget.takeFullSize
-                  //         ? width * 0.15
-                  //         : (width - 24) / (widget.tabs.length - 1),
                   child: Tab(
                       child: FittedBox(
                     child: Text(

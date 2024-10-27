@@ -172,7 +172,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
           builder: (context, cartState) {
             final MealCubit cubit = MealCubit.get(context);
             return SizedBox(
-              height: MediaQuery.of(context).size.height * 5 / 6,
+              height: MediaQuery.sizeOf(context).height * 5 / 6,
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   return SingleChildScrollView(
@@ -615,7 +615,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                         'add_to_cart'.toSvg,
                                                   ),
                                             38.ph,
-                                            MediaQuery.of(context)
+                                            MediaQuery.viewInsetsOf(context)
                                                 .viewInsets
                                                 .bottom
                                                 .ph,

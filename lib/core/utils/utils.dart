@@ -13,7 +13,7 @@ import 'package:share_plus/share_plus.dart';
 class Utils {
   static num getSpacing(BuildContext context, num cardWidth,
       {bool cardsNumber = false}) {
-    final width = (MediaQuery.of(context).size.width - 32);
+    final width = (MediaQuery.sizeOf(context) - 32);
     final numberOfCards = (width / cardWidth).floor();
     if (cardsNumber) return numberOfCards;
     final decimal = ((width / cardWidth) - numberOfCards) * 100;

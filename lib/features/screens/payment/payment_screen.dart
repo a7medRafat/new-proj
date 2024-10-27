@@ -78,7 +78,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     _isLoading = true;
     setState(() {});
     await MFSDK.init(
-        myFatoorahApiToken, MFCountry.SAUDIARABIA, MFEnvironment.TEST);
+        myFatoorahApiToken, MFCountry.SAUDIARABIA, MFEnvironment.LIVE);
 
     await initiateSession();
     _isLoading = false;

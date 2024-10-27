@@ -99,7 +99,6 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
       final placeMarks = await placemarkFromCoordinates(
         (isStart ? _startLocation : _endLocation)?.latitude ?? 29.9728896,
         (isStart ? _startLocation : _endLocation)?.longitude ?? 31.2377344,
-        localeIdentifier: context.locale.languageCode,
       );
       _location =
           '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
