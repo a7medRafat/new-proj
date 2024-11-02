@@ -178,12 +178,7 @@ class AuthCubit extends Cubit<AuthStates> {
       } else if (value.statusCode == 442) {
         emit(ResendOtpErrorState(data['message']));
       } else {
-        if (data['message'] != null &&
-            data['message'] is Map<String, dynamic>) {
-          emit(ResendOtpErrorState('${data['message'].values.first.first}'));
-        } else {
-          emit(ResendOtpErrorState(tr('server_error')));
-        }
+        emit(ResendOtpErrorState(data['message'] ?? tr('server_error')));
       }
     }).catchError((e, s) {
       debugPrint(e.toString());
