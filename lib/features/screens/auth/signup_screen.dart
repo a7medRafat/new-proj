@@ -213,12 +213,12 @@ class _SignupScreenState extends State<SignupScreen> {
                     labelText: tr('birthdate'),
                     hintText: tr('enter_birthdate'),
                     suffixIcon: SvgPicture.asset('calendar'.toSvg),
-                    // validator: Validator(
-                    //   rules: [
-                    //     RequiredRule(
-                    //         validationMessage: tr('birthdate_validation')),
-                    //   ],
-                    // ).call,
+                    validator: Validator(
+                      rules: [
+                        RequiredRule(
+                            validationMessage: tr('birthdate_validation')),
+                      ],
+                    ).call,
                   ),
                   12.ph,
                   BlocConsumer<GeneralCubit, GeneralStates>(
