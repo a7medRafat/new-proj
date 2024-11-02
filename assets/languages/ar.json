@@ -282,6 +282,7 @@
   "subject_min_length_validation": "الموضوع يتكون من 3 حروف أو أكثر",
   "subject_max_length_validation": "الموضوع يتكون من 50 حرفا فقط",
   "subject_invalid": "الرجاء إدخال موضوع صالح بأحرف فقط",
+  "sure_logout": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
   "problem_successfully_sent": "تم إرسال مشكلتك بنجاح",
   "payment_failed": "فشلت عملية الدفع، يرجى الطلب مرة أخرى للمتابعة",
   "otp_validation": "لا يمكن أن يكون حقل رقم التحقق فارغًا.",

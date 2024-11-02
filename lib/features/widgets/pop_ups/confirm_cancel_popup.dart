@@ -5,10 +5,12 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 
 class ConfirmCancelPopUp extends StatelessWidget {
-  const ConfirmCancelPopUp({super.key, this.onConfirm, this.isDelete = false});
+  const ConfirmCancelPopUp(
+      {super.key, this.onConfirm, required this.title, this.onCancel});
 
   final VoidCallback? onConfirm;
-  final bool isDelete;
+  final VoidCallback? onCancel;
+  final String title;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +20,7 @@ class ConfirmCancelPopUp extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            tr(isDelete ? 'sure_delete_notifications' : 'sure_cancel'),
+            title,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 fontSize: Dimensions.FONT_SIZE_DEFAULT,
@@ -39,9 +41,7 @@ class ConfirmCancelPopUp extends StatelessWidget {
                 child: CustomButton(
                   onTap: () {
                     Navigator.pop(context);
-                    if (!isDelete) {
-                      Navigator.pop(context);
-                    }
+                    onCancel;
                   },
                   title: tr('cancel'),
                   isDynamic: true,

@@ -27,6 +27,7 @@ import 'package:jai/features/widgets/cards/more/more_card.dart';
 import 'package:jai/features/widgets/cards/more/more_circle_card.dart';
 import 'package:jai/features/widgets/cards/more/more_group_widget.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
+import 'package:jai/features/widgets/pop_ups/confirm_cancel_popup.dart';
 import 'package:jai/features/widgets/pop_ups/confirm_popup.dart';
 import 'package:vibration/vibration.dart';
 
@@ -311,7 +312,15 @@ class _MoreScreenState extends State<MoreScreen> {
                     MoreGroupWidget(
                       cards: [
                         MoreCard(
-                          onTap: () => cubit.logout(),
+                          onTap: () => {
+                            showDialog(
+                                context: context,
+                                builder: (_) => ConfirmCancelPopUp(
+                                      title: tr('sure_logout'),
+                                      onConfirm: cubit.logout,
+                                      onCancel: () {},
+                                    ))
+                          },
                           title: 'logout',
                           assetPath: 'logout',
                           isLast: true,

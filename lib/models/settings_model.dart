@@ -22,6 +22,7 @@ class SettingsModel {
   String? addressLat;
   String? addressLong;
   bool? showDeleteAccount;
+  bool? isOnMyWayVisible;
 
   SettingsModel(
       {this.id,
@@ -46,7 +47,8 @@ class SettingsModel {
       this.video,
       this.addressLat,
       this.addressLong,
-      this.showDeleteAccount});
+      this.showDeleteAccount,
+      this.isOnMyWayVisible});
 
   SettingsModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -72,5 +74,6 @@ class SettingsModel {
     addressLat = json['address_lat'];
     addressLong = json['address_long'];
     showDeleteAccount = json['show_delete_account'];
+    isOnMyWayVisible = json["on_my_way"];
   }
 }

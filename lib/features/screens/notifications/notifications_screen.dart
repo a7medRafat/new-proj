@@ -75,13 +75,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     showDialog(
                         context: context,
                         builder: (_) => ConfirmCancelPopUp(
-                            isDelete: true,
-                            onConfirm: () {
-                              cubit.deleteNotifications();
-
-                              if (!mounted) return;
-                              Navigator.pop(context);
-                            }));
+                              title: tr('sure_delete_notifications'),
+                              onConfirm: () {
+                                NotificationsCubit.get(context)
+                                    .deleteNotifications();
+                                if (!mounted) return;
+                                Navigator.pop(context);
+                              },
+                            ));
                   },
                   icon: SvgPicture.asset('delete'.toSvg),
                 ),
