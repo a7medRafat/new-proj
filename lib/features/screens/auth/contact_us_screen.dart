@@ -197,7 +197,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                         MaxLengthRule(50,
                             validationMessage:
                                 tr('subject_max_length_validation')),
-                        RegexRule(r"^[a-zA-Z ا-ي]+$",
+                        RegexRule(r"^[a-zA-Z0-9 ا-ي]+$",
                             validationMessage: tr('subject_invalid')),
                       ],
                     ).call,
