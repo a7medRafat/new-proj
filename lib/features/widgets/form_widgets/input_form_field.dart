@@ -113,7 +113,7 @@ class InputFormField extends StatelessWidget {
                 child: SizedBox(
                   height: height,
                   child: TextFormField(
-                    textAlign: TextAlign.center,
+                    // textAlign: TextAlign.center,
                     textDirection: TextDirection.ltr,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         fontWeight: FontWeight.w400,
@@ -132,15 +132,18 @@ class InputFormField extends StatelessWidget {
                       filled: true,
                       fillColor: fillColor ??
                           Theme.of(context).scaffoldBackgroundColor,
-                      prefixIcon: SvgPicture.asset(
-                        'arabic'.toSvg,
-                        height: 16,
-                        width: 24,
-                        fit: BoxFit.scaleDown,
+                      prefixIcon: Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: SvgPicture.asset(
+                          'arabic'.toSvg,
+                          height: 16,
+                          width: 24,
+                          fit: BoxFit.scaleDown,
+                        ),
                       ),
-                      prefixIconConstraints: hasConstraints
-                          ? const BoxConstraints(maxWidth: 24, maxHeight: 16)
-                          : null,
+                      // prefixIconConstraints: hasConstraints
+                      //     ? const BoxConstraints(maxWidth: 24, maxHeight: 16)
+                      //     : null,
                       counterText: "",
                     ),
                   ),
