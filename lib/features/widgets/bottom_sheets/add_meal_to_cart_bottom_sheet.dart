@@ -616,7 +616,6 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                   ),
                                             38.ph,
                                             MediaQuery.viewInsetsOf(context)
-                                                .viewInsets
                                                 .bottom
                                                 .ph,
                                           ],
