@@ -311,68 +311,39 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                         4.ph,
                         Row(
                           children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                PinCodeTextField(
-                                  controller: _plateCharactersController,
-                                  defaultBorderColor: Colors.transparent,
-                                  hasTextBorderColor: Colors.transparent,
-                                  maxLength: pinLength,
-                                  hasError: hasError,
-                                  pinBoxColor:
-                                      Theme.of(context).scaffoldBackgroundColor,
-                                  pinBoxRadius: 8,
-                                  pinBoxBorderWidth: 1,
-                                  onTextChanged: (text) {
-                                    hasError = false;
-                                    _plateCharactersNotSet = false;
-                                    debugPrint(
-                                        'asjdlaskhdlk ${_plateCharactersController.text}');
-                                    // WidgetsBinding.instance.addPostFrameCallback((timeStamp) {setState(() {
-                                    // });});
-                                  },
-                                  onDone: (text) {},
-                                  pinBoxWidth: 60.w,
-                                  pinBoxHeight: 48.h,
-                                  wrapAlignment: WrapAlignment.spaceBetween,
-                                  pinTextStyle: Theme.of(context)
-                                      .textTheme
-                                      .bodyLarge
-                                      ?.copyWith(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: Dimensions.FONT_SIZE_LARGE),
-                                  pinTextAnimatedSwitcherTransition:
-                                      ProvidedPinBoxTextAnimation
-                                          .scalingTransition,
-                                  pinTextAnimatedSwitcherDuration:
-                                      const Duration(milliseconds: 300),
-                                  textDirection: TextDirection.rtl,
-                                  keyboardType: TextInputType.text,
-                                ),
-                                if (_plateCharactersNotSet) ...{
-                                  8.ph,
-                                  Text(
-                                    tr('car_plate_characters_validation'),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodySmall
-                                        ?.copyWith(
-                                            fontSize:
-                                                Dimensions.FONT_SIZE_SMALL,
-                                            fontWeight: FontWeight.w400),
-                                  ),
-                                },
-                              ],
+                            Expanded(
+                              flex: 4,
+                              child: InputFormField(
+                                readOnly: state is AddCarLoadingState,
+                                keyboardType: TextInputType.name,
+                                hintText: tr('enter_car_plate_characters'),
+                                controller: _plateCharactersController,
+                                maxLength: 3,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.allow(
+                                      RegExp(r'[a-zA-Z]'))
+                                ],
+                                validator: Validator(
+                                  rules: [
+                                    RequiredRule(
+                                        validationMessage: tr(
+                                            'car_plate_characters_validation')),
+                                    MaxLengthRule(3,
+                                        validationMessage:
+                                            tr('car_plate_validation')),
+                                  ],
+                                ).call,
+                              ),
                             ),
                             2.pw,
                             Expanded(
+                              flex: 6,
                               child: InputFormField(
-                                readOnly: state is EditCarLoadingState,
+                                readOnly: state is AddCarLoadingState,
                                 onSaved: (carPlateNumbers) =>
                                     _carPlateNumbers = carPlateNumbers,
-                                initialValue: _carPlateNumbers,
                                 keyboardType: TextInputType.number,
+                                hintText: tr('enter_car_plate_number'),
                                 inputFormatters: [
                                   FilteringTextInputFormatter.digitsOnly
                                 ],
@@ -381,9 +352,12 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                     RequiredRule(
                                         validationMessage:
                                             tr('car_plate_numbers_validation')),
-                                    // MaxLengthRule(4,
-                                    //     validationMessage: tr(
-                                    //         'car_plate_max_length_validation')),
+                                    MinLengthRule(4,
+                                        validationMessage: tr(
+                                            'car_plate_max_length_validation')),
+                                    MaxLengthRule(11,
+                                        validationMessage: tr(
+                                            'car_plate_max_length_validation')),
                                   ],
                                 ).call,
                               ),

@@ -43,7 +43,6 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   String? _carType;
   String? _carColor;
   String? _carPlateNumbers;
-  String? _carPlateLatter;
   int? _gender;
 
   final List<XFile> _images = [];
@@ -301,8 +300,6 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                               flex: 4,
                               child: InputFormField(
                                 readOnly: state is AddCarLoadingState,
-                                onSaved: (carPlateLatter) =>
-                                    _carPlateLatter = carPlateLatter,
                                 keyboardType: TextInputType.name,
                                 hintText: tr('enter_car_plate_characters'),
                                 controller: _plateCharactersController,
