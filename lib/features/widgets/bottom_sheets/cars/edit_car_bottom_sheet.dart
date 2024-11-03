@@ -226,7 +226,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                         ],
                       ),
                       Text(
-                        tr('add_car'),
+                        tr('edit_car'),
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
