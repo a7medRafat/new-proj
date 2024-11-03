@@ -345,17 +345,18 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                 keyboardType: TextInputType.number,
                                 hintText: tr('enter_car_plate_number'),
                                 inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly
+                                  FilteringTextInputFormatter.digitsOnly,
+                                  LengthLimitingTextInputFormatter(4)
                                 ],
                                 validator: Validator(
                                   rules: [
                                     RequiredRule(
                                         validationMessage:
                                             tr('car_plate_numbers_validation')),
-                                    MinLengthRule(4,
-                                        validationMessage: tr(
-                                            'car_plate_max_length_validation')),
-                                    MaxLengthRule(11,
+                                    // MinLengthRule(4,
+                                    //     validationMessage: tr(
+                                    //         'car_plate_max_length_validation')),
+                                    MaxLengthRule(4,
                                         validationMessage: tr(
                                             'car_plate_max_length_validation')),
                                   ],
