@@ -608,21 +608,21 @@ class _PaymentScreenState extends State<PaymentScreen> {
           //     CupertinoPageRoute(builder: (_) => const MapScreen())),
           // child: SvgPicture.asset('map'.toSvg)),
           8.pw,
-          BlocBuilder<NotificationsCubit, NotificationsStates>(
-              builder: (context, state) {
-            final NotificationsCubit notificationsCubit =
-                NotificationsCubit.get(context);
-            return InkWell(
-                onTap: () => Navigator.push(
-                    context,
-                    CupertinoPageRoute(
-                        builder: (_) => const NotificationsScreen())),
-                child: SvgPicture.asset((notificationsCubit.unreadMessages
-                        ? 'notifications'
-                        : 'bell-notification')
-                    .toSvg));
-          }),
-          8.pw,
+          // BlocBuilder<NotificationsCubit, NotificationsStates>(
+          //     builder: (context, state) {
+          //   final NotificationsCubit notificationsCubit =
+          //       NotificationsCubit.get(context);
+          //   return InkWell(
+          //       onTap: () => Navigator.push(
+          //           context,
+          //           CupertinoPageRoute(
+          //               builder: (_) => const NotificationsScreen())),
+          //       child: SvgPicture.asset((notificationsCubit.unreadMessages
+          //               ? 'notifications'
+          //               : 'bell-notification')
+          //           .toSvg));
+          // }),
+          // 8.pw,
         ],
       ),
       // body: MyFatoorah(

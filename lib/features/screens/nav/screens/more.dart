@@ -139,16 +139,16 @@ class _MoreScreenState extends State<MoreScreen> {
                           ],
                         ),
                       ),
-                      InkWell(
-                          onTap: () => Navigator.push(
-                              context,
-                              CupertinoPageRoute(
-                                  builder: (_) => const NotificationsScreen())),
-                          child: SvgPicture.asset(
-                              (notificationsCubit.unreadMessages
-                                      ? 'notifications_more'
-                                      : 'bell-notification-more')
-                                  .toSvg)),
+                      // InkWell(
+                      //     onTap: () => Navigator.push(
+                      //         context,
+                      //         CupertinoPageRoute(
+                      //             builder: (_) => const NotificationsScreen())),
+                      //     child: SvgPicture.asset(
+                      //         (notificationsCubit.unreadMessages
+                      //                 ? 'notifications_more'
+                      //                 : 'bell-notification-more')
+                      //             .toSvg)),
                     ],
                   ),
                   27.ph,
