@@ -39,10 +39,18 @@ class MoreScreen extends StatefulWidget {
 }
 
 class _MoreScreenState extends State<MoreScreen> {
+  late GeneralCubit settingsCubit;
+
+  @override
+  void initState() {
+    super.initState();
+    settingsCubit = GeneralCubit.get(context);
+
+    settingsCubit.getSettings();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final settingsCubit = GeneralCubit.get(context);
-
     return BlocConsumer<AuthCubit, AuthStates>(
       listener: (context, state) {
         if (state is LogoutLoadingState) {

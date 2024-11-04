@@ -60,8 +60,8 @@ class SettingsModel {
     nameAr = json['name_ar'];
     noteEn = json['note_en'];
     noteAr = json['note_ar'];
-    termsEn = json['terms_en'];
-    termsAr = json['terms_ar'];
+    termsEn = json['terms_conditions_en'];
+    termsAr = json['terms_conditions_ar'];
     addressEn = json['address_en'];
     addressAr = json['address_ar'];
     whatsapp = json['whatsapp'];

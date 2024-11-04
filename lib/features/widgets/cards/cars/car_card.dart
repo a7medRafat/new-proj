@@ -78,12 +78,7 @@ class CarCard extends StatelessWidget {
             ],
           ),
           child: Container(
-            padding: EdgeInsets.only(
-              top: 8,
-              bottom: 8,
-              left: context.locale.languageCode == 'ar' ? 20 : 8,
-              right: context.locale.languageCode == 'en' ? 20 : 8,
-            ),
+            padding: EdgeInsetsDirectional.fromSTEB(20, 8, 8, 8),
             margin: const EdgeInsets.only(bottom: 16),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),

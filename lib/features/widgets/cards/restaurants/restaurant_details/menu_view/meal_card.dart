@@ -9,10 +9,12 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/meals/meal_cubit.dart';
 import 'package:jai/features/widgets/bottom_sheets/add_meal_to_cart_bottom_sheet.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
+import 'package:jai/models/meal_model.dart';
 
 class MealCard extends StatefulWidget {
-  const MealCard({super.key, this.onTap});
+  const MealCard({super.key, this.onTap, required this.meal});
 
+  final MealModel meal;
   final VoidCallback? onTap;
 
   @override
@@ -41,9 +43,7 @@ class _MealCardState extends State<MealCard> {
             : Alignment.centerLeft,
         children: [
           Container(
-            margin: EdgeInsets.only(
-                right: context.locale.languageCode == 'ar' ? 32 : 0,
-                left: context.locale.languageCode == 'en' ? 32 : 0),
+            margin: EdgeInsetsDirectional.fromSTEB(32, 0, 0, 0),
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
@@ -64,7 +64,7 @@ class _MealCardState extends State<MealCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        mealCubit.meal.name ?? '',
+                        widget.meal.name ?? '',
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_SMALL,
                             fontWeight: FontWeight.w400),
@@ -76,7 +76,7 @@ class _MealCardState extends State<MealCard> {
                           SvgPicture.asset('clock'.toSvg),
                           4.pw,
                           Text(
-                            '${mealCubit.meal.processingTime} ${tr('minute')}',
+                            '${widget.meal.processingTime} ${tr('minute')}',
                             style: Theme.of(context)
                                 .textTheme
                                 .displayMedium
@@ -90,8 +90,8 @@ class _MealCardState extends State<MealCard> {
                       Row(
                         children: [
                           Text(
-                            '${mealCubit.meal.price} ${tr('rs')}',
-                            style: (mealCubit.meal.offerPrice ?? 0) > 0
+                            '${widget.meal.price} ${tr('rs')}',
+                            style: (widget.meal.offerPrice ?? 0) > 0
                                 ? Theme.of(context)
                                     .textTheme
                                     .displayMedium
@@ -106,10 +106,10 @@ class _MealCardState extends State<MealCard> {
                                         fontSize: Dimensions.FONT_SIZE_SMALL,
                                         fontWeight: FontWeight.w700),
                           ),
-                          if ((mealCubit.meal.offerPrice ?? 0) > 0) ...{
+                          if ((widget.meal.offerPrice ?? 0) > 0) ...{
                             4.pw,
                             Text(
-                              '${mealCubit.meal.offerPrice} ${tr('rs')}',
+                              '${widget.meal.offerPrice} ${tr('rs')}',
                               style: Theme.of(context)
                                   .textTheme
                                   .labelMedium
@@ -135,7 +135,7 @@ class _MealCardState extends State<MealCard> {
             ),
           ),
           CachedNetworkImage(
-            imageUrl: mealCubit.meal.imagePath ?? '',
+            imageUrl: widget.meal.imagePath ?? '',
             width: 88.w,
             height: 88.h,
             fit: BoxFit.cover,

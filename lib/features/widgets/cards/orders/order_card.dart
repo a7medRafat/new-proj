@@ -9,13 +9,18 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/features/screens/more/my_orders/order_details_screen.dart';
 import 'package:jai/features/widgets/cards/base/status_card.dart';
+import 'package:jai/models/order_model.dart';
 
 class OrderCard extends StatelessWidget {
   const OrderCard(
-      {super.key, required this.statusBackgroundColor, this.statusTextStyle});
+      {super.key,
+      required this.statusBackgroundColor,
+      this.statusTextStyle,
+      required this.order});
 
   final TextStyle? statusTextStyle;
   final Color statusBackgroundColor;
+  final OrderModel order;
 
   @override
   Widget build(BuildContext context) {
@@ -33,11 +38,7 @@ class OrderCard extends StatelessWidget {
             : Alignment.centerLeft,
         children: [
           Container(
-            margin: EdgeInsets.only(
-                right: context.locale.languageCode == 'ar' ? 32 : 0,
-                left: context.locale.languageCode == 'en' ? 32 : 0,
-                bottom: 8,
-                top: 8),
+            margin: EdgeInsetsDirectional.fromSTEB(32, 8, 0, 8),
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),

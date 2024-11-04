@@ -44,6 +44,7 @@ class CurrentOrdersView extends StatelessWidget {
                           .bodyLarge!
                           .color!
                           .withOpacity(0.2),
+                      order: order,
                     ),
                   );
                 }).toList() ??

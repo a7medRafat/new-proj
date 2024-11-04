@@ -12,9 +12,7 @@ class ChangeLanguagePopUp extends StatelessWidget {
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       contentPadding: const EdgeInsets.all(20),
-      titlePadding: EdgeInsets.only(
-          right: context.locale.languageCode == 'ar' ? 20 : 0,
-          left: context.locale.languageCode == 'en' ? 20 : 0),
+      titlePadding: EdgeInsetsDirectional.fromSTEB(20, 0, 0, 0),
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

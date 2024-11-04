@@ -1,7 +1,7 @@
 name: jai
 description: A new Flutter project.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
-version: 1.0.47+047
+version: 1.0.48+048
 
 environment:
   sdk: '>=3.0.5 <4.0.0'
@@ -58,7 +58,7 @@ dependencies:
   collection: ^1.17.1
   firebase_dynamic_links: ^6.0.8
 #  my_fatoorah: ^3.3.0
-  myfatoorah_flutter: 3.1.1
+  myfatoorah_flutter: ^3.1.5
 
   
 dev_dependencies:

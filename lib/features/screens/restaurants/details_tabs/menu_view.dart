@@ -141,16 +141,14 @@ class _MenuViewState extends State<MenuView> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: state is GetMealsLoadingState
                     ? Center(
-                        child: Platform.isAndroid
-                            ? const CircularProgressIndicator()
-                            : const CupertinoActivityIndicator(),
+                        child: AppProgressBar(),
                       )
                     : Column(
                         children: cubit.meals
                                 ?.map(
                                   (meal) => BlocProvider<MealCubit>(
                                       create: (_) => MealCubit(meal),
-                                      child: const MealCard()),
+                                      child: MealCard(meal: meal)),
                                 )
                                 .toList() ??
                             [],
