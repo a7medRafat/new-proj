@@ -65,7 +65,7 @@ class _ReorderCardState extends State<ReorderCard> {
               ),
               child: Row(
                 children: [
-                  40.pw,
+                  45.pw,
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

@@ -70,6 +70,7 @@ class _MealCardState extends State<MealCard> {
                       ),
                       4.ph,
                       Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SvgPicture.asset('clock'.toSvg),
                           4.pw,

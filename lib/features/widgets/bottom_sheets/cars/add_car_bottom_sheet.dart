@@ -338,12 +338,12 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                     RequiredRule(
                                         validationMessage:
                                             tr('car_plate_numbers_validation')),
-                                    // MinLengthRule(4,
-                                    //     validationMessage: tr(
-                                    //         'car_plate_max_length_validation')),
-                                    MaxLengthRule(4,
+                                    MinLengthRule(1,
                                         validationMessage: tr(
                                             'car_plate_max_length_validation')),
+                                    // MaxLengthRule(4,
+                                    //     validationMessage: tr(
+                                    //         'car_plate_max_length_validation')),
                                   ],
                                 ).call,
                               ),

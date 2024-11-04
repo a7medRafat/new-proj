@@ -51,7 +51,7 @@ class OrderCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                64.pw,
+                68.w.pw,
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
