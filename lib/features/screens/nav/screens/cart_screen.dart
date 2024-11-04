@@ -209,42 +209,15 @@ class _CartScreenState extends State<CartScreen> {
                   autovalidateMode: _autoValidate
                       ? AutovalidateMode.always
                       : AutovalidateMode.disabled,
-                  child: ListView(
+                  child: SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 10),
-                    children: [
-                      Text(
-                        tr('orders'),
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w700),
-                      ),
-                      6.ph,
-                      SlidableAutoCloseBehavior(
-                        child: Column(
-                          children: _meals
-                                  ?.map(
-                                    (meal) => CartMealCard(
-                                      onDelete: (id) {
-                                        _meals?.removeWhere(
-                                            (meal) => meal.id == id);
-                                        setState(() {});
-                                        CartCubit cubit =
-                                            CartCubit.get(context);
-                                        cubit.deleteCartItem(itemId: id);
-                                      },
-                                      cartDetails: meal,
-                                    ),
-                                  )
-                                  .toList() ??
-                              [],
-                        ),
-                      ),
-                      24.ph,
-                      if (cubit.cart?.isBranchCarDelivering ?? false) ...{
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         Text(
-                          tr('receive_way'),
+                          tr('orders'),
                           style: Theme.of(context)
                               .textTheme
                               .labelLarge
@@ -253,192 +226,225 @@ class _CartScreenState extends State<CartScreen> {
                                   fontWeight: FontWeight.w700),
                         ),
                         6.ph,
-                        Row(
-                          children: [
-                            Expanded(
-                              child: ReceiveTypeSelector(
-                                onTap: () {
-                                  if (_selectedTab == 0) return;
-                                  _selectedTab = 0;
-                                  _carSelected = null;
-                                  setState(() {});
-                                  cubit.updateDeliveryType(deliveryType: 1);
-                                },
-                                title: tr('from_store'),
-                                assetPath: 'type_receiving'.toSvg,
-                                selected: _selectedTab == 0,
-                              ),
-                            ),
-                            10.pw,
-                            Expanded(
-                              child: ReceiveTypeSelector(
-                                onTap: () async {
-                                  if (_selectedTab == 1) return;
-                                  _selectedTab = 1;
-                                  _carSelected = await Navigator.push(
-                                      context,
-                                      CupertinoPageRoute(
-                                          builder: (_) => const MyCarsScreen(
-                                              selector: true)));
-                                  if (_carSelected == null) {
-                                    _selectedTab = 0;
-                                    return;
-                                  }
-                                  cubit.updateDeliveryType(
-                                      deliveryType: 2,
-                                      carId: _carSelected!.id!);
-                                  setState(() {});
-                                },
-                                title: _carSelected != null ||
-                                        cubit.cart?.car != null
-                                    ? '(${_carSelected?.type ?? cubit.cart?.car?.type})'
-                                    : tr('to_car'),
-                                assetPath: 'type_car'.toSvg,
-                                selected: _selectedTab == 1,
-                              ),
-                            ),
-                          ],
+                        SlidableAutoCloseBehavior(
+                          child: Column(
+                            children: _meals
+                                    ?.map(
+                                      (meal) => CartMealCard(
+                                        onDelete: (id) {
+                                          _meals?.removeWhere(
+                                              (meal) => meal.id == id);
+                                          setState(() {});
+                                          CartCubit cubit =
+                                              CartCubit.get(context);
+                                          cubit.deleteCartItem(itemId: id);
+                                        },
+                                        cartDetails: meal,
+                                      ),
+                                    )
+                                    .toList() ??
+                                [],
+                          ),
                         ),
                         24.ph,
-                      },
-                      InputFormField(
-                        controller: _couponController,
-                        above: true,
-                        labelText: tr('coupon'),
-                        hintText: tr('enter_coupon_code'),
-                        fillColor: Theme.of(context).cardColor,
-                        onChanged: (v) {
-                          _couponAdded = false;
-                          setState(() {});
-                        },
-                        prefixIcon: SvgPicture.asset('coupon'.toSvg),
-                        suffixIcon: state is ApplyCouponLoadingState ||
-                                state is CheckCouponLoadingState
-                            ? SizedBox(
-                                height: 24,
-                                width: 24,
-                                child: AppProgressBar(),
-                              )
-                            : InkWell(
-                                onTap: _submitCoupon,
-                                child: Text(
-                                  tr('add'),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodySmall
-                                      ?.copyWith(
-                                          fontSize:
-                                              Dimensions.FONT_SIZE_DEFAULT,
-                                          fontWeight: FontWeight.w400),
+                        if (cubit.cart?.isBranchCarDelivering ?? false) ...{
+                          Text(
+                            tr('receive_way'),
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelLarge
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                    fontWeight: FontWeight.w700),
+                          ),
+                          6.ph,
+                          Row(
+                            children: [
+                              Expanded(
+                                child: ReceiveTypeSelector(
+                                  onTap: () {
+                                    if (_selectedTab == 0) return;
+                                    _selectedTab = 0;
+                                    _carSelected = null;
+                                    setState(() {});
+                                    cubit.updateDeliveryType(deliveryType: 1);
+                                  },
+                                  title: tr('from_store'),
+                                  assetPath: 'type_receiving'.toSvg,
+                                  selected: _selectedTab == 0,
                                 ),
                               ),
-                        validator: Validator(
-                          rules: [
-                            RequiredRule(
-                                validationMessage: tr('coupon_validation')),
-                          ],
-                        ).call,
-                      ),
-                      8.ph,
-                      if (cubit.appliedCoupon == null && _couponAdded) ...{
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Icon(
-                              Icons.close,
-                              color: Theme.of(context).colorScheme.secondary,
-                              size: 16,
-                            ),
-                            4.pw,
-                            Text(
-                              isNotBlank(cubit.couponValidation)
-                                  ? cubit.couponValidation ?? ''
-                                  : tr('wrong_code'),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelMedium
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                      fontWeight: FontWeight.w700),
-                            ),
-                          ],
-                        ),
-                      } else if (cubit.appliedCoupon?.id != null) ...{
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Icon(
-                                  Icons.check,
-                                  color: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium!
-                                      .color,
-                                  size: 16,
+                              10.pw,
+                              Expanded(
+                                child: ReceiveTypeSelector(
+                                  onTap: () async {
+                                    if (_selectedTab == 1) return;
+                                    _selectedTab = 1;
+                                    _carSelected = await Navigator.push(
+                                        context,
+                                        CupertinoPageRoute(
+                                            builder: (_) => const MyCarsScreen(
+                                                selector: true)));
+                                    if (_carSelected == null) {
+                                      _selectedTab = 0;
+                                      return;
+                                    }
+                                    cubit.updateDeliveryType(
+                                        deliveryType: 2,
+                                        carId: _carSelected!.id!);
+                                    setState(() {});
+                                  },
+                                  title: _carSelected != null ||
+                                          cubit.cart?.car != null
+                                      ? '(${_carSelected?.type ?? cubit.cart?.car?.type})'
+                                      : tr('to_car'),
+                                  assetPath: 'type_car'.toSvg,
+                                  selected: _selectedTab == 1,
                                 ),
-                                4.pw,
-                                Text(
-                                  cubit.appliedCoupon?.code ?? '',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium
-                                      ?.copyWith(
-                                          fontSize:
-                                              Dimensions.FONT_SIZE_DEFAULT,
-                                          fontWeight: FontWeight.w700),
-                                ),
-                              ],
-                            ),
-                            state is DeleteCouponLoadingState
-                                ? Center(
-                                    child: AppProgressBar(),
-                                  )
-                                : TextButton(
-                                    onPressed: _deleteCoupon,
-                                    style: ButtonStyle(
-                                        overlayColor: WidgetStateProperty.all(
-                                            Theme.of(context)
-                                                .textTheme
-                                                .labelMedium!
-                                                .color!
-                                                .withOpacity(0.1))),
-                                    child: Text(
-                                      tr('delete'),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelMedium
-                                          ?.copyWith(
-                                              fontSize:
-                                                  Dimensions.FONT_SIZE_DEFAULT,
-                                              fontWeight: FontWeight.w700),
-                                    ),
-                                  ),
-                          ],
-                        ),
-                      },
-                      12.ph,
-                      CartPriceDetailsWidget(
-                        coupon: cubit.appliedCoupon,
-                      ),
-                      24.ph,
-                      CustomButton(
-                        onTap: () {
-                          Navigator.push(
-                              context,
-                              CupertinoPageRoute(
-                                  builder: (_) => PaymentScreen(
-                                        total: _calculateTotalAmount(),
-                                        supplierDetails:
-                                            cubit.cart?.supplierDetails,
-                                        mfCardView: mfCardView,
-                                      )));
+                              ),
+                            ],
+                          ),
+                          24.ph,
                         },
-                        title: tr('pay'),
-                      ),
-                      100.ph,
-                    ],
+                        InputFormField(
+                          controller: _couponController,
+                          above: true,
+                          labelText: tr('coupon'),
+                          hintText: tr('enter_coupon_code'),
+                          fillColor: Theme.of(context).cardColor,
+                          onChanged: (v) {
+                            _couponAdded = false;
+                            setState(() {});
+                          },
+                          prefixIcon: SvgPicture.asset('coupon'.toSvg),
+                          suffixIcon: state is ApplyCouponLoadingState ||
+                                  state is CheckCouponLoadingState
+                              ? SizedBox(
+                                  height: 24,
+                                  width: 24,
+                                  child: AppProgressBar(),
+                                )
+                              : InkWell(
+                                  onTap: _submitCoupon,
+                                  child: Text(
+                                    tr('add'),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall
+                                        ?.copyWith(
+                                            fontSize:
+                                                Dimensions.FONT_SIZE_DEFAULT,
+                                            fontWeight: FontWeight.w400),
+                                  ),
+                                ),
+                          validator: Validator(
+                            rules: [
+                              RequiredRule(
+                                  validationMessage: tr('coupon_validation')),
+                            ],
+                          ).call,
+                        ),
+                        8.ph,
+                        if (cubit.appliedCoupon == null && _couponAdded) ...{
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Icon(
+                                Icons.close,
+                                color: Theme.of(context).colorScheme.secondary,
+                                size: 16,
+                              ),
+                              4.pw,
+                              Text(
+                                isNotBlank(cubit.couponValidation)
+                                    ? cubit.couponValidation ?? ''
+                                    : tr('wrong_code'),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelMedium
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                        fontWeight: FontWeight.w700),
+                              ),
+                            ],
+                          ),
+                        } else if (cubit.appliedCoupon?.id != null) ...{
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Icon(
+                                    Icons.check,
+                                    color: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium!
+                                        .color,
+                                    size: 16,
+                                  ),
+                                  4.pw,
+                                  Text(
+                                    cubit.appliedCoupon?.code ?? '',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium
+                                        ?.copyWith(
+                                            fontSize:
+                                                Dimensions.FONT_SIZE_DEFAULT,
+                                            fontWeight: FontWeight.w700),
+                                  ),
+                                ],
+                              ),
+                              state is DeleteCouponLoadingState
+                                  ? Center(
+                                      child: AppProgressBar(),
+                                    )
+                                  : TextButton(
+                                      onPressed: _deleteCoupon,
+                                      style: ButtonStyle(
+                                          overlayColor: WidgetStateProperty.all(
+                                              Theme.of(context)
+                                                  .textTheme
+                                                  .labelMedium!
+                                                  .color!
+                                                  .withOpacity(0.1))),
+                                      child: Text(
+                                        tr('delete'),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelMedium
+                                            ?.copyWith(
+                                                fontSize: Dimensions
+                                                    .FONT_SIZE_DEFAULT,
+                                                fontWeight: FontWeight.w700),
+                                      ),
+                                    ),
+                            ],
+                          ),
+                        },
+                        12.ph,
+                        CartPriceDetailsWidget(
+                          coupon: cubit.appliedCoupon,
+                        ),
+                        24.ph,
+                        CustomButton(
+                          onTap: () {
+                            Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) => PaymentScreen(
+                                          total: _calculateTotalAmount(),
+                                          supplierDetails:
+                                              cubit.cart?.supplierDetails,
+                                          mfCardView: mfCardView,
+                                        )));
+                          },
+                          title: tr('pay'),
+                        ),
+                        100.ph,
+                      ],
+                    ),
                   ),
                 );
         },

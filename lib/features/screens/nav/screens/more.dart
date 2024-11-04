@@ -85,259 +85,266 @@ class _MoreScreenState extends State<MoreScreen> {
               fit: BoxFit.cover,
             ),
             SafeArea(
-              child: ListView(
+              child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      InkWell(
-                        onTap: () => Navigator.push(
-                            context,
-                            CupertinoPageRoute(
-                              builder: (_) => const EditDataScreen(),
-                            )),
-                        child: Row(
-                          children: [
-                            Container(
-                              height: 70,
-                              width: 70,
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).dividerTheme.color,
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                    color: Theme.of(context)
-                                        .scaffoldBackgroundColor,
-                                    width: 8),
-                              ),
-                              alignment: Alignment.center,
-                              child: SvgPicture.asset(
-                                'user'.toSvg,
-                                color: Theme.of(context).primaryColor,
-                              ),
-                            ),
-                            16.pw,
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  '${tr('welcome')} ${cubit.currentUser?.name?.split(' ').firstOrNull}',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(
-                                          fontSize: Dimensions.FONT_SIZE_LARGE,
-                                          fontWeight: FontWeight.w700),
-                                ),
-                                10.ph,
-                                Text(
-                                  '+${cubit.currentUser?.phone}',
-                                  textDirection: TextDirection.ltr,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(
-                                          fontSize: Dimensions.FONT_SIZE_LARGE,
-                                          fontWeight: FontWeight.w400),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                      // InkWell(
-                      //     onTap: () => Navigator.push(
-                      //         context,
-                      //         CupertinoPageRoute(
-                      //             builder: (_) => const NotificationsScreen())),
-                      //     child: SvgPicture.asset(
-                      //         (notificationsCubit.unreadMessages
-                      //                 ? 'notifications_more'
-                      //                 : 'bell-notification-more')
-                      //             .toSvg)),
-                    ],
-                  ),
-                  27.ph,
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 22, vertical: 20),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                    child: Row(
-                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                padding: const EdgeInsetsDirectional.only(
+                    start: 16, end: 16, top: 24, bottom: 60),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        MoreCircleCard(
+                        InkWell(
                           onTap: () => Navigator.push(
                               context,
                               CupertinoPageRoute(
-                                builder: (_) => const FavouritesScreen(),
+                                builder: (_) => const EditDataScreen(),
                               )),
-                          assetPath: 'more_fav',
-                          title: 'favourites',
+                          child: Row(
+                            children: [
+                              Container(
+                                height: 70,
+                                width: 70,
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).dividerTheme.color,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                      color: Theme.of(context)
+                                          .scaffoldBackgroundColor,
+                                      width: 8),
+                                ),
+                                alignment: Alignment.center,
+                                child: SvgPicture.asset(
+                                  'user'.toSvg,
+                                  color: Theme.of(context).primaryColor,
+                                ),
+                              ),
+                              16.pw,
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    '${tr('welcome')} ${cubit.currentUser?.name?.split(' ').firstOrNull}',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall
+                                        ?.copyWith(
+                                            fontSize:
+                                                Dimensions.FONT_SIZE_LARGE,
+                                            fontWeight: FontWeight.w700),
+                                  ),
+                                  10.ph,
+                                  Text(
+                                    '+${cubit.currentUser?.phone}',
+                                    textDirection: TextDirection.ltr,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall
+                                        ?.copyWith(
+                                            fontSize:
+                                                Dimensions.FONT_SIZE_LARGE,
+                                            fontWeight: FontWeight.w400),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
-                        MoreCircleCard(
-                          onTap: () => Navigator.push(
-                              context,
-                              CupertinoPageRoute(
-                                builder: (_) => const MyOrdersScreen(),
-                              )),
-                          assetPath: 'more_orders',
-                          title: 'my_orders',
-                        ),
-                        MoreCircleCard(
-                          onTap: () => Navigator.push(
-                              context,
-                              CupertinoPageRoute(
-                                builder: (_) => const MyCarsScreen(),
-                              )),
-                          assetPath: 'more_cars',
-                          title: 'my_cars',
-                        ),
-                        // SettingsCircleCard(
-                        //   onTap: () {},
-                        //   // onTap: () => Navigator.push(
-                        //   //     context,
-                        //   //     CupertinoPageRoute(
-                        //   //         builder: (_) => const MyReservationsScreen())),
-                        //   assetPath: 'more_gift',
-                        //   title: 'gifts',
-                        // ),
+                        // InkWell(
+                        //     onTap: () => Navigator.push(
+                        //         context,
+                        //         CupertinoPageRoute(
+                        //             builder: (_) => const NotificationsScreen())),
+                        //     child: SvgPicture.asset(
+                        //         (notificationsCubit.unreadMessages
+                        //                 ? 'notifications_more'
+                        //                 : 'bell-notification-more')
+                        //             .toSvg)),
                       ],
                     ),
-                  ),
-                  16.ph,
-                  MoreGroupWidget(
-                    title: 'settings',
-                    assetPath: 'settings',
-                    cards: [
-                      MoreCard(
-                        onTap: () => Navigator.push(
-                            context,
-                            CupertinoPageRoute(
-                              builder: (_) => const EditDataScreen(),
-                            )),
-                        title: 'edit_profile',
+                    27.ph,
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 22, vertical: 20),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        borderRadius: BorderRadius.circular(30),
                       ),
-                      MoreCard(
-                        onTap: () async {
-                          final location = await Navigator.push(
-                              context,
-                              CupertinoPageRoute(
-                                  builder: (_) =>
-                                      const FavouriteDestinationsScreen()));
-
-                          if (!mounted) return;
-
-                          context.read<LocationCubit>().selectedLocation =
-                              location;
-                        },
-                        title: 'location',
+                      child: Row(
+                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          MoreCircleCard(
+                            onTap: () => Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                  builder: (_) => const FavouritesScreen(),
+                                )),
+                            assetPath: 'more_fav',
+                            title: 'favourites',
+                          ),
+                          MoreCircleCard(
+                            onTap: () => Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                  builder: (_) => const MyOrdersScreen(),
+                                )),
+                            assetPath: 'more_orders',
+                            title: 'my_orders',
+                          ),
+                          MoreCircleCard(
+                            onTap: () => Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                  builder: (_) => const MyCarsScreen(),
+                                )),
+                            assetPath: 'more_cars',
+                            title: 'my_cars',
+                          ),
+                          // SettingsCircleCard(
+                          //   onTap: () {},
+                          //   // onTap: () => Navigator.push(
+                          //   //     context,
+                          //   //     CupertinoPageRoute(
+                          //   //         builder: (_) => const MyReservationsScreen())),
+                          //   assetPath: 'more_gift',
+                          //   title: 'gifts',
+                          // ),
+                        ],
                       ),
-                      MoreCard(
-                        onTap: () => showModalBottomSheet(
-                          context: context,
-                          backgroundColor: Colors.transparent,
-                          isScrollControlled: true,
-                          builder: (builder) =>
-                              const ChangeLanguageBottomSheet(),
-                        ),
-                        title: 'change_language',
-                        isLast: true,
-                      ),
-                    ],
-                  ),
-                  16.ph,
-                  state is DeleteAccountLoadingState
-                      ? Center(
-                          child: AppProgressBar(),
-                        )
-                      : MoreGroupWidget(
-                          title: 'help',
-                          assetPath: 'help',
-                          cards: [
-                            MoreCard(
-                              onTap: () => Navigator.push(
-                                  context,
-                                  CupertinoPageRoute(
-                                    builder: (_) => const FaqsScreen(),
-                                  )),
-                              title: 'faqs',
-                            ),
-                            MoreCard(
-                              onTap: () => Navigator.push(
-                                  context,
-                                  CupertinoPageRoute(
-                                    builder: (_) =>
-                                        const TermsConditionsScreen(),
-                                  )),
-                              title: 'terms_conditions',
-                            ),
-                            MoreCard(
-                              onTap: () => showModalBottomSheet(
-                                context: context,
-                                backgroundColor: Colors.transparent,
-                                isScrollControlled: true,
-                                builder: (builder) =>
-                                    const RateAppBottomSheet(),
-                              ),
-                              title: 'rate_app',
-                              isLast:
-                                  !(settingsCubit.settings?.showDeleteAccount ??
-                                      false),
-                            ),
-                            if (settingsCubit.settings?.showDeleteAccount ??
-                                false)
-                              MoreCard(
-                                onTap: () async {
-                                  if (await Vibration.hasVibrator() ?? false) {
-                                    Vibration.vibrate(duration: 100);
-                                  }
-                                  if (!mounted) return;
-                                  showDialog(
-                                      context: context,
-                                      builder: (_) => ConfirmPopUp(
-                                            title: tr('sure_delete'),
-                                            onConfirm: () {
-                                              Navigator.pop(context);
-                                              cubit.deleteAccount();
-                                            },
-                                          ));
-                                },
-                                title: 'delete_account',
-                                isRed: true,
-                                withoutIcon: true,
-                                isLast: true,
-                              ),
-                          ],
-                        ),
-                  16.ph,
-                  if (state is! DeleteAccountLoadingState)
+                    ),
+                    16.ph,
                     MoreGroupWidget(
+                      title: 'settings',
+                      assetPath: 'settings',
                       cards: [
                         MoreCard(
-                          onTap: () => {
-                            showDialog(
-                                context: context,
-                                builder: (_) => ConfirmCancelPopUp(
-                                      title: tr('sure_logout'),
-                                      onConfirm: cubit.logout,
-                                      onCancel: () {},
-                                    ))
+                          onTap: () => Navigator.push(
+                              context,
+                              CupertinoPageRoute(
+                                builder: (_) => const EditDataScreen(),
+                              )),
+                          title: 'edit_profile',
+                        ),
+                        MoreCard(
+                          onTap: () async {
+                            final location = await Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) =>
+                                        const FavouriteDestinationsScreen()));
+
+                            if (!mounted) return;
+
+                            context.read<LocationCubit>().selectedLocation =
+                                location;
                           },
-                          title: 'logout',
-                          assetPath: 'logout',
+                          title: 'location',
+                        ),
+                        MoreCard(
+                          onTap: () => showModalBottomSheet(
+                            context: context,
+                            backgroundColor: Colors.transparent,
+                            isScrollControlled: true,
+                            builder: (builder) =>
+                                const ChangeLanguageBottomSheet(),
+                          ),
+                          title: 'change_language',
                           isLast: true,
                         ),
                       ],
                     ),
-                ],
+                    16.ph,
+                    state is DeleteAccountLoadingState
+                        ? Center(
+                            child: AppProgressBar(),
+                          )
+                        : MoreGroupWidget(
+                            title: 'help',
+                            assetPath: 'help',
+                            cards: [
+                              MoreCard(
+                                onTap: () => Navigator.push(
+                                    context,
+                                    CupertinoPageRoute(
+                                      builder: (_) => const FaqsScreen(),
+                                    )),
+                                title: 'faqs',
+                              ),
+                              MoreCard(
+                                onTap: () => Navigator.push(
+                                    context,
+                                    CupertinoPageRoute(
+                                      builder: (_) =>
+                                          const TermsConditionsScreen(),
+                                    )),
+                                title: 'terms_conditions',
+                              ),
+                              MoreCard(
+                                onTap: () => showModalBottomSheet(
+                                  context: context,
+                                  backgroundColor: Colors.transparent,
+                                  isScrollControlled: true,
+                                  builder: (builder) =>
+                                      const RateAppBottomSheet(),
+                                ),
+                                title: 'rate_app',
+                                isLast: !(settingsCubit
+                                        .settings?.showDeleteAccount ??
+                                    false),
+                              ),
+                              if (settingsCubit.settings?.showDeleteAccount ??
+                                  false)
+                                MoreCard(
+                                  onTap: () async {
+                                    if (await Vibration.hasVibrator() ??
+                                        false) {
+                                      Vibration.vibrate(duration: 100);
+                                    }
+                                    if (!mounted) return;
+                                    showDialog(
+                                        context: context,
+                                        builder: (_) => ConfirmPopUp(
+                                              title: tr('sure_delete'),
+                                              onConfirm: () {
+                                                Navigator.pop(context);
+                                                cubit.deleteAccount();
+                                              },
+                                            ));
+                                  },
+                                  title: 'delete_account',
+                                  isRed: true,
+                                  withoutIcon: true,
+                                  isLast: true,
+                                ),
+                            ],
+                          ),
+                    16.ph,
+                    if (state is! DeleteAccountLoadingState)
+                      MoreGroupWidget(
+                        cards: [
+                          MoreCard(
+                            onTap: () => {
+                              showDialog(
+                                  context: context,
+                                  builder: (_) => ConfirmCancelPopUp(
+                                        title: tr('sure_logout'),
+                                        onConfirm: cubit.logout,
+                                        onCancel: () {},
+                                      ))
+                            },
+                            title: 'logout',
+                            assetPath: 'logout',
+                            isLast: true,
+                          ),
+                        ],
+                      ),
+                    100.ph
+                  ],
+                ),
               ),
-            ),
+            )
           ],
         );
       },

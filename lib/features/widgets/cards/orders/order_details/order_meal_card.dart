@@ -18,9 +18,7 @@ class OrderMealCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack(
-      alignment: (languageCode ?? context.locale.languageCode) == 'ar'
-          ? Alignment.centerRight
-          : Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       children: [
         Container(
           margin: EdgeInsets.only(

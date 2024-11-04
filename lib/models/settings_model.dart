@@ -73,7 +73,7 @@ class SettingsModel {
     video = json['video'];
     addressLat = json['address_lat'];
     addressLong = json['address_long'];
-    showDeleteAccount = json['show_delete_account'];
+    // showDeleteAccount = json['show_delete_account'];
     isOnMyWayVisible = json["on_my_way"];
   }
 }

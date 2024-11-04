@@ -31,6 +31,7 @@ class MoreCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 12),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
                   tr(title),

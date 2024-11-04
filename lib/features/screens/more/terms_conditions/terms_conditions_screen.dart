@@ -40,13 +40,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
           leading: const Back(),
           elevation: 0,
         ),
-        body: BlocConsumer<GeneralCubit, GeneralStates>(
-          listener: (context, state) {
-            if (state is GetSettingsErrorState) {
-              showCustomSnackBar(state.error, context, isError: true);
-              Navigator.pop(context);
-            }
-          },
+        body: BlocBuilder<GeneralCubit, GeneralStates>(
           builder: (context, state) {
             if (state is GetSettingsErrorState) {
               showCustomSnackBar(state.error, context, isError: true);

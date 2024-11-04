@@ -47,9 +47,7 @@ class _ReorderCardState extends State<ReorderCard> {
       child: SizedBox(
         width: 240.w,
         child: Stack(
-          alignment: context.locale.languageCode == 'ar'
-              ? Alignment.centerRight
-              : Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           children: [
             Container(
               margin: EdgeInsetsDirectional.fromSTEB(32, 0, 0, 0),

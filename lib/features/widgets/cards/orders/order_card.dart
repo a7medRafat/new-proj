@@ -33,9 +33,7 @@ class OrderCard extends StatelessWidget {
               builder: (_) => BlocProvider<OrderCubit>.value(
                   value: cubit, child: const OrderDetailsScreen()))),
       child: Stack(
-        alignment: context.locale.languageCode == 'ar'
-            ? Alignment.centerRight
-            : Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         children: [
           Container(
             margin: EdgeInsetsDirectional.fromSTEB(32, 8, 0, 8),

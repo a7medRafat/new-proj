@@ -111,9 +111,7 @@ class _CartMealCardState extends State<CartMealCard> {
         },
         builder: (context, state) {
           return Stack(
-            alignment: context.locale.languageCode == 'ar'
-                ? Alignment.centerRight
-                : Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             children: [
               Container(
                 margin: EdgeInsetsDirectional.fromSTEB(32, 0, 0, 8),
@@ -136,33 +134,18 @@ class _CartMealCardState extends State<CartMealCard> {
                       children: [
                         64.pw,
                         Expanded(
-                          child: Row(
-                            children: [
-                              Text(
-                                '${widget.cartDetails.meal?.name ?? ' '} ${widget.cartDetails.sizeId != 0 ? '(${widget.cartDetails.size ?? ''})' : ''}',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .labelLarge
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_SMALL,
-                                        fontWeight: FontWeight.w400),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              4.pw,
-                              Text(
-                                '(${_getMealPrice()} ${tr('rs')})',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_SMALL,
-                                        fontWeight: FontWeight.w400),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ],
+                          child: Text(
+                            '${widget.cartDetails.meal?.name ?? ' '} ${widget.cartDetails.sizeId != 0 ? '(${widget.cartDetails.size ?? ''})' : ''} \n(${_getMealPrice()} ${tr('rs')})',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelLarge
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_SMALL,
+                                    fontWeight: FontWeight.w400),
+                            // overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        8.pw,
+                        4.pw,
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
