@@ -53,7 +53,7 @@ class FavouriteRestaurantsView extends StatelessWidget {
           children: cubit.favBranches
                   ?.map((branch) => BlocProvider<BranchCubit>(
                       create: (_) => BranchCubit(branch),
-                      child: const RestaurantCard()))
+                      child: RestaurantCard(branch: branch)))
                   .toList() ??
               [],
         );

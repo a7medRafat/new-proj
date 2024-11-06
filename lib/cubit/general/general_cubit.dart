@@ -141,12 +141,9 @@ class GeneralCubit extends Cubit<GeneralStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        sliders = [];
-
-        for (final slider in data['data']) {
-          sliders?.add(SliderModel.fromJson(slider));
-        }
-
+        sliders = data['data']
+            .map<SliderModel>((branch) => SliderModel.fromJson(branch))
+            .toList();
         emit(GetSlidersSuccessState(
           message: data['message'] ?? "",
         ));
@@ -227,11 +224,10 @@ class GeneralCubit extends Cubit<GeneralStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        categories = [];
-
-        for (final faq in data['data']) {
-          categories?.add(BranchMealCategoryModel.fromJson(faq));
-        }
+        categories = data['data']
+            .map<BranchMealCategoryModel>(
+                (branch) => BranchMealCategoryModel.fromJson(branch))
+            .toList();
 
         emit(GetCategoriesSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {

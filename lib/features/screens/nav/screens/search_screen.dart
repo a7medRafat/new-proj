@@ -98,7 +98,7 @@ class SearchScreen extends SearchDelegate<String> {
                 itemCount: snapshot.data?.length ?? 0,
                 itemBuilder: (content, index) => BlocProvider<BranchCubit>(
                     create: (_) => BranchCubit(snapshot.data![index]),
-                    child: const RestaurantCard()),
+                    child: RestaurantCard(branch: snapshot.data![index])),
               )
             : Container();
       },

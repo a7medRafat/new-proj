@@ -109,10 +109,17 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
           ],
         ),
         floatingActionButton: const FloatingButton(fromBranches: true),
-        body: BlocConsumer<BranchesCubit, BranchesStates>(
-          listener: (context, state) {},
+        body: BlocBuilder<BranchesCubit, BranchesStates>(
           builder: (context, state) {
-            final BranchesCubit cubit = BranchesCubit.get(context);
+            final cubit = BranchesCubit.get(context);
+
+            // Determine the branch list based on widget settings
+            final branchesList = widget.specialOffers
+                ? cubit.specialOfferBranches
+                : widget.fromFilter
+                    ? cubit.filterBranches
+                    : cubit.branches;
+
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               child: Column(
@@ -128,16 +135,8 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                   Expanded(
                     child: state is GetBranchesLoadingState ||
                             state is GetSpecialOfferBranchesLoadingState
-                        ? Center(
-                            child: AppProgressBar(),
-                          )
-                        : (widget.specialOffers
-                                        ? cubit.specialOfferBranches
-                                        : widget.fromFilter
-                                            ? cubit.filterBranches
-                                            : cubit.branches)
-                                    ?.isEmpty ??
-                                true
+                        ? Center(child: AppProgressBar())
+                        : (branchesList?.isEmpty ?? true)
                             ? Center(
                                 child: Text(
                                   tr('no_data'),
@@ -145,34 +144,34 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                                       .textTheme
                                       .bodyLarge
                                       ?.copyWith(
-                                          fontSize: Dimensions.FONT_SIZE_LARGE,
-                                          fontWeight: FontWeight.w700),
+                                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                                        fontWeight: FontWeight.w700,
+                                      ),
                                 ),
                               )
                             : ListView(
                                 physics: const BouncingScrollPhysics(),
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 20),
-                                children: (widget.specialOffers
-                                            ? cubit.specialOfferBranches
-                                            : widget.fromFilter
-                                                ? cubit.filterBranches
-                                                : cubit.branches)
-                                        ?.map((branch) {
-                                      if (_selectedTab == 0 ||
-                                          (_selectedTab == 1 &&
-                                              (branch.receiving ?? false)) ||
-                                          _selectedTab == 2 &&
-                                              (branch.carDelivering ?? false) ||
-                                          _selectedTab == 3 &&
-                                              (branch.tableBooking ?? false)) {
-                                        return BlocProvider<BranchCubit>(
-                                            create: (_) => BranchCubit(branch),
-                                            child: const RestaurantCard());
+                                children: branchesList!
+                                    .where((branch) {
+                                      // Simplified filtering logic for the selected tab
+                                      switch (_selectedTab) {
+                                        case 1:
+                                          return branch.receiving ?? false;
+                                        case 2:
+                                          return branch.carDelivering ?? false;
+                                        case 3:
+                                          return branch.tableBooking ?? false;
+                                        default:
+                                          return true;
                                       }
-                                      return const SizedBox.shrink();
-                                    }).toList() ??
-                                    [],
+                                    })
+                                    .map((branch) => BlocProvider<BranchCubit>(
+                                          create: (_) => BranchCubit(branch),
+                                          child: RestaurantCard(branch: branch),
+                                        ))
+                                    .toList(),
                               ),
                   ),
                 ],

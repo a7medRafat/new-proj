@@ -15,10 +15,12 @@ import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
+import 'package:jai/models/branch_model.dart';
 
 class RestaurantCard extends StatefulWidget {
-  const RestaurantCard({super.key, this.fromMap = false});
+  const RestaurantCard({super.key, this.fromMap = false, required this.branch});
   final bool fromMap;
+  final BranchModel branch;
 
   @override
   State<RestaurantCard> createState() => _RestaurantCardState();
@@ -33,19 +35,17 @@ class _RestaurantCardState extends State<RestaurantCard> {
   void initState() {
     super.initState();
 
-    final BranchCubit branchCubit = BranchCubit.get(context);
-
-    _favourite = branchCubit.branch.favourite ?? false;
+    _favourite = widget.branch.favourite ?? false;
     final LocationCubit cubit = LocationCubit.get(context);
     if (cubit.selectedLocation != null &&
         cubit.selectedLocation != null &&
-        branchCubit.branch.addressLat != null &&
-        branchCubit.branch.addressLong != null) {
+        widget.branch.addressLat != null &&
+        widget.branch.addressLong != null) {
       _distance = Utils.calculateDistance(
           myLat: cubit.selectedLocation!.latitude.toString(),
           myLng: cubit.selectedLocation!.longitude.toString(),
-          branchLat: branchCubit.branch.addressLat!,
-          branchLng: branchCubit.branch.addressLong!);
+          branchLat: widget.branch.addressLat!,
+          branchLng: widget.branch.addressLong!);
     }
     setState(() {});
   }
@@ -70,7 +70,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
         final BranchCubit branchCubit = BranchCubit.get(context);
         return InkWell(
           onTap: () {
-            if (branchCubit.branch.status == 2) {
+            if (widget.branch.status == 2) {
               Navigator.push(
                   context,
                   CupertinoPageRoute(
@@ -95,7 +95,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                   child: Row(
                     children: [
                       CachedNetworkImage(
-                        imageUrl: branchCubit.branch.logo ?? '',
+                        imageUrl: widget.branch.logo ?? '',
                         width: 80.w,
                         height: 80.h,
                         fit: BoxFit.cover,
@@ -123,7 +123,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              branchCubit.branch.name ?? '',
+                              widget.branch.name ?? '',
                               style: Theme.of(context)
                                   .textTheme
                                   .labelLarge
@@ -198,13 +198,12 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                   children: [
                                     SvgPicture.asset('restaurant'.toSvg),
                                     6.pw,
-                                    if (branchCubit.branch.tableBooking ??
+                                    if (widget.branch.tableBooking ??
                                         false) ...{
                                       SvgPicture.asset('booking'.toSvg),
                                       6.pw,
                                     },
-                                    if (branchCubit.branch.carDelivering ??
-                                        false)
+                                    if (widget.branch.carDelivering ?? false)
                                       SvgPicture.asset('car'.toSvg),
                                   ],
                                 ),
@@ -219,7 +218,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    if (branchCubit.branch.hasSpecialOffer ?? false)
+                    if (widget.branch.hasSpecialOffer ?? false)
                       Container(
                         margin: const EdgeInsets.all(10),
                         padding: const EdgeInsets.symmetric(

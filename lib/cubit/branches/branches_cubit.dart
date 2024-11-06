@@ -6,6 +6,7 @@ import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/branch_model.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:logger/logger.dart';
 
 import 'branches_states.dart';
 
@@ -17,6 +18,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
   final _api = DioHelper.instance;
 
   static BranchesCubit get(context) => BlocProvider.of(context);
+  var logger = Logger();
 
   List<BranchModel>? branches;
   List<BranchModel>? filterBranches;
@@ -72,8 +74,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(SearchBranchesErrorState(e.toString()));
       return [];
     });
@@ -140,8 +141,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetBranchesErrorState(e.toString()));
     });
   }
@@ -178,17 +178,13 @@ class BranchesCubit extends Cubit<BranchesStates> {
       if (value.statusCode == 200 && data['status']) {
         if (isFilter) {
           debugPrint('kokokokoko');
-          filterBranches = [];
-
-          for (final branch in data['data']) {
-            filterBranches?.add(BranchModel.fromJson(branch));
-          }
+          filterBranches = data['data']
+              .map<BranchModel>((branch) => BranchModel.fromJson(branch))
+              .toList();
         } else {
-          branches = [];
-
-          for (final branch in data['data']) {
-            branches?.add(BranchModel.fromJson(branch));
-          }
+          branches = data['data']
+              .map<BranchModel>((branch) => BranchModel.fromJson(branch))
+              .toList();
         }
         emit(GetBranchesSuccessState(
           message: data['message'] ?? "",
@@ -197,20 +193,11 @@ class BranchesCubit extends Cubit<BranchesStates> {
         UserModel.deleteToken();
         emit(GetBranchesErrorState(data['message'],
             statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(GetBranchesErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(GetBranchesErrorState(data['message']));
       } else {
-        if (data['message'] != null) {
-          emit(GetBranchesErrorState('${data['message']}'));
-        } else {
-          emit(GetBranchesErrorState(tr('server_error')));
-        }
+        emit(GetBranchesErrorState(data['message'] ?? tr('server_error')));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetBranchesErrorState(e.toString()));
     });
   }
@@ -246,20 +233,12 @@ class BranchesCubit extends Cubit<BranchesStates> {
         UserModel.deleteToken();
         emit(GetSpecialOfferBranchesErrorState(data['message'],
             statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(GetSpecialOfferBranchesErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(GetSpecialOfferBranchesErrorState(data['message']));
       } else {
-        if (data['message'] != null) {
-          emit(GetSpecialOfferBranchesErrorState('${data['message']}'));
-        } else {
-          emit(GetSpecialOfferBranchesErrorState(tr('server_error')));
-        }
+        emit(GetSpecialOfferBranchesErrorState(
+            data['message'] ?? tr('server_error')));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetSpecialOfferBranchesErrorState(e.toString()));
     });
   }
@@ -291,20 +270,11 @@ class BranchesCubit extends Cubit<BranchesStates> {
         UserModel.deleteToken();
         emit(GetFavBranchesErrorState(data['message'],
             statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(GetFavBranchesErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(GetFavBranchesErrorState(data['message']));
       } else {
-        if (data['message'] != null) {
-          emit(GetFavBranchesErrorState('${data['message']}'));
-        } else {
-          emit(GetFavBranchesErrorState(tr('server_error')));
-        }
+        emit(GetFavBranchesErrorState(data['message'] ?? tr('server_error')));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetFavBranchesErrorState(e.toString()));
     });
   }
