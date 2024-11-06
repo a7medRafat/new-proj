@@ -1,3 +1,5 @@
+import 'package:jai/models/settings_model.dart';
+
 abstract class GeneralStates {}
 
 class GeneralInitState extends GeneralStates {}
@@ -27,8 +29,9 @@ class GetFaqErrorState extends GeneralStates {
 class GetFaqLoadingState extends GeneralStates {}
 
 class GetSettingsSuccessState extends GeneralStates {
-  GetSettingsSuccessState({required this.message});
+  GetSettingsSuccessState({required this.message, required this.settings});
   String message;
+  SettingsModel? settings;
 }
 
 class GetSettingsErrorState extends GeneralStates {

@@ -16,14 +16,15 @@ class TermsConditionsScreen extends StatefulWidget {
 }
 
 class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
-  late GeneralCubit settingsCubit;
-
   @override
   void initState() {
     super.initState();
-    settingsCubit = GeneralCubit.get(context);
+    GeneralCubit.get(context).getSettings();
+  }
 
-    settingsCubit.getSettings();
+  String htmlToString(String htmlContent) {
+    // Regex to remove HTML tags
+    return htmlContent.replaceAll(RegExp(r'<[^>]*>'), '');
   }
 
   @override
@@ -40,20 +41,22 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
           leading: const Back(),
           elevation: 0,
         ),
-        body: BlocBuilder<GeneralCubit, GeneralStates>(
-          builder: (context, state) {
+        body: BlocConsumer<GeneralCubit, GeneralStates>(
+          listener: (context, state) {
             if (state is GetSettingsErrorState) {
               showCustomSnackBar(state.error, context, isError: true);
               Navigator.pop(context);
-              return SizedBox.shrink();
-            } else if (state is GetSettingsLoadingState) {
+            }
+          },
+          builder: (context, state) {
+            if (state is GetSettingsLoadingState) {
               return Center(
                 child: AppProgressBar(),
               );
-            } else {
+            } else if (state is GetSettingsSuccessState) {
               final termsText = context.locale.languageCode == 'ar'
-                  ? settingsCubit.settings?.termsAr ?? ''
-                  : settingsCubit.settings?.termsEn ?? '';
+                  ? state.settings?.termsAr ?? ''
+                  : state.settings?.termsEn ?? '';
               return isBlank(termsText)
                   ? Center(
                       child: Text(
@@ -69,9 +72,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                       child: Row(
                         children: [
                           Text(
-                            context.locale.languageCode == 'ar'
-                                ? settingsCubit.settings?.termsAr ?? ''
-                                : settingsCubit.settings?.termsEn ?? '',
+                            htmlToString(termsText),
                             style: Theme.of(context)
                                 .textTheme
                                 .displayMedium!
@@ -82,6 +83,8 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                         ],
                       ),
                     );
+            } else {
+              return SizedBox.shrink();
             }
           },
         ));

@@ -10,6 +10,7 @@ import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/auth/auth_states.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
+import 'package:jai/cubit/general/general_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
@@ -39,14 +40,10 @@ class MoreScreen extends StatefulWidget {
 }
 
 class _MoreScreenState extends State<MoreScreen> {
-  late GeneralCubit settingsCubit;
-
   @override
   void initState() {
     super.initState();
-    settingsCubit = GeneralCubit.get(context);
-
-    settingsCubit.getSettings();
+    GeneralCubit.get(context).getSettings();
   }
 
   @override
@@ -260,65 +257,74 @@ class _MoreScreenState extends State<MoreScreen> {
                         ? Center(
                             child: AppProgressBar(),
                           )
-                        : MoreGroupWidget(
-                            title: 'help',
-                            assetPath: 'help',
-                            cards: [
-                              MoreCard(
-                                onTap: () => Navigator.push(
-                                    context,
-                                    CupertinoPageRoute(
-                                      builder: (_) => const FaqsScreen(),
-                                    )),
-                                title: 'faqs',
-                              ),
-                              MoreCard(
-                                onTap: () => Navigator.push(
-                                    context,
-                                    CupertinoPageRoute(
-                                      builder: (_) =>
-                                          const TermsConditionsScreen(),
-                                    )),
-                                title: 'terms_conditions',
-                              ),
-                              MoreCard(
-                                onTap: () => showModalBottomSheet(
-                                  context: context,
-                                  backgroundColor: Colors.transparent,
-                                  isScrollControlled: true,
-                                  builder: (builder) =>
-                                      const RateAppBottomSheet(),
-                                ),
-                                title: 'rate_app',
-                                isLast: !(settingsCubit
-                                        .settings?.showDeleteAccount ??
-                                    false),
-                              ),
-                              if (settingsCubit.settings?.showDeleteAccount ??
-                                  false)
-                                MoreCard(
-                                  onTap: () async {
-                                    if (await Vibration.hasVibrator() ??
-                                        false) {
-                                      Vibration.vibrate(duration: 100);
-                                    }
-                                    if (!mounted) return;
-                                    showDialog(
-                                        context: context,
-                                        builder: (_) => ConfirmPopUp(
-                                              title: tr('sure_delete'),
-                                              onConfirm: () {
-                                                Navigator.pop(context);
-                                                cubit.deleteAccount();
-                                              },
-                                            ));
-                                  },
-                                  title: 'delete_account',
-                                  isRed: true,
-                                  withoutIcon: true,
-                                  isLast: true,
-                                ),
-                            ],
+                        : BlocBuilder<GeneralCubit, GeneralStates>(
+                            builder: (context, state) {
+                              // Access the settings from the state if loaded, or set default if not available
+                              final showDeleteAccount =
+                                  state is GetSettingsSuccessState &&
+                                      state.settings?.showDeleteAccount == true;
+
+                              return MoreGroupWidget(
+                                title: 'help',
+                                assetPath: 'help',
+                                cards: [
+                                  MoreCard(
+                                    onTap: () => Navigator.push(
+                                      context,
+                                      CupertinoPageRoute(
+                                        builder: (_) => const FaqsScreen(),
+                                      ),
+                                    ),
+                                    title: 'faqs',
+                                  ),
+                                  MoreCard(
+                                    onTap: () => Navigator.push(
+                                      context,
+                                      CupertinoPageRoute(
+                                        builder: (_) =>
+                                            const TermsConditionsScreen(),
+                                      ),
+                                    ),
+                                    title: 'terms_conditions',
+                                  ),
+                                  MoreCard(
+                                    onTap: () => showModalBottomSheet(
+                                      context: context,
+                                      backgroundColor: Colors.transparent,
+                                      isScrollControlled: true,
+                                      builder: (builder) =>
+                                          const RateAppBottomSheet(),
+                                    ),
+                                    title: 'rate_app',
+                                    isLast: !showDeleteAccount,
+                                  ),
+                                  if (showDeleteAccount)
+                                    MoreCard(
+                                      onTap: () async {
+                                        if (await Vibration.hasVibrator() ??
+                                            false) {
+                                          Vibration.vibrate(duration: 100);
+                                        }
+                                        if (!mounted) return;
+                                        showDialog(
+                                          context: context,
+                                          builder: (_) => ConfirmPopUp(
+                                            title: tr('sure_delete'),
+                                            onConfirm: () {
+                                              Navigator.pop(context);
+                                              cubit.deleteAccount();
+                                            },
+                                          ),
+                                        );
+                                      },
+                                      title: 'delete_account',
+                                      isRed: true,
+                                      withoutIcon: true,
+                                      isLast: true,
+                                    ),
+                                ],
+                              );
+                            },
                           ),
                     16.ph,
                     if (state is! DeleteAccountLoadingState)

@@ -79,6 +79,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
         settings = SettingsModel.fromJson(data['data'].first);
 
         emit(GetSettingsSuccessState(
+          settings: settings,
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 404) {

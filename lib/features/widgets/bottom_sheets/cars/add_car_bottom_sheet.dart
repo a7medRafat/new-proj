@@ -306,7 +306,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                 maxLength: 3,
                                 inputFormatters: [
                                   FilteringTextInputFormatter.allow(
-                                      RegExp(r'[a-zA-Z]'))
+                                      RegExp(r"^[a-zA-Z0-9 ا-ي]+$"))
                                 ],
                                 validator: Validator(
                                   rules: [
