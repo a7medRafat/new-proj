@@ -18,7 +18,7 @@ class MealsCubit extends Cubit<MealsStates> {
 
   static MealsCubit get(context) => BlocProvider.of(context);
 
-  List<BranchMealCategoryModel>? mealCategories;
+  // List<BranchMealCategoryModel>? mealCategories;
   List<MealModel>? meals;
   List<MealModel>? favMeals;
 
@@ -26,7 +26,7 @@ class MealsCubit extends Cubit<MealsStates> {
     emit(GetBranchMealCategoriesLoadingState());
     final token = await UserModel.getToken;
 
-    mealCategories = null;
+    List<BranchMealCategoryModel>? mealCategories = [];
     await _api
         .getData(
       ApiNames.getBranchMealCategories,
@@ -37,13 +37,13 @@ class MealsCubit extends Cubit<MealsStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        mealCategories = [];
-
-        for (final faq in data['data']) {
-          mealCategories?.add(BranchMealCategoryModel.fromJson(faq));
-        }
+        mealCategories = data['data']
+            .map<BranchMealCategoryModel>((notification) =>
+                BranchMealCategoryModel.fromJson(notification))
+            .toList();
 
         emit(GetBranchMealCategoriesSuccessState(
+            mealCategories: mealCategories ?? [],
             message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
         UserModel.deleteToken();

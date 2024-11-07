@@ -90,15 +90,19 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                           overflow: TextOverflow.ellipsis,
                         ),
                         4.ph,
-                        Text(
-                          branchCubit.branch.description ?? '',
-                          style: Theme.of(context)
-                              .textTheme
-                              .displayMedium
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                  fontWeight: FontWeight.w400),
-                        ),
+                        branchCubit.branch.description?.isNotEmpty == true
+                            ? Text(
+                                branchCubit.branch.description ?? '',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displayMedium
+                                    ?.copyWith(
+                                      fontSize:
+                                          Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                              )
+                            : SizedBox.shrink(),
                         4.ph,
                         Row(
                           children: [
@@ -134,16 +138,16 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                             Row(
                               children: [
                                 SvgPicture.asset('restaurant'.toSvg),
-                                6.pw,
+                                4.pw,
                                 if (branchCubit.branch.tableBooking ??
                                     false) ...{
                                   SvgPicture.asset('booking'.toSvg),
-                                  6.pw,
+                                  4.pw,
                                 },
                                 if (branchCubit.branch.carDelivering ??
                                     false) ...{
                                   SvgPicture.asset('car'.toSvg),
-                                  6.pw,
+                                  4.pw,
                                 },
                               ],
                             ),
@@ -157,10 +161,10 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
             ),
             IconButton(
               onPressed: () {
-                branchCubit.addFavBranch();
-
-                _favourite = !_favourite;
-                setState(() {});
+                setState(() {
+                  _favourite = !_favourite;
+                  branchCubit.addFavBranch();
+                });
               },
               icon: CustomAnimatedSwitcher(
                 asset: _favourite

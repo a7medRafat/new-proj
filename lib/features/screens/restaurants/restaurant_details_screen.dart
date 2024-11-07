@@ -46,11 +46,8 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
   }
 
   _getData() {
-    final branchCubit = BranchCubit.get(context);
-    CartCubit cartCubit = CartCubit.get(context);
-
-    branchCubit.getBranchDetails();
-    cartCubit.getCartCounts();
+    BranchCubit.get(context).getBranchDetails();
+    CartCubit.get(context).getCartCounts();
   }
 
   @override
@@ -74,9 +71,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
           builder: (context, branchState) {
             if (branchState is branches_states.GetBranchDetailsLoadingState) {
               return Center(
-                child: Platform.isAndroid
-                    ? const CircularProgressIndicator()
-                    : const CupertinoActivityIndicator(),
+                child: AppProgressBar(),
               );
             }
 
@@ -186,14 +181,8 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                           child: Stack(
                             children: [
                               Container(
-                                margin: EdgeInsets.only(
-                                  right: context.locale.languageCode == 'ar'
-                                      ? 32
-                                      : 0,
-                                  left: context.locale.languageCode == 'en'
-                                      ? 32
-                                      : 0,
-                                ),
+                                margin:
+                                    EdgeInsetsDirectional.fromSTEB(32, 0, 0, 0),
                                 height: 50,
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 8),

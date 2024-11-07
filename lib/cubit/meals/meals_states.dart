@@ -1,10 +1,14 @@
+import 'package:jai/models/branch_meal_category_model.dart';
+
 abstract class MealsStates {}
 
 class MealsInitState extends MealsStates {}
 
 class GetBranchMealCategoriesSuccessState extends MealsStates {
-  GetBranchMealCategoriesSuccessState({required this.message});
+  GetBranchMealCategoriesSuccessState(
+      {required this.message, required this.mealCategories});
   String message;
+  List<BranchMealCategoryModel> mealCategories;
 }
 
 class GetBranchMealCategoriesErrorState extends MealsStates {

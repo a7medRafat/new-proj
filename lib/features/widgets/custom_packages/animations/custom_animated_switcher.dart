@@ -9,12 +9,8 @@ class CustomAnimatedSwitcher extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 350),
-      transitionBuilder: (child, anim) => RotationTransition(
-        turns: child.key == const ValueKey('icon1')
-            ? Tween<double>(begin: 1, end: 1).animate(anim)
-            : Tween<double>(begin: 1, end: 1).animate(anim),
-        child: ScaleTransition(scale: anim, child: child),
-      ),
+      transitionBuilder: (child, anim) =>
+          ScaleTransition(scale: anim, child: child),
       child: asset,
     );
   }
