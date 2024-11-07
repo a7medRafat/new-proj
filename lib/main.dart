@@ -49,7 +49,6 @@ void main() async {
             create: (BuildContext context) => MealsCubit()),
         BlocProvider<FavouriteLocationsCubit>(
             create: (BuildContext context) => FavouriteLocationsCubit()),
-        BlocProvider<CarsCubit>(create: (BuildContext context) => CarsCubit()),
         BlocProvider<CartCubit>(create: (BuildContext context) => CartCubit()),
         BlocProvider<OrdersCubit>(
             create: (BuildContext context) => OrdersCubit()),

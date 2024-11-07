@@ -78,29 +78,33 @@ class _PaymentScreenState extends State<PaymentScreen> {
     _isLoading = true;
     setState(() {});
     await MFSDK.init(
-        myFatoorahApiToken, MFCountry.SAUDIARABIA, MFEnvironment.LIVE);
+        myFatoorahApiToken, MFCountry.SAUDIARABIA, MFEnvironment.TEST);
 
     await initiateSession();
     _isLoading = false;
     setState(() {});
   }
 
-  _setTimer() {
-    _timer?.cancel();
+  void _setTimer() {
+    _timer?.cancel(); // Cancel any existing timer
     _counter = 5;
-    if (mounted) setState(() {});
 
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (_counter > 0) {
-        _counter--;
-      } else if (_counter == 0) {
-        // final PaymentsCubit paymentsCubit = PaymentsCubit.get(context);
-        // paymentsCubit.getPayment();
-        _setTimer();
-      }
+    if (context.mounted)
+      setState(() {}); // Trigger initial UI update for the counter
 
-      if (mounted) setState(() {});
-    });
+    _timer = Timer.periodic(
+      const Duration(seconds: 1),
+      (timer) {
+        if (_counter > 0) {
+          _counter--;
+        } else {
+          timer.cancel();
+          _setTimer(); // Restart the timer when counter reaches zero
+        }
+
+        if (context.mounted) setState(() {}); // Update UI after each decrement
+      },
+    );
   }
 
   @override
@@ -178,56 +182,66 @@ class _PaymentScreenState extends State<PaymentScreen> {
   //   return cardViewStyle;
   // }
 
-  _submit() async {
-    var executePaymentRequest = MFExecutePaymentRequest(
+  void _submit() {
+    // Create the payment request with session ID and supplier details
+    final executePaymentRequest = MFExecutePaymentRequest(
       invoiceValue: widget.total,
-      sessionId: sessionId,
       // suppliers: [
       //   MFSupplier(
-      //       supplierCode: 4074 ?? widget.supplierDetails?.id,
-      //       supplierName: "Anss" ?? widget.supplierDetails?.name),
+      //     supplierCode: 57,
+      //     //  supplierName: ,
+      //     //  depositShare: ,
+      //     //  invoiceShare: ,
+      //     //  proposedShare:
+      //   ),
       // ],
+      sessionId: sessionId,
     );
 
     debugPrint(
-        'sadjaskdahsj ${executePaymentRequest.suppliers?.first.supplierName}');
+        'Initiating payment for supplier: ${executePaymentRequest.suppliers?.first.supplierName}');
 
-    // final savedTokenRequest = MFPaymentWithSavedTokenRequest(
-    //     executePaymentRequest: executePaymentRequest,
-    //     securityCode: '123',
-    //     token: 'Token010523577832');
-    //
-    // await MFSDK.executePaymentWithSavedToken(
-    //     savedTokenRequest, MFLanguage.ENGLISH, (invoiceId) => null);
-    await widget.mfCardView!.pay(
-        executePaymentRequest,
-        context.locale.languageCode == 'en'
-            ? MFLanguage.ENGLISH
-            : MFLanguage.ARABIC, (invoiceId) {
-      debugPrint('kokowawa $invoiceId');
-    }).then((value) {
+    // Execute the payment request
+    widget.mfCardView?.pay(
+      executePaymentRequest,
+      context.locale.languageCode == 'en'
+          ? MFLanguage.ENGLISH
+          : MFLanguage.ARABIC,
+      (invoiceId) {
+        debugPrint('Payment initiated, Invoice ID: $invoiceId');
+      },
+    ).then((paymentResult) {
+      // Ensure the result is not null
+      // if (paymentResult == null) {
+      //   throw Exception('Payment was not completed. Please try again.');
+
+      // }
+
+      final invoiceId = paymentResult.invoiceId?.toString() ?? '';
+      final paymentId =
+          paymentResult.invoiceTransactions?.first.paymentId ?? '';
+
       debugPrint(
-          'asdasdasdas ${value.invoiceId} ${value.invoiceValue} ${value.invoiceTransactions?.first.paymentId}');
+          'Payment Success: Invoice ID: $invoiceId, Payment ID: $paymentId');
+
       if (widget.isReservation) {
-        widget.submitReservation!(value.invoiceId?.toString() ?? '',
-            value.invoiceTransactions?.first.paymentId ?? '');
+        widget.submitReservation?.call(invoiceId, paymentId);
       } else {
-        OrdersCubit cubit = OrdersCubit.get(context);
+        final OrdersCubit cubit = OrdersCubit.get(context);
+
         if (widget.reorder) {
-          cubit.reorder(
-            widget.id!,
-            value.invoiceId?.toString() ?? '',
-            value.invoiceTransactions?.first.paymentId ?? '',
-          );
+          cubit.reorder(widget.id!, invoiceId, paymentId);
         } else {
           cubit.applyOrder(
-            invoiceId: value.invoiceId?.toString() ?? '',
-            paymentId: value.invoiceTransactions?.first.paymentId ?? '',
+            invoiceId: invoiceId,
+            paymentId: paymentId,
           );
         }
       }
     }).catchError((error) {
-      showCustomSnackBar(error.message, context, isError: true, isToast: true);
+      // Handle any errors that occur during payment
+      final errorMessage = error.message ?? 'An error occurred during payment.';
+      showCustomSnackBar(errorMessage, context, isError: true, isToast: true);
     });
   }
 
@@ -251,165 +265,142 @@ class _PaymentScreenState extends State<PaymentScreen> {
   //           (error) => {debugPrint('eroooooor ${error?.message ?? ''}')});
   // }
 
-  initiateSession() async {
+  Future<void> initiateSession() async {
     final cubit = AuthCubit.get(context);
-    debugPrint('lelolelolelo ${cubit.currentUser?.id}');
+    final userId = cubit.currentUser?.id?.toString();
+
+    // Ensure user ID is available before proceeding
+    if (userId == null) {
+      showCustomSnackBar('User ID is missing.', context, isError: true);
+      return;
+    }
+
+    // Create session request
     MFInitiateSessionRequest initiateSessionRequest = MFInitiateSessionRequest(
       saveToken: true,
-      customerIdentifier: // 'First-Payment',
-          cubit.currentUser?.id.toString(), // //
+      customerIdentifier: userId,
     );
 
+    // Initialize session with .then() and .catchError()
     await MFSDK
-        .initiateSession(initiateSessionRequest, (bin) {
-          debugPrint('hohohoho ${bin.toString()}');
-        })
-        .then((value) => {
-              // loadEmbeddedPayment(value),
-              sessionId = value.sessionId,
-              debugPrint(
-                  'kokokokok ${value.customerTokens?.first.cardBrand.toString()}'),
-            })
-        .catchError((error) => {
-              showCustomSnackBar(error?.message ?? '', context,
-                  isError: true, isToast: true),
-            });
+        .initSession(
+      initiateSessionRequest,
+      context.locale.languageCode == 'en'
+          ? MFLanguage.ENGLISH
+          : MFLanguage.ARABIC,
+    )
+        .then((session) {
+      // Load embedded payment and store session details
+      loadEmbeddedPayment(session);
+      sessionId = session.sessionId;
+
+      debugPrint(
+          'Session initiated with card brand: ${session.customerTokens?.first.cardBrand}');
+    }).catchError((error) {
+      // Display an error message if session initiation fails
+      final errorMessage = error?.message ?? 'Failed to initiate session';
+      showCustomSnackBar(errorMessage, context, isError: true, isToast: true);
+    });
   }
 
-  // loadEmbeddedPayment(MFInitiateSessionResponse session) {
-  //   debugPrint(
-  //       'sesionnnnn ${session.customerTokens} ${session.sessionId} ${session.countryCode}');
-  //   loadCardView(session);
-  // }
-  //
-  // loadCardView(MFInitiateSessionResponse session) {
-  //   widget.mfCardView!.load(session, (bin) {
-  //     debugPrint('binnnnnnn ${bin.toString()}');
-  //   });
-  // }
+  loadEmbeddedPayment(MFInitiateSessionResponse session) {
+    loadCardView(session);
+    // if (Platform.isIOS) applePayPayment(session);
+  }
+
+  loadCardView(MFInitiateSessionResponse session) {
+    widget.mfCardView!.load(session, (bin) {
+      debugPrint('binnnnnnn ${bin.toString()}');
+    });
+  }
 
   Widget embeddedCardView() {
-    // setState(() {});
-    // debugPrint('kokokokkoasdak ${mfCardView.cardViewStyle?.cardHeight}');
     return Stack(
       children: [
         SingleChildScrollView(
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // Container(
-              //   height: 200,
-              //   width: 200,
-              //   color: Colors.redAccent,
-              // ),
-              // DottedBorder(
-              //   borderType: BorderType.RRect,
-              //   dashPattern: const [8],
-              //   color: Theme.of(context).primaryColor.withOpacity(0.2),
-              //   radius: const Radius.circular(10),
-              //   child: Container(
-              //     padding: const EdgeInsets.all(16),
-              //     decoration: BoxDecoration(
-              //       borderRadius: BorderRadius.circular(10),
-              //       color: Theme.of(context).cardColor,
-              //     ),
-              //     child: Column(
-              //       crossAxisAlignment: CrossAxisAlignment.start,
-              //       children: [
-              //         Text(
-              //           tr('my_cards'),
-              //           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              //               fontSize: Dimensions.FONT_SIZE_DEFAULT,
-              //               fontWeight: FontWeight.w700),
-              //         ),
-              //         16.ph,
-              //         if (_creditCards.isEmpty)
-              //           Center(
-              //             child: Text(
-              //               tr('no_cards'),
-              //               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              //                   fontSize: Dimensions.FONT_SIZE_DEFAULT,
-              //                   fontWeight: FontWeight.w400),
-              //             ),
-              //           )
-              //         else
-              //           SlidableAutoCloseBehavior(
-              //             child: Column(
-              //               children: _creditCards
-              //                   .map((creditCard) => creditCard)
-              //                   .toList(),
-              //             ),
-              //           ),
-              //       ],
-              //     ),
-              //   ),
-              // ),
-              // 20.ph,
               SizedBox(
-                height: 600,
-                width: double.maxFinite,
-                child: widget.mfCardView,
+                width: double.infinity,
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: widget.mfCardView,
+                ),
               ),
               widget.isReservation
                   ? BlocConsumer<ReservationsCubit, ReservationsStates>(
                       listener: (context, state) async {
                         if (state is AddReservationErrorState) {
-                          showCustomSnackBar(state.error, context,
-                              isError: true, isToast: true);
+                          showCustomSnackBar(
+                            state.error,
+                            context,
+                            isError: true,
+                            isToast: true,
+                          );
                           if (state.statusCode == 401) {
                             Navigator.pushAndRemoveUntil(
-                                context,
-                                CupertinoPageRoute(
-                                    builder: (_) => const LoginScreen()),
-                                (route) => false);
+                              context,
+                              CupertinoPageRoute(
+                                  builder: (_) => const LoginScreen()),
+                              (route) => false,
+                            );
                           }
                         } else if (state is AddReservationSuccessState) {
                           Navigator.push(
-                              context,
-                              CupertinoPageRoute(
-                                  builder: (_) => SuccessfullyOrderedScreen(
-                                        isReservation: widget.isReservation,
-                                        members: widget.members,
-                                      )));
+                            context,
+                            CupertinoPageRoute(
+                              builder: (_) => SuccessfullyOrderedScreen(
+                                isReservation: widget.isReservation,
+                                members: widget.members,
+                              ),
+                            ),
+                          );
                         }
                       },
                       builder: (context, state) {
                         if (state is AddReservationLoadingState) {
-                          return Center(
-                            child: AppProgressBar(),
-                          );
+                          return Center(child: AppProgressBar());
                         }
-                        return CustomButton(
-                          onTap: _submit,
-                          hasVibration: true,
-                          title: tr('confirm_pay'),
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: CustomButton(
+                            onTap: _submit,
+                            hasVibration: true,
+                            title: tr('confirm_pay'),
+                          ),
                         );
                       },
                     )
                   : BlocConsumer<OrdersCubit, OrdersStates>(
                       listener: (context, state) async {
                         if (state is ApplyOrderErrorState) {
-                          showCustomSnackBar(state.error, context,
-                              isError: true, isToast: true);
+                          showCustomSnackBar(
+                            state.error,
+                            context,
+                            isError: true,
+                            isToast: true,
+                          );
                           if (state.statusCode == 401) {
                             Navigator.pushAndRemoveUntil(
-                                context,
-                                CupertinoPageRoute(
-                                    builder: (_) => const LoginScreen()),
-                                (route) => false);
+                              context,
+                              CupertinoPageRoute(
+                                  builder: (_) => const LoginScreen()),
+                              (route) => false,
+                            );
                           }
                         } else if (state is ApplyOrderSuccessState) {
                           Navigator.push(
-                              context,
-                              CupertinoPageRoute(
-                                  builder: (_) =>
-                                      const SuccessfullyOrderedScreen()));
+                            context,
+                            CupertinoPageRoute(
+                              builder: (_) => const SuccessfullyOrderedScreen(),
+                            ),
+                          );
                         }
                       },
                       builder: (context, state) {
                         if (state is ApplyOrderLoadingState) {
-                          return Center(
-                            child: AppProgressBar(),
-                          );
+                          return Center(child: AppProgressBar());
                         }
                         return Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -421,80 +412,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         );
                       },
                     ),
-              20.ph,
-              // BlocConsumer<PaymentsCubit, PaymentsStates>(
-              //   listener: (context, state) async {
-              //     if (state is ApplyPaymentErrorState) {
-              //       showCustomSnackBar(state.error, context,
-              //           isError: true, isToast: true);
-              //     }
-              //     // else if (state is ApplyPaymentSuccessState) {
-              //     //   final PaymentsCubit paymentsCubit =
-              //     //       PaymentsCubit.get(context);
-              //     //   paymentsCubit.getPayment();
-              //     // }
-              //     // else if (state is ApplyPaymentPendingState ||
-              //     //     _counter == 0) {
-              //     //   debugPrint('kokokokokokokok ');
-              //     //
-              //     //   if (_counter == 0) {
-              //     //     final PaymentsCubit paymentsCubit =
-              //     //         PaymentsCubit.get(context);
-              //     //     paymentsCubit.getPayment();
-              //     //     _setTimer();
-              //     //     setState(() {});
-              //     //   }
-              //     // }
-              //     // else if (state is ApplyPaymentSuccessState) {
-              //     //   final PaymentsCubit paymentsCubit =
-              //     //       PaymentsCubit.get(context);
-              //     //   paymentsCubit.getPayment();
-              //     // }
-              //     else if (state is GetPaymentSuccessState) {
-              //       final OrdersCubit cubit = OrdersCubit.get(context);
-              //       final PaymentsCubit paymentsCubit =
-              //           PaymentsCubit.get(context);
-              //       await closeInAppWebView();
-              //
-              //       if (widget.isReservation) {
-              //         widget.submitReservation!();
-              //       } else {
-              //         if (widget.reorder) {
-              //           await cubit.reorder(widget.id!);
-              //         } else {
-              //           await cubit.applyOrder();
-              //         }
-              //       }
-              //       paymentsCubit.lastPaymentId = null;
-              //     } else if (state is GetPaymentErrorState) {
-              //       final PaymentsCubit cubit = PaymentsCubit.get(context);
-              //       cubit.lastPaymentId = null;
-              //
-              //       showCustomSnackBar(tr('payment_failed'), context,
-              //           isError: true, isToast: true);
-              //       await closeInAppWebView();
-              //     }
-              //   },
-              //   builder: (context, state) {
-              //     if (state is ApplyPaymentLoadingState) {
-              //       return Center(
-              //         child: Platform.isAndroid
-              //             ? const CircularProgressIndicator()
-              //             : const CupertinoActivityIndicator(),
-              //       );
-              //     }
-              //     return ;
-              //   },
-              // ),
+              SizedBox(height: 16),
             ],
           ),
         ),
-        if (_isLoading)
-          Center(
-            child: Platform.isAndroid
-                ? const CircularProgressIndicator()
-                : const CupertinoActivityIndicator(),
-          ),
+        if (_isLoading) Center(child: AppProgressBar()),
       ],
     );
   }

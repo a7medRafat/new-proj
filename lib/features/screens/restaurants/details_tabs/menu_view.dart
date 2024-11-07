@@ -107,18 +107,15 @@ class _MenuViewState extends State<MenuView>
             children: [
               Row(
                 children: [
-                  // Menu Icon with PopupMenuButton
                   Padding(
-                    padding: const EdgeInsets.only(
-                        left: 16), // Space before the menu icon
+                    padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
                     child: PopupMenuButton<int>(
                       onSelected: (index) {
                         setState(() {
-                          // Select the tab based on the menu option selected
                           _selectedTab = index;
                           _tabController.index = _selectedTab;
                         });
-                        // Trigger the API call or any other action when a tab is selected
+
                         cubit.getMeals(
                             widget.branchId, tabs[_selectedTab].id ?? 0);
                       },
@@ -140,17 +137,21 @@ class _MenuViewState extends State<MenuView>
                           );
                         });
                       },
-                      child: SvgPicture.asset(
-                        'menu_circle'.toSvg,
-                        width: 24, // Adjust size if needed
-                        height: 24, // Adjust size if needed
+                      child: Container(
+                        padding: const EdgeInsets.all(8.0),
+                        width: 40,
+                        height: 40,
+                        child: SvgPicture.asset(
+                          'menu_circle'.toSvg,
+                          width: 24,
+                          height: 24,
+                        ),
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8), // Space between the menu and TabBar
-
-                  // TabBar
+                  const SizedBox(width: 8),
                   Expanded(
+                    flex: 9,
                     child: TabBar(
                       controller: _tabController,
                       isScrollable: true,
@@ -166,11 +167,10 @@ class _MenuViewState extends State<MenuView>
                             _selectedTab = value;
                             _tabController.index = _selectedTab;
                           });
-                          // Trigger API call when a tab is tapped
+
                           cubit.getMeals(widget.branchId, tabs[value].id ?? 0);
                         }
                       },
-                      // Tabs UI
                       tabs: tabs.map((tab) {
                         final isSelected = tabs[_selectedTab] == tab;
                         final textStyle = isSelected
