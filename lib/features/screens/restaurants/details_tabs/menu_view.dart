@@ -29,7 +29,7 @@ class _MenuViewState extends State<MenuView>
   int _selectedTab = 0;
 
   late List<BranchMealCategoryModel> tabs;
-  late TabController _tabController;
+  TabController? _tabController;
   @override
   void initState() {
     super.initState();
@@ -40,7 +40,7 @@ class _MenuViewState extends State<MenuView>
   @override
   void dispose() {
     if (_tabController != null) {
-      _tabController.dispose();
+      _tabController?.dispose();
     }
     super.dispose();
   }
@@ -113,7 +113,7 @@ class _MenuViewState extends State<MenuView>
                       onSelected: (index) {
                         setState(() {
                           _selectedTab = index;
-                          _tabController.index = _selectedTab;
+                          _tabController?.index = _selectedTab;
                         });
 
                         cubit.getMeals(
@@ -149,15 +149,15 @@ class _MenuViewState extends State<MenuView>
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  16.pw,
                   Expanded(
-                    flex: 9,
                     child: TabBar(
                       controller: _tabController,
                       isScrollable: true,
-                      indicatorPadding: EdgeInsets.zero,
+                      // indicatorPadding: EdgeInsets.zero,
                       indicatorSize: TabBarIndicatorSize.label,
                       labelPadding: const EdgeInsets.symmetric(horizontal: 8),
+                      tabAlignment: TabAlignment.start,
                       dividerColor: Colors.transparent,
                       indicatorColor:
                           Theme.of(context).textTheme.headlineSmall?.color,
@@ -165,7 +165,7 @@ class _MenuViewState extends State<MenuView>
                         if (_selectedTab != value) {
                           setState(() {
                             _selectedTab = value;
-                            _tabController.index = _selectedTab;
+                            _tabController?.index = _selectedTab;
                           });
 
                           cubit.getMeals(widget.branchId, tabs[value].id ?? 0);
@@ -189,6 +189,7 @@ class _MenuViewState extends State<MenuView>
                       }).toList(),
                     ),
                   ),
+                  16.pw,
                 ],
               ),
               26.ph,
