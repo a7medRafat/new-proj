@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/models/cart_details_model.dart';
 import 'package:quiver/strings.dart';
 
@@ -48,24 +49,19 @@ class OrderMealCard extends StatelessWidget {
           imageUrl: orderDetail.meal?.imagePath ?? '',
           width: 70.w,
           height: 70.h,
-          fit: BoxFit.cover,
           imageBuilder: (context, imageProvider) => CircleAvatar(
-            radius: 56,
+            radius: 35,
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            child: Container(
-              margin: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                image: DecorationImage(
-                  image: imageProvider,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
+            backgroundImage: imageProvider,
           ),
-          progressIndicatorBuilder: (context, url, downloadProgress) =>
-              const CupertinoActivityIndicator(),
-          errorWidget: (context, url, error) => const Icon(Icons.error),
+          placeholder: (context, url) => const Center(
+            child: AppProgressBar(),
+          ),
+          errorWidget: (context, url, error) => CircleAvatar(
+            radius: 35,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            child: const Icon(Icons.error, size: 24),
+          ),
         ),
       ],
     );

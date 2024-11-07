@@ -9,6 +9,7 @@ import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:flutter/widgets.dart';
 
 class Utils {
   static num getSpacing(BuildContext context, num cardWidth,
@@ -142,10 +143,20 @@ Future<void> takeAndShareScreenshot(
     ///
     final cubit = LocationCubit.get(context);
 
+    // var myLongWidget = Builder(builder: (context) {
+    //   return MediaQuery(
+    //     data: const MediaQueryData(),
+    //     child: child,
+    //   );
+    // });
+
     var myLongWidget = Builder(builder: (context) {
       return MediaQuery(
         data: const MediaQueryData(),
-        child: child,
+        child: Directionality(
+          textDirection: Directionality.of(context),
+          child: child,
+        ),
       );
     });
 
@@ -158,8 +169,10 @@ Future<void> takeAndShareScreenshot(
             InheritedTheme.captureAll(
               context,
               Material(
+                  child: Directionality(
+                textDirection: Directionality.of(context),
                 child: myLongWidget,
-              ),
+              )),
             ),
             pixelRatio: 2,
             delay: const Duration(milliseconds: 100),

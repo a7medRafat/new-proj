@@ -172,9 +172,7 @@ class _OTPScreenState extends State<OTPScreen> {
 
                 if (state is VerifyOtpLoadingState) {
                   return Center(
-                    child: Platform.isAndroid
-                        ? const CircularProgressIndicator()
-                        : const CupertinoActivityIndicator(),
+                    child: AppProgressBar(),
                   );
                 }
                 return Column(

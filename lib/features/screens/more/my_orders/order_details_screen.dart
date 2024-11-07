@@ -146,7 +146,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
         ],
       ),
     );
-
     takeAndShareScreenshot(
         context: context,
         child: child,

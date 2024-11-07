@@ -38,8 +38,7 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
   }
 
   _getData() {
-    final CarsCubit cubit = CarsCubit.get(context);
-    cubit.getCars();
+    CarsCubit.get(context).getCars();
   }
 
   @override

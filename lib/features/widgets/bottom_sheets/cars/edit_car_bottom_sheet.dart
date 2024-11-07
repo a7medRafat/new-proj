@@ -312,7 +312,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                         Row(
                           children: [
                             Expanded(
-                              flex: 4,
+                              flex: 5,
                               child: InputFormField(
                                 readOnly: state is AddCarLoadingState,
                                 keyboardType: TextInputType.name,
@@ -321,7 +321,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                 maxLength: 3,
                                 inputFormatters: [
                                   FilteringTextInputFormatter.allow(
-                                      RegExp(r"^[a-zA-Z0-9 ا-ي]+$"))
+                                      RegExp(r"^[a-zA-Z ا-ي]+$"))
                                 ],
                                 validator: Validator(
                                   rules: [
@@ -337,7 +337,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                             ),
                             4.pw,
                             Expanded(
-                              flex: 6,
+                              flex: 5,
                               child: InputFormField(
                                 readOnly: state is AddCarLoadingState,
                                 onSaved: (carPlateNumbers) =>

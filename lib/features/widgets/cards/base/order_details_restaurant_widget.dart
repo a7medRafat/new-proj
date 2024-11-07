@@ -55,18 +55,9 @@ class _OrderDetailRestaurantWidgetState
                 height: 88.h,
                 fit: BoxFit.cover,
                 imageBuilder: (context, imageProvider) => CircleAvatar(
-                  radius: 56,
+                  radius: 44,
                   backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-                  child: Container(
-                    margin: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: imageProvider,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
+                  backgroundImage: imageProvider,
                 ),
                 progressIndicatorBuilder: (context, url, downloadProgress) =>
                     const CupertinoActivityIndicator(),

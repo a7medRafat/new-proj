@@ -7,6 +7,7 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/general/general_states.dart';
@@ -91,9 +92,7 @@ class _FilterScreenState extends State<FilterScreen> {
                           children: [
                             state is GetCategoriesLoadingState
                                 ? Center(
-                                    child: Platform.isAndroid
-                                        ? const CircularProgressIndicator()
-                                        : const CupertinoActivityIndicator(),
+                                    child: AppProgressBar(),
                                   )
                                 : cubit.categories?.isEmpty ?? true
                                     ? const SizedBox.shrink()
