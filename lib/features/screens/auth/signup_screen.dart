@@ -69,9 +69,8 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   void initState() {
     super.initState();
-    final GeneralCubit cubit = GeneralCubit.get(context);
 
-    cubit.getGeneralData(endpoint: ApiNames.genders);
+    GeneralCubit.get(context).getGeneralData(endpoint: ApiNames.genders);
   }
 
   @override

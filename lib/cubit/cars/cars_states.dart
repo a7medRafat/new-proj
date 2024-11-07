@@ -1,3 +1,5 @@
+import 'package:jai/models/car_color_model.dart';
+
 abstract class CarsStates {}
 
 class CarsInitState extends CarsStates {}
@@ -14,6 +16,19 @@ class GetCarsErrorState extends CarsStates {
 }
 
 class GetCarsLoadingState extends CarsStates {}
+
+class GetColorsSuccessState extends CarsStates {
+  GetColorsSuccessState({required this.colors});
+  List<CarColorModel> colors;
+}
+
+class GetColorsErrorState extends CarsStates {
+  GetColorsErrorState(this.error, {this.statusCode});
+  String error;
+  int? statusCode;
+}
+
+class GetColorsLoadingState extends CarsStates {}
 
 class AddCarSuccessState extends CarsStates {
   AddCarSuccessState({required this.message});

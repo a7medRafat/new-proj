@@ -23,7 +23,7 @@ class CarCubit extends Cubit<CarsStates> {
 
   Future<void> editCar({
     required String type,
-    required String color,
+    required int color,
     required String plate,
     required List<XFile> images,
   }) async {

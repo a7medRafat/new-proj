@@ -11,14 +11,18 @@ import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/cars/car_cubit.dart';
+import 'package:jai/cubit/cars/cars_cubit.dart';
 import 'package:jai/cubit/cars/cars_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
+import 'package:jai/features/widgets/form_widgets/simple_dropdown.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 import 'package:jai/features/widgets/pop_ups/take_photo_pop_up.dart';
+import 'package:jai/models/car_color_model.dart';
 import 'package:jai/models/image_model.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
 import 'package:quiver/strings.dart';
@@ -40,7 +44,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   int pinLength = 3;
   bool hasError = false;
   String? _carType;
-  String? _carColor;
+  int? _carColor;
   String? _carPlateNumbers;
   final List<XFile> _images = [];
   final List<ImageModel> _uploadedImages = [];
@@ -75,7 +79,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
     final CarCubit cubit = CarCubit.get(context);
     cubit.editCar(
       type: _carType ?? '',
-      color: _carColor ?? '',
+      color: _carColor ?? 0,
       plate: '${_plateCharactersController.text} $_carPlateNumbers',
       images: _images,
     );
@@ -168,12 +172,13 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   @override
   void initState() {
     super.initState();
-
+    CarsCubit.get(context).getCarColors();
     final CarCubit cubit = CarCubit.get(context);
     _plateCharactersController.text = cubit.car.plate?.split(' ').first ?? '';
-    _carColor = cubit.car.color ?? '';
+    _carColor = cubit.car.color ?? 0;
     _carType = cubit.car.type ?? '';
     _carPlateNumbers = cubit.car.plate?.split(' ').last ?? '';
+
     if (_uploadedImages.isEmpty) {
       _uploadedImages.addAll(cubit.car.images ?? []);
     }
@@ -259,30 +264,39 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                           ).call,
                         ),
                         12.ph,
-                        InputFormField(
-                          above: true,
-                          isShowRequired: true,
-                          readOnly: state is EditCarLoadingState,
-                          initialValue: _carColor,
-                          labelText: tr('car_color'),
-                          hintText: tr('enter_car_color'),
-                          onSaved: (carColor) => _carColor = carColor,
-                          validator: Validator(
-                            rules: [
-                              RequiredRule(
-                                  validationMessage:
-                                      tr('car_color_validation')),
-                              MinLengthRule(3,
-                                  validationMessage:
-                                      tr('car_color_min_length_validation')),
-                              MaxLengthRule(25,
-                                  validationMessage:
-                                      tr('car_color_max_length_validation')),
-                              RegexRule(
-                                  r"^[\u0621-\u064A\u0660-\u0669a-zA-Z]+$",
-                                  validationMessage: tr('color_invalid')),
-                            ],
-                          ).call,
+                        BlocConsumer<CarsCubit, CarsStates>(
+                          listener: (context, state) {
+                            if (state is GetColorsErrorState) {
+                              showCustomSnackBar(state.error, context,
+                                  isError: true);
+                            }
+                          },
+                          builder: (context, state) {
+                            if (state is GetColorsLoadingState) {
+                              return Center(
+                                child: AppProgressBar(),
+                              );
+                            } else if (state is GetColorsSuccessState) {
+                              return SimpleDropDown<CarColorModel>(
+                                list: state.colors,
+                                // above: true,
+                                labelText: tr('car_color'),
+                                hintText: tr('enter_car_color'),
+                                onChanged: (v) {},
+                                onSaved: (color) => _carColor = color,
+                                //  validator: null,
+                                validator: Validator(
+                                  rules: [
+                                    RequiredRule(
+                                        validationMessage:
+                                            tr('car_color_validation')),
+                                  ],
+                                ).call,
+                              );
+                            } else {
+                              return SizedBox.shrink();
+                            }
+                          },
                         ),
                         12.ph,
                         Row(

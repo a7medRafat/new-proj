@@ -5,8 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/models/car_color_model.dart';
 import 'package:jai/models/car_model.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:logger/logger.dart';
 
 import 'cars_states.dart';
 
@@ -16,14 +18,14 @@ class CarsCubit extends Cubit<CarsStates> {
   CarsCubit() : super(CarsInitState());
 
   final _api = DioHelper.instance;
-
+  var logger = Logger();
   static CarsCubit get(context) => BlocProvider.of(context);
 
   List<CarModel>? cars;
 
   Future<void> addCar({
     required String type,
-    required String color,
+    required int color,
     required String plate,
     required List<XFile> images,
   }) async {
@@ -72,10 +74,42 @@ class CarsCubit extends Cubit<CarsStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(AddCarErrorState(e.toString()));
     });
+  }
+
+  Future<void> getCarColors() async {
+    emit(GetColorsLoadingState());
+    final token = await UserModel.getToken;
+    List<CarColorModel>? colors;
+
+    try {
+      final value = await _api.getData(ApiNames.getCarColor, token: token);
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        colors = data['data']
+            .map<CarColorModel>(
+                (notification) => CarColorModel.fromJson(notification))
+            .toList();
+
+        emit(GetColorsSuccessState(
+          colors: colors ?? [],
+        ));
+      } else if (value.statusCode == 401) {
+        await UserModel.deleteToken();
+        emit(GetColorsErrorState(data['message'], statusCode: 401));
+      } else {
+        emit(GetColorsErrorState(
+          data['message'] ?? tr('server_error'),
+          statusCode: value.statusCode,
+        ));
+      }
+    } catch (e, s) {
+      logger.e('error:$e message :$s');
+      emit(GetColorsErrorState(e.toString()));
+    }
   }
 
   Future<void> getCars() async {
@@ -105,8 +139,7 @@ class CarsCubit extends Cubit<CarsStates> {
         emit(GetCarsErrorState(data['message'] ?? tr('server_error')));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetCarsErrorState(e.toString()));
     });
   }
@@ -142,8 +175,7 @@ class CarsCubit extends Cubit<CarsStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(DeleteCarErrorState(e.toString()));
     });
   }
