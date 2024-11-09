@@ -123,11 +123,10 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        favouriteLocations = [];
-
-        for (final faq in data['data']) {
-          favouriteLocations?.add(FavouriteLocationModel.fromJson(faq));
-        }
+        favouriteLocations = data['data']
+            .map<FavouriteLocationModel>(
+                (location) => FavouriteLocationModel.fromJson(location))
+            .toList();
 
         emit(GetFavLocationSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {

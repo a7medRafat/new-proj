@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -64,8 +62,14 @@ class _FavouriteDestinationsScreenState
           _startLocation?.latitude ?? 29.9728896,
           _startLocation?.longitude ?? 31.2377344,
         );
-        _location =
-            '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+        final placemark = placeMarks.first;
+        _location = [
+          placemark.subLocality,
+          placemark.street?.contains('+') ?? true ? '' : placemark.street,
+          placemark.locality,
+          placemark.administrativeArea,
+          placemark.country,
+        ].where((element) => element != null && element.isNotEmpty).join(', ');
 
         _fromController.text = _location ?? '';
       } else {
@@ -103,8 +107,7 @@ class _FavouriteDestinationsScreenState
   }
 
   _getData() {
-    final FavouriteLocationsCubit cubit = FavouriteLocationsCubit.get(context);
-    cubit.getFavLocations();
+    FavouriteLocationsCubit.get(context).getFavLocations();
   }
 
   @override

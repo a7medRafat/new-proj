@@ -9,7 +9,6 @@ import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:flutter/widgets.dart';
 
 class Utils {
   static num getSpacing(BuildContext context, num cardWidth,
