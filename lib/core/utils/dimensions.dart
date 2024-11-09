@@ -1,13 +1,15 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class Dimensions {
-  static const double FONT_SIZE_EXTRA_SMALL = 10.0;
-  static const double FONT_SIZE_SMALL = 12.0;
-  static const double FONT_SIZE_DEFAULT = 14.0;
-  static const double FONT_SIZE_LARGE = 16.0;
-  static const double FONT_SIZE_EXTRA_LARGE = 18.0;
-  static const double FONT_SIZE_EXTRA_HIGH_LARGE = 20.0;
-  static const double FONT_SIZE_OVER_LARGE = 24.0;
-  static const double FONT_SIZE_BIG = 30.0;
-  static const double APP_NAME = 28.0;
+  static double FONT_SIZE_EXTRA_SMALL = 10.0.sp;
+  static double FONT_SIZE_SMALL = 12.0.sp;
+  static double FONT_SIZE_DEFAULT = 14.0.sp;
+  static double FONT_SIZE_LARGE = 16.0.sp;
+  static double FONT_SIZE_EXTRA_LARGE = 18.0.sp;
+  static double FONT_SIZE_EXTRA_HIGH_LARGE = 20.0.sp;
+  static double FONT_SIZE_OVER_LARGE = 24.0.sp;
+  static double FONT_SIZE_BIG = 30.0.sp;
+  static double APP_NAME = 28.0.sp;
 
   static const double PADDING_SIZE_EXTRA_SMALL = 5.0;
   static const double PADDING_SIZE_SOME_EXTRA_SMALL = 8.0;

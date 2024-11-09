@@ -115,9 +115,10 @@ class InputFormField extends StatelessWidget {
                   child: TextFormField(
                     // textAlign: TextAlign.center,
                     textDirection: TextDirection.ltr,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w400,
-                        fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE),
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyLarge
+                        ?.copyWith(fontWeight: FontWeight.w400, fontSize: 14),
                     cursorColor: Theme.of(context).primaryColor,
                     validator: (_) {
                       if (isBlank(controller?.text ?? '') ||
