@@ -1,3 +1,6 @@
+import 'package:jai/core/utils/app_constants.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 class SettingsModel {
   int? id;
   String? phone;
@@ -75,5 +78,11 @@ class SettingsModel {
     addressLong = json['address_long'];
     showDeleteAccount = json['show_delete_account'];
     isOnMyWayVisible = json["on_my_way"];
+    saveOnMyWay(isOnMyWayVisible == true);
+  }
+
+  static Future<void> saveOnMyWay(bool isTrue) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setBool(AppConstants.onMyWayKey, isTrue);
   }
 }

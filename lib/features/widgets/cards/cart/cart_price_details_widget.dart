@@ -4,30 +4,29 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/features/widgets/cards/base/details_row.dart';
+import 'package:jai/models/cart_model.dart';
 import 'package:jai/models/coupon_model.dart';
 
 class CartPriceDetailsWidget extends StatelessWidget {
-  const CartPriceDetailsWidget({super.key, this.coupon});
+  const CartPriceDetailsWidget({super.key, this.coupon, required this.cart});
   final CouponModel? coupon;
+  final CartModel? cart;
 
-  _calculateTaxAmount(BuildContext context) {
-    final cart = CartCubit.get(context).cart;
-
-    return ((cart?.paymentSummary?.tax ?? 0) / 100) * (cart?.amount ?? 0);
-  }
+  // _calculateTaxAmount(BuildContext context) {
+  //   var calculation =
+  //       ((cart?.paymentSummary?.tax ?? 0) / 100) * (cart?.amount ?? 0);
+  //   return calculation;
+  // }
 
   _calculateAmount(BuildContext context) {
-    final cart = CartCubit.get(context).cart;
-
     return ((cart?.amount ?? 0) - (cart?.discountAmount ?? 0));
   }
 
   _calculateTotalAmount(BuildContext context) {
-    return _calculateAmount(context) + _calculateTaxAmount(context);
+    return _calculateAmount(context) + cart?.paymentSummary?.tax;
   }
 
   _calculateCouponAmount(BuildContext context) {
-    final cart = CartCubit.get(context).cart;
     if (coupon?.couponType?.id == 1) {
       return (cart?.amount ?? 0) * ((coupon?.value ?? 0) / 100);
     }
@@ -36,8 +35,6 @@ class CartPriceDetailsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cart = CartCubit.get(context).cart;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -66,8 +63,7 @@ class CartPriceDetailsWidget extends StatelessWidget {
           ),
         DetailsRow(
           title: tr('tax'),
-          data:
-              '${_calculateTaxAmount(context).toStringAsFixed(2)} ${tr('rs')}',
+          data: '${cart?.paymentSummary?.tax?.toStringAsFixed(2)} ${tr('rs')}',
         ),
         const Divider(),
         DetailsRow(

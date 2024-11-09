@@ -126,12 +126,12 @@ class _CartScreenState extends State<CartScreen> {
         leading: widget.fromNav ? null : const Back(),
         elevation: 0,
         actions: [
-          InkWell(
-              onTap: () => Navigator.push(
-                  context,
-                  CupertinoPageRoute(
-                      builder: (_) => const YourDestinationScreen())),
-              child: SvgPicture.asset('route'.toSvg)),
+          // InkWell(
+          //     onTap: () => Navigator.push(
+          //         context,
+          //         CupertinoPageRoute(
+          //             builder: (_) => const YourDestinationScreen())),
+          //     child: SvgPicture.asset('route'.toSvg)),
           // 8.pw,
           // InkWell(
           // onTap: () => Navigator.push(context,
@@ -425,6 +425,7 @@ class _CartScreenState extends State<CartScreen> {
                         },
                         12.ph,
                         CartPriceDetailsWidget(
+                          cart: cubit.cart,
                           coupon: cubit.appliedCoupon,
                         ),
                         24.ph,

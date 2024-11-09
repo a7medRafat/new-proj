@@ -74,28 +74,26 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
             ),
           ),
           8.ph,
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  widget.title,
-                  textAlign: TextAlign.start,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                      fontWeight: FontWeight.w400),
-                ),
-                4.pw,
-                Text(
-                  '${widget.price} ${tr('rs')}',
-                  textAlign: TextAlign.start,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                      fontWeight: FontWeight.w400),
-                ),
-              ],
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Text(
+                widget.title,
+                textAlign: TextAlign.start,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_SMALL,
+                    fontWeight: FontWeight.w400),
+              ),
+              4.pw,
+              Text(
+                '${widget.price} ${tr('rs')}',
+                textAlign: TextAlign.start,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    fontSize: Dimensions.FONT_SIZE_SMALL,
+                    fontWeight: FontWeight.w400),
+              ),
+            ],
           ),
           10.ph,
           if (!_added)

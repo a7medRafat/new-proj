@@ -510,12 +510,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
         leading: const Back(),
         elevation: 0,
         actions: [
-          InkWell(
-              onTap: () => Navigator.push(
-                  context,
-                  CupertinoPageRoute(
-                      builder: (_) => const YourDestinationScreen())),
-              child: SvgPicture.asset('route'.toSvg)),
+          // InkWell(
+          //     onTap: () => Navigator.push(
+          //         context,
+          //         CupertinoPageRoute(
+          //             builder: (_) => const YourDestinationScreen())),
+          //     child: SvgPicture.asset('route'.toSvg)),
           // 8.pw,
           // InkWell(
           // onTap: () => Navigator.push(context,
