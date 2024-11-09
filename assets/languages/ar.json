@@ -253,6 +253,7 @@
   "your_destination": "على طريقي",
   "your_destination_desc": "اكتشف المحلات التي على طريقك",
   "your_location": "موقعك",
+  "otp_max_attempts_message": "عدد المحاولات خاطئة كثيرة. يرجى تسجيل الدخول مجددًا.",
   "fingerprint_login": "ضع بصمتك لتسجيل الدخول فوراً",
   "sure_delete": "هل أنت متأكد أنك تريد حذف حسابك؟",
   "sure_delete_notifications": "هل أنت متأكد أنك تريد حذف الإشعارات؟",

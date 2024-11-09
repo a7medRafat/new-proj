@@ -164,6 +164,12 @@ class _OTPScreenState extends State<OTPScreen> {
                       ),
                       (route) => false);
                 } else if (state is VerifyOtpErrorState) {
+                  if (state.statusCode == 429) {
+                    showCustomSnackBar(tr('otp_max_attempts_message'), context,
+                        isError: true);
+                    Navigator.pop(context);
+                    return;
+                  }
                   showCustomSnackBar(state.error, context, isError: true);
                 }
               },
@@ -186,6 +192,9 @@ class _OTPScreenState extends State<OTPScreen> {
                           return;
                         }
                         if (_tries == 4) {
+                          showCustomSnackBar(
+                              tr('otp_max_attempts_message'), context,
+                              isError: true);
                           Navigator.pop(context);
                           return;
                         }

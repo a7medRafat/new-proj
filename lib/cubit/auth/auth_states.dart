@@ -41,8 +41,9 @@ class ResendOtpLoadingState extends AuthStates {}
 class VerifyOtpSuccessState extends AuthStates {}
 
 class VerifyOtpErrorState extends AuthStates {
-  VerifyOtpErrorState(this.error);
+  VerifyOtpErrorState(this.error, {this.statusCode});
   String error;
+  int? statusCode;
 }
 
 class VerifyOtpLoadingState extends AuthStates {}

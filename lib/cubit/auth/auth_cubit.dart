@@ -138,12 +138,9 @@ class AuthCubit extends Cubit<AuthStates> {
         final String fcmToken = await getFCMToken() ?? '';
         updateFCM(fcmToken);
         emit(VerifyOtpSuccessState());
-      } else if (value.statusCode == 404) {
-        emit(VerifyOtpErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(VerifyOtpErrorState(data['message']));
       } else if (value.statusCode == 429) {
-        emit(VerifyOtpErrorState(tr('too_many_attempts')));
+        emit(VerifyOtpErrorState(tr('too_many_attempts'),
+            statusCode: value.statusCode));
       } else {
         if (data['message'] != null &&
             data['message'] is Map<String, dynamic>) {
