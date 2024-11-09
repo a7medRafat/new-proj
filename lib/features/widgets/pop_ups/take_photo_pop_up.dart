@@ -21,11 +21,13 @@ class TakePhotoPopUp extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           16.pw,
-          Text(
-            tr('put_image'),
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                fontWeight: FontWeight.w700),
+          Flexible(
+            child: Text(
+              tr('put_image'),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                  fontWeight: FontWeight.w700),
+            ),
           ),
           const Close()
         ],

@@ -25,6 +25,7 @@ import 'package:jai/features/widgets/cards/payment/credit_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/models/supplier_model.dart';
+import 'package:logger/logger.dart';
 import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 
 class PaymentScreen extends StatefulWidget {
@@ -63,7 +64,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   final bool _saveCard = false;
   int? _selectedCard;
   late List<CreditCard> _creditCards;
-
+  var logger = Logger();
   int _counter = 5;
   Timer? _timer;
 
@@ -129,7 +130,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   // }
   // _formKey.currentState?.save();
   // FocusScope.of(context).unfocus();
-  // debugPrint(_date);
+  // logger.d(_date);
   // return;
   // pay();
   // final PaymentsCubit paymentsCubit = PaymentsCubit.get(context);
@@ -198,7 +199,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       sessionId: sessionId,
     );
 
-    debugPrint(
+    logger.d(
         'Initiating payment for supplier: ${executePaymentRequest.suppliers?.first.supplierName}');
 
     // Execute the payment request
@@ -208,7 +209,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           ? MFLanguage.ENGLISH
           : MFLanguage.ARABIC,
       (invoiceId) {
-        debugPrint('Payment initiated, Invoice ID: $invoiceId');
+        logger.d('Payment initiated, Invoice ID: $invoiceId');
       },
     ).then((paymentResult) {
       // Ensure the result is not null
@@ -221,8 +222,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
       final paymentId =
           paymentResult.invoiceTransactions?.first.paymentId ?? '';
 
-      debugPrint(
-          'Payment Success: Invoice ID: $invoiceId, Payment ID: $paymentId');
+      logger
+          .d('Payment Success: Invoice ID: $invoiceId, Payment ID: $paymentId');
 
       if (widget.isReservation) {
         widget.submitReservation?.call(invoiceId, paymentId);
@@ -253,16 +254,16 @@ class _PaymentScreenState extends State<PaymentScreen> {
   //   );
   //   await MFSDK
   //       .initiateSession(initiateSessionRequest, (bin) {
-  //         debugPrint('hohohoho ${bin.toString()}');
+  //         logger.d('hohohoho ${bin.toString()}');
   //       })
   //       .then((value) => {
   //             // loadEmbeddedPayment(value),
   //             sessionId = value.sessionId,
   //             setState(() {}),
-  //             debugPrint('kokokokok ${value.toString()}'),
+  //             logger.d('kokokokok ${value.toString()}'),
   //           })
   //       .catchError(
-  //           (error) => {debugPrint('eroooooor ${error?.message ?? ''}')});
+  //           (error) => {logger.d('eroooooor ${error?.message ?? ''}')});
   // }
 
   Future<void> initiateSession() async {
@@ -294,7 +295,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       loadEmbeddedPayment(session);
       sessionId = session.sessionId;
 
-      debugPrint(
+      logger.d(
           'Session initiated with card brand: ${session.customerTokens?.first.cardBrand}');
     }).catchError((error) {
       // Display an error message if session initiation fails
@@ -310,7 +311,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   loadCardView(MFInitiateSessionResponse session) {
     widget.mfCardView!.load(session, (bin) {
-      debugPrint('binnnnnnn ${bin.toString()}');
+      logger.d('binnnnnnn ${bin.toString()}');
     });
   }
 
@@ -319,104 +320,95 @@ class _PaymentScreenState extends State<PaymentScreen> {
       children: [
         SingleChildScrollView(
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               SizedBox(
-                width: double.infinity,
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: widget.mfCardView,
-                ),
+                height: 600,
+                width: double.maxFinite,
+                child: widget.mfCardView,
               ),
               widget.isReservation
                   ? BlocConsumer<ReservationsCubit, ReservationsStates>(
                       listener: (context, state) async {
                         if (state is AddReservationErrorState) {
-                          showCustomSnackBar(
-                            state.error,
-                            context,
-                            isError: true,
-                            isToast: true,
-                          );
+                          showCustomSnackBar(state.error, context,
+                              isError: true, isToast: true);
                           if (state.statusCode == 401) {
                             Navigator.pushAndRemoveUntil(
-                              context,
-                              CupertinoPageRoute(
-                                  builder: (_) => const LoginScreen()),
-                              (route) => false,
-                            );
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) => const LoginScreen()),
+                                (route) => false);
                           }
                         } else if (state is AddReservationSuccessState) {
                           Navigator.push(
-                            context,
-                            CupertinoPageRoute(
-                              builder: (_) => SuccessfullyOrderedScreen(
-                                isReservation: widget.isReservation,
-                                members: widget.members,
-                              ),
-                            ),
-                          );
+                              context,
+                              CupertinoPageRoute(
+                                  builder: (_) => SuccessfullyOrderedScreen(
+                                        isReservation: widget.isReservation,
+                                        members: widget.members,
+                                      )));
                         }
                       },
                       builder: (context, state) {
                         if (state is AddReservationLoadingState) {
-                          return Center(child: AppProgressBar());
+                          return Center(
+                            child: AppProgressBar(),
+                          );
                         }
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: CustomButton(
-                            onTap: _submit,
-                            hasVibration: true,
-                            title: tr('confirm_pay'),
-                          ),
+                        return CustomButton(
+                          onTap: _submit,
+                          hasVibration: true,
+                          title: tr('confirm_pay'),
                         );
                       },
                     )
                   : BlocConsumer<OrdersCubit, OrdersStates>(
                       listener: (context, state) async {
                         if (state is ApplyOrderErrorState) {
-                          showCustomSnackBar(
-                            state.error,
-                            context,
-                            isError: true,
-                            isToast: true,
-                          );
+                          showCustomSnackBar(state.error, context,
+                              isError: true, isToast: true);
                           if (state.statusCode == 401) {
                             Navigator.pushAndRemoveUntil(
-                              context,
-                              CupertinoPageRoute(
-                                  builder: (_) => const LoginScreen()),
-                              (route) => false,
-                            );
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) => const LoginScreen()),
+                                (route) => false);
                           }
                         } else if (state is ApplyOrderSuccessState) {
                           Navigator.push(
-                            context,
-                            CupertinoPageRoute(
-                              builder: (_) => const SuccessfullyOrderedScreen(),
-                            ),
-                          );
+                              context,
+                              CupertinoPageRoute(
+                                  builder: (_) =>
+                                      const SuccessfullyOrderedScreen()));
                         }
                       },
                       builder: (context, state) {
                         if (state is ApplyOrderLoadingState) {
-                          return Center(child: AppProgressBar());
+                          return Center(
+                            child: AppProgressBar(),
+                          );
                         }
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: CustomButton(
-                            onTap: _submit,
-                            hasVibration: true,
-                            title: tr('confirm_pay'),
-                          ),
-                        );
+                        return _isLoading == false
+                            ? Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 12),
+                                child: CustomButton(
+                                  onTap: _submit,
+                                  hasVibration: true,
+                                  title: tr('confirm_pay'),
+                                ),
+                              )
+                            : SizedBox.shrink();
                       },
                     ),
-              SizedBox(height: 16),
+              20.ph,
             ],
           ),
         ),
-        if (_isLoading) Center(child: AppProgressBar()),
+        if (_isLoading)
+          Center(
+            child: AppProgressBar(),
+          ),
       ],
     );
   }
@@ -549,7 +541,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       ),
       // body: MyFatoorah(
       //   onResult: (response) {
-      //     debugPrint('kokokokoko ${response.status}');
+      //     logger.d('kokokokoko ${response.status}');
       //   },
       //   // afterPaymentBehaviour: AfterPaymentBehaviour.AfterCallbackExecution,
       //   request: MyfatoorahRequest.test(
@@ -698,7 +690,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       //                     }
       //                     // else if (state is ApplyPaymentPendingState ||
       //                     //     _counter == 0) {
-      //                     //   debugPrint('kokokokokokokok ');
+      //                     //   logger.d('kokokokokokokok ');
       //                     //
       //                     //   if (_counter == 0) {
       //                     //     final PaymentsCubit paymentsCubit =

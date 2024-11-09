@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:collection/collection.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flrx_validator/flrx_validator.dart';
 import 'package:flutter/cupertino.dart';
@@ -176,7 +177,6 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
     CarsCubit.get(context).getCarColors();
     final CarCubit cubit = CarCubit.get(context);
     _plateCharactersController.text = cubit.car.plate?.split(' ').first ?? '';
-    _carColor?.data = cubit.car.color ?? '';
     _carType = cubit.car.type ?? '';
     _plateNumberController.text = cubit.car.plate?.split(' ').last.trim() ?? '';
 
@@ -278,6 +278,12 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                     (route) => false);
                               }
                             }
+                            if (state is GetColorsSuccessState) {
+                              _carColor = state.colors.firstWhereOrNull(
+                                  (data) =>
+                                      data.id ==
+                                      CarCubit.get(context).car.color?.id!);
+                            }
                           },
                           builder: (context, state) {
                             if (state is GetColorsLoadingState) {
@@ -292,14 +298,15 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                 hintText: tr('enter_car_color'),
                                 onChanged: (v) {},
                                 onSaved: (color) => _carColor = color,
-                                //  validator: null,
-                                validator: Validator(
-                                  rules: [
-                                    RequiredRule(
-                                        validationMessage:
-                                            tr('car_color_validation')),
-                                  ],
-                                ).call,
+                                value: _carColor,
+                                validator: null,
+                                // Validator(
+                                //   rules: [
+                                //     RequiredRule(
+                                //         validationMessage:
+                                //             tr('car_color_validation')),
+                                //   ],
+                                // ).call,
                               );
                             } else {
                               return SizedBox.shrink();

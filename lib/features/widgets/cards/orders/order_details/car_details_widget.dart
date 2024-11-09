@@ -20,7 +20,7 @@ class CarDetailsWidget extends StatelessWidget {
         const SizedBox(height: 40, child: VerticalDivider()),
         CarDetailWidget(
           title: tr('car_color'),
-          data: car.color ?? '',
+          data: car.color?.data ?? '',
         ),
         const SizedBox(height: 40, child: VerticalDivider()),
         CarDetailWidget(

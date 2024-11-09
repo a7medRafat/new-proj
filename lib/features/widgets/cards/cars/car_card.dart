@@ -124,7 +124,7 @@ class CarCard extends StatelessWidget {
                           ),
                           CarDetailWidget(
                             title: tr('car_color'),
-                            data: cubit.car.color ?? '',
+                            data: cubit.car.color?.data ?? '',
                           ),
                         ],
                       ),

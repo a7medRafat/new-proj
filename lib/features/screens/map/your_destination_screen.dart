@@ -58,12 +58,9 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
   }
 
   _getData() async {
-    final BranchesCubit cubit = BranchesCubit.get(context);
-    final FavouriteLocationsCubit locationsCubit =
-        FavouriteLocationsCubit.get(context);
-
-    cubit.getBranches(isMap: true, location: _startLocation);
-    locationsCubit.getFavLocations();
+    BranchesCubit.get(context)
+        .getBranches(isMap: true, location: _startLocation);
+    FavouriteLocationsCubit.get(context).getFavLocations();
   }
 
   Future<void> _getLocation(
@@ -93,7 +90,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
           }
         }
       }
-      if (!mounted) return;
+      if (!context.mounted) return;
       final placeMarks = await placemarkFromCoordinates(
         (isStart ? _startLocation : _endLocation)?.latitude ?? 29.9728896,
         (isStart ? _startLocation : _endLocation)?.longitude ?? 31.2377344,
@@ -109,7 +106,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
       setState(() {});
     } catch (e) {
       _isLoading = false;
-      if (mounted) setState(() {});
+      if (context.mounted) setState(() {});
     }
   }
 
@@ -425,10 +422,12 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                 isLatLngRequired: true,
                                 getPlaceDetailWithLatLng:
                                     (Prediction prediction) {
-                                  _getLocation(
-                                      searchedLocation: LatLng(
-                                          double.parse(prediction.lat!),
-                                          double.parse(prediction.lng!)));
+                                  if (_toFocus) {
+                                    _getLocation(
+                                        searchedLocation: LatLng(
+                                            double.parse(prediction.lat!),
+                                            double.parse(prediction.lng!)));
+                                  }
                                 },
                                 itemClick: (Prediction prediction) {
                                   _toController.text = prediction.description!;
@@ -618,9 +617,12 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                   startLocation: _startLocation!,
                                   endLocation: _endLocation ?? _startLocation!),
                             ));
-                        _endLocation = null;
-                        _toController.text = '';
-                        setState(() {});
+                        setState(() {
+                          _endLocation = null;
+                          _toController.text = '';
+                          _fromFocus = false;
+                          _toFocus = false;
+                        });
                       },
                       title: tr('confirm'),
                     ),

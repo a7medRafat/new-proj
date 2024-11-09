@@ -1,10 +1,11 @@
+import 'package:jai/models/car_color_model.dart';
 import 'package:jai/models/image_model.dart';
 
 class CarModel {
   int? id;
   int? clientId;
   String? type;
-  String? color;
+  CarColorModel? color;
   String? plate;
   List<ImageModel>? images;
 
@@ -21,7 +22,7 @@ class CarModel {
     id = json['id'];
     clientId = json['client_id'];
     type = json['type'];
-    color = json['color'];
+    color = CarColorModel.fromJson(json['color']);
     plate = json['plate'];
     if (json['images'] != null) {
       images = [];
