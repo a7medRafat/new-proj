@@ -212,17 +212,18 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                 readOnly: true,
                                 onTap: () async {
                                   final date = await showDatePicker(
-                                    context: context,
-                                    firstDate: DateTime(1960),
-                                    lastDate:
-                                        DateTime(DateTime.now().year - 10),
-                                    initialDate:
-                                        DateTime(DateTime.now().year - 10),
-                                  );
+                                      context: context,
+                                      firstDate: DateTime(1960),
+                                      lastDate:
+                                          DateTime(DateTime.now().year - 10),
+                                      initialDate:
+                                          DateTime(DateTime.now().year - 10),
+                                      initialEntryMode:
+                                          DatePickerEntryMode.calendarOnly);
 
                                   if (date != null) {
                                     _birthdateController.text =
-                                        DateFormat('dd-MM-y', 'en')
+                                        DateFormat('DD/MM/YYYY', 'en')
                                             .format(date);
                                     setState(() {});
                                   }

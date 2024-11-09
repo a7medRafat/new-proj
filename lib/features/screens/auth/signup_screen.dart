@@ -198,6 +198,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         firstDate: DateTime(1960),
                         lastDate: DateTime(DateTime.now().year - 10),
                         initialDate: DateTime(DateTime.now().year - 10),
+                        initialEntryMode: DatePickerEntryMode.calendarOnly,
                       );
 
                       if (date != null) {

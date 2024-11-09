@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/wigets/app_progress_bar.dart';
@@ -19,6 +20,7 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/features/widgets/icon_buttons/floating_button.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class RestaurantsScreen extends StatefulWidget {
   const RestaurantsScreen(
@@ -52,7 +54,19 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
     super.initState();
     _selectedTab = widget.selectedTab ?? 0;
     if (!widget.fromFilter) _getData();
+
+    isOnMyWayEnable();
   }
+
+  Future<void> isOnMyWayEnable() async {
+    final SharedPreferences sharedPreferences =
+        await SharedPreferences.getInstance();
+
+    isOnMyWayActive =
+        sharedPreferences.getBool(AppConstants.onMyWayKey) ?? false;
+  }
+
+  bool? isOnMyWayActive = false;
 
   _getData() async {
     final BranchesCubit branchesCubit = BranchesCubit.get(context);
@@ -84,12 +98,14 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
           leading: const Back(),
           elevation: 0,
           actions: [
-            InkWell(
-                onTap: () => Navigator.push(
-                    context,
-                    CupertinoPageRoute(
-                        builder: (_) => const YourDestinationScreen())),
-                child: SvgPicture.asset('route'.toSvg)),
+            isOnMyWayActive == true
+                ? InkWell(
+                    onTap: () => Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                            builder: (_) => const YourDestinationScreen())),
+                    child: SvgPicture.asset('route'.toSvg))
+                : SizedBox.shrink(),
             8.pw,
             BlocBuilder<NotificationsCubit, NotificationsStates>(
                 builder: (context, state) {

@@ -8,8 +8,10 @@ environment:
 
 dependencies:
   animated_text_kit: ^4.2.2
+  board_datetime_picker: ^2.1.5
   cached_network_image: ^3.4.1
   carousel_slider: ^5.0.0
+  chucker_flutter: ^1.8.1
   collection: ^1.17.1
   cupertino_icons: ^1.0.6
   curved_labeled_navigation_bar: ^2.0.2

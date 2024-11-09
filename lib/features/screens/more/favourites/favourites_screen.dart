@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
@@ -15,6 +16,7 @@ import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class FavouritesScreen extends StatefulWidget {
   const FavouritesScreen({super.key});
@@ -35,6 +37,7 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
   void initState() {
     super.initState();
     _getData();
+    isOnMyWayEnable();
   }
 
   _getData() async {
@@ -44,6 +47,16 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
     branchesCubit.getFavBranches();
     mealsCubit.getFavMeals();
   }
+
+  Future<void> isOnMyWayEnable() async {
+    final SharedPreferences sharedPreferences =
+        await SharedPreferences.getInstance();
+
+    isOnMyWayActive =
+        sharedPreferences.getBool(AppConstants.onMyWayKey) ?? false;
+  }
+
+  bool? isOnMyWayActive = false;
 
   @override
   Widget build(BuildContext context) {
@@ -61,12 +74,14 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
           leading: const Back(),
           elevation: 0,
           actions: [
-            InkWell(
-                onTap: () => Navigator.push(
-                    context,
-                    CupertinoPageRoute(
-                        builder: (_) => const YourDestinationScreen())),
-                child: SvgPicture.asset('route'.toSvg)),
+            isOnMyWayActive == true
+                ? InkWell(
+                    onTap: () => Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                            builder: (_) => const YourDestinationScreen())),
+                    child: SvgPicture.asset('route'.toSvg))
+                : SizedBox.shrink(),
             8.pw,
             BlocBuilder<NotificationsCubit, NotificationsStates>(
                 builder: (context, state) {

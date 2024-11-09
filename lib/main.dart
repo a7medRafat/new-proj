@@ -1,3 +1,4 @@
+import 'package:chucker_flutter/chucker_flutter.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -97,6 +98,7 @@ class _MyAppState extends State<MyApp> {
             locale: context.locale,
             theme: LightAppTheme.get(),
             debugShowCheckedModeBanner: false,
+            navigatorObservers: [ChuckerFlutter.navigatorObserver],
             themeMode: darkMode ? ThemeMode.dark : ThemeMode.light,
             home: const SplashScreen(),
           );

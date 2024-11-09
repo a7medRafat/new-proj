@@ -10,6 +10,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/wigets/app_progress_bar.dart';
@@ -37,6 +38,7 @@ import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:quiver/strings.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -54,11 +56,21 @@ class _HomeScreenState extends State<HomeScreen> {
   String? _location;
   bool _isLoading = true;
   LatLng? _selectedLocation;
+  bool? isOnMyWayActive = false;
 
   @override
   void initState() {
     super.initState();
     _getData();
+    isOnMyWayEnable();
+  }
+
+  Future<void> isOnMyWayEnable() async {
+    final SharedPreferences sharedPreferences =
+        await SharedPreferences.getInstance();
+
+    isOnMyWayActive =
+        sharedPreferences.getBool(AppConstants.onMyWayKey) ?? false;
   }
 
   _getData() async {
@@ -246,18 +258,20 @@ class _HomeScreenState extends State<HomeScreen> {
                               ],
                             ),
                             16.ph,
-                            InkWell(
-                                onTap: () => Navigator.push(
-                                    context,
-                                    CupertinoPageRoute(
-                                        builder: (_) =>
-                                            const YourDestinationScreen())),
-                                child: Image.asset(
-                                  context.locale.languageCode == 'ar'
-                                      ? 'on_your_way_ar_img'.toPng
-                                      : 'on_your_way_img'.toPng,
-                                  width: double.infinity,
-                                )),
+                            isOnMyWayActive == true
+                                ? InkWell(
+                                    onTap: () => Navigator.push(
+                                        context,
+                                        CupertinoPageRoute(
+                                            builder: (_) =>
+                                                const YourDestinationScreen())),
+                                    child: Image.asset(
+                                      context.locale.languageCode == 'ar'
+                                          ? 'on_your_way_ar_img'.toPng
+                                          : 'on_your_way_img'.toPng,
+                                      width: double.infinity,
+                                    ))
+                                : SizedBox.shrink(),
                             16.ph,
                             Row(
                               children: [

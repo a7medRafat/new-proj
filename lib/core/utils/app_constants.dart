@@ -12,6 +12,7 @@ class AppConstants {
   static const String THEME = 'theme';
   static String? LANGUAGE;
   static const String onMyWayKey = "OnMyWay";
+  static const String deleteUserBtnKey = "deleteUser";
 }
 
 class ApiNames {

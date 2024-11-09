@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/wigets/app_progress_bar.dart';
@@ -30,6 +31,7 @@ import 'package:jai/features/widgets/cards/more/more_group_widget.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/pop_ups/confirm_cancel_popup.dart';
 import 'package:jai/features/widgets/pop_ups/confirm_popup.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibration/vibration.dart';
 
 class MoreScreen extends StatefulWidget {
@@ -43,8 +45,18 @@ class _MoreScreenState extends State<MoreScreen> {
   @override
   void initState() {
     super.initState();
-    GeneralCubit.get(context).getSettings();
+    isDeleteUserBtnEnable();
   }
+
+  Future<void> isDeleteUserBtnEnable() async {
+    final SharedPreferences sharedPreferences =
+        await SharedPreferences.getInstance();
+
+    isDeleteUserBtnActive =
+        sharedPreferences.getBool(AppConstants.deleteUserBtnKey) ?? false;
+  }
+
+  bool? isDeleteUserBtnActive = false;
 
   @override
   Widget build(BuildContext context) {
@@ -72,8 +84,8 @@ class _MoreScreenState extends State<MoreScreen> {
       },
       builder: (context, state) {
         final cubit = AuthCubit.get(context);
-        final NotificationsCubit notificationsCubit =
-            NotificationsCubit.get(context);
+        // final NotificationsCubit notificationsCubit =
+        //     NotificationsCubit.get(context);
         return Stack(
           children: [
             Image.asset(
@@ -260,9 +272,6 @@ class _MoreScreenState extends State<MoreScreen> {
                         : BlocBuilder<GeneralCubit, GeneralStates>(
                             builder: (context, state) {
                               // Access the settings from the state if loaded, or set default if not available
-                              final showDeleteAccount =
-                                  state is GetSettingsSuccessState &&
-                                      state.settings?.showDeleteAccount == true;
 
                               return MoreGroupWidget(
                                 title: 'help',
@@ -296,9 +305,9 @@ class _MoreScreenState extends State<MoreScreen> {
                                           const RateAppBottomSheet(),
                                     ),
                                     title: 'rate_app',
-                                    isLast: !showDeleteAccount,
+                                    isLast: !isDeleteUserBtnActive! == true,
                                   ),
-                                  if (showDeleteAccount)
+                                  if (isDeleteUserBtnActive == true)
                                     MoreCard(
                                       onTap: () async {
                                         if (await Vibration.hasVibrator() ??

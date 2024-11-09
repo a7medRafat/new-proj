@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:chucker_flutter/chucker_flutter.dart';
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
@@ -34,7 +35,10 @@ class DioHelper {
   //Singleton
   DioHelper._() {
     // Attach Logger
-    if (kDebugMode) dio.interceptors.add(_logger);
+    if (kDebugMode) {
+      dio.interceptors.add(_logger);
+      dio.interceptors.add(ChuckerDioInterceptor());
+    }
   }
 
   // Logger

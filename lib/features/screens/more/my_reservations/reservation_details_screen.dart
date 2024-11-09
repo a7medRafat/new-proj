@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/wigets/app_progress_bar.dart';
@@ -23,6 +24,7 @@ import 'package:jai/features/widgets/cards/reservations/reservation_details/rese
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:screenshot/screenshot.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ReservationDetailsScreen extends StatefulWidget {
   const ReservationDetailsScreen({super.key});
@@ -116,7 +118,18 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
   void initState() {
     super.initState();
     _getData();
+    isOnMyWayEnable();
   }
+
+  Future<void> isOnMyWayEnable() async {
+    final SharedPreferences sharedPreferences =
+        await SharedPreferences.getInstance();
+
+    isOnMyWayActive =
+        sharedPreferences.getBool(AppConstants.onMyWayKey) ?? false;
+  }
+
+  bool? isOnMyWayActive = false;
 
   _getData() async {
     final cubit = ReservationCubit.get(context);
@@ -140,12 +153,14 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
           leading: const Back(),
           elevation: 0,
           actions: [
-            InkWell(
-                onTap: () => Navigator.push(
-                    context,
-                    CupertinoPageRoute(
-                        builder: (_) => const YourDestinationScreen())),
-                child: SvgPicture.asset('route'.toSvg)),
+            isOnMyWayActive == true
+                ? InkWell(
+                    onTap: () => Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                            builder: (_) => const YourDestinationScreen())),
+                    child: SvgPicture.asset('route'.toSvg))
+                : SizedBox.shrink(),
             // 8.pw,
             // InkWell(
             // onTap: () => Navigator.push(context,
