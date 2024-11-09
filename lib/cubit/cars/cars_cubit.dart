@@ -89,9 +89,14 @@ class CarsCubit extends Cubit<CarsStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
+        // final tmpMap = data['data'].entries.map((entry) {
+        //   num id = num.parse(entry.key);
+        //   String data = entry.value;
+        //   return {'id': id, 'data': data};
+        // });
+
         colors = data['data']
-            .map<CarColorModel>(
-                (notification) => CarColorModel.fromJson(notification))
+            .map<CarColorModel>((color) => CarColorModel.fromJson(color))
             .toList();
 
         emit(GetColorsSuccessState(

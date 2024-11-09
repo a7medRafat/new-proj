@@ -39,13 +39,14 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   bool _autoValidate = false;
   final TextEditingController _plateCharactersController =
       TextEditingController();
+
+  final TextEditingController _plateNumberController = TextEditingController();
   bool _plateCharactersNotSet = false;
   bool _imagesNotSet = false;
   int pinLength = 3;
   bool hasError = false;
   String? _carType;
-  int? _carColor;
-  String? _carPlateNumbers;
+  CarColorModel? _carColor;
   final List<XFile> _images = [];
   final List<ImageModel> _uploadedImages = [];
 
@@ -70,8 +71,8 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
     if (_plateCharactersController.text.length < 2 ||
-        ((_carPlateNumbers?.length ?? 0) < 3) ||
-        (_carPlateNumbers?.length ?? 0) > 12) {
+        ((_plateNumberController.text.length ?? 0) < 3) ||
+        (_plateNumberController.text.length ?? 0) > 12) {
       showCustomSnackBar(tr('car_plate_validation'), context, isToast: true);
       return;
     }
@@ -79,8 +80,8 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
     final CarCubit cubit = CarCubit.get(context);
     cubit.editCar(
       type: _carType ?? '',
-      color: _carColor ?? 0,
-      plate: '${_plateCharactersController.text} $_carPlateNumbers',
+      color: _carColor?.id ?? 0,
+      plate: '${_plateCharactersController.text} $_plateNumberController',
       images: _images,
     );
   }
@@ -175,9 +176,9 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
     CarsCubit.get(context).getCarColors();
     final CarCubit cubit = CarCubit.get(context);
     _plateCharactersController.text = cubit.car.plate?.split(' ').first ?? '';
-    _carColor = cubit.car.color ?? 0;
+    _carColor?.data = cubit.car.color ?? '';
     _carType = cubit.car.type ?? '';
-    _carPlateNumbers = cubit.car.plate?.split(' ').last ?? '';
+    _plateNumberController.text = cubit.car.plate?.split(' ').last.trim() ?? '';
 
     if (_uploadedImages.isEmpty) {
       _uploadedImages.addAll(cubit.car.images ?? []);
@@ -269,6 +270,13 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                             if (state is GetColorsErrorState) {
                               showCustomSnackBar(state.error, context,
                                   isError: true);
+                              if (state.statusCode == 401) {
+                                Navigator.pushAndRemoveUntil(
+                                    context,
+                                    CupertinoPageRoute(
+                                        builder: (_) => const LoginScreen()),
+                                    (route) => false);
+                              }
                             }
                           },
                           builder: (context, state) {
@@ -354,8 +362,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                               flex: 5,
                               child: InputFormField(
                                 readOnly: state is AddCarLoadingState,
-                                onSaved: (carPlateNumbers) =>
-                                    _carPlateNumbers = carPlateNumbers,
+                                controller: _plateNumberController,
                                 keyboardType: TextInputType.number,
                                 hintText: tr('enter_car_plate_number'),
                                 inputFormatters: [
@@ -367,7 +374,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                     RequiredRule(
                                         validationMessage:
                                             tr('car_plate_numbers_validation')),
-                                    MinLengthRule(4,
+                                    MinLengthRule(1,
                                         validationMessage: tr(
                                             'car_plate_max_length_validation')),
                                     // MaxLengthRule(4,

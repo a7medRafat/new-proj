@@ -47,7 +47,7 @@
   "car_type_validation": "Please enter car type",
   "image_size_validation": "Images can't exceed 5MB",
   "image_count_validation": "You can add up to 5 images only",
-  "car_plate_max_length_validation": "Invalid car plate number. Please enter at least one number.",
+"car_plate_max_length_validation": "Invalid plate number.",
   "car_color_max_length_validation": "Please enter car color with maximum 25 characters",
   "car_type_max_length_validation": "Please enter car type with maximum 25 characters",
   "card_ending_with": "Card ending with {number}",

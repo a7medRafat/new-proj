@@ -45,10 +45,17 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   int pinLength = 3;
   bool hasError = false;
   String? _carType;
-  int? _carColor;
+  CarColorModel? _carColor;
   String? _carPlateNumbers;
+  late CarsCubit cubit;
 
   final List<XFile> _images = [];
+
+  @override
+  void initState() {
+    super.initState();
+    CarsCubit.get(context).getCarColors();
+  }
 
   _submit() async {
     if (!_formKey.currentState!.validate() ||
@@ -68,13 +75,6 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
       return;
     }
 
-    @override
-    void initState() {
-      super.initState();
-
-      CarsCubit.get(context).getCarColors();
-    }
-
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
 
@@ -88,7 +88,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
     CarsCubit cubit = CarsCubit.get(context);
     cubit.addCar(
         type: _carType ?? '',
-        color: _carColor ?? 0,
+        color: _carColor?.id ?? 0,
         plate: '${_plateCharactersController.text} $_carPlateNumbers',
         images: _images);
   }
@@ -260,6 +260,13 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                             if (state is GetColorsErrorState) {
                               showCustomSnackBar(state.error, context,
                                   isError: true);
+                              if (state.statusCode == 401) {
+                                Navigator.pushAndRemoveUntil(
+                                    context,
+                                    CupertinoPageRoute(
+                                        builder: (_) => const LoginScreen()),
+                                    (route) => false);
+                              }
                             }
                           },
                           builder: (context, state) {

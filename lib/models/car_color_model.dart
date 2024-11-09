@@ -1,16 +1,16 @@
-
 class CarColorModel {
   int? id;
-  String? colorName;
+  String? data;
 
-  CarColorModel({
-    this.id,
-    this.colorName,
-  });
+  CarColorModel({this.id, this.data});
 
   CarColorModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    colorName = json['color_name'];
+    data = json['name'];
+  }
+
+  @override
+  String toString() {
+    return data ?? '';
   }
 }
-

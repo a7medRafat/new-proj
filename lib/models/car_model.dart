@@ -4,7 +4,7 @@ class CarModel {
   int? id;
   int? clientId;
   String? type;
-  int? color;
+  String? color;
   String? plate;
   List<ImageModel>? images;
 
