@@ -5,6 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
@@ -75,9 +76,7 @@ class SearchScreen extends SearchDelegate<String> {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return Center(
-            child: Platform.isAndroid
-                ? const CircularProgressIndicator()
-                : const CupertinoActivityIndicator(),
+            child: AppProgressBar(),
           );
         }
 
@@ -90,17 +89,18 @@ class SearchScreen extends SearchDelegate<String> {
                   fontWeight: FontWeight.w700),
             ),
           );
+        } else {
+          return snapshot.data != null
+              ? ListView.builder(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 12.0, vertical: 24),
+                  itemCount: snapshot.data?.length ?? 0,
+                  itemBuilder: (content, index) => BlocProvider<BranchCubit>(
+                      create: (_) => BranchCubit(snapshot.data![index]),
+                      child: RestaurantCard(branch: snapshot.data![index])),
+                )
+              : Container();
         }
-        return snapshot.data != null
-            ? ListView.builder(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12.0, vertical: 24),
-                itemCount: snapshot.data?.length ?? 0,
-                itemBuilder: (content, index) => BlocProvider<BranchCubit>(
-                    create: (_) => BranchCubit(snapshot.data![index]),
-                    child: RestaurantCard(branch: snapshot.data![index])),
-              )
-            : Container();
       },
     );
   }

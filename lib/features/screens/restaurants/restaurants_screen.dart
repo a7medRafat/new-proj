@@ -64,8 +64,10 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
     final SharedPreferences sharedPreferences =
         await SharedPreferences.getInstance();
 
-    isOnMyWayActive =
-        sharedPreferences.getBool(AppConstants.onMyWayKey) ?? false;
+    setState(() {
+      isOnMyWayActive =
+          sharedPreferences.getBool(AppConstants.onMyWayKey) ?? false;
+    });
   }
 
   bool? isOnMyWayActive = false;
@@ -151,7 +153,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                     ? cubit.filterBranches
                     : cubit.branches;
 
-            filterList = branchesList!.where(_isBranchEligible).toList();
+            filterList = branchesList?.where(_isBranchEligible).toList() ?? [];
 
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),

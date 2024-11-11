@@ -24,13 +24,15 @@ import 'package:jai/features/widgets/form_widgets/simple_dropdown.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 import 'package:jai/features/widgets/pop_ups/take_photo_pop_up.dart';
 import 'package:jai/models/car_color_model.dart';
+import 'package:jai/models/car_model.dart';
 import 'package:jai/models/image_model.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
 import 'package:quiver/strings.dart';
 
 class EditCarBottomSheet extends StatefulWidget {
-  const EditCarBottomSheet({super.key});
+  const EditCarBottomSheet({super.key, required this.car});
 
+  final CarModel car;
   @override
   State<EditCarBottomSheet> createState() => _EditCarBottomSheetState();
 }
@@ -78,8 +80,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
       return;
     }
 
-    final CarCubit cubit = CarCubit.get(context);
-    cubit.editCar(
+    CarCubit.get(context).editCar(
       type: _carType ?? '',
       color: _carColor?.id ?? 0,
       plate: '${_plateCharactersController.text} $_plateNumberController',
@@ -97,13 +98,12 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   }
 
   _removeUploadedImage(int id) {
-    if (_uploadedImages.length == 1) {
-      showCustomSnackBar(tr('delete_car_images_validation'), context,
-          isError: true, isToast: true);
-      return;
-    }
-    final CarCubit cubit = CarCubit.get(context);
-    cubit.deleteCarImage(id);
+    // if (_uploadedImages.length == 1) {
+    //   showCustomSnackBar(tr('delete_car_images_validation'), context,
+    //       isError: true, isToast: true);
+    //   return;
+    // }
+    // CarCubit.get(context).deleteCarImage(id);
     _uploadedImages.removeWhere((image) => image.id == id);
     setState(() {});
   }
@@ -175,13 +175,13 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   void initState() {
     super.initState();
     CarsCubit.get(context).getCarColors();
-    final CarCubit cubit = CarCubit.get(context);
-    _plateCharactersController.text = cubit.car.plate?.split(' ').first ?? '';
-    _carType = cubit.car.type ?? '';
-    _plateNumberController.text = cubit.car.plate?.split(' ').last.trim() ?? '';
+    _plateCharactersController.text = widget.car.plate?.split(' ').first ?? '';
+    _carType = widget.car.type ?? '';
+    _plateNumberController.text =
+        widget.car.plate?.split(' ').last.trim() ?? '';
 
     if (_uploadedImages.isEmpty) {
-      _uploadedImages.addAll(cubit.car.images ?? []);
+      _uploadedImages.addAll(widget.car.images ?? []);
     }
   }
 
@@ -280,9 +280,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                             }
                             if (state is GetColorsSuccessState) {
                               _carColor = state.colors.firstWhereOrNull(
-                                  (data) =>
-                                      data.id ==
-                                      CarCubit.get(context).car.color?.id!);
+                                  (data) => data.id == widget.car.color?.id!);
                             }
                           },
                           builder: (context, state) {
@@ -293,7 +291,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                             } else if (state is GetColorsSuccessState) {
                               return SimpleDropDown<CarColorModel>(
                                 list: state.colors,
-                                // above: true,
+                                above: true,
                                 labelText: tr('car_color'),
                                 hintText: tr('enter_car_color'),
                                 onChanged: (v) {},

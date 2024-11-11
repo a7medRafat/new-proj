@@ -52,8 +52,10 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
     final SharedPreferences sharedPreferences =
         await SharedPreferences.getInstance();
 
-    isOnMyWayActive =
-        sharedPreferences.getBool(AppConstants.onMyWayKey) ?? false;
+    setState(() {
+      isOnMyWayActive =
+          sharedPreferences.getBool(AppConstants.onMyWayKey) ?? false;
+    });
   }
 
   bool? isOnMyWayActive = false;

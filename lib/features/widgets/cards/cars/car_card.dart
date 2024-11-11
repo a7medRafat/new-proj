@@ -10,6 +10,7 @@ import 'package:jai/cubit/cars/car_cubit.dart';
 import 'package:jai/cubit/cars/cars_states.dart';
 import 'package:jai/features/widgets/bottom_sheets/cars/edit_car_bottom_sheet.dart';
 import 'package:jai/features/widgets/cards/car/car_detail_widget.dart';
+import 'package:jai/models/car_model.dart';
 import 'package:vibration/vibration.dart';
 
 class CarCard extends StatelessWidget {
@@ -18,23 +19,23 @@ class CarCard extends StatelessWidget {
       this.selector = false,
       this.selected = false,
       this.onTap,
-      required this.onDelete});
+      required this.onDelete,
+      required this.car});
 
   final bool selector;
   final bool selected;
   final VoidCallback? onTap;
   final Function(int) onDelete;
+  final CarModel car;
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CarCubit, CarsStates>(builder: (context, state) {
-      final CarCubit cubit = CarCubit.get(context);
-
       return InkWell(
         onTap: onTap,
         child: Slidable(
           enabled: !selector,
-          key: ValueKey(cubit.car.id!.toString()),
+          key: ValueKey(car.id!.toString()),
           endActionPane: ActionPane(
             motion: const BehindMotion(),
             children: [
@@ -44,7 +45,7 @@ class CarCard extends StatelessWidget {
                     if (await Vibration.hasVibrator() ?? false) {
                       Vibration.vibrate(duration: 100);
                     }
-                    onDelete(cubit.car.id!);
+                    onDelete(car.id!);
                   },
                   child: Container(
                     margin: const EdgeInsets.only(bottom: 16),
@@ -92,7 +93,10 @@ class CarCard extends StatelessWidget {
             child: Row(
               children: [
                 CachedNetworkImage(
-                  imageUrl: cubit.car.images?.first.imagePath ?? '',
+                  imageUrl:
+                      (car.images != null && car.images?.isNotEmpty == true)
+                          ? car.images!.first.imagePath ?? ''
+                          : '',
                   height: 108,
                   width: 108,
                   fit: BoxFit.cover,
@@ -120,11 +124,11 @@ class CarCard extends StatelessWidget {
                         children: [
                           CarDetailWidget(
                             title: tr('car_type'),
-                            data: cubit.car.type ?? '',
+                            data: car.type ?? '',
                           ),
                           CarDetailWidget(
                             title: tr('car_color'),
-                            data: cubit.car.color?.data ?? '',
+                            data: car.color?.data ?? '',
                           ),
                         ],
                       ),
@@ -135,7 +139,7 @@ class CarCard extends StatelessWidget {
                         children: [
                           CarDetailWidget(
                             title: tr('car_plate'),
-                            data: cubit.car.plate ?? '',
+                            data: car.plate ?? '',
                           ),
                           if (!selector)
                             TextButton(
@@ -146,8 +150,8 @@ class CarCard extends StatelessWidget {
                                 useSafeArea: true,
                                 builder: (builder) =>
                                     BlocProvider<CarCubit>.value(
-                                        value: cubit,
-                                        child: const EditCarBottomSheet()),
+                                        value: CarCubit.get(context),
+                                        child: EditCarBottomSheet(car: car)),
                               ),
                               child: Text(
                                 tr('edit'),

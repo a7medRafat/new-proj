@@ -111,6 +111,7 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                                       (car) => BlocProvider<CarCubit>(
                                         create: (_) => CarCubit(car),
                                         child: CarCard(
+                                          car: car,
                                           onTap: () {
                                             _selectedCar = car;
                                             setState(() {});

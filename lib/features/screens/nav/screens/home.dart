@@ -69,8 +69,10 @@ class _HomeScreenState extends State<HomeScreen> {
     final SharedPreferences sharedPreferences =
         await SharedPreferences.getInstance();
 
-    isOnMyWayActive =
-        sharedPreferences.getBool(AppConstants.onMyWayKey) ?? false;
+    setState(() {
+      isOnMyWayActive =
+          sharedPreferences.getBool(AppConstants.onMyWayKey) ?? false;
+    });
   }
 
   _getData() async {
