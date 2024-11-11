@@ -149,8 +149,6 @@ class _TimeWidgetState extends State<TimeWidget> {
                             widget.onShiftChanged!(_tmpShiftId!);
                           },
                           tabs: tabs!,
-                          isSmall: true,
-                          takeFullSize: true,
                         )),
                   );
                 },

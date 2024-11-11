@@ -1,14 +1,13 @@
 name: jai
 description: A new Flutter project.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
-version: 1.0.50+050
+version: 1.0.51+051
 
 environment:
   sdk: '>=3.0.5 <4.0.0'
 
 dependencies:
   animated_text_kit: ^4.2.2
-  board_datetime_picker: ^2.1.5
   cached_network_image: ^3.4.1
   carousel_slider: ^5.0.0
   chucker_flutter: ^1.8.1

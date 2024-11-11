@@ -129,7 +129,6 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                         _selectedTab = value;
                                         setState(() {});
                                       },
-                                      takeFullSize: true,
                                       tabs: _tabs),
                               ],
                             ),

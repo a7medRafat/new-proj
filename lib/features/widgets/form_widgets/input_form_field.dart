@@ -130,6 +130,7 @@ class InputFormField extends StatelessWidget {
                           fit: BoxFit.scaleDown,
                         ),
                       ),
+                      8.pw,
                       Text(
                         '+966',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(

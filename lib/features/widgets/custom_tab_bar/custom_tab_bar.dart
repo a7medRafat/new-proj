@@ -2,19 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 
 class CustomTabBar extends StatefulWidget {
-  const CustomTabBar(
-      {super.key,
-      required this.onTap,
-      required this.tabs,
-      this.selectedTab,
-      this.takeFullSize = false,
-      this.isSmall = false});
+  const CustomTabBar({
+    super.key,
+    required this.onTap,
+    required this.tabs,
+    this.selectedTab,
+  });
 
   final List<String> tabs;
   final int? selectedTab;
   final Function(int) onTap;
-  final bool takeFullSize;
-  final bool isSmall;
 
   @override
   State<CustomTabBar> createState() => _CustomTabBarState();

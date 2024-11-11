@@ -156,13 +156,13 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                 child: Column(
                   children: [
                     CustomTabBar(
-                        onTap: (value) {
-                          if (_selectedTab == value) return;
-                          _selectedTab = value;
-                          setState(() {});
-                        },
-                        tabs: tabs,
-                        takeFullSize: true),
+                      onTap: (value) {
+                        if (_selectedTab == value) return;
+                        _selectedTab = value;
+                        setState(() {});
+                      },
+                      tabs: tabs,
+                    ),
                     Expanded(
                       child: state is GetOrdersLoadingState
                           ? Center(

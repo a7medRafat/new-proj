@@ -78,13 +78,11 @@ class SettingsModel {
     addressLong = json['address_long'];
     showDeleteAccount = json['show_delete_account'];
     isOnMyWayVisible = json["on_my_way"];
-    saveData(isOnMyWayVisible == true, showDeleteAccount == true);
+    saveData(isOnMyWayVisible == true);
   }
 
-  static Future<void> saveData(
-      bool isOnMyWayVisible, bool showDeleteAccount) async {
+  static Future<void> saveData(bool isOnMyWayVisible) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setBool(AppConstants.onMyWayKey, isOnMyWayVisible);
-    prefs.setBool(AppConstants.deleteUserBtnKey, showDeleteAccount);
   }
 }

@@ -187,15 +187,14 @@ class _PaymentScreenState extends State<PaymentScreen> {
     // Create the payment request with session ID and supplier details
     final executePaymentRequest = MFExecutePaymentRequest(
       invoiceValue: widget.total,
-      // suppliers: [
-      //   MFSupplier(
-      //     supplierCode: 57,
-      //     //  supplierName: ,
-      //     //  depositShare: ,
-      //     //  invoiceShare: ,
-      //     //  proposedShare:
-      //   ),
-      // ],
+      suppliers: [
+        MFSupplier(
+            supplierCode: widget.supplierDetails?.id,
+            supplierName: widget.supplierDetails?.name,
+            depositShare: widget.supplierDetails?.depositShare,
+            invoiceShare: widget.supplierDetails?.invoiceShare,
+            proposedShare: widget.supplierDetails?.proposedShare),
+      ],
       sessionId: sessionId,
     );
 

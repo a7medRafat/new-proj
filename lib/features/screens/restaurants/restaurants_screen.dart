@@ -20,6 +20,7 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/features/widgets/icon_buttons/floating_button.dart';
+import 'package:jai/models/branch_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class RestaurantsScreen extends StatefulWidget {
@@ -42,6 +43,7 @@ class RestaurantsScreen extends StatefulWidget {
 class _RestaurantsScreenState extends State<RestaurantsScreen> {
   int? _selectedTab;
 
+  List<BranchModel> filterList = [];
   final List<String> _tabs = [
     tr('all'),
     tr('pick_up'),
@@ -79,6 +81,19 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
       branchesCubit.getAllBranches(location: locationCubit.selectedLocation);
     } else {
       branchesCubit.getBranches(location: locationCubit.selectedLocation);
+    }
+  }
+
+  bool _isBranchEligible(BranchModel branch) {
+    switch (_selectedTab) {
+      case 1:
+        return branch.receiving ?? false;
+      case 2:
+        return branch.carDelivering ?? false;
+      case 3:
+        return branch.tableBooking ?? false;
+      default:
+        return true;
     }
   }
 
@@ -136,6 +151,8 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                     ? cubit.filterBranches
                     : cubit.branches;
 
+            filterList = branchesList!.where(_isBranchEligible).toList();
+
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               child: Column(
@@ -152,7 +169,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                     child: state is GetBranchesLoadingState ||
                             state is GetSpecialOfferBranchesLoadingState
                         ? Center(child: AppProgressBar())
-                        : (branchesList?.isEmpty ?? true)
+                        : (filterList.isEmpty)
                             ? Center(
                                 child: Text(
                                   tr('no_data'),
@@ -169,20 +186,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                                 physics: const BouncingScrollPhysics(),
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 20),
-                                children: branchesList!
-                                    .where((branch) {
-                                      // Simplified filtering logic for the selected tab
-                                      switch (_selectedTab) {
-                                        case 1:
-                                          return branch.receiving ?? false;
-                                        case 2:
-                                          return branch.carDelivering ?? false;
-                                        case 3:
-                                          return branch.tableBooking ?? false;
-                                        default:
-                                          return true;
-                                      }
-                                    })
+                                children: filterList
                                     .map((branch) => BlocProvider<BranchCubit>(
                                           create: (_) => BranchCubit(branch),
                                           child: RestaurantCard(branch: branch),

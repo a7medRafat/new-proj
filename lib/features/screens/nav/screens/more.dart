@@ -45,18 +45,7 @@ class _MoreScreenState extends State<MoreScreen> {
   @override
   void initState() {
     super.initState();
-    isDeleteUserBtnEnable();
   }
-
-  Future<void> isDeleteUserBtnEnable() async {
-    final SharedPreferences sharedPreferences =
-        await SharedPreferences.getInstance();
-
-    isDeleteUserBtnActive =
-        sharedPreferences.getBool(AppConstants.deleteUserBtnKey) ?? false;
-  }
-
-  bool? isDeleteUserBtnActive = false;
 
   @override
   Widget build(BuildContext context) {
@@ -305,32 +294,31 @@ class _MoreScreenState extends State<MoreScreen> {
                                           const RateAppBottomSheet(),
                                     ),
                                     title: 'rate_app',
-                                    isLast: !isDeleteUserBtnActive! == true,
+                                    isLast: false,
                                   ),
-                                  if (isDeleteUserBtnActive == true)
-                                    MoreCard(
-                                      onTap: () async {
-                                        if (await Vibration.hasVibrator() ??
-                                            false) {
-                                          Vibration.vibrate(duration: 100);
-                                        }
-                                        if (!mounted) return;
-                                        showDialog(
-                                          context: context,
-                                          builder: (_) => ConfirmPopUp(
-                                            title: tr('sure_delete'),
-                                            onConfirm: () {
-                                              Navigator.pop(context);
-                                              cubit.deleteAccount();
-                                            },
-                                          ),
-                                        );
-                                      },
-                                      title: 'delete_account',
-                                      isRed: true,
-                                      withoutIcon: true,
-                                      isLast: true,
-                                    ),
+                                  MoreCard(
+                                    onTap: () async {
+                                      if (await Vibration.hasVibrator() ??
+                                          false) {
+                                        Vibration.vibrate(duration: 100);
+                                      }
+                                      if (!mounted) return;
+                                      showDialog(
+                                        context: context,
+                                        builder: (_) => ConfirmPopUp(
+                                          title: tr('sure_delete'),
+                                          onConfirm: () {
+                                            Navigator.pop(context);
+                                            cubit.deleteAccount();
+                                          },
+                                        ),
+                                      );
+                                    },
+                                    title: 'delete_account',
+                                    isRed: true,
+                                    withoutIcon: true,
+                                    isLast: true,
+                                  ),
                                 ],
                               );
                             },

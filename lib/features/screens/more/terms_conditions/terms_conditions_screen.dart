@@ -29,64 +29,75 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          title: Text(
-            tr('terms_conditions'),
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
-                fontWeight: FontWeight.w700),
+    return SafeArea(
+      child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            title: Text(
+              tr('terms_conditions'),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                  fontWeight: FontWeight.w700),
+            ),
+            leading: const Back(),
+            elevation: 0,
           ),
-          leading: const Back(),
-          elevation: 0,
-        ),
-        body: BlocConsumer<GeneralCubit, GeneralStates>(
-          listener: (context, state) {
-            if (state is GetSettingsErrorState) {
-              showCustomSnackBar(state.error, context, isError: true);
-              Navigator.pop(context);
-            }
-          },
-          builder: (context, state) {
-            if (state is GetSettingsLoadingState) {
-              return Center(
-                child: AppProgressBar(),
-              );
-            } else if (state is GetSettingsSuccessState) {
-              final termsText = context.locale.languageCode == 'ar'
-                  ? state.settings?.termsAr ?? ''
-                  : state.settings?.termsEn ?? '';
-              return isBlank(termsText)
-                  ? Center(
-                      child: Text(
-                        tr('no_data'),
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_LARGE,
-                            fontWeight: FontWeight.w700),
-                      ),
-                    )
-                  : SingleChildScrollView(
-                      physics: const BouncingScrollPhysics(),
-                      padding: const EdgeInsets.all(16),
-                      child: Row(
-                        children: [
-                          Text(
-                            htmlToString(termsText),
-                            style: Theme.of(context)
-                                .textTheme
-                                .displayMedium!
-                                .copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                    fontWeight: FontWeight.w600),
+          body: BlocConsumer<GeneralCubit, GeneralStates>(
+            listener: (context, state) {
+              if (state is GetSettingsErrorState) {
+                showCustomSnackBar(state.error, context, isError: true);
+                Navigator.pop(context);
+              }
+            },
+            builder: (context, state) {
+              if (state is GetSettingsLoadingState) {
+                return Center(
+                  child: AppProgressBar(),
+                );
+              } else if (state is GetSettingsSuccessState) {
+                final termsText = context.locale.languageCode == 'ar'
+                    ? state.settings?.termsAr ?? ''
+                    : state.settings?.termsEn ?? '';
+                return isBlank(termsText)
+                    ? Center(
+                        child: Text(
+                          tr('no_data'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyLarge
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                                  fontWeight: FontWeight.w700),
+                        ),
+                      )
+                    : SingleChildScrollView(
+                        physics: const BouncingScrollPhysics(),
+                        padding: const EdgeInsets.all(16),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  htmlToString(termsText),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayMedium!
+                                      .copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w600),
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                    );
-            } else {
-              return SizedBox.shrink();
-            }
-          },
-        ));
+                        ),
+                      );
+              } else {
+                return SizedBox.shrink();
+              }
+            },
+          )),
+    );
   }
 }

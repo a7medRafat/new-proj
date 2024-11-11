@@ -206,7 +206,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
     emit(GetSpecialOfferBranchesLoadingState());
     final token = await UserModel.getToken;
 
-    specialOfferBranches = null;
+    specialOfferBranches = [];
     await _api
         .getData(
       ApiNames.getSpecialOfferBranches,
