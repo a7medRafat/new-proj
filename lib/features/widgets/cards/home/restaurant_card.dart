@@ -110,7 +110,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                         imageUrl: branchCubit.branch.logo ?? '',
                         width: 200.w,
                         height: 100.h,
-                        fit: BoxFit.fill,
+                        fit: BoxFit.cover,
                         progressIndicatorBuilder:
                             (context, url, downloadProgress) => Center(
                                 child: SizedBox(

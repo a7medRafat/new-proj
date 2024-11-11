@@ -5,7 +5,12 @@ class SupplierModel {
   num? invoiceShare;
   num? proposedShare;
 
-  SupplierModel({this.id, this.name});
+  SupplierModel(
+      {this.id,
+      this.name,
+      this.depositShare,
+      this.invoiceShare,
+      this.proposedShare});
 
   SupplierModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];

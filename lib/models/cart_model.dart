@@ -6,7 +6,7 @@ import 'package:jai/models/supplier_model.dart';
 
 class CartModel {
   int? id;
-  SupplierModel? supplierDetails;
+  List<SupplierModel>? supplierDetails;
   int? branchId;
   int? deliveryTypeId;
   bool? isBranchCarDelivering;
@@ -14,6 +14,7 @@ class CartModel {
   int? carId;
   String? processingTime;
   num? amount;
+  num? invoiceShare;
   num? discountAmount;
   List<CartDetails>? details;
   CouponModel? coupon;
@@ -34,19 +35,21 @@ class CartModel {
       this.paymentSummary,
       this.coupon,
       this.car,
+      this.invoiceShare,
       this.details});
 
   CartModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    if (json['supplier_details'] != null) {
-      supplierDetails = SupplierModel.fromJson(json['supplier_details']);
-    }
+    supplierDetails = json['supplier_details'].forEach((supplier) {
+      SupplierModel.fromJson(supplier);
+    });
     branchId = json['branchId'];
     deliveryTypeId = json['delivery_type_id'];
     deliveryType = json['delivery_type'];
     isBranchCarDelivering = json['is_branch_car_delivering'];
     carId = json['car_id'];
     processingTime = json['processing_time'];
+    invoiceShare = json['invoiceShare'];
     amount = json['amount'];
     discountAmount = json['discount'];
     if (json['details'] != null) {

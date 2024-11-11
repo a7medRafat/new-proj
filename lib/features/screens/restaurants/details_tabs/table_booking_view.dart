@@ -9,6 +9,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
@@ -23,6 +24,7 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_details/bookin
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
+import 'package:jai/models/supplier_model.dart';
 import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 import 'package:quiver/strings.dart';
 
@@ -63,53 +65,53 @@ class _TableBookingViewState extends State<TableBookingView> {
     final cubit = ReservationsCubit.get(context);
     final branchCubit = BranchCubit.get(context);
 
-    if (branchCubit.branch.bookingFees != null &&
-        branchCubit.branch.bookingFees != 0) {
-      Navigator.push(
-          context,
-          CupertinoPageRoute(
-              builder: (_) => PaymentScreen(
-                    isReservation: true,
-                    members: _membersCount,
-                    mfCardView: mfCardView,
-                    supplierDetails: branchCubit.branch.supplierDetails,
-                    total: 15,
-                    submitReservation: (invoiceId, paymentId) {
-                      cubit.addReservation(
-                        name: _name,
-                        branchId: branchCubit.branch.id,
-                        date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
-                        membersCount: _membersCount,
-                        note: _notes,
-                        phone: _phone!.startsWith('966')
-                            ? _phone?.replaceRange(0, 3, '')
-                            : _phone,
-                        shift: _selectedShift,
-                        tablePosition: _tablePosition,
-                        invoiceId: invoiceId,
-                        paymentId: paymentId,
-                        timeFrom: _selectedShift == 1
-                            ? _selectedTime
-                            : ('${int.parse(_selectedTime!.split(':').first)}:00:00'),
-                      );
-                    },
-                  )));
-    } else {
-      cubit.addReservation(
-        name: _name,
-        branchId: branchCubit.branch.id,
-        date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
-        membersCount: _membersCount,
-        note: _notes,
-        phone:
-            _phone!.startsWith('966') ? _phone?.replaceRange(0, 3, '') : _phone,
-        shift: _selectedShift,
-        tablePosition: _tablePosition,
-        timeFrom: _selectedShift == 1
-            ? _selectedTime
-            : ('${int.parse(_selectedTime!.split(':').first)}:00:00'),
-      );
-    }
+    // if (branchCubit.branch.invoiceShare != null &&
+    //     branchCubit.branch.invoiceShare != 0) {
+    Navigator.push(
+        context,
+        CupertinoPageRoute(
+            builder: (_) => PaymentScreen(
+                  isReservation: true,
+                  members: _membersCount,
+                  mfCardView: mfCardView,
+                  supplierDetails: branchCubit.branch.supplierDetails,
+                  total: branchCubit.branch.invoiceShare,
+                  submitReservation: (invoiceId, paymentId) {
+                    cubit.addReservation(
+                      name: _name,
+                      branchId: branchCubit.branch.id,
+                      date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
+                      membersCount: _membersCount,
+                      note: _notes,
+                      phone: _phone!.startsWith('966')
+                          ? _phone?.replaceRange(0, 3, '')
+                          : _phone,
+                      shift: _selectedShift,
+                      tablePosition: _tablePosition,
+                      invoiceId: invoiceId,
+                      paymentId: paymentId,
+                      timeFrom: _selectedShift == 1
+                          ? _selectedTime
+                          : ('${int.parse(_selectedTime!.split(':').first)}:00:00'),
+                    );
+                  },
+                )));
+    // } else {
+    //   cubit.addReservation(
+    //     name: _name,
+    //     branchId: branchCubit.branch.id,
+    //     date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
+    //     membersCount: _membersCount,
+    //     note: _notes,
+    //     phone:
+    //         _phone!.startsWith('966') ? _phone?.replaceRange(0, 3, '') : _phone,
+    //     shift: _selectedShift,
+    //     tablePosition: _tablePosition,
+    //     timeFrom: _selectedShift == 1
+    //         ? _selectedTime
+    //         : ('${int.parse(_selectedTime!.split(':').first)}:00:00'),
+    //   );
+    // }
   }
 
   _getData() async {
@@ -178,8 +180,8 @@ class _TableBookingViewState extends State<TableBookingView> {
               ),
               child: Column(
                 children: [
-                  if (cubit.branch.bookingFees != null &&
-                      cubit.branch.bookingFees != 0) ...{
+                  if (cubit.branch.invoiceShare != null &&
+                      cubit.branch.invoiceShare != 0) ...{
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 4),
@@ -192,7 +194,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                       ),
                       child: Text(
                         tr('table_fees', namedArgs: {
-                          'amount': '${cubit.branch.bookingFees}',
+                          'amount': '${cubit.branch.invoiceShare}',
                           'currency': tr('rs')
                         }),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -349,9 +351,7 @@ class _TableBookingViewState extends State<TableBookingView> {
               builder: (context, state) {
                 if (state is AddReservationLoadingState) {
                   return Center(
-                    child: Platform.isAndroid
-                        ? const CircularProgressIndicator()
-                        : const CupertinoActivityIndicator(),
+                    child: AppProgressBar(),
                   );
                 }
                 return CustomButton(

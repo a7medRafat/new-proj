@@ -39,7 +39,7 @@ class _ReorderCardState extends State<ReorderCard> {
           CupertinoPageRoute(
               builder: (_) => PaymentScreen(
                     reorder: true,
-                    supplierDetails: order.branch?.supplierDetails,
+                    supplierDetails: order.branch!.supplierDetails!,
                     id: order.id,
                     total: order.amount,
                     mfCardView: mfCardView,

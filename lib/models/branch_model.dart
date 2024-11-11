@@ -15,14 +15,16 @@ class BranchModel {
   bool? ratedByMe;
   bool? carDelivering;
   bool? tableBooking;
-  int? bookingFees;
+  int? invoiceShare;
+  int? depositShare;
+  int? proposedShare;
   String? verifiedEmail;
   bool? favourite;
   bool? hasSpecialOffer;
   num? rates;
   int? ratesCount;
   int? processingTime;
-  SupplierModel? supplierDetails;
+  List<SupplierModel>? supplierDetails;
   List<ImageModel>? coverImages;
 
   BranchModel(
@@ -39,7 +41,7 @@ class BranchModel {
       this.receiving,
       this.carDelivering,
       this.tableBooking,
-      this.bookingFees,
+      // this.bookingFees,
       this.verifiedEmail,
       this.hasSpecialOffer,
       this.ratedByMe,
@@ -55,17 +57,20 @@ class BranchModel {
     email = json['email'];
     phone = json['phone'];
     logo = json['logo'];
-    if (json['supplier_details'] != null) {
-      supplierDetails = SupplierModel.fromJson(json['supplier_details']);
-    }
+    supplierDetails = json['supplier_details'].forEach((supplier) {
+      SupplierModel.fromJson(supplier);
+    });
     description = json['description'];
     addressLat = json['address_lat'];
     addressLong = json['address_long'];
+    depositShare = json['depositShare'];
+    invoiceShare = json['invoiceShare'];
+    proposedShare = json['proposedShare'];
     status = json['status'];
     receiving = json['receiving'];
     carDelivering = json['car_delivering'];
     tableBooking = json['table_booking'];
-    bookingFees = json['booking_fees'];
+    // bookingFees = json['booking_fees'];
     verifiedEmail = json['verified_email'];
     favourite = json['favourite'];
     rates = json['rates'];

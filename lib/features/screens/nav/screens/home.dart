@@ -160,7 +160,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 return SafeArea(
                   child: Column(
                     children: [
-                      24.ph,
+                      16.ph,
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Column(
@@ -523,7 +523,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       if (branchesCubit.specialOfferBranches
                                               ?.isNotEmpty ??
                                           false) ...{
-                                        22.ph,
+                                        8.ph,
                                         Padding(
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 16),
@@ -538,7 +538,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                             title: tr('special_offers'),
                                           ),
                                         ),
-                                        13.ph,
+                                        8.ph,
                                         SizedBox(
                                           height: 210.h,
                                           child: ListView(
@@ -566,7 +566,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       },
                                       if (branchesCubit.branches?.isNotEmpty ??
                                           false) ...{
-                                        22.ph,
+                                        8.ph,
                                         Padding(
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 16),
@@ -605,14 +605,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   order.statusId == 4)
                                               .isNotEmpty ??
                                           false) ...{
-                                        22.ph,
+                                        8.ph,
                                         Padding(
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 16),
                                           child:
                                               TitleWidget(title: tr('reorder')),
                                         ),
-                                        14.ph,
+                                        8.ph,
                                         SizedBox(
                                           height: 74.h,
                                           child: ListView(

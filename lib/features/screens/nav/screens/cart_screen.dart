@@ -102,14 +102,10 @@ class _CartScreenState extends State<CartScreen> {
     return ((cart?.paymentSummary?.tax ?? 0) / 100) * (cart?.amount ?? 0);
   }
 
-  _calculateAmount() {
+  _calculateTotalAmount() {
     final cart = CartCubit.get(context).cart;
 
-    return ((cart?.amount ?? 0) - (cart?.discountAmount ?? 0));
-  }
-
-  _calculateTotalAmount() {
-    return _calculateAmount() + _calculateTaxAmount();
+    return cart?.invoiceShare;
   }
 
   @override
