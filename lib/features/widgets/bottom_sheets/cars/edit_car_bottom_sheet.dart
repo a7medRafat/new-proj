@@ -89,11 +89,11 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   }
 
   void _removeSelectedImage(index) {
-    if (_uploadedImages.length + _images.length == 1) {
-      showCustomSnackBar(tr('delete_car_images_validation'), context,
-          isError: true, isToast: true);
-      return;
-    }
+    // if (_uploadedImages.length + _images.length == 1) {
+    //   showCustomSnackBar(tr('delete_car_images_validation'), context,
+    //       isError: true, isToast: true);
+    //   return;
+    // }
     setState(() => _images.removeAt(index));
   }
 
@@ -175,7 +175,8 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   void initState() {
     super.initState();
     CarsCubit.get(context).getCarColors();
-    _plateCharactersController.text = widget.car.plate?.split(' ').first ?? '';
+    _plateCharactersController.text =
+        widget.car.plate?.split(' ').first.replaceAll(' ', '') ?? '';
     _carType = widget.car.type ?? '';
     _plateNumberController.text =
         widget.car.plate?.split(' ').last.trim() ?? '';

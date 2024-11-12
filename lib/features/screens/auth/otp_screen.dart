@@ -165,8 +165,7 @@ class _OTPScreenState extends State<OTPScreen> {
                       (route) => false);
                 } else if (state is VerifyOtpErrorState) {
                   if (state.statusCode == 429) {
-                    showCustomSnackBar(tr('otp_max_attempts_message'), context,
-                        isError: true);
+                    showCustomSnackBar(state.error, context, isError: true);
                     Navigator.pop(context);
                     return;
                   }
@@ -191,14 +190,14 @@ class _OTPScreenState extends State<OTPScreen> {
                               isError: true);
                           return;
                         }
-                        if (_tries == 4) {
-                          showCustomSnackBar(
-                              tr('otp_max_attempts_message'), context,
-                              isError: true);
-                          Navigator.pop(context);
-                          return;
-                        }
-                        _tries++;
+                        // if (_tries == 4) {
+                        //   showCustomSnackBar(
+                        //       tr('otp_max_attempts_message'), context,
+                        //       isError: true);
+                        //   Navigator.pop(context);
+                        //   return;
+                        // }
+                        // _tries++;
                         setState(() {});
                         cubit.verifyOtp(otp: _controller.text);
                       },

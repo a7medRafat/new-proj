@@ -143,7 +143,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           24.ph,
           BlocProvider<OrderCubit>.value(
             value: cubit,
-            child: PriceDetailsWidget(languageCode: languageCode),
+            child: PriceDetailsWidget(
+                languageCode: languageCode, order: cubit.order),
           ),
         ],
       ),
@@ -348,9 +349,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
                     child: Center(
-                      child: Platform.isAndroid
-                          ? const CircularProgressIndicator()
-                          : const CupertinoActivityIndicator(),
+                      child: AppProgressBar(),
                     ),
                   ),
                 } else ...{
@@ -361,7 +360,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   24.ph,
                   BlocProvider<OrderCubit>.value(
                     value: cubit,
-                    child: const PriceDetailsWidget(),
+                    child: PriceDetailsWidget(order: order),
                   ),
                   if ((order.statusId == 1
                       // || order.statusId == 2

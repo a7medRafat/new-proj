@@ -277,7 +277,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                             } else if (state is GetColorsSuccessState) {
                               return SimpleDropDown<CarColorModel>(
                                 list: state.colors,
-                                // above: true,
+                                above: true,
                                 labelText: tr('car_color'),
                                 hintText: tr('enter_car_color'),
                                 onChanged: (v) {},
@@ -507,9 +507,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                         20.ph,
                         state is AddCarLoadingState
                             ? Center(
-                                child: Platform.isAndroid
-                                    ? const CircularProgressIndicator()
-                                    : const CupertinoActivityIndicator(),
+                                child: AppProgressBar(),
                               )
                             : Column(
                                 children: [

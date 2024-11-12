@@ -165,8 +165,9 @@ class InputFormField extends StatelessWidget {
                   minLines: minLines,
                   maxLines: maxLines ?? 1,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w400,
-                      fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE),
+                        fontWeight: FontWeight.w400,
+                        fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE,
+                      ),
                   cursorColor: Theme.of(context).primaryColor,
                   initialValue: initialValue,
                   readOnly: readOnly,
