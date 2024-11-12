@@ -338,6 +338,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                         ),
                         4.ph,
                         Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Expanded(
                               flex: 5,

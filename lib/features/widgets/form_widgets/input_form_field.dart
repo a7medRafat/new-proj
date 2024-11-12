@@ -108,38 +108,34 @@ class InputFormField extends StatelessWidget {
         Row(
           children: [
             if (isPhone) ...{
-              Expanded(
-                flex: 1,
-                child: Container(
-                  height: height,
-                  padding: const EdgeInsets.all(12.0),
-                  decoration: BoxDecoration(
-                    color:
-                        fillColor ?? Theme.of(context).scaffoldBackgroundColor,
-                    borderRadius: BorderRadius.circular(
-                        8), // Optional: Adjust for your design
-                  ),
-                  child: Row(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8.0),
-                        child: SvgPicture.asset(
-                          'arabic'.toSvg,
-                          height: 10,
-                          width: 10,
-                          fit: BoxFit.scaleDown,
-                        ),
+              Container(
+                height: height,
+                padding: const EdgeInsets.all(12.0),
+                decoration: BoxDecoration(
+                  color: fillColor ?? Theme.of(context).scaffoldBackgroundColor,
+                  borderRadius: BorderRadius.circular(
+                      8), // Optional: Adjust for your design
+                ),
+                child: Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8.0),
+                      child: SvgPicture.asset(
+                        'arabic'.toSvg,
+                        height: 10,
+                        width: 10,
+                        fit: BoxFit.scaleDown,
                       ),
-                      8.pw,
-                      Text(
-                        '+966',
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontWeight: FontWeight.w400,
-                              fontSize: 14,
-                            ),
-                      ),
-                    ],
-                  ),
+                    ),
+                    8.pw,
+                    Text(
+                      '+966',
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
+                          ),
+                    ),
+                  ],
                 ),
               ),
               10.pw,

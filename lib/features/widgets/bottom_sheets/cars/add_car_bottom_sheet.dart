@@ -194,7 +194,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                 color: Theme.of(context).cardColor,
               ),
               child: Column(
-                mainAxisSize: MainAxisSize.min,
+                // mainAxisSize: MainAxisSize.min,
                 children: [
                   Stack(
                     alignment: Alignment.center,
@@ -322,6 +322,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                         ),
                         4.ph,
                         Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Expanded(
                               flex: 5,

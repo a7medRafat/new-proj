@@ -633,8 +633,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                 create: (_) =>
                                                                     OrderCubit(
                                                                         order),
-                                                                child:
-                                                                    const ReorderCard()),
+                                                                child: ReorderCard(
+                                                                    order:
+                                                                        order)),
                                                             8.pw,
                                                           ],
                                                         ))

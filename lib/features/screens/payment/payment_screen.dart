@@ -98,8 +98,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     _timer?.cancel(); // Cancel any existing timer
     _counter = 5;
 
-    if (context.mounted)
-      setState(() {}); // Trigger initial UI update for the counter
+    if (mounted) setState(() {}); // Trigger initial UI update for the counter
 
     _timer = Timer.periodic(
       const Duration(seconds: 1),
@@ -111,7 +110,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           _setTimer(); // Restart the timer when counter reaches zero
         }
 
-        if (context.mounted) setState(() {}); // Update UI after each decrement
+        if (mounted) setState(() {}); // Update UI after each decrement
       },
     );
   }

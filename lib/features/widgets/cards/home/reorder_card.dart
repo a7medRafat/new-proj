@@ -9,29 +9,18 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/features/screens/payment/payment_screen.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
+import 'package:jai/models/order_model.dart';
 import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 
-class ReorderCard extends StatefulWidget {
-  const ReorderCard({super.key});
+class ReorderCard extends StatelessWidget {
+  const ReorderCard({super.key, required this.order});
 
-  @override
-  State<ReorderCard> createState() => _ReorderCardState();
-}
-
-class _ReorderCardState extends State<ReorderCard> {
-  late MFCardPaymentView mfCardView;
-
-  @override
-  void initState() {
-    mfCardView = MFCardPaymentView(cardViewStyle: CardView.cardViewStyle());
-
-    super.initState();
-  }
+  final OrderModel order;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = OrderCubit.get(context);
-    final order = cubit.order;
+    final MFCardPaymentView mfCardView =
+        MFCardPaymentView(cardViewStyle: CardView.cardViewStyle());
 
     return InkWell(
       onTap: () => Navigator.push(
@@ -39,7 +28,7 @@ class _ReorderCardState extends State<ReorderCard> {
           CupertinoPageRoute(
               builder: (_) => PaymentScreen(
                     reorder: true,
-                    supplierDetails: order.branch!.supplierDetails!,
+                    supplierDetails: order.branch?.supplierDetails,
                     id: order.id,
                     total: order.amount,
                     mfCardView: mfCardView,
