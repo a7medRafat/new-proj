@@ -55,9 +55,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
 
-    final AuthCubit cubit = AuthCubit.get(context);
-
-    cubit.updateProfile(
+    AuthCubit.get(context).updateProfile(
         phone: _phoneController.text,
         name: _name,
         gender: _gender?.id,

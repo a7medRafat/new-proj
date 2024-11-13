@@ -51,6 +51,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   String? _carType;
   CarColorModel? _carColor;
   final List<XFile> _images = [];
+  final List<int> removedImages = [];
   final List<ImageModel> _uploadedImages = [];
 
   _submit() async {
@@ -80,10 +81,13 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
       return;
     }
 
-    CarCubit.get(context).editCar(
+    CarsCubit.get(context).editCar(
+      carId: widget.car.id,
       type: _carType ?? '',
       color: _carColor?.id ?? 0,
-      plate: '${_plateCharactersController.text} $_plateNumberController',
+      removedImages: removedImages,
+      plate:
+          '${_plateCharactersController.text} ${_plateNumberController.text}',
       images: _images,
     );
   }
@@ -104,6 +108,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
     //   return;
     // }
     // CarCubit.get(context).deleteCarImage(id);
+    removedImages.add(id);
     _uploadedImages.removeWhere((image) => image.id == id);
     setState(() {});
   }
@@ -174,7 +179,9 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   @override
   void initState() {
     super.initState();
+
     CarsCubit.get(context).getCarColors();
+
     _plateCharactersController.text =
         widget.car.plate?.split(' ').first.replaceAll(' ', '') ?? '';
     _carType = widget.car.type ?? '';
@@ -190,7 +197,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      child: BlocConsumer<CarCubit, CarsStates>(
+      child: BlocConsumer<CarsCubit, CarsStates>(
         listener: (context, state) {
           if (state is EditCarErrorState) {
             showCustomSnackBar(state.error, context,
@@ -284,14 +291,14 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                   (data) => data.id == widget.car.color?.id!);
                             }
                           },
-                          builder: (context, state) {
-                            if (state is GetColorsLoadingState) {
+                          builder: (context, colorState) {
+                            if (colorState is GetColorsLoadingState) {
                               return Center(
                                 child: AppProgressBar(),
                               );
-                            } else if (state is GetColorsSuccessState) {
+                            } else if (colorState is GetColorsSuccessState) {
                               return SimpleDropDown<CarColorModel>(
-                                list: state.colors,
+                                list: colorState.colors,
                                 above: true,
                                 labelText: tr('car_color'),
                                 hintText: tr('enter_car_color'),

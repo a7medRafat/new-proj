@@ -231,9 +231,8 @@ class _CartScreenState extends State<CartScreen> {
                                           _meals?.removeWhere(
                                               (meal) => meal.id == id);
                                           setState(() {});
-                                          CartCubit cubit =
-                                              CartCubit.get(context);
-                                          cubit.deleteCartItem(itemId: id);
+                                          CartCubit.get(context)
+                                              .deleteCartItem(itemId: id);
                                         },
                                         cartDetails: meal,
                                       ),

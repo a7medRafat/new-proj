@@ -32,11 +32,11 @@ class SignupScreen extends StatefulWidget {
 class _SignupScreenState extends State<SignupScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _birthdateController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
   bool _autoValidate = false;
   final TextEditingController _phoneController = TextEditingController();
   bool _isTermsChecked = false; // Terms And Condition Checkbox state
   bool _checkboxError = false; // Terms And Condition Checkbox validation error
-  String? _name;
   GeneralModel? _gender;
 
   _submit() async {
@@ -58,7 +58,7 @@ class _SignupScreenState extends State<SignupScreen> {
     cubit.signup(
         phone: _phoneController.text,
         isRegistration: true,
-        name: _name,
+        name: _nameController.text,
         lang: context.locale.languageCode,
         gender: _gender?.id,
         birthDate: _birthdateController.text);
@@ -168,11 +168,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     labelText: tr('full_name'),
                     hintText: tr('enter_full_name'),
                     suffixIcon: SvgPicture.asset('user'.toSvg),
-                    onChanged: (name) {
-                      _name = name;
-                      setState(() {});
-                      return null;
-                    },
+                    controller: _nameController,
                     validator: Validator(
                       rules: [
                         RequiredRule(

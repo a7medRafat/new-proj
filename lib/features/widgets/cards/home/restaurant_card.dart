@@ -145,29 +145,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                             ),
                           )
                         else
-                          1.pw,
-                        IconButton(
-                          iconSize: 24,
-                          onPressed: () {
-                            branchCubit.addFavBranch();
-                            // final branchesCubit = BranchesCubit.get(context);
-                            _favourite = !_favourite;
-                            setState(() {});
-                            // branchesCubit.checkFavInSpecialOffers(
-                            //     branchCubit.branch.id!, _favourite);
-                          },
-                          icon: CustomAnimatedSwitcher(
-                            asset: SvgPicture.asset(
-                              _favourite
-                                  ? 'favourite_filled'.toSvg
-                                  : 'favourite'.toSvg,
-                              height: 16,
-                              width: 16,
-                              key: ValueKey(_favourite),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        ),
+                          SizedBox.shrink()
                       ],
                     ),
                   ],
@@ -199,7 +177,70 @@ class _RestaurantCardState extends State<RestaurantCard> {
                       ),
                       8.ph,
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
+                          Column(
+                            children: [
+                              Row(
+                                children: [
+                                  SvgPicture.asset('location'.toSvg),
+                                  4.pw,
+                                  Text(
+                                    '${_distance.toStringAsFixed(2)} ${tr('km')}',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displayMedium
+                                        ?.copyWith(
+                                            fontSize: Dimensions
+                                                .FONT_SIZE_EXTRA_SMALL,
+                                            fontWeight: FontWeight.w400),
+                                  ),
+                                ],
+                              ),
+                              6.ph,
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  SvgPicture.asset('restaurant'.toSvg),
+                                  6.pw,
+                                  if (branchCubit.branch.tableBooking ??
+                                      false) ...{
+                                    SvgPicture.asset('booking'.toSvg),
+                                    6.pw,
+                                  },
+                                  if (branchCubit.branch.carDelivering ?? false)
+                                    SvgPicture.asset('car'.toSvg),
+                                ],
+                              )
+                            ],
+                          ),
+                          IconButton(
+                            iconSize: 24,
+                            onPressed: () {
+                              branchCubit.addFavBranch();
+                              // final branchesCubit = BranchesCubit.get(context);
+
+                              setState(() {
+                                _favourite = !_favourite;
+                              });
+                              // branchesCubit.checkFavInSpecialOffers(
+                              //     branchCubit.branch.id!, _favourite);
+                            },
+                            icon: CustomAnimatedSwitcher(
+                              asset: SvgPicture.asset(
+                                _favourite
+                                    ? 'favourite_filled'.toSvg
+                                    : 'favourite'.toSvg,
+                                height: 16,
+                                width: 16,
+                                color: _favourite
+                                    ? null
+                                    : Theme.of(context).primaryColor,
+                                key: ValueKey(_favourite),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
                           // SvgPicture.asset('clock'.toSvg),
                           // 4.pw,
                           // Text(
@@ -212,67 +253,6 @@ class _RestaurantCardState extends State<RestaurantCard> {
                           //           fontWeight: FontWeight.w400),
                           // ),
                           // 14.pw,
-                          SvgPicture.asset('location'.toSvg),
-                          4.pw,
-                          Text(
-                            '${_distance.toStringAsFixed(2)} ${tr('km')}',
-                            style: Theme.of(context)
-                                .textTheme
-                                .displayMedium
-                                ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                    fontWeight: FontWeight.w400),
-                          ),
-                        ],
-                      ),
-                      6.ph,
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: [
-                              // RatingBar(
-                              //   initialRating:
-                              //       branchCubit.branch.rates?.toDouble() ?? 0,
-                              //   direction: Axis.horizontal,
-                              //   allowHalfRating: true,
-                              //   itemSize: 10,
-                              //   itemCount: 5,
-                              //   ratingWidget: RatingWidget(
-                              //     full: SvgPicture.asset('star_filled'.toSvg),
-                              //     half: SvgPicture.asset('star_half'.toSvg),
-                              //     empty: SvgPicture.asset('star'.toSvg),
-                              //   ),
-                              //   ignoreGestures: true,
-                              //   itemPadding:
-                              //       const EdgeInsets.symmetric(horizontal: 1),
-                              //   onRatingUpdate: (rating) {},
-                              // ),
-                              // 4.pw,
-                              // Text(
-                              //   '(${branchCubit.branch.ratesCount ?? 0})',
-                              //   style: Theme.of(context)
-                              //       .textTheme
-                              //       .displayMedium
-                              //       ?.copyWith(
-                              //           fontSize:
-                              //               Dimensions.FONT_SIZE_EXTRA_SMALL,
-                              //           fontWeight: FontWeight.w400),
-                              // ),
-                            ],
-                          ),
-                          Row(
-                            children: [
-                              SvgPicture.asset('restaurant'.toSvg),
-                              6.pw,
-                              if (branchCubit.branch.tableBooking ?? false) ...{
-                                SvgPicture.asset('booking'.toSvg),
-                                6.pw,
-                              },
-                              if (branchCubit.branch.carDelivering ?? false)
-                                SvgPicture.asset('car'.toSvg),
-                            ],
-                          ),
                         ],
                       ),
                     ],

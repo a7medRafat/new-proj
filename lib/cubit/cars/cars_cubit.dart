@@ -21,6 +21,7 @@ class CarsCubit extends Cubit<CarsStates> {
   static CarsCubit get(context) => BlocProvider.of(context);
 
   List<CarModel>? cars;
+  List<CarColorModel>? colorList = [];
 
   Future<void> addCar({
     required String type,
@@ -61,20 +62,66 @@ class CarsCubit extends Cubit<CarsStates> {
       } else if (value.statusCode == 401) {
         UserModel.deleteToken();
         emit(AddCarErrorState(data['message'], statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(AddCarErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(AddCarErrorState(data['message']));
       } else {
-        if (data['message'] != null) {
-          emit(AddCarErrorState('${data['message']}'));
-        } else {
-          emit(AddCarErrorState(tr('server_error')));
-        }
+        emit(AddCarErrorState(data['message'] ?? tr('server_error')));
       }
     }).catchError((e, s) {
       logger.e('error:$e message :$s');
       emit(AddCarErrorState(e.toString()));
+    });
+  }
+
+  Future<void> editCar(
+      {required String type,
+      required int color,
+      required String plate,
+      required List<XFile> images,
+      required List<int> removedImages,
+      required int? carId}) async {
+    emit(EditCarLoadingState());
+    final token = await UserModel.getToken;
+
+    final tmpImages = [];
+    for (final image in images) {
+      tmpImages.add(await MultipartFile.fromFile(image.path));
+    }
+
+    final data = FormData.fromMap({
+      'type': type,
+      'color': color,
+      'plate': plate,
+      'images': tmpImages,
+      if (removedImages.isNotEmpty) 'removed_images': removedImages
+    }, ListFormat.multiCompatible);
+
+    await _api
+        .postData(
+      '${ApiNames.editCar}/${carId}',
+      multiPartBody: data,
+      body: {},
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        // car = CarModel.fromJson(data['data']);
+
+        var index = cars?.indexWhere((car) => car.id == carId);
+        if (index != null) {
+          cars?[index] = CarModel.fromJson(data['data']);
+        }
+
+        emit(EditCarSuccessState(message: data['message']));
+      } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
+        emit(EditCarErrorState(data['message'], statusCode: value.statusCode));
+      } else {
+        emit(EditCarErrorState(data['message'] ?? tr('server_error')));
+      }
+    }).catchError((e, s) {
+      logger.e('error:$e message :$s');
+      emit(EditCarErrorState(e.toString()));
     });
   }
 
@@ -98,6 +145,7 @@ class CarsCubit extends Cubit<CarsStates> {
             .map<CarColorModel>((color) => CarColorModel.fromJson(color))
             .toList();
 
+        colorList = colors;
         emit(GetColorsSuccessState(
           colors: colors ?? [],
         ));

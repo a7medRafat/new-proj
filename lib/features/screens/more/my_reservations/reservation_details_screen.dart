@@ -218,9 +218,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
 
             if (reservation.branch == null) {
               return Center(
-                child: Platform.isAndroid
-                    ? const CircularProgressIndicator()
-                    : const CupertinoActivityIndicator(),
+                child: AppProgressBar(),
               );
             }
             return ListView(
@@ -238,20 +236,20 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        '${tr('reservation_number')}:',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w400),
-                      ),
-                      4.pw,
-                      Text(
-                        '#${reservation.id}',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w700),
-                      ),
-                      12.pw,
+                      // Text(
+                      //   '${tr('reservation_number')}:',
+                      //   style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      //       fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                      //       fontWeight: FontWeight.w400),
+                      // ),
+                      // 4.pw,
+                      // Text(
+                      //   '#${reservation.id}',
+                      //   style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      //       fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                      //       fontWeight: FontWeight.w700),
+                      // ),
+                      // 12.pw,
                       SvgPicture.asset(
                         'clock'.toSvg,
                         color: Theme.of(context).colorScheme.secondary,

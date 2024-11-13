@@ -106,6 +106,7 @@ class InputFormField extends StatelessWidget {
           4.ph,
         },
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (isPhone) ...{
               Container(

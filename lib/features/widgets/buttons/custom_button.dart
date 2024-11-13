@@ -14,7 +14,6 @@ class CustomButton extends StatelessWidget {
       this.onTap,
       this.color,
       this.assetColor,
-      this.withArrow = false,
       this.onlyBorder = false,
       this.isDynamic = false,
       this.hasVibration = false,
@@ -23,7 +22,6 @@ class CustomButton extends StatelessWidget {
   final String title;
   final String? assetPath;
   final Function()? onTap;
-  final bool withArrow;
   final bool withShadow;
   final bool onlyBorder;
   final bool isDynamic;
@@ -61,7 +59,9 @@ class CustomButton extends StatelessWidget {
                   : Theme.of(context).primaryColor),
           borderRadius: BorderRadius.circular(30),
           border: onlyBorder
-              ? Border.all(color: Theme.of(context).dividerTheme.color??Colors.transparent)
+              ? Border.all(
+                  color: Theme.of(context).dividerTheme.color ??
+                      Colors.transparent)
               : null,
         ),
         alignment: isDynamic ? null : Alignment.center,
@@ -89,10 +89,6 @@ class CustomButton extends StatelessWidget {
                           fontSize: Dimensions.FONT_SIZE_LARGE,
                           fontWeight: FontWeight.w700)),
             ),
-            if (withArrow) ...{
-              12.pw,
-              const Icon(Icons.arrow_forward),
-            },
           ],
         ),
       ),

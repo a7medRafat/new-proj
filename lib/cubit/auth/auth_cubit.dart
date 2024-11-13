@@ -139,15 +139,10 @@ class AuthCubit extends Cubit<AuthStates> {
         updateFCM(fcmToken);
         emit(VerifyOtpSuccessState());
       } else if (value.statusCode == 429) {
-        emit(VerifyOtpErrorState(tr('too_many_attempts'),
-            statusCode: value.statusCode));
+        emit(
+            VerifyOtpErrorState(data['message'], statusCode: value.statusCode));
       } else {
-        if (data['message'] != null &&
-            data['message'] is Map<String, dynamic>) {
-          emit(VerifyOtpErrorState('${data['message'].values.first.first}'));
-        } else {
-          emit(VerifyOtpErrorState(tr('server_error')));
-        }
+        emit(VerifyOtpErrorState(data['message'] ?? tr('server_error')));
       }
     }).catchError((e, s) {
       debugPrint(e.toString());
@@ -170,10 +165,6 @@ class AuthCubit extends Cubit<AuthStates> {
 
       if (value.statusCode == 200 && data['status']) {
         emit(ResendOtpSuccessState(data['message']));
-      } else if (value.statusCode == 404) {
-        emit(ResendOtpErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(ResendOtpErrorState(data['message']));
       } else {
         emit(ResendOtpErrorState(data['message'] ?? tr('server_error')));
       }

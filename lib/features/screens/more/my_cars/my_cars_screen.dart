@@ -36,7 +36,9 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
   }
 
   _getData() {
-    CarsCubit.get(context).getCars();
+    var cubit = CarsCubit.get(context);
+    cubit.getCars();
+    cubit.getCarColors();
   }
 
   @override
@@ -108,18 +110,15 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                               child: Column(
                                 children: cubit.cars!
                                     .map(
-                                      (car) => BlocProvider<CarCubit>(
-                                        create: (_) => CarCubit(car),
-                                        child: CarCard(
-                                          car: car,
-                                          onTap: () {
-                                            _selectedCar = car;
-                                            setState(() {});
-                                          },
-                                          onDelete: cubit.deleteCar,
-                                          selector: widget.selector,
-                                          selected: _selectedCar?.id == car.id,
-                                        ),
+                                      (car) => CarCard(
+                                        car: car,
+                                        onTap: () {
+                                          _selectedCar = car;
+                                          setState(() {});
+                                        },
+                                        onDelete: cubit.deleteCar,
+                                        selector: widget.selector,
+                                        selected: _selectedCar?.id == car.id,
                                       ),
                                     )
                                     .toList(),

@@ -46,7 +46,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   bool hasError = false;
   String? _carType;
   CarColorModel? _carColor;
-  String? _carPlateNumbers;
+  final TextEditingController _plateNumberController = TextEditingController();
   late CarsCubit cubit;
 
   final List<XFile> _images = [];
@@ -79,17 +79,17 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
     FocusScope.of(context).unfocus();
 
     if (_plateCharactersController.text.length < 2 ||
-        ((_carPlateNumbers?.length ?? 0) < 3) ||
-        (_carPlateNumbers?.length ?? 0) > 12) {
+        ((_plateNumberController.text?.length ?? 0) < 3) ||
+        (_plateNumberController.text?.length ?? 0) > 12) {
       showCustomSnackBar(tr('car_plate_validation'), context, isToast: true);
       return;
     }
 
-    CarsCubit cubit = CarsCubit.get(context);
-    cubit.addCar(
+    CarsCubit.get(context).addCar(
         type: _carType ?? '',
         color: _carColor?.id ?? 0,
-        plate: '${_plateCharactersController.text} $_carPlateNumbers',
+        plate:
+            '${_plateCharactersController.text} ${_plateNumberController.text}',
         images: _images);
   }
 
@@ -353,8 +353,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                               flex: 5,
                               child: InputFormField(
                                 readOnly: state is AddCarLoadingState,
-                                onSaved: (carPlateNumbers) =>
-                                    _carPlateNumbers = carPlateNumbers,
+                                controller: _plateNumberController,
                                 keyboardType: TextInputType.number,
                                 hintText: tr('enter_car_plate_number'),
                                 inputFormatters: [

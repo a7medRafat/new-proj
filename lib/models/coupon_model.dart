@@ -4,7 +4,7 @@ class CouponModel {
   String? dateFrom;
   String? dateTo;
   CouponType? couponType;
-  int? value;
+  num? value;
   int? status;
   String? title;
 

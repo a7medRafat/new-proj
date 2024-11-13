@@ -49,8 +49,8 @@ class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisSize: MainAxisSize.max,
               children: [
                 100.h.ph,
                 SvgPicture.asset('success'.toSvg),
