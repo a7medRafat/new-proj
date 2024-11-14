@@ -56,14 +56,15 @@ class CarsCubit extends Cubit<CarsStates> {
 
       if (value.statusCode == 200 && data['status']) {
         cars ??= [];
-        cars?.add(CarModel.fromJson(data['data']));
+        cars?.insert(0, CarModel.fromJson(data['data']));
 
         emit(AddCarSuccessState(message: data['message']));
-      } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
-        emit(AddCarErrorState(data['message'], statusCode: value.statusCode));
       } else {
-        emit(AddCarErrorState(data['message'] ?? tr('server_error')));
+        if (value.statusCode == 401) {
+          UserModel.deleteToken();
+        }
+        emit(AddCarErrorState(data['message'] ?? tr('server_error'),
+            statusCode: value.statusCode));
       }
     }).catchError((e, s) {
       logger.e('error:$e message :$s');

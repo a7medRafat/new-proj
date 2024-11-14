@@ -155,6 +155,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                 ],
                                 onChanged: (phone) {
                                   setState(() {});
+                                  return null;
                                 },
                                 validator: (phone) {
                                   if (isBlank(phone)) {
@@ -186,6 +187,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                 onChanged: (name) {
                                   _name = name;
                                   setState(() {});
+                                  return null;
                                 },
                                 validator: Validator(
                                   rules: [
@@ -221,7 +223,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
 
                                   if (date != null) {
                                     _birthdateController.text =
-                                        DateFormat('DD/MM/YYYY', 'en')
+                                        DateFormat('dd-MM-y', 'en')
                                             .format(date);
                                     setState(() {});
                                   }

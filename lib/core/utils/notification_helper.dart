@@ -63,6 +63,7 @@ class NotificationHelper {
         //
         showNotification(message);
       });
+
       // Request Permissions for IOS Only.
       await _fcmNotify.requestPermission(
         alert: true,

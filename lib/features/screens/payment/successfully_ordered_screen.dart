@@ -81,12 +81,6 @@ class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
                         context,
                         CupertinoPageRoute(builder: (_) => const NavScreen()),
                         (route) => false);
-                    //   showModalBottomSheet(
-                    //     context: context,
-                    //     backgroundColor: Colors.transparent,
-                    //     isScrollControlled: true,
-                    //     builder: (builder) => const RateRestaurantBottomSheet(),
-                    //   );
                   },
                   title: tr('back_to_main'),
                 ),

@@ -4,7 +4,6 @@ import 'package:jai/core/utils/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 export 'package:dio/dio.dart';
-export 'package:provider/provider.dart';
 
 class AppProvider extends ChangeNotifier {
   AppProvider() {
