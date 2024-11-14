@@ -1,8 +1,4 @@
-import 'dart:io';
-
-import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/wigets/app_progress_bar.dart';
@@ -18,27 +14,9 @@ class SearchScreen extends SearchDelegate<String> {
   BuildContext? context;
 
   Future<List<BranchModel>?> _search() async {
-    try {
-      final cubit = BranchesCubit.get(context);
-      if (isBlank(query)) return null;
-      return await cubit.searchBranches(query);
-    } on DioException catch (e) {
-      // if (e.is500) {
-      //   FirebaseCrashlytics.instance
-      //       .recordError('Api Crash ${e.response?.data}', s);
-      // }
-      // showDialog(
-      //   context: context!,
-      //   builder: (_) => ErrorPopUp(message: e.readableError),
-      // );
-    } catch (e) {
-      // FirebaseCrashlytics.instance.recordError('Manuel Reporting Crash $e', s);
-      // showDialog(
-      //   context: context!,
-      //   builder: (_) => ErrorPopUp(message: tr('something_wrong')),
-      // );
-    }
-    return null;
+    final cubit = BranchesCubit.get(context);
+    if (isBlank(query)) return null;
+    return cubit.searchBranches(query);
   }
 
   @override
@@ -79,29 +57,33 @@ class SearchScreen extends SearchDelegate<String> {
             child: AppProgressBar(),
           );
         }
+        final data = snapshot.data;
 
-        if (snapshot.data?.isEmpty ?? true) {
+        if (data == null || data.isEmpty) {
           return Center(
             child: Text(
               tr('no_data'),
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  fontSize: Dimensions.FONT_SIZE_LARGE,
-                  fontWeight: FontWeight.w700),
+                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                    fontWeight: FontWeight.w700,
+                  ),
             ),
           );
-        } else {
-          return snapshot.data != null
-              ? ListView.builder(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 12.0, vertical: 24),
-                  itemCount: snapshot.data?.length ?? 0,
-                  itemBuilder: (content, index) => BlocProvider<BranchCubit>(
-                      create: (_) => BranchCubit(snapshot.data![index]),
-                      child: RestaurantCard(branch: snapshot.data![index])),
-                )
-              : Container();
         }
+
+        return ListView.builder(
+          padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 24),
+          itemCount: data.length,
+          itemBuilder: (context, index) => _buildBranchItem(data[index]),
+        );
       },
+    );
+  }
+
+  Widget _buildBranchItem(BranchModel branch) {
+    return BlocProvider<BranchCubit>(
+      create: (_) => BranchCubit(branch),
+      child: RestaurantCard(branch: branch),
     );
   }
 

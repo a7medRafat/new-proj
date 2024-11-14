@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -287,7 +285,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                       'search'.toSvg,
                                       matchTextDirection: true,
                                     ),
-                                    onChanged: (search) {},
+                                    onChanged: (search) {
+                                      return null;
+                                    },
                                     borderRadius: BorderRadius.circular(40),
                                   ),
                                 ),

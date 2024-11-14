@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -183,6 +181,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ],
                       onChanged: (phone) {
                         setState(() {});
+                        return null;
                       },
                       validator: (phone) {
                         if (isBlank(phone)) {

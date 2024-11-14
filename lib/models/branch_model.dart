@@ -57,11 +57,10 @@ class BranchModel {
     email = json['email'];
     phone = json['phone'];
     logo = json['logo'];
-    if (json['supplier_details'] != null) {
-      supplierDetails = json['supplier_details'].forEach((supplier) {
-        SupplierModel.fromJson(supplier);
-      });
-    }
+    supplierDetails = [];
+    supplierDetails = List.from(json['supplier_details'])
+        .map((e) => SupplierModel.fromJson(e))
+        .toList();
     description = json['description'];
     addressLat = json['address_lat'];
     addressLong = json['address_long'];

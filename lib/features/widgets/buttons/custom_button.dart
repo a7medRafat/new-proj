@@ -17,7 +17,6 @@ class CustomButton extends StatelessWidget {
       this.onlyBorder = false,
       this.isDynamic = false,
       this.hasVibration = false,
-      this.isSmall = false,
       this.withShadow = false});
   final String title;
   final String? assetPath;
@@ -25,7 +24,6 @@ class CustomButton extends StatelessWidget {
   final bool withShadow;
   final bool onlyBorder;
   final bool isDynamic;
-  final bool isSmall;
   final bool hasVibration;
   final Color? color;
   final Color? assetColor;
@@ -44,13 +42,10 @@ class CustomButton extends StatelessWidget {
           : onTap,
       child: Container(
         padding: EdgeInsets.symmetric(
-            vertical: isSmall
-                ? Dimensions.PADDING_SIZE_DEFAULT
-                : isDynamic
-                    ? Dimensions.PADDING_SIZE_SOME_EXTRA_SMALL
-                    : Dimensions.PADDING_SIZE_DEFAULT,
-            horizontal:
-                isSmall ? Dimensions.PADDING_SIZE_SUPER_EXTRA_LARGE : 0),
+            vertical: isDynamic
+                ? Dimensions.PADDING_SIZE_SOME_EXTRA_SMALL
+                : Dimensions.PADDING_SIZE_DEFAULT,
+            horizontal: 0),
         width: isDynamic ? null : double.infinity,
         decoration: BoxDecoration(
           color: color ??

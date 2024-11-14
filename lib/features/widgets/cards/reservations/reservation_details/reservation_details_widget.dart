@@ -28,12 +28,12 @@ class ReservationDetailsWidget extends StatelessWidget {
           ],
         ),
         const Divider(),
-        DetailsRow(
-          title: tr('the_table'),
-          data: '${tr('table')} (${reservation.tableId})',
-          languageCode: languageCode,
-        ),
-        const HalfAndQuarterDivider(),
+        // DetailsRow(
+        //   title: tr('the_table'),
+        //   data: '${tr('table')} (${reservation.tableId})',
+        //   languageCode: languageCode,
+        // ),
+        // const HalfAndQuarterDivider(),
         DetailsRow(
           title: tr('reservation_date'),
           data: reservation.date ?? '',

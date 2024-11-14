@@ -1,24 +1,17 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
-import 'package:jai/cubit/notification/notifications_cubit.dart';
-import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
-import 'package:jai/features/screens/map/your_destination_screen.dart';
-import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/payment/successfully_ordered_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/payment/credit_card.dart';
@@ -79,7 +72,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   _initiateMyFatoorah() async {
     await MFSDK.init(
-        myFatoorahApiToken, MFCountry.SAUDIARABIA, MFEnvironment.TEST);
+        myFatoorahApiToken, MFCountry.SAUDIARABIA, MFEnvironment.LIVE);
 
     await initiateSession();
   }
@@ -115,91 +108,25 @@ class _PaymentScreenState extends State<PaymentScreen> {
     );
   }
 
-  // _submit() {
-  // if (!_formKey.currentState!.validate()) {
-  //   if (!_autoValidate) setState(() => _autoValidate = true);
-  //   return;
-  // }
-  // if ((_selectedCard != null && isBlank(_savedCardCvv)) ||
-  //     _savedCardCvv?.length != 3) {
-  //   if (_savedCardCvv?.length != 3) {
-  //     showCustomSnackBar(tr('ccv_length_validation'), context);
-  //     return;
-  //   }
-  //   showCustomSnackBar(tr('enter_cvv'), context, bottomPadding: 100);
-  //   return;
-  // }
-  // _formKey.currentState?.save();
-  // FocusScope.of(context).unfocus();
-  // logger.d(_date);
-  // return;
-  // pay();
-  // final PaymentsCubit paymentsCubit = PaymentsCubit.get(context);
-  // // paymentsCubit.applyPayment(
-  // //     amount: Utils().formaterDoubleToInteger(widget.total ?? 0));
-  //
-  // paymentsCubit.executeDirectPayment(
-  //   amount: 10,
-  //   cardHolderName: 'test',
-  //   cardNumber: '5453010000095539',
-  //   expiryMonth: '12',
-  //   expiryYear: '25',
-  //   securityCode: '300',
-  //   paymentMethodId: 20,
-  // );
-
-  // paymentsCubit.executeDirectPayment(
-  //   amount: widget.total?.toDouble() ?? 10,
-  //   cardHolderName: _cardHolderName ?? 'test',
-  //   cardNumber: _cardNumber ?? '5453010000095539',
-  //   expiryMonth: _date ?? '12',
-  //   expiryYear: _date ?? '25',
-  //   securityCode: _savedCardCvv ?? '300',
-  //   paymentMethodId: 2,
-  // );
-  // if (widget.isReservation) {
-  //   widget.submitReservation!();
-  // } else {
-  //   OrdersCubit cubit = OrdersCubit.get(context);
-  //   if (widget.reorder) {
-  //     cubit.reorder(widget.id!);
-  //   } else {
-  //     cubit.applyOrder();
-  //   }
-  // }
-  // }
-
-  //
-  // MFCardViewStyle cardViewStyle() {
-  //   MFCardViewStyle cardViewStyle = MFCardViewStyle();
-  //   cardViewStyle.cardHeight = 200;
-  //   cardViewStyle.hideCardIcons = false;
-  //   cardViewStyle.input?.inputMargin = 5;
-  //   cardViewStyle.label?.display = true;
-  //   cardViewStyle.input?.fontFamily = MFFontFamily.Monaco;
-  //   cardViewStyle.label?.fontWeight = MFFontWeight.Heavy;
-  //   return cardViewStyle;
-  // }
-
   void _submit() {
     // Create the payment request with session ID and supplier details
-    final executePaymentRequest = MFExecutePaymentRequest(
-      invoiceValue: widget.total,
-      suppliers: widget.supplierDetails
-          ?.map(
-            (supplier) => MFSupplier(
-                supplierCode: supplier.id,
-                supplierName: supplier.name,
-                depositShare: supplier.depositShare,
-                invoiceShare: supplier.invoiceShare,
-                proposedShare: supplier.proposedShare),
-          )
-          .toList(),
-      sessionId: sessionId,
-    );
 
+    var suppliers = widget.supplierDetails
+        ?.map(
+          (supplier) => MFSupplier(
+              supplierCode: supplier.id,
+              supplierName: supplier.name,
+              depositShare: supplier.depositShare,
+              invoiceShare: supplier.invoiceShare ?? widget.total,
+              proposedShare: supplier.proposedShare),
+        )
+        .toList();
+    final executePaymentRequest = MFExecutePaymentRequest();
+    executePaymentRequest.sessionId = sessionId;
+    executePaymentRequest.invoiceValue = widget.total;
+    executePaymentRequest.suppliers = suppliers;
     logger.d(
-        'Initiating payment for supplier: ${executePaymentRequest.suppliers?.first.supplierName}');
+        'Initiating payment for supplier: ${executePaymentRequest.suppliers}');
 
     // Execute the payment request
     widget.mfCardView?.pay(

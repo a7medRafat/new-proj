@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:quiver/strings.dart';
 
 class InputFormField extends StatelessWidget {
   final Widget? prefixIcon;
@@ -119,27 +118,24 @@ class InputFormField extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8.0),
-                      child: SvgPicture.asset(
-                        'arabic'.toSvg,
-                        height: 10,
-                        width: 10,
-                        fit: BoxFit.scaleDown,
-                      ),
+                    SvgPicture.asset(
+                      'arabic'.toSvg,
+                      height: 10,
+                      width: 10,
+                      fit: BoxFit.scaleDown,
                     ),
-                    8.pw,
+                    4.pw,
                     Text(
                       '+966',
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             fontWeight: FontWeight.w400,
-                            fontSize: 14,
+                            fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE,
                           ),
                     ),
                   ],
                 ),
               ),
-              10.pw,
+              8.pw,
             },
             Expanded(
               flex: 3,

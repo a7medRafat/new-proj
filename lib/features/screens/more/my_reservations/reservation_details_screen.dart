@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -236,20 +234,20 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // Text(
-                      //   '${tr('reservation_number')}:',
-                      //   style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      //       fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                      //       fontWeight: FontWeight.w400),
-                      // ),
-                      // 4.pw,
-                      // Text(
-                      //   '#${reservation.id}',
-                      //   style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      //       fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                      //       fontWeight: FontWeight.w700),
-                      // ),
-                      // 12.pw,
+                      Text(
+                        '${tr('reservation_number')}:',
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w400),
+                      ),
+                      4.pw,
+                      Text(
+                        '#${reservation.id}',
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w700),
+                      ),
+                      12.pw,
                       SvgPicture.asset(
                         'clock'.toSvg,
                         color: Theme.of(context).colorScheme.secondary,

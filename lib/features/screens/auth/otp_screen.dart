@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
@@ -28,9 +27,9 @@ class _OTPScreenState extends State<OTPScreen> {
   final TextEditingController _controller = TextEditingController();
   int pinLength = 4;
   bool hasError = false;
-  String? _smsCode;
+  // String? _smsCode;
   int _counter = 60;
-  int _tries = 1;
+  // final int _tries = 1;
   Timer? _timer;
 
   @override
@@ -124,18 +123,18 @@ class _OTPScreenState extends State<OTPScreen> {
                 pinBoxColor: Theme.of(context).scaffoldBackgroundColor,
                 pinBoxRadius: 8,
                 pinBoxBorderWidth: 1,
-                onTextChanged: (text) {
-                  setState(() {
-                    hasError = false;
-                  });
-                  _smsCode = text;
-                },
+                // onTextChanged: (text) {
+                //   setState(() {
+                //     hasError = false;
+                //   });
+                //   _smsCode = text;
+                // },
                 onDone: (text) {
-                  if (_tries == 4) {
-                    Navigator.pop(context);
-                    return;
-                  }
-                  _tries++;
+                  // if (_tries == 4) {
+                  //   Navigator.pop(context);
+                  //   return;
+                  // }
+                  // _tries++;
                   setState(() {});
                   AuthCubit cubit = AuthCubit.get(context);
                   cubit.verifyOtp(otp: text);
@@ -164,11 +163,11 @@ class _OTPScreenState extends State<OTPScreen> {
                       ),
                       (route) => false);
                 } else if (state is VerifyOtpErrorState) {
-                  if (state.statusCode == 429) {
-                    showCustomSnackBar(state.error, context, isError: true);
-                    Navigator.pop(context);
-                    return;
-                  }
+                  // if (state.statusCode == 429) {
+                  //   showCustomSnackBar(state.error, context, isError: true);
+                  //   // Navigator.pop(context);
+                  //   return;
+                  // }
                   showCustomSnackBar(state.error, context, isError: true);
                 }
               },

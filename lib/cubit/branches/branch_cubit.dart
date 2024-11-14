@@ -80,16 +80,8 @@ class BranchCubit extends Cubit<BranchesStates> {
         UserModel.deleteToken();
         emit(GetBranchDetailsErrorState(data['message'],
             statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(GetBranchDetailsErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(GetBranchDetailsErrorState(data['message']));
       } else {
-        if (data['message'] != null) {
-          emit(GetBranchDetailsErrorState('${data['message']}'));
-        } else {
-          emit(GetBranchDetailsErrorState(tr('server_error')));
-        }
+        emit(GetBranchDetailsErrorState(data['message'] ?? tr('server_error')));
       }
     }).catchError((e, s) {
       debugPrint(e.toString());

@@ -13,7 +13,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/wigets/app_progress_bar.dart';
-import 'package:jai/cubit/cars/car_cubit.dart';
 import 'package:jai/cubit/cars/cars_cubit.dart';
 import 'package:jai/cubit/cars/cars_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
@@ -26,7 +25,6 @@ import 'package:jai/features/widgets/pop_ups/take_photo_pop_up.dart';
 import 'package:jai/models/car_color_model.dart';
 import 'package:jai/models/car_model.dart';
 import 'package:jai/models/image_model.dart';
-import 'package:pin_code_text_field/pin_code_text_field.dart';
 import 'package:quiver/strings.dart';
 
 class EditCarBottomSheet extends StatefulWidget {

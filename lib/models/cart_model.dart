@@ -40,9 +40,10 @@ class CartModel {
 
   CartModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    supplierDetails = json['supplier_details'].forEach((supplier) {
-      SupplierModel.fromJson(supplier);
-    });
+    supplierDetails = [];
+    supplierDetails = List.from(json['supplier_details'])
+        .map((e) => SupplierModel.fromJson(e))
+        .toList();
     branchId = json['branchId'];
     deliveryTypeId = json['delivery_type_id'];
     deliveryType = json['delivery_type'];

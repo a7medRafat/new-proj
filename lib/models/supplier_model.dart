@@ -13,8 +13,8 @@ class SupplierModel {
       this.proposedShare});
 
   SupplierModel.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
+    id = json['supplierCode'];
+    name = json['supplierName'];
     depositShare = json['depositShare'];
     invoiceShare = json['invoiceShare'];
     proposedShare = json['proposedShare'];

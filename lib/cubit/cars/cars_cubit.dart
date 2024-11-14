@@ -96,7 +96,7 @@ class CarsCubit extends Cubit<CarsStates> {
 
     await _api
         .postData(
-      '${ApiNames.editCar}/${carId}',
+      '${ApiNames.editCar}/$carId',
       multiPartBody: data,
       body: {},
       token: token,
@@ -135,12 +135,6 @@ class CarsCubit extends Cubit<CarsStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        // final tmpMap = data['data'].entries.map((entry) {
-        //   num id = num.parse(entry.key);
-        //   String data = entry.value;
-        //   return {'id': id, 'data': data};
-        // });
-
         colors = data['data']
             .map<CarColorModel>((color) => CarColorModel.fromJson(color))
             .toList();
@@ -149,14 +143,13 @@ class CarsCubit extends Cubit<CarsStates> {
         emit(GetColorsSuccessState(
           colors: colors ?? [],
         ));
-      } else if (value.statusCode == 401) {
-        await UserModel.deleteToken();
-        emit(GetColorsErrorState(data['message'], statusCode: 401));
       } else {
-        emit(GetColorsErrorState(
-          data['message'] ?? tr('server_error'),
-          statusCode: value.statusCode,
-        ));
+        // Handle unauthorized status
+        if (value.statusCode == 401) {
+          await UserModel.deleteToken();
+        }
+        final errorMessage = data['message'] ?? tr('server_error');
+        emit(GetColorsErrorState(errorMessage, statusCode: value.statusCode));
       }
     } catch (e, s) {
       logger.e('error:$e message :$s');
