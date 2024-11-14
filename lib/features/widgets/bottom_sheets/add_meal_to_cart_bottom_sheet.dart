@@ -488,7 +488,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                         fontWeight:
                                                             FontWeight.w700),
                                               ),
-                                              2.ph,
+                                              8.ph,
                                               SizedBox(
                                                 height: 220,
                                                 child: ListView(
@@ -496,8 +496,8 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                       const BouncingScrollPhysics(),
                                                   scrollDirection:
                                                       Axis.horizontal,
-                                                  padding: const EdgeInsets
-                                                      .symmetric(horizontal: 8),
+                                                  // padding: const EdgeInsets
+                                                  //     .symmetric(horizontal: 8),
                                                   children: cubit
                                                           .orderTogetherMeals
                                                           ?.map((meal) =>

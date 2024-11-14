@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -77,20 +75,26 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       fontWeight: FontWeight.w700),
                 ),
                 12.pw,
-                SvgPicture.asset(
-                  'clock'.toSvg,
-                  color: Theme.of(context).colorScheme.secondary,
-                  height: 16,
-                  width: 16,
-                ),
-                4.pw,
-                Text(
-                  order.date ?? '',
-                  // '06/11/2023 9.00 ${tr('am')}',
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                      fontWeight: FontWeight.w400),
-                ),
+                Row(
+                  textDirection: Directionality.of(
+                      context), // This respects the current locale's direction
+                  children: [
+                    SvgPicture.asset(
+                      'clock'.toSvg,
+                      color: Theme.of(context).colorScheme.secondary,
+                      height: 16,
+                      width: 16,
+                    ),
+                    const SizedBox(width: 4), // Space between icon and text
+                    Text(
+                      order.date ?? '',
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w400,
+                          ),
+                    ),
+                  ],
+                )
               ],
             ),
           ),

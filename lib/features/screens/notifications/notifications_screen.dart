@@ -14,7 +14,9 @@ import 'package:jai/features/widgets/cards/base/empty_widget.dart';
 import 'package:jai/features/widgets/cards/notifications/notification_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:jai/features/widgets/icon_buttons/close.dart';
 import 'package:jai/features/widgets/pop_ups/confirm_cancel_popup.dart';
+import 'package:jai/models/notification_model.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class NotificationsScreen extends StatefulWidget {
@@ -152,6 +154,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                       create: (_) =>
                                           NotificationCubit(notification),
                                       child: NotificationCard(
+                                        openPopUp: () {
+                                          _showPopupDialog(
+                                              context, notification);
+                                        },
                                         onDelete: cubit.deleteNotification,
                                       ),
                                     ),
@@ -161,6 +167,57 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         ),
                       ),
                     ),
+        );
+      },
+    );
+  }
+
+  void _showPopupDialog(BuildContext context, NotificationModel notification) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Theme.of(context).cardColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10.0),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                const Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Close(),
+                  ],
+                ),
+                SvgPicture.asset(
+                  'notification_logo'.toSvg,
+                ),
+                12.ph,
+                Text(
+                  notification.title ?? '',
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                        fontWeight: (notification.read ?? false)
+                            ? FontWeight.w500
+                            : FontWeight.w700,
+                      ),
+                ),
+                12.ph,
+                Text(
+                  notification.body ?? '',
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+                16.ph,
+              ],
+            ),
+          ),
         );
       },
     );

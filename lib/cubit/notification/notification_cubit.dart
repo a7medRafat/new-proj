@@ -19,10 +19,10 @@ class NotificationCubit extends Cubit<NotificationsStates> {
 
   NotificationModel notification;
 
-  Future<void> readNotification() async {
+  Future<bool> readNotification() async {
     emit(ReadNotificationsLoadingState());
     final token = await UserModel.getToken;
-
+    var isRead = false;
     await _api
         .getData(
       '${ApiNames.readNotification}/${notification.id}',
@@ -34,6 +34,7 @@ class NotificationCubit extends Cubit<NotificationsStates> {
       if (value.statusCode == 200 && data['status']) {
         notification.read = true;
 
+        isRead = true;
         emit(ReadNotificationsSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
         UserModel.deleteToken();
@@ -55,5 +56,6 @@ class NotificationCubit extends Cubit<NotificationsStates> {
       debugPrint(s.toString());
       emit(ReadNotificationsErrorState(e.toString()));
     });
+    return isRead;
   }
 }

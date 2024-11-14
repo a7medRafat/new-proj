@@ -67,6 +67,14 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
     });
   }
 
+  void updateReadStatus(int id, bool isRead) {
+    var index =
+        notifications?.indexWhere((notification) => notification.id == id);
+    if (index != null) {
+      notifications?[index].read = isRead;
+    }
+  }
+
   Future<void> deleteNotification(int id) async {
     emit(DeleteNotificationLoadingState());
     final token = await UserModel.getToken;

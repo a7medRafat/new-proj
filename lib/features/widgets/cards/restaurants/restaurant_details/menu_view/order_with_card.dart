@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -51,7 +50,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
           Container(
             height: 120,
             width: 140,
-            margin: const EdgeInsets.symmetric(horizontal: 4),
+            margin: const EdgeInsetsDirectional.only(end: 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
               color: Theme.of(context).primaryColor.withOpacity(0.04),

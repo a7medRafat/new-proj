@@ -12,14 +12,17 @@ import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/cubit/reservations/reservation_cubit.dart';
 import 'package:jai/features/screens/more/my_orders/order_details_screen.dart';
 import 'package:jai/features/screens/more/my_reservations/reservation_details_screen.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/order_model.dart';
 import 'package:jai/models/reservation_model.dart';
 import 'package:vibration/vibration.dart';
 
 class NotificationCard extends StatelessWidget {
-  const NotificationCard({super.key, required this.onDelete});
+  const NotificationCard(
+      {super.key, required this.onDelete, required this.openPopUp});
 
   final Function(int) onDelete;
+  final VoidCallback openPopUp;
 
   @override
   Widget build(BuildContext context) {
@@ -73,26 +76,50 @@ class NotificationCard extends StatelessWidget {
         ),
         child: InkWell(
           onTap: () async {
-            notification.type == 1
-                ? Navigator.push(
-                    context,
-                    CupertinoPageRoute(
-                        builder: (_) => BlocProvider<OrderCubit>(
-                            create: (_) => OrderCubit(
-                                OrderModel(id: notification.orderId)),
-                            child: const OrderDetailsScreen())))
-                : Navigator.push(
-                    context,
-                    CupertinoPageRoute(
-                        builder: (_) => BlocProvider<ReservationCubit>(
-                            create: (_) => ReservationCubit(
-                                ReservationModel(id: notification.orderId)),
-                            child: const ReservationDetailsScreen())));
+            switch (notification.type) {
+              case 1:
+                Navigator.push(
+                  context,
+                  CupertinoPageRoute(
+                    builder: (_) => BlocProvider<OrderCubit>(
+                      create: (_) =>
+                          OrderCubit(OrderModel(id: notification.orderId)),
+                      child: const OrderDetailsScreen(),
+                    ),
+                  ),
+                );
+                break;
 
+              case 2:
+                Navigator.push(
+                  context,
+                  CupertinoPageRoute(
+                    builder: (_) => BlocProvider<ReservationCubit>(
+                      create: (_) => ReservationCubit(
+                          ReservationModel(id: notification.orderId)),
+                      child: const ReservationDetailsScreen(),
+                    ),
+                  ),
+                );
+                break;
+
+              // Add other cases if needed
+              case 3:
+                openPopUp();
+                break;
+
+              default:
+                showCustomSnackBar(
+                  'Notification type: ${notification.type}',
+                  context,
+                  isError: false,
+                );
+                break;
+            }
             final notificationsCubit = NotificationsCubit.get(context);
 
-            await cubit.readNotification();
-            notificationsCubit.getNotifications();
+            bool isRead = await cubit.readNotification();
+            notificationsCubit.updateReadStatus(notification.id!, isRead);
           },
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
@@ -113,17 +140,15 @@ class NotificationCard extends StatelessWidget {
                       Text(
                         notification.title ?? '',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontSize: (notification.read ?? false) ? 14 : 16,
-                              fontWeight: (notification.read ?? false)
-                                  ? FontWeight.w500
-                                  : FontWeight.w700,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
                             ),
                       ),
                       4.ph,
                       Text(
                         notification.body ?? '',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontSize: 10,
+                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
                               fontWeight: FontWeight.w400,
                             ),
                       ),
