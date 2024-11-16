@@ -164,9 +164,7 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
                   ),
                   Expanded(
                     child: state is GetReservationsLoadingState
-                        ? Center(
-                            child: AppProgressBar(),
-                          )
+                        ? AppProgressBar()
                         : cubit.reservations?.isEmpty ?? true
                             ? Center(
                                 child: Text(

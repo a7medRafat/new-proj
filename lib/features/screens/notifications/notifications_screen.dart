@@ -91,9 +91,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           ),
           body: state is GetNotificationsLoadingState ||
                   state is DeleteNotificationLoadingState
-              ? Center(
-                  child: AppProgressBar(),
-                )
+              ? AppProgressBar()
               : cubit.notifications?.isEmpty ?? true
                   ? SmartRefresher(
                       enablePullDown: true,

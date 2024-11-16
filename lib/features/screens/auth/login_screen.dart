@@ -230,9 +230,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       builder: (context, state) {
                         if (state is LoginLoadingState ||
                             state is GetProfileLoadingState) {
-                          return Center(
-                            child: AppProgressBar(),
-                          );
+                          return AppProgressBar();
                         }
                         return Row(
                           children: [

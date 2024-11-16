@@ -84,9 +84,7 @@ class _MenuViewState extends State<MenuView>
         if (state is GetBranchMealCategoriesLoadingState) {
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
-            child: Center(
-              child: AppProgressBar(),
-            ),
+            child: AppProgressBar(),
           );
         } else if (tabs.isEmpty) {
           return Padding(

@@ -52,9 +52,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
             },
             builder: (context, state) {
               if (state is GetSettingsLoadingState) {
-                return Center(
-                  child: AppProgressBar(),
-                );
+                return AppProgressBar();
               } else if (state is GetSettingsSuccessState) {
                 final termsText = context.locale.languageCode == 'ar'
                     ? state.settings?.termsAr ?? ''

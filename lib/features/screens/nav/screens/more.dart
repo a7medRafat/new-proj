@@ -255,9 +255,7 @@ class _MoreScreenState extends State<MoreScreen> {
                     ),
                     16.ph,
                     state is DeleteAccountLoadingState
-                        ? Center(
-                            child: AppProgressBar(),
-                          )
+                        ? AppProgressBar()
                         : BlocBuilder<GeneralCubit, GeneralStates>(
                             builder: (context, state) {
                               // Access the settings from the state if loaded, or set default if not available

@@ -285,9 +285,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     },
                     builder: (context, state) {
                       if (state is AddReservationLoadingState) {
-                        return Center(
-                          child: AppProgressBar(),
-                        );
+                        return AppProgressBar();
                       }
                       return CustomButton(
                         onTap: _submit,
@@ -318,9 +316,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     },
                     builder: (context, state) {
                       if (state is ApplyOrderLoadingState) {
-                        return Center(
-                          child: AppProgressBar(),
-                        );
+                        return AppProgressBar();
                       }
                       return _isLoading == false
                           ? CustomButton(
@@ -333,10 +329,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   ),
           ],
         ),
-        if (_isLoading)
-          Center(
-            child: AppProgressBar(),
-          ),
+        if (_isLoading) AppProgressBar(),
       ],
     );
   }

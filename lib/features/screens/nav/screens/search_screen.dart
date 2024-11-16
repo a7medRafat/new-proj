@@ -53,9 +53,7 @@ class SearchScreen extends SearchDelegate<String> {
       future: _search(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(
-            child: AppProgressBar(),
-          );
+          return AppProgressBar();
         }
         final data = snapshot.data;
 

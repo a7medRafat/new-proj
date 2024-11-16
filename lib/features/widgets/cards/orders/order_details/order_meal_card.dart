@@ -1,6 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jai/core/utils/dimensions.dart';
@@ -54,9 +53,7 @@ class OrderMealCard extends StatelessWidget {
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             backgroundImage: imageProvider,
           ),
-          placeholder: (context, url) => const Center(
-            child: AppProgressBar(),
-          ),
+          placeholder: (context, url) => AppProgressBar(),
           errorWidget: (context, url, error) => CircleAvatar(
             radius: 35,
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,

@@ -175,9 +175,7 @@ class _OTPScreenState extends State<OTPScreen> {
                 AuthCubit cubit = AuthCubit.get(context);
 
                 if (state is VerifyOtpLoadingState) {
-                  return Center(
-                    child: AppProgressBar(),
-                  );
+                  return AppProgressBar();
                 }
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -216,9 +214,7 @@ class _OTPScreenState extends State<OTPScreen> {
                       },
                       builder: (context, state) {
                         if (state is ResendOtpLoadingState) {
-                          return Center(
-                            child: AppProgressBar(),
-                          );
+                          return AppProgressBar();
                         }
                         return InkWell(
                           onTap: _counter == 0

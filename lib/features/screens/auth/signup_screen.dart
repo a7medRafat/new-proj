@@ -223,9 +223,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     },
                     builder: (context, state) {
                       if (state is GetDataLoadingState) {
-                        return Center(
-                          child: AppProgressBar(),
-                        );
+                        return AppProgressBar();
                       }
                       return SimpleDropDown<GeneralModel>(
                         list: context.read<GeneralCubit>().generalsData,
@@ -312,9 +310,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     },
                     builder: (context, state) {
                       if (state is RegisterLoadingState) {
-                        return Center(
-                          child: AppProgressBar(),
-                        );
+                        return AppProgressBar();
                       }
                       return CustomButton(
                         onTap: _submit,

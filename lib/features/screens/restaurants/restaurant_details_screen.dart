@@ -161,9 +161,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                     },
                     builder: (context, cartState) {
                       if (cartState is cart_states.GetCartCountsLoadingState) {
-                        return Center(
-                          child: AppProgressBar(),
-                        );
+                        return AppProgressBar();
                       }
                       return InkWell(
                         onTap: cartCubit.cartCounts?.amount != 0

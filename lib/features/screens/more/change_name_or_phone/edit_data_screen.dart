@@ -107,9 +107,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
         },
         builder: (context, state) {
           if (state is GetProfileLoadingState) {
-            return Center(
-              child: AppProgressBar(),
-            );
+            return AppProgressBar();
           }
           return LayoutBuilder(
             builder: (context, constraints) {

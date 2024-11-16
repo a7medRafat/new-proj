@@ -291,9 +291,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                           },
                           builder: (context, colorState) {
                             if (colorState is GetColorsLoadingState) {
-                              return Center(
-                                child: AppProgressBar(),
-                              );
+                              return AppProgressBar();
                             } else if (colorState is GetColorsSuccessState) {
                               return SimpleDropDown<CarColorModel>(
                                 list: colorState.colors,

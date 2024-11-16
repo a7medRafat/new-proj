@@ -91,9 +91,7 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                   final CarsCubit cubit = CarsCubit.get(context);
                   if (state is GetCarsLoadingState ||
                       state is DeleteCarLoadingState) {
-                    return Center(
-                      child: AppProgressBar(),
-                    );
+                    return AppProgressBar();
                   }
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,

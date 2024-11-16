@@ -87,9 +87,7 @@ class _FilterScreenState extends State<FilterScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             state is GetCategoriesLoadingState
-                                ? Center(
-                                    child: AppProgressBar(),
-                                  )
+                                ? AppProgressBar()
                                 : cubit.categories?.isEmpty ?? true
                                     ? const SizedBox.shrink()
                                     : Column(

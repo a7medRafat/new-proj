@@ -251,9 +251,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             final order = cubit.order;
 
             if (order.branch == null) {
-              return Center(
-                child: AppProgressBar(),
-              );
+              return AppProgressBar();
             }
             return ListView(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -352,9 +350,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 if (state is GetOrderDetailsLoadingState) ...{
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
-                    child: Center(
-                      child: AppProgressBar(),
-                    ),
+                    child: AppProgressBar(),
                   ),
                 } else ...{
                   BlocProvider<OrderCubit>.value(
@@ -396,9 +392,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       },
                       builder: (context, state) {
                         if (state is ConfirmArrivalLoadingState) {
-                          return Center(
-                            child: AppProgressBar(),
-                          );
+                          return AppProgressBar();
                         }
                         return Row(
                           children: [

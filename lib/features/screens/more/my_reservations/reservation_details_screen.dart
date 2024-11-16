@@ -215,9 +215,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
             final reservation = cubit.reservation;
 
             if (reservation.branch == null) {
-              return Center(
-                child: AppProgressBar(),
-              );
+              return AppProgressBar();
             }
             return ListView(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -277,9 +275,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                 if (state is GetReservationDetailsLoadingState) ...{
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
-                    child: Center(
-                      child: AppProgressBar(),
-                    ),
+                    child: AppProgressBar(),
                   ),
                 } else ...{
                   BlocProvider<ReservationCubit>.value(
@@ -290,9 +286,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                   if (reservation.statusId == 1 && !_canceled) ...{
                     48.ph,
                     state is CancelReservationLoadingState
-                        ? Center(
-                            child: AppProgressBar(),
-                          )
+                        ? AppProgressBar()
                         : CustomButton(
                             onTap: () async {
                               _canceled = await showModalBottomSheet(

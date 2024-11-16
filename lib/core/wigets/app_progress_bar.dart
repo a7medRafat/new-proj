@@ -8,8 +8,9 @@ class AppProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Platform.isAndroid
-        ? const CircularProgressIndicator()
-        : const CupertinoActivityIndicator();
+    return Center(
+        child: Platform.isAndroid
+            ? const CircularProgressIndicator()
+            : const CupertinoActivityIndicator());
   }
 }

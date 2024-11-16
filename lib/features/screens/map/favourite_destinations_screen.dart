@@ -146,9 +146,7 @@ class _FavouriteDestinationsScreenState
           final FavouriteLocationsCubit cubit =
               FavouriteLocationsCubit.get(context);
           if (state is GetFavLocationLoadingState || _isLoading) {
-            return Center(
-              child: AppProgressBar(),
-            );
+            return AppProgressBar();
           }
           return LayoutBuilder(
             builder: (context, constraints) {

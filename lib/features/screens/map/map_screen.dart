@@ -247,9 +247,7 @@ class _MapScreenState extends State<MapScreen> {
                 ),
                 if (_isLocationChangeLoading)
                   Expanded(
-                    child: Center(
-                      child: AppProgressBar(),
-                    ),
+                    child: AppProgressBar(),
                   )
                 else
                   Padding(

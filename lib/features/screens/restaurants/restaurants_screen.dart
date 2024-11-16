@@ -170,7 +170,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                   Expanded(
                     child: state is GetBranchesLoadingState ||
                             state is GetSpecialOfferBranchesLoadingState
-                        ? Center(child: AppProgressBar())
+                        ? AppProgressBar()
                         : (filterList.isEmpty)
                             ? Center(
                                 child: Text(

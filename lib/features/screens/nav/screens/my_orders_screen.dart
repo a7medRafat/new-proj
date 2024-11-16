@@ -167,9 +167,7 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                     ),
                     Expanded(
                       child: state is GetOrdersLoadingState
-                          ? Center(
-                              child: AppProgressBar(),
-                            )
+                          ? AppProgressBar()
                           : cubit.orders?.isEmpty ?? true
                               ? Center(
                                   child: Text(

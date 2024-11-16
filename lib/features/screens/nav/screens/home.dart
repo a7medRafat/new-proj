@@ -316,9 +316,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               .GetSpecialOfferBranchesLoadingState ||
                           ordersState is GetOrdersLoadingState)
                         Expanded(
-                          child: Center(
-                            child: AppProgressBar(),
-                          ),
+                          child: AppProgressBar(),
                         )
                       else
                         _selectedLocation == null
