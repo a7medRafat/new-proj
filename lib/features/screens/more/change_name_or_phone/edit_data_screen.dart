@@ -248,11 +248,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                               }, builder: (context, state) {
                                 if (state is GetDataLoadingState ||
                                     state is GetProfileLoadingState) {
-                                  return Center(
-                                    child: Platform.isAndroid
-                                        ? const CircularProgressIndicator()
-                                        : const CupertinoActivityIndicator(),
-                                  );
+                                  return AppProgressBar();
                                 }
                                 return SimpleDropDown<GeneralModel>(
                                   list:

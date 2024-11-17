@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flrx_validator/flrx_validator.dart';
 import 'package:flutter/cupertino.dart';
@@ -14,7 +12,6 @@ import 'package:jai/cubit/cart/cart_states.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
-import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/more/my_cars/my_cars_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/payment/payment_screen.dart';
@@ -310,6 +307,7 @@ class _CartScreenState extends State<CartScreen> {
                           onChanged: (v) {
                             _couponAdded = false;
                             setState(() {});
+                            return null;
                           },
                           prefixIcon: SvgPicture.asset('coupon'.toSvg),
                           suffixIcon: state is ApplyCouponLoadingState ||

@@ -1,8 +1,5 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flrx_validator/flrx_validator.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -130,6 +127,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                     ],
                     onChanged: (phone) {
                       setState(() {});
+                      return null;
                     },
                     validator: (phone) {
                       if (isBlank(phone)) {

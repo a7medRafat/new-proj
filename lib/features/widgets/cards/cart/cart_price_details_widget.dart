@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/features/widgets/cards/base/details_row.dart';
 import 'package:jai/models/cart_model.dart';
 import 'package:jai/models/coupon_model.dart';

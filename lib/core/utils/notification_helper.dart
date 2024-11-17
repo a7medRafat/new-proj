@@ -13,9 +13,10 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 class NotificationHelper {
   // Constructor
-  NotificationHelper({this.fcmOnMessage}) {
+  NotificationHelper(this.context, {this.fcmOnMessage}) {
     _initFCM();
   }
+  final BuildContext context;
 
   // Clients.
   static final _fcmNotify = FirebaseMessaging.instance;

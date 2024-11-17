@@ -30,6 +30,7 @@ class NotificationCard extends StatelessWidget {
         builder: (context, state) {
       final cubit = NotificationCubit.get(context);
       final notification = cubit.notification;
+
       return Slidable(
         key: ValueKey(notification.id.toString()),
         endActionPane: ActionPane(

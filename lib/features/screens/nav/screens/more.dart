@@ -1,10 +1,7 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/wigets/app_progress_bar.dart';
@@ -13,7 +10,6 @@ import 'package:jai/cubit/auth/auth_states.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/general/general_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
-import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/favourite_destinations_screen.dart';
 import 'package:jai/features/screens/more/change_name_or_phone/edit_data_screen.dart';
@@ -22,7 +18,6 @@ import 'package:jai/features/screens/more/favourites/favourites_screen.dart';
 import 'package:jai/features/screens/more/my_cars/my_cars_screen.dart';
 import 'package:jai/features/screens/more/terms_conditions/terms_conditions_screen.dart';
 import 'package:jai/features/screens/nav/screens/my_orders_screen.dart';
-import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/change_language_bottom_sheet.dart';
 import 'package:jai/features/widgets/bottom_sheets/rate_app_bottom_sheet.dart';
 import 'package:jai/features/widgets/cards/more/more_card.dart';
@@ -31,7 +26,6 @@ import 'package:jai/features/widgets/cards/more/more_group_widget.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/pop_ups/confirm_cancel_popup.dart';
 import 'package:jai/features/widgets/pop_ups/confirm_popup.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibration/vibration.dart';
 
 class MoreScreen extends StatefulWidget {

@@ -6,7 +6,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/features/screens/payment/payment_screen.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 import 'package:jai/models/order_model.dart';

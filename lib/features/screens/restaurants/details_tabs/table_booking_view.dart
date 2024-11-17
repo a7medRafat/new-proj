@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flrx_validator/flrx_validator.dart';
 import 'package:flutter/cupertino.dart';
@@ -24,7 +22,6 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_details/bookin
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
-import 'package:jai/models/supplier_model.dart';
 import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 import 'package:quiver/strings.dart';
 

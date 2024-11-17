@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/features/widgets/cards/base/details_row.dart';
 import 'package:jai/models/order_model.dart';
 

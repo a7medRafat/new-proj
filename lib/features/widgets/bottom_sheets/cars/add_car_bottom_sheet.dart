@@ -11,10 +11,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/wigets/app_progress_bar.dart';
-import 'package:jai/cubit/cars/car_cubit.dart';
 import 'package:jai/cubit/cars/cars_cubit.dart';
 import 'package:jai/cubit/cars/cars_states.dart';
-import 'package:jai/cubit/cart/cart_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
@@ -22,10 +20,8 @@ import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 import 'package:jai/features/widgets/pop_ups/take_photo_pop_up.dart';
 import 'package:jai/models/car_color_model.dart';
-import 'package:pin_code_text_field/pin_code_text_field.dart';
 import 'package:quiver/strings.dart';
 
-import '../../../../models/general_model.dart';
 import '../../form_widgets/simple_dropdown.dart';
 
 class AddCarBottomSheet extends StatefulWidget {
@@ -79,8 +75,8 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
     FocusScope.of(context).unfocus();
 
     if (_plateCharactersController.text.length < 2 ||
-        ((_plateNumberController.text?.length ?? 0) < 3) ||
-        (_plateNumberController.text?.length ?? 0) > 12) {
+        ((_plateNumberController.text.length ?? 0) < 3) ||
+        (_plateNumberController.text.length ?? 0) > 12) {
       showCustomSnackBar(tr('car_plate_validation'), context, isToast: true);
       return;
     }

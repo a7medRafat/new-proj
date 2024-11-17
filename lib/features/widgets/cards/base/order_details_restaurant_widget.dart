@@ -1,12 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
-import 'package:jai/features/widgets/bottom_sheets/rate_restaurant_bottom_sheet.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 import 'package:quiver/strings.dart';
 

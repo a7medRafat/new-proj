@@ -77,7 +77,7 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    NotificationHelper();
+    NotificationHelper(context);
   }
 
   // This widget is the root of your application.

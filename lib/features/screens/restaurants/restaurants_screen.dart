@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -72,17 +70,17 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
 
   bool? isOnMyWayActive = false;
 
-  _getData() async {
-    final BranchesCubit branchesCubit = BranchesCubit.get(context);
-    final LocationCubit locationCubit = LocationCubit.get(context);
+  void _getData() async {
+    final branchesCubit = BranchesCubit.get(context);
+    final location = LocationCubit.get(context).selectedLocation;
 
+    // Determine the method to call based on widget's state
     if (widget.specialOffers) {
-      branchesCubit.getSpecialOfferBranches(
-          location: locationCubit.selectedLocation);
+      branchesCubit.getSpecialOfferBranches(location: location);
     } else if (widget.allTypesOfBranches) {
-      branchesCubit.getAllBranches(location: locationCubit.selectedLocation);
+      branchesCubit.getAllBranches(location: location);
     } else {
-      branchesCubit.getBranches(location: locationCubit.selectedLocation);
+      branchesCubit.getBranches(location: location);
     }
   }
 
