@@ -145,20 +145,45 @@ class _LoginScreenState extends State<LoginScreen> {
                       const BorderRadius.vertical(top: Radius.circular(30)),
                 ),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
+                    Text.rich(TextSpan(
+                      children: [
+                        TextSpan(
+                            text: tr('hello'),
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(
+                                    fontSize:
+                                        Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                                    fontWeight: FontWeight.w700)),
+                        WidgetSpan(child: 4.pw),
+                        TextSpan(
+                            text: 'ツ',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(
+                                    fontSize:
+                                        Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                                    fontWeight: FontWeight.w400)),
+                      ],
+                    )),
+                    8.ph,
                     Text.rich(
                       TextSpan(
                         children: [
-                          TextSpan(
-                              text: tr('welcome'),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyLarge
-                                  ?.copyWith(
-                                      fontSize:
-                                          Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
-                                      fontWeight: FontWeight.w700)),
-                          WidgetSpan(child: 4.pw),
+                          // TextSpan(
+                          //     text: tr('welcome'),
+                          //     style: Theme.of(context)
+                          //         .textTheme
+                          //         .bodyLarge
+                          //         ?.copyWith(
+                          //             fontSize:
+                          //                 Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                          //             fontWeight: FontWeight.w700)),
+                          // WidgetSpan(child: 4.pw),
                           TextSpan(
                               text: tr('sign_continue'),
                               style: Theme.of(context)
@@ -171,7 +196,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       ),
                     ),
-                    28.ph,
+                    18.ph,
                     InputFormField(
                       above: true,
                       isPhone: true,
@@ -274,7 +299,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         );
                       },
                     ),
-                    60.ph,
+                    30.ph,
                     Center(
                       child: TextButton(
                         onPressed: () => Navigator.push(

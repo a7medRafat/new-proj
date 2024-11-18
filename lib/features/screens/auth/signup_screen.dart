@@ -108,7 +108,6 @@ class _SignupScreenState extends State<SignupScreen> {
                                     fontWeight: FontWeight.w700)),
                         WidgetSpan(child: 4.pw),
                         TextSpan(
-                            // text: tr('dear_user'),
                             text: 'ツ',
                             style: Theme.of(context)
                                 .textTheme

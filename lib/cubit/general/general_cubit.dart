@@ -147,17 +147,8 @@ class GeneralCubit extends Cubit<GeneralStates> {
         emit(GetSlidersSuccessState(
           message: data['message'] ?? "",
         ));
-      } else if (value.statusCode == 404) {
-        emit(GetSlidersErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(GetSlidersErrorState(data['message']));
-      } else {
-        if (data['message'] != null) {
-          emit(GetSlidersErrorState('${data['message']}'));
-        } else {
-          emit(GetSlidersErrorState(tr('server_error')));
-        }
       }
+      emit(GetSlidersErrorState(data['message'] ?? tr('server_error')));
     }).catchError((e, s) {
       debugPrint(e.toString());
       debugPrint(s.toString());

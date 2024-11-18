@@ -140,11 +140,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<GeneralCubit, general_state.GeneralStates>(
-      listener: (context, generalState) {},
+    return BlocBuilder<GeneralCubit, general_state.GeneralStates>(
       builder: (context, generalState) {
-        return BlocConsumer<BranchesCubit, branches_state.BranchesStates>(
-          listener: (context, branchState) {},
+        return BlocBuilder<BranchesCubit, branches_state.BranchesStates>(
           builder: (context, branchState) {
             final GeneralCubit generalCubit = GeneralCubit.get(context);
             final BranchesCubit branchesCubit = BranchesCubit.get(context);
