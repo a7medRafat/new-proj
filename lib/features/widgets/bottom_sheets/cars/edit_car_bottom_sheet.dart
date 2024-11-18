@@ -210,423 +210,428 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
             showCustomSnackBar(state.message, context,
                 isError: false, isToast: true);
             Navigator.pop(context);
+          } else if (state is GetColorsErrorState) {
+            showCustomSnackBar(state.error, context, isError: true);
+            if (state.statusCode == 401) {
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                  (route) => false);
+            }
+          }
+          if (state is GetColorsSuccessState) {
+            _carColor = state.colors
+                .firstWhereOrNull((data) => data.id == widget.car.color?.id!);
           }
         },
         builder: (context, state) {
-          return Form(
-            key: _formKey,
-            autovalidateMode: _autoValidate
-                ? AutovalidateMode.always
-                : AutovalidateMode.disabled,
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(16),
-                ),
-                color: Theme.of(context).cardColor,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      const Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Close(),
-                        ],
-                      ),
-                      Text(
-                        tr('edit_car'),
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
-                            fontWeight: FontWeight.w700),
-                      ),
-                    ],
+          if (state is GetColorsLoadingState) {
+            return Container(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 16.0, vertical: 32.0),
+                decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(16),
+                    ),
+                    color: Theme.of(context).cardColor),
+                child: AppProgressBar());
+          } else if (state is GetColorsSuccessState) {
+            return Form(
+              key: _formKey,
+              autovalidateMode: _autoValidate
+                  ? AutovalidateMode.always
+                  : AutovalidateMode.disabled,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(16),
                   ),
-                  4.ph,
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  color: Theme.of(context).cardColor,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Stack(
+                      alignment: Alignment.center,
                       children: [
-                        InputFormField(
-                          above: true,
-                          isShowRequired: true,
-                          readOnly: state is EditCarLoadingState,
-                          initialValue: _carType,
-                          labelText: tr('car_type'),
-                          hintText: tr('enter_car_type'),
-                          onSaved: (carType) => _carType = carType,
-                          validator: Validator(
-                            rules: [
-                              RequiredRule(
-                                  validationMessage: tr('car_type_validation')),
-                              MaxLengthRule(25,
-                                  validationMessage:
-                                      tr('car_type_max_length_validation')),
-                            ],
-                          ).call,
-                        ),
-                        12.ph,
-                        BlocConsumer<CarsCubit, CarsStates>(
-                          listener: (context, state) {
-                            if (state is GetColorsErrorState) {
-                              showCustomSnackBar(state.error, context,
-                                  isError: true);
-                              if (state.statusCode == 401) {
-                                Navigator.pushAndRemoveUntil(
-                                    context,
-                                    CupertinoPageRoute(
-                                        builder: (_) => const LoginScreen()),
-                                    (route) => false);
-                              }
-                            }
-                            if (state is GetColorsSuccessState) {
-                              _carColor = state.colors.firstWhereOrNull(
-                                  (data) => data.id == widget.car.color?.id!);
-                            }
-                          },
-                          builder: (context, colorState) {
-                            if (colorState is GetColorsLoadingState) {
-                              return AppProgressBar();
-                            } else if (colorState is GetColorsSuccessState) {
-                              return SimpleDropDown<CarColorModel>(
-                                list: colorState.colors,
-                                above: true,
-                                labelText: tr('car_color'),
-                                hintText: tr('enter_car_color'),
-                                onChanged: (v) {},
-                                onSaved: (color) => _carColor = color,
-                                value: _carColor,
-                                validator: null,
-                                // Validator(
-                                //   rules: [
-                                //     RequiredRule(
-                                //         validationMessage:
-                                //             tr('car_color_validation')),
-                                //   ],
-                                // ).call,
-                              );
-                            } else {
-                              return SizedBox.shrink();
-                            }
-                          },
-                        ),
-                        12.ph,
-                        Row(
+                        const Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            Text(
-                              tr('car_plate'),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyLarge
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                      fontWeight: FontWeight.w700),
-                            ),
-                            2.pw,
-                            Text(
-                              '*',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelMedium
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                      fontWeight: FontWeight.w400),
-                            ),
+                            Close(),
                           ],
                         ),
-                        4.ph,
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              flex: 5,
-                              child: InputFormField(
-                                readOnly: state is AddCarLoadingState,
-                                keyboardType: TextInputType.name,
-                                hintText: tr('enter_car_plate_characters'),
-                                controller: _plateCharactersController,
-                                maxLength: 3,
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.allow(
-                                      RegExp(r"^[a-zA-Z ا-ي]+$"))
-                                ],
-                                validator: Validator(
-                                  rules: [
-                                    RequiredRule(
-                                        validationMessage: tr(
-                                            'car_plate_characters_validation')),
-                                    MaxLengthRule(3,
-                                        validationMessage:
-                                            tr('car_plate_validation')),
-                                  ],
-                                ).call,
-                              ),
-                            ),
-                            4.pw,
-                            Expanded(
-                              flex: 5,
-                              child: InputFormField(
-                                readOnly: state is AddCarLoadingState,
-                                controller: _plateNumberController,
-                                keyboardType: TextInputType.number,
-                                hintText: tr('enter_car_plate_number'),
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly,
-                                  LengthLimitingTextInputFormatter(4)
-                                ],
-                                validator: Validator(
-                                  rules: [
-                                    RequiredRule(
-                                        validationMessage:
-                                            tr('car_plate_numbers_validation')),
-                                    MinLengthRule(1,
-                                        validationMessage: tr(
-                                            'car_plate_max_length_validation')),
-                                    // MaxLengthRule(4,
-                                    //     validationMessage: tr(
-                                    //         'car_plate_max_length_validation')),
-                                  ],
-                                ).call,
-                              ),
-                            ),
-                          ],
+                        Text(
+                          tr('edit_car'),
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyLarge
+                              ?.copyWith(
+                                  fontSize:
+                                      Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                                  fontWeight: FontWeight.w700),
                         ),
-                        12.ph,
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
-                              children: [
-                                Text(
-                                  tr('car_images'),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyLarge
-                                      ?.copyWith(
-                                          fontSize:
-                                              Dimensions.FONT_SIZE_DEFAULT,
-                                          fontWeight: FontWeight.w700),
-                                ),
-                                2.pw,
-                                Text(
-                                  '*',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelMedium
-                                      ?.copyWith(
-                                          fontSize:
-                                              Dimensions.FONT_SIZE_DEFAULT,
-                                          fontWeight: FontWeight.w400),
-                                ),
+                      ],
+                    ),
+                    4.ph,
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          InputFormField(
+                            above: true,
+                            isShowRequired: true,
+                            readOnly: state is EditCarLoadingState,
+                            initialValue: _carType,
+                            labelText: tr('car_type'),
+                            hintText: tr('enter_car_type'),
+                            onSaved: (carType) => _carType = carType,
+                            validator: Validator(
+                              rules: [
+                                RequiredRule(
+                                    validationMessage:
+                                        tr('car_type_validation')),
+                                MaxLengthRule(25,
+                                    validationMessage:
+                                        tr('car_type_max_length_validation')),
                               ],
-                            ),
-                            Text(
-                              '${tr('count')}: ${5 - _images.length - _uploadedImages.length}',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displayMedium
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                      fontWeight: FontWeight.w400),
-                            ),
-                          ],
-                        ),
-                        4.ph,
-                        if (_uploadedImages.isNotEmpty) ...{
-                          SizedBox(
-                            height: 48.h,
-                            child: ListView.builder(
-                              physics: const BouncingScrollPhysics(),
-                              scrollDirection: Axis.horizontal,
-                              itemCount: _uploadedImages.length,
-                              itemBuilder: (BuildContext context, int i) {
-                                return InkWell(
-                                  onTap: () => _removeUploadedImage(
-                                      _uploadedImages[i].id!),
-                                  child: Row(
-                                    children: [
-                                      7.pw,
-                                      Stack(
-                                        children: [
-                                          CachedNetworkImage(
-                                            imageUrl:
-                                                _uploadedImages[i].imagePath ??
-                                                    '',
-                                            width: 60.w,
-                                            height: 48.h,
-                                            fit: BoxFit.cover,
-                                            imageBuilder:
-                                                (context, imageProvider) =>
-                                                    Container(
-                                              width: 60.w,
-                                              height: 48.h,
-                                              decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(14),
-                                                image: DecorationImage(
-                                                  image: imageProvider,
-                                                  fit: BoxFit.cover,
-                                                ),
-                                              ),
-                                            ),
-                                            progressIndicatorBuilder: (context,
-                                                    url, downloadProgress) =>
-                                                const CupertinoActivityIndicator(),
-                                            errorWidget:
-                                                (context, url, error) =>
-                                                    const Icon(Icons.error),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.all(4),
-                                            child: Icon(Icons.close,
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .secondary),
-                                          )
-                                        ],
-                                      ),
-                                      7.pw,
-                                    ],
-                                  ),
-                                );
-                              },
-                            ),
+                            ).call,
                           ),
-                          20.ph,
-                        },
-                        _images.isEmpty && _uploadedImages.isEmpty
-                            ? InkWell(
-                                onTap: _putMultiImage,
-                                child: SvgPicture.asset(
-                                  'add_image'.toSvg,
-                                  width: 60.w,
-                                  height: 48.h,
-                                ),
-                              )
-                            : Row(
-                                children: [
-                                  if ((_images.isNotEmpty ||
-                                          _uploadedImages.isNotEmpty) &&
-                                      _images.length <
-                                          (5 - _uploadedImages.length)) ...{
-                                    InkWell(
-                                      onTap: _putMultiImage,
-                                      child: SvgPicture.asset(
-                                        'add_image'.toSvg,
-                                        width: 60.w,
-                                        height: 48.h,
-                                      ),
-                                    ),
-                                  },
-                                  10.pw,
-                                  Expanded(
-                                    child: SizedBox(
-                                      height: 48.h,
-                                      child: ListView.builder(
-                                        physics: const BouncingScrollPhysics(),
-                                        scrollDirection: Axis.horizontal,
-                                        itemCount: _images.length,
-                                        itemBuilder:
-                                            (BuildContext context, int i) {
-                                          return InkWell(
-                                            onTap: () =>
-                                                _removeSelectedImage(i),
-                                            child: Row(
-                                              children: [
-                                                7.pw,
-                                                Stack(
-                                                  children: [
-                                                    ClipRRect(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              14),
-                                                      child: Image.file(
-                                                        File(_images[i].path),
-                                                        width: 60.w,
-                                                        height: 48.h,
-                                                        fit: BoxFit.cover,
-                                                      ),
-                                                    ),
-                                                    Padding(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              4),
-                                                      child: Icon(Icons.close,
-                                                          color:
-                                                              Theme.of(context)
-                                                                  .colorScheme
-                                                                  .secondary),
-                                                    )
-                                                  ],
-                                                ),
-                                                7.pw,
-                                              ],
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                          12.ph,
+                          SimpleDropDown<CarColorModel>(
+                            list: state.colors,
+                            above: true,
+                            labelText: tr('car_color'),
+                            hintText: tr('enter_car_color'),
+                            onChanged: (v) {},
+                            onSaved: (color) => _carColor = color,
+                            value: _carColor,
+                            validator: null,
+                            // Validator(
+                            //   rules: [
+                            //     RequiredRule(
+                            //         validationMessage:
+                            //             tr('car_color_validation')),
+                            //   ],
+                            // ).call,
+                          ),
+                          12.ph,
+                          Row(
+                            children: [
+                              Text(
+                                tr('car_plate'),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                        fontWeight: FontWeight.w700),
                               ),
-                        10.ph,
-                        if (_imagesNotSet && _uploadedImages.isEmpty) ...{
-                          8.ph,
-                          Text(
-                            tr('car_images_validation'),
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_SMALL,
-                                    fontWeight: FontWeight.w400),
+                              2.pw,
+                              Text(
+                                '*',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelMedium
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                        fontWeight: FontWeight.w400),
+                              ),
+                            ],
                           ),
-                        },
-                        20.ph,
-                        state is EditCarLoadingState
-                            ? Center(
-                                child: Platform.isAndroid
-                                    ? const CircularProgressIndicator()
-                                    : const CupertinoActivityIndicator(),
-                              )
-                            : Column(
+                          4.ph,
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                flex: 5,
+                                child: InputFormField(
+                                  readOnly: state is AddCarLoadingState,
+                                  keyboardType: TextInputType.name,
+                                  hintText: tr('enter_car_plate_characters'),
+                                  controller: _plateCharactersController,
+                                  maxLength: 3,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.allow(
+                                        RegExp(r"^[a-zA-Z ا-ي]+$"))
+                                  ],
+                                  validator: Validator(
+                                    rules: [
+                                      RequiredRule(
+                                          validationMessage: tr(
+                                              'car_plate_characters_validation')),
+                                      MaxLengthRule(3,
+                                          validationMessage:
+                                              tr('car_plate_validation')),
+                                    ],
+                                  ).call,
+                                ),
+                              ),
+                              4.pw,
+                              Expanded(
+                                flex: 5,
+                                child: InputFormField(
+                                  readOnly: state is AddCarLoadingState,
+                                  controller: _plateNumberController,
+                                  keyboardType: TextInputType.number,
+                                  hintText: tr('enter_car_plate_number'),
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                    LengthLimitingTextInputFormatter(4)
+                                  ],
+                                  validator: Validator(
+                                    rules: [
+                                      RequiredRule(
+                                          validationMessage: tr(
+                                              'car_plate_numbers_validation')),
+                                      MinLengthRule(1,
+                                          validationMessage: tr(
+                                              'car_plate_max_length_validation')),
+                                      // MaxLengthRule(4,
+                                      //     validationMessage: tr(
+                                      //         'car_plate_max_length_validation')),
+                                    ],
+                                  ).call,
+                                ),
+                              ),
+                            ],
+                          ),
+                          12.ph,
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
                                 children: [
-                                  20.ph,
-                                  CustomButton(
-                                    onTap: _submit,
-                                    title: tr('save'),
-                                  ),
-                                  8.ph,
-                                  CustomButton(
-                                    onTap: () => Navigator.pop(context),
-                                    title: tr('cancel'),
-                                    color:
-                                        Theme.of(context).colorScheme.surface,
-                                    textStyle: Theme.of(context)
+                                  Text(
+                                    tr('car_images'),
+                                    style: Theme.of(context)
                                         .textTheme
                                         .bodyLarge
                                         ?.copyWith(
                                             fontSize:
-                                                Dimensions.FONT_SIZE_LARGE,
+                                                Dimensions.FONT_SIZE_DEFAULT,
                                             fontWeight: FontWeight.w700),
                                   ),
-                                  20.ph,
+                                  2.pw,
+                                  Text(
+                                    '*',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelMedium
+                                        ?.copyWith(
+                                            fontSize:
+                                                Dimensions.FONT_SIZE_DEFAULT,
+                                            fontWeight: FontWeight.w400),
+                                  ),
                                 ],
                               ),
-                      ],
+                              Text(
+                                '${tr('count')}: ${5 - _images.length - _uploadedImages.length}',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displayMedium
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                        fontWeight: FontWeight.w400),
+                              ),
+                            ],
+                          ),
+                          4.ph,
+                          if (_uploadedImages.isNotEmpty) ...{
+                            SizedBox(
+                              height: 48.h,
+                              child: ListView.builder(
+                                physics: const BouncingScrollPhysics(),
+                                scrollDirection: Axis.horizontal,
+                                itemCount: _uploadedImages.length,
+                                itemBuilder: (BuildContext context, int i) {
+                                  return InkWell(
+                                    onTap: () => _removeUploadedImage(
+                                        _uploadedImages[i].id!),
+                                    child: Row(
+                                      children: [
+                                        7.pw,
+                                        Stack(
+                                          children: [
+                                            CachedNetworkImage(
+                                              imageUrl: _uploadedImages[i]
+                                                      .imagePath ??
+                                                  '',
+                                              width: 60.w,
+                                              height: 48.h,
+                                              fit: BoxFit.cover,
+                                              imageBuilder:
+                                                  (context, imageProvider) =>
+                                                      Container(
+                                                width: 60.w,
+                                                height: 48.h,
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(14),
+                                                  image: DecorationImage(
+                                                    image: imageProvider,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                              ),
+                                              progressIndicatorBuilder: (context,
+                                                      url, downloadProgress) =>
+                                                  const CupertinoActivityIndicator(),
+                                              errorWidget:
+                                                  (context, url, error) =>
+                                                      const Icon(Icons.error),
+                                            ),
+                                            Padding(
+                                              padding: const EdgeInsets.all(4),
+                                              child: Icon(Icons.close,
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .secondary),
+                                            )
+                                          ],
+                                        ),
+                                        7.pw,
+                                      ],
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                            20.ph,
+                          },
+                          _images.isEmpty && _uploadedImages.isEmpty
+                              ? InkWell(
+                                  onTap: _putMultiImage,
+                                  child: SvgPicture.asset(
+                                    'add_image'.toSvg,
+                                    width: 60.w,
+                                    height: 48.h,
+                                  ),
+                                )
+                              : Row(
+                                  children: [
+                                    if ((_images.isNotEmpty ||
+                                            _uploadedImages.isNotEmpty) &&
+                                        _images.length <
+                                            (5 - _uploadedImages.length)) ...{
+                                      InkWell(
+                                        onTap: _putMultiImage,
+                                        child: SvgPicture.asset(
+                                          'add_image'.toSvg,
+                                          width: 60.w,
+                                          height: 48.h,
+                                        ),
+                                      ),
+                                    },
+                                    10.pw,
+                                    Expanded(
+                                      child: SizedBox(
+                                        height: 48.h,
+                                        child: ListView.builder(
+                                          physics:
+                                              const BouncingScrollPhysics(),
+                                          scrollDirection: Axis.horizontal,
+                                          itemCount: _images.length,
+                                          itemBuilder:
+                                              (BuildContext context, int i) {
+                                            return InkWell(
+                                              onTap: () =>
+                                                  _removeSelectedImage(i),
+                                              child: Row(
+                                                children: [
+                                                  7.pw,
+                                                  Stack(
+                                                    children: [
+                                                      ClipRRect(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(14),
+                                                        child: Image.file(
+                                                          File(_images[i].path),
+                                                          width: 60.w,
+                                                          height: 48.h,
+                                                          fit: BoxFit.cover,
+                                                        ),
+                                                      ),
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .all(4),
+                                                        child: Icon(Icons.close,
+                                                            color: Theme.of(
+                                                                    context)
+                                                                .colorScheme
+                                                                .secondary),
+                                                      )
+                                                    ],
+                                                  ),
+                                                  7.pw,
+                                                ],
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                          10.ph,
+                          if (_imagesNotSet && _uploadedImages.isEmpty) ...{
+                            8.ph,
+                            Text(
+                              tr('car_images_validation'),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                                      fontWeight: FontWeight.w400),
+                            ),
+                          },
+                          20.ph,
+                          state is EditCarLoadingState
+                              ? Center(
+                                  child: Platform.isAndroid
+                                      ? const CircularProgressIndicator()
+                                      : const CupertinoActivityIndicator(),
+                                )
+                              : Column(
+                                  children: [
+                                    20.ph,
+                                    CustomButton(
+                                      onTap: _submit,
+                                      title: tr('save'),
+                                    ),
+                                    8.ph,
+                                    CustomButton(
+                                      onTap: () => Navigator.pop(context),
+                                      title: tr('cancel'),
+                                      color:
+                                          Theme.of(context).colorScheme.surface,
+                                      textStyle: Theme.of(context)
+                                          .textTheme
+                                          .bodyLarge
+                                          ?.copyWith(
+                                              fontSize:
+                                                  Dimensions.FONT_SIZE_LARGE,
+                                              fontWeight: FontWeight.w700),
+                                    ),
+                                    20.ph,
+                                  ],
+                                ),
+                        ],
+                      ),
                     ),
-                  ),
-                  38.ph,
-                  MediaQuery.viewInsetsOf(context).bottom.ph,
-                ],
+                    38.ph,
+                    MediaQuery.viewInsetsOf(context).bottom.ph,
+                  ],
+                ),
               ),
-            ),
-          );
+            );
+          } else {
+            return SizedBox.shrink();
+          }
         },
       ),
     );
