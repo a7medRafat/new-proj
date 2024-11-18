@@ -76,12 +76,12 @@ class BranchCubit extends Cubit<BranchesStates> {
         branch = BranchModel.fromJson(data['data']);
 
         emit(GetBranchDetailsSuccessState(message: data['message'] ?? ""));
-      } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
-        emit(GetBranchDetailsErrorState(data['message'],
-            statusCode: value.statusCode));
       } else {
-        emit(GetBranchDetailsErrorState(data['message'] ?? tr('server_error')));
+        if (value.statusCode == 401) {
+          UserModel.deleteToken();
+        }
+        emit(GetBranchDetailsErrorState(data['message'] ?? tr('server_error'),
+            statusCode: value.statusCode));
       }
     }).catchError((e, s) {
       debugPrint(e.toString());
@@ -109,20 +109,12 @@ class BranchCubit extends Cubit<BranchesStates> {
 
       if (value.statusCode == 200 && data['status']) {
         emit(RateBranchSuccessState(message: data['message']));
-      } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
-        emit(RateBranchErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(RateBranchErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(RateBranchErrorState(data['message']));
       } else {
-        if (data['message'] != null) {
-          emit(RateBranchErrorState('${data['message']}'));
-        } else {
-          emit(RateBranchErrorState(tr('server_error')));
+        if (value.statusCode == 401) {
+          UserModel.deleteToken();
         }
+        emit(RateBranchErrorState(data['message'] ?? tr('server_error'),
+            statusCode: value.statusCode));
       }
     }).catchError((e, s) {
       debugPrint(e.toString());

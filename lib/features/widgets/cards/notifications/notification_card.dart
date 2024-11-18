@@ -159,7 +159,7 @@ class NotificationCard extends StatelessWidget {
                           SvgPicture.asset('time'.toSvg),
                           6.pw,
                           Text(
-                            notification.date1 ?? '',
+                            notification.date ?? '',
                             textDirection: TextDirection.ltr,
                             style: Theme.of(context)
                                 .textTheme

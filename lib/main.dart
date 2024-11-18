@@ -38,26 +38,30 @@ void main() async {
     child: MultiBlocProvider(
       providers: [
         BlocProvider<LocationCubit>(
-            create: (BuildContext context) => LocationCubit()),
-        BlocProvider<AuthCubit>(create: (BuildContext context) => AuthCubit()),
+            lazy: true, create: (BuildContext context) => LocationCubit()),
+        BlocProvider<AuthCubit>(
+            lazy: true, create: (BuildContext context) => AuthCubit()),
         BlocProvider<GeneralCubit>(
-            create: (BuildContext context) => GeneralCubit()),
+            lazy: true, create: (BuildContext context) => GeneralCubit()),
         BlocProvider<BranchesCubit>(
-            create: (BuildContext context) => BranchesCubit()),
+            lazy: true, create: (BuildContext context) => BranchesCubit()),
         BlocProvider<MealsCubit>(
-            create: (BuildContext context) => MealsCubit()),
+            lazy: true, create: (BuildContext context) => MealsCubit()),
         BlocProvider<FavouriteLocationsCubit>(
+            lazy: true,
             create: (BuildContext context) => FavouriteLocationsCubit()),
-        BlocProvider<CartCubit>(create: (BuildContext context) => CartCubit()),
+        BlocProvider<CartCubit>(
+            lazy: true, create: (BuildContext context) => CartCubit()),
         BlocProvider(
+          lazy: true,
           create: (context) => CarsCubit(),
         ),
         BlocProvider<OrdersCubit>(
-            create: (BuildContext context) => OrdersCubit()),
+            lazy: true, create: (BuildContext context) => OrdersCubit()),
         BlocProvider<ReservationsCubit>(
-            create: (BuildContext context) => ReservationsCubit()),
+            lazy: true, create: (BuildContext context) => ReservationsCubit()),
         BlocProvider<NotificationsCubit>(
-            create: (BuildContext context) => NotificationsCubit()),
+            lazy: true, create: (BuildContext context) => NotificationsCubit()),
         // BlocProvider<PaymentsCubit>(
         //     create: (BuildContext context) => PaymentsCubit()),
       ],

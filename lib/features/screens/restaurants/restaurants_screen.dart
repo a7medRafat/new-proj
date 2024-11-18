@@ -74,7 +74,6 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
     final branchesCubit = BranchesCubit.get(context);
     final location = LocationCubit.get(context).selectedLocation;
 
-    // Determine the method to call based on widget's state
     if (widget.specialOffers) {
       branchesCubit.getSpecialOfferBranches(location: location);
     } else if (widget.allTypesOfBranches) {

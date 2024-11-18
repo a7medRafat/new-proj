@@ -1,6 +1,10 @@
 import 'package:jai/models/image_model.dart';
 import 'package:jai/models/supplier_model.dart';
+import 'package:json_annotation/json_annotation.dart';
 
+part 'branch_model.g.dart';
+
+@JsonSerializable()
 class BranchModel {
   int? id;
   String? name;
@@ -8,23 +12,32 @@ class BranchModel {
   String? phone;
   String? logo;
   String? description;
+  @JsonKey(name: 'address_lat')
   String? addressLat;
+  @JsonKey(name: 'address_long')
   String? addressLong;
   int? status;
   bool? receiving;
+  @JsonKey(name: 'rated_by_me')
   bool? ratedByMe;
+  @JsonKey(name: 'car_delivering')
   bool? carDelivering;
+  @JsonKey(name: 'table_booking')
   bool? tableBooking;
   int? invoiceShare;
   int? depositShare;
   int? proposedShare;
-  String? verifiedEmail;
   bool? favourite;
+  @JsonKey(name: 'has_special_offer')
   bool? hasSpecialOffer;
   num? rates;
+  @JsonKey(name: 'rates_count')
   int? ratesCount;
+  @JsonKey(name: 'processing_time')
   int? processingTime;
+  @JsonKey(name: 'supplier_details')
   List<SupplierModel>? supplierDetails;
+  @JsonKey(name: 'cover_images')
   List<ImageModel>? coverImages;
 
   BranchModel(
@@ -42,7 +55,6 @@ class BranchModel {
       this.carDelivering,
       this.tableBooking,
       // this.bookingFees,
-      this.verifiedEmail,
       this.hasSpecialOffer,
       this.ratedByMe,
       this.favourite,
@@ -51,39 +63,8 @@ class BranchModel {
       this.processingTime,
       this.coverImages});
 
-  BranchModel.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    email = json['email'];
-    phone = json['phone'];
-    logo = json['logo'];
-    supplierDetails = [];
-    supplierDetails = List.from(json['supplier_details'])
-        .map((e) => SupplierModel.fromJson(e))
-        .toList();
-    description = json['description'];
-    addressLat = json['address_lat'];
-    addressLong = json['address_long'];
-    depositShare = json['depositShare'];
-    invoiceShare = json['invoiceShare'];
-    proposedShare = json['proposedShare'];
-    status = json['status'];
-    receiving = json['receiving'];
-    carDelivering = json['car_delivering'];
-    tableBooking = json['table_booking'];
-    // bookingFees = json['booking_fees'];
-    verifiedEmail = json['verified_email'];
-    favourite = json['favourite'];
-    rates = json['rates'];
-    ratesCount = json['rates_count'];
-    processingTime = json['processing_time'];
-    ratedByMe = json['rated_by_me'];
-    hasSpecialOffer = json['has_special_offer'];
-    if (json['cover_images'] != null) {
-      coverImages = <ImageModel>[];
-      json['cover_images'].forEach((v) {
-        coverImages!.add(ImageModel.fromJson(v));
-      });
-    }
-  }
+  factory BranchModel.fromJson(Map<String, dynamic> json) =>
+      _$BranchModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$BranchModelToJson(this);
 }

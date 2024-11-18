@@ -110,7 +110,7 @@ class InputFormField extends StatelessWidget {
             if (isPhone) ...{
               Container(
                 height: height,
-                padding: const EdgeInsets.all(12.0),
+                padding: const EdgeInsets.all(10.0),
                 decoration: BoxDecoration(
                   color: fillColor ?? Theme.of(context).scaffoldBackgroundColor,
                   borderRadius: BorderRadius.circular(

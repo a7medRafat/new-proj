@@ -55,14 +55,19 @@ class _RestaurantCardState extends State<RestaurantCard> {
       listener: (context, state) {
         if (state is AddFavBranchErrorState) {
           showCustomSnackBar(state.error, context);
-          _favourite = !_favourite;
-          setState(() {});
+
+          setState(() {
+            _favourite = !_favourite;
+          });
           if (state.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
                 context,
                 CupertinoPageRoute(builder: (_) => const LoginScreen()),
                 (route) => false);
           }
+        } else if (state is AddFavBranchSuccessState) {
+          final branchCubit = BranchCubit.get(context);
+          _favourite = branchCubit.branch.favourite ?? false;
         }
       },
       builder: (context, state) {
@@ -73,9 +78,11 @@ class _RestaurantCardState extends State<RestaurantCard> {
               Navigator.push(
                   context,
                   CupertinoPageRoute(
-                      builder: (_) => BlocProvider<BranchCubit>.value(
-                          value: branchCubit,
-                          child: const RestaurantDetailsScreen())));
+                      builder: (_) => BlocProvider.value(
+                          value: BranchCubit.get(context),
+                          child: RestaurantDetailsScreen(
+                              isHasTableBooking:
+                                  branchCubit.branch.tableBooking ?? false))));
             } else {
               showCustomSnackBar(tr('branch_not_available'), context);
             }

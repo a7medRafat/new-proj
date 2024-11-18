@@ -1,14 +1,19 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'image_model.g.dart';
+
+@JsonSerializable()
 class ImageModel {
-  int? id;
-  String? imagePath;
+  final int? id;
+  @JsonKey(name: 'image_path')
+  final String? imagePath;
 
-  ImageModel({
-    this.id,
-    this.imagePath,
-  });
+  ImageModel({this.id, this.imagePath});
 
-  ImageModel.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    imagePath = json['image_path'];
-  }
+  // Factory constructor for JSON deserialization
+  factory ImageModel.fromJson(Map<String, dynamic> json) =>
+      _$ImageModelFromJson(json);
+
+  // Method for JSON serialization
+  Map<String, dynamic> toJson() => _$ImageModelToJson(this);
 }

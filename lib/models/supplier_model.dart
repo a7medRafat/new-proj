@@ -1,5 +1,12 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'supplier_model.g.dart';
+
+@JsonSerializable()
 class SupplierModel {
+  @JsonKey(name: 'supplierCode')
   int? id;
+  @JsonKey(name: 'supplierName')
   String? name;
   num? depositShare;
   num? invoiceShare;
@@ -12,11 +19,8 @@ class SupplierModel {
       this.invoiceShare,
       this.proposedShare});
 
-  SupplierModel.fromJson(Map<String, dynamic> json) {
-    id = json['supplierCode'];
-    name = json['supplierName'];
-    depositShare = json['depositShare'];
-    invoiceShare = json['invoiceShare'];
-    proposedShare = json['proposedShare'];
-  }
+  factory SupplierModel.fromJson(Map<String, dynamic> json) =>
+      _$SupplierModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SupplierModelToJson(this);
 }

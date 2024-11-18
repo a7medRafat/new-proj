@@ -295,18 +295,22 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                 },
                                 itemBuilder:
                                     (context, index, Prediction prediction) {
-                                  return Container(
-                                    padding: const EdgeInsets.all(10),
-                                    child: Row(
-                                      children: [
-                                        SvgPicture.asset('location_icon'.toSvg),
-                                        7.pw,
-                                        Expanded(
-                                            child: Text(
-                                                prediction.description ?? ""))
-                                      ],
-                                    ),
-                                  );
+                                  return _fromController.text.isNotEmpty
+                                      ? Container(
+                                          padding: const EdgeInsets.all(10),
+                                          child: Row(
+                                            children: [
+                                              SvgPicture.asset(
+                                                  'location_icon'.toSvg),
+                                              7.pw,
+                                              Expanded(
+                                                  child: Text(
+                                                      prediction.description ??
+                                                          ""))
+                                            ],
+                                          ),
+                                        )
+                                      : SizedBox.shrink();
                                 },
                                 seperatedBuilder: const Divider(),
                                 isCrossBtnShown: false,
@@ -420,7 +424,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                 isLatLngRequired: true,
                                 getPlaceDetailWithLatLng:
                                     (Prediction prediction) {
-                                  if (_toFocus) {
+                                  if (_toController.text.isNotEmpty) {
                                     _getLocation(
                                         searchedLocation: LatLng(
                                             double.parse(prediction.lat!),
@@ -436,29 +440,34 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                 },
                                 itemBuilder:
                                     (context, index, Prediction prediction) {
-                                  return Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 8, vertical: 12),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        SvgPicture.asset('location_icon'.toSvg),
-                                        8.pw,
-                                        Expanded(
-                                            child: Text(
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .labelLarge
-                                                    ?.copyWith(
-                                                        fontSize: Dimensions
-                                                            .FONT_SIZE_DEFAULT,
-                                                        fontWeight:
-                                                            FontWeight.w400),
-                                                prediction.description ?? ""))
-                                      ],
-                                    ),
-                                  );
+                                  return _toController.text.isNotEmpty
+                                      ? Container(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 8, vertical: 12),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              SvgPicture.asset(
+                                                  'location_icon'.toSvg),
+                                              8.pw,
+                                              Expanded(
+                                                  child: Text(
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .labelLarge
+                                                          ?.copyWith(
+                                                              fontSize: Dimensions
+                                                                  .FONT_SIZE_DEFAULT,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w400),
+                                                      prediction.description ??
+                                                          ""))
+                                            ],
+                                          ),
+                                        )
+                                      : SizedBox.shrink();
                                 },
                                 seperatedBuilder: 2.ph,
                                 isCrossBtnShown: false,
@@ -608,6 +617,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                           showCustomSnackBar(tr('select_locations'), context);
                           return;
                         }
+                        FocusScope.of(context).unfocus();
                         await Navigator.push(
                             context,
                             CupertinoPageRoute(

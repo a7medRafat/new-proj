@@ -20,7 +20,9 @@ import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 
 class RestaurantDetailsScreen extends StatefulWidget {
-  const RestaurantDetailsScreen({super.key});
+  const RestaurantDetailsScreen({super.key, required this.isHasTableBooking});
+
+  final bool isHasTableBooking;
 
   @override
   State<RestaurantDetailsScreen> createState() =>
@@ -35,10 +37,9 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    final branchCubit = BranchCubit.get(context);
     _tabs = [
       tr('menu'),
-      if (branchCubit.branch.tableBooking ?? false) tr('table_booking'),
+      if (widget.isHasTableBooking) tr('table_booking'),
     ];
     _getData();
   }
@@ -51,6 +52,8 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     CartCubit cartCubit = CartCubit.get(context);
+    final BranchCubit branchCubit = BranchCubit.get(context);
+
     return DefaultTabController(
       length: _tabs.length,
       child: Scaffold(
@@ -68,12 +71,8 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
           },
           builder: (context, branchState) {
             if (branchState is branches_states.GetBranchDetailsLoadingState) {
-              return Center(
-                child: AppProgressBar(),
-              );
+              return AppProgressBar();
             }
-
-            final BranchCubit branchCubit = BranchCubit.get(context);
 
             return Stack(
               alignment: Alignment.bottomCenter,

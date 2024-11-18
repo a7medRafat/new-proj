@@ -70,18 +70,12 @@ class SearchScreen extends SearchDelegate<String> {
         }
 
         return ListView.builder(
-          padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 24),
-          itemCount: data.length,
-          itemBuilder: (context, index) => _buildBranchItem(data[index]),
-        );
+            padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 24),
+            itemCount: data.length,
+            itemBuilder: (context, index) => BlocProvider<BranchCubit>(
+                create: (_) => BranchCubit(data[index]),
+                child: RestaurantCard(branch: data[index])));
       },
-    );
-  }
-
-  Widget _buildBranchItem(BranchModel branch) {
-    return BlocProvider<BranchCubit>(
-      create: (_) => BranchCubit(branch),
-      child: RestaurantCard(branch: branch),
     );
   }
 
