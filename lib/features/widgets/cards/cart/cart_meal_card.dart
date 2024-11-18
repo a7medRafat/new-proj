@@ -19,10 +19,14 @@ import 'package:vibration/vibration.dart';
 
 class CartMealCard extends StatefulWidget {
   const CartMealCard(
-      {super.key, required this.cartDetails, required this.onDelete});
+      {super.key,
+      required this.cartDetails,
+      required this.onDelete,
+      required this.onPressed});
 
   final CartDetails cartDetails;
   final Function(int) onDelete;
+  final Function() onPressed;
 
   @override
   State<CartMealCard> createState() => _CartMealCardState();
@@ -113,107 +117,110 @@ class _CartMealCardState extends State<CartMealCard> {
           return Stack(
             alignment: AlignmentDirectional.centerStart,
             children: [
-              Container(
-                margin: EdgeInsetsDirectional.fromSTEB(32, 0, 0, 8),
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: Theme.of(context).cardColor,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Theme.of(context).shadowColor.withOpacity(0.02),
-                      offset: const Offset(0, 0),
-                      blurRadius: 5,
-                    ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        64.pw,
-                        Expanded(
+              InkWell(
+                onTap: widget.onPressed,
+                child: Container(
+                  margin: EdgeInsetsDirectional.fromSTEB(32, 0, 0, 8),
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: Theme.of(context).cardColor,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Theme.of(context).shadowColor.withOpacity(0.02),
+                        offset: const Offset(0, 0),
+                        blurRadius: 5,
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          64.pw,
+                          Expanded(
+                            child: Text(
+                              '${widget.cartDetails.meal?.name ?? ' '} ${widget.cartDetails.sizeId != 0 ? '(${widget.cartDetails.size ?? ''})' : ''} \n(${_getMealPrice()} ${tr('rs')})',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelLarge
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                                      fontWeight: FontWeight.w400),
+                              // overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          4.pw,
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              IconButton(
+                                onPressed: () {
+                                  _quantity++;
+                                  setState(() {});
+                                  _updateItem();
+                                },
+                                icon: SvgPicture.asset('add'.toSvg),
+                              ),
+                              Text(
+                                '$_quantity',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelLarge
+                                    ?.copyWith(
+                                        fontSize:
+                                            Dimensions.FONT_SIZE_EXTRA_LARGE,
+                                        fontWeight: FontWeight.w700),
+                              ),
+                              IconButton(
+                                onPressed: () {
+                                  if (_quantity == 1) return;
+                                  _quantity--;
+                                  setState(() {});
+                                  _updateItem();
+                                },
+                                icon: SvgPicture.asset(
+                                  'minus'.toSvg,
+                                  color: _quantity == 1
+                                      ? null
+                                      : Theme.of(context).colorScheme.secondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      ...?widget.cartDetails.extras?.map(
+                        (extra) => Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 64.w),
                           child: Text(
-                            '${widget.cartDetails.meal?.name ?? ' '} ${widget.cartDetails.sizeId != 0 ? '(${widget.cartDetails.size ?? ''})' : ''} \n(${_getMealPrice()} ${tr('rs')})',
+                            '${extra.name ?? ''} (${extra.quantity ?? 0})',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelLarge
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                    fontWeight: FontWeight.w400),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                      if (isNotBlank(widget.cartDetails.notes))
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 64.w),
+                          child: Text(
+                            widget.cartDetails.notes ?? '',
                             style: Theme.of(context)
                                 .textTheme
                                 .labelLarge
                                 ?.copyWith(
                                     fontSize: Dimensions.FONT_SIZE_SMALL,
-                                    fontWeight: FontWeight.w400),
-                            // overflow: TextOverflow.ellipsis,
+                                    fontWeight: FontWeight.w700),
                           ),
                         ),
-                        4.pw,
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            IconButton(
-                              onPressed: () {
-                                _quantity++;
-                                setState(() {});
-                                _updateItem();
-                              },
-                              icon: SvgPicture.asset('add'.toSvg),
-                            ),
-                            Text(
-                              '$_quantity',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelLarge
-                                  ?.copyWith(
-                                      fontSize:
-                                          Dimensions.FONT_SIZE_EXTRA_LARGE,
-                                      fontWeight: FontWeight.w700),
-                            ),
-                            IconButton(
-                              onPressed: () {
-                                if (_quantity == 1) return;
-                                _quantity--;
-                                setState(() {});
-                                _updateItem();
-                              },
-                              icon: SvgPicture.asset(
-                                'minus'.toSvg,
-                                color: _quantity == 1
-                                    ? null
-                                    : Theme.of(context).colorScheme.secondary,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    ...?widget.cartDetails.extras?.map(
-                      (extra) => Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 64.w),
-                        child: Text(
-                          '${extra.name ?? ''} (${extra.quantity ?? 0})',
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelLarge
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                  fontWeight: FontWeight.w400),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ),
-                    if (isNotBlank(widget.cartDetails.notes))
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 64.w),
-                        child: Text(
-                          widget.cartDetails.notes ?? '',
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelLarge
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_SMALL,
-                                  fontWeight: FontWeight.w700),
-                        ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
               CachedNetworkImage(

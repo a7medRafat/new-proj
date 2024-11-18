@@ -81,9 +81,8 @@ class _RestaurantCardState extends State<RestaurantCard> {
                       builder: (_) => BlocProvider.value(
                           value: BranchCubit.get(context),
                           child: RestaurantDetailsScreen(
-                              branchId: widget.branch.id!,
-                              isHasTableBooking:
-                                  branch.tableBooking ?? false))));
+                            branchId: widget.branch.id!,
+                          ))));
             } else {
               showCustomSnackBar(tr('branch_not_available'), context);
             }

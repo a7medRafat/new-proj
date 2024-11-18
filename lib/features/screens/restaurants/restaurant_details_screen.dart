@@ -21,10 +21,8 @@ import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 
 class RestaurantDetailsScreen extends StatefulWidget {
-  const RestaurantDetailsScreen(
-      {super.key, required this.isHasTableBooking, required this.branchId});
+  const RestaurantDetailsScreen({super.key, required this.branchId});
   final int branchId;
-  final bool isHasTableBooking;
 
   @override
   State<RestaurantDetailsScreen> createState() =>
@@ -34,15 +32,12 @@ class RestaurantDetailsScreen extends StatefulWidget {
 class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
   int _selectedTab = 0;
 
-  late List<String> _tabs;
+  List<String> _tabs = [];
 
   @override
   void initState() {
     super.initState();
-    _tabs = [
-      tr('menu'),
-      if (widget.isHasTableBooking) tr('table_booking'),
-    ];
+
     _getData();
   }
 
@@ -69,6 +64,13 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                     CupertinoPageRoute(builder: (_) => const LoginScreen()),
                     (route) => false);
               }
+            } else if (branchState
+                is branches_states.GetBranchDetailsSuccessState) {
+              _tabs = [
+                tr('menu'),
+                if (branchState.branch.tableBooking ?? false)
+                  tr('table_booking'),
+              ];
             }
           },
           buildWhen: (previous, current) {

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 import 'package:jai/models/branch_model.dart';
 import 'package:quiver/strings.dart';
