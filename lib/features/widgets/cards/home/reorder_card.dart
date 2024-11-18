@@ -3,13 +3,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/features/screens/payment/payment_screen.dart';
-import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
+import 'package:jai/cubit/branches/branch_cubit.dart';
+import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/order_model.dart';
-import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 
 class ReorderCard extends StatelessWidget {
   const ReorderCard({super.key, required this.order});
@@ -18,20 +17,35 @@ class ReorderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final MFCardPaymentView mfCardView =
-        MFCardPaymentView(cardViewStyle: CardView.cardViewStyle());
+    // final MFCardPaymentView mfCardView =
+    //     MFCardPaymentView(cardViewStyle: CardView.cardViewStyle());
 
     return InkWell(
-      onTap: () => Navigator.push(
-          context,
-          CupertinoPageRoute(
-              builder: (_) => PaymentScreen(
-                    reorder: true,
-                    supplierDetails: order.branch?.supplierDetails,
-                    id: order.id,
-                    total: order.amount,
-                    mfCardView: mfCardView,
-                  ))),
+      onTap: () {
+// Navigator.push(
+//           context,
+//           CupertinoPageRoute(
+//               builder: (_) => PaymentScreen(
+//                     reorder: true,
+//                     supplierDetails: order.branch?.supplierDetails,
+//                     id: order.id,
+//                     total: order.amount,
+//                     mfCardView: mfCardView,
+//                   ))
+
+        if (order.branch?.status == 2) {
+          Navigator.push(
+              context,
+              CupertinoPageRoute(
+                  builder: (_) => BlocProvider.value(
+                      value: BranchCubit.get(context),
+                      child: RestaurantDetailsScreen(
+                        branchId: order.branch?.id ?? 0,
+                      ))));
+        } else {
+          showCustomSnackBar(tr('branch_not_available'), context);
+        }
+      },
       child: SizedBox(
         width: 240.w,
         child: Stack(
@@ -57,6 +71,7 @@ class ReorderCard extends StatelessWidget {
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
                           order.branch?.name ?? '',
@@ -68,44 +83,43 @@ class ReorderCard extends StatelessWidget {
                                   fontWeight: FontWeight.w400),
                           overflow: TextOverflow.ellipsis,
                         ),
-                        8.ph,
-                        Row(
-                          children: [
-                            Text(
-                              '${order.amount ?? 0} ${tr('rs')}',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelLarge
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                                      fontWeight: FontWeight.w700),
-                            ),
-                            16.pw,
-                            SvgPicture.asset('clock'.toSvg),
-                            4.pw,
-                            Text(
-                              '${order.processingTime ?? 0} ${tr('minute')}',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displayMedium
-                                  ?.copyWith(
-                                      fontSize:
-                                          Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                      fontWeight: FontWeight.w400),
-                            ),
-                          ],
-                        ),
+
+                        // 8.ph,
+                        // Row(
+                        //   children: [
+                        //     Text(
+                        //       '${order.amount ?? 0} ${tr('rs')}',
+                        //       style: Theme.of(context)
+                        //           .textTheme
+                        //           .labelLarge
+                        //           ?.copyWith(
+                        //               fontSize: Dimensions.FONT_SIZE_SMALL,
+                        //               fontWeight: FontWeight.w700),
+                        //     ),
+                        //     16.pw,
+                        //     SvgPicture.asset('clock'.toSvg),
+                        //     4.pw,
+                        //     Text(
+                        //       '${order.processingTime ?? 0} ${tr('minute')}',
+                        //       style: Theme.of(context)
+                        //           .textTheme
+                        //           .displayMedium
+                        //           ?.copyWith(
+                        //               fontSize:
+                        //                   Dimensions.FONT_SIZE_EXTRA_SMALL,
+                        //               fontWeight: FontWeight.w400),
+                        //     ),
                       ],
                     ),
                   ),
-                  8.pw,
-                  IconContainer(
-                    onTap: () {},
-                    height: 22,
-                    width: 22,
-                    iconPath: 'plus'.toSvg,
-                    color: Theme.of(context).colorScheme.secondary,
-                  ),
+                  // 8.pw,
+                  // IconContainer(
+                  //   onTap: () {},
+                  //   height: 22,
+                  //   width: 22,
+                  //   iconPath: 'plus'.toSvg,
+                  //   color: Theme.of(context).colorScheme.secondary,
+                  // ),
                   8.pw,
                 ],
               ),

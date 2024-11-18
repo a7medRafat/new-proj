@@ -17,14 +17,14 @@ import 'package:jai/features/widgets/cards/home/status_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/branch_model.dart';
 
-class RestaurantCard extends StatefulWidget {
-  const RestaurantCard({super.key, required this.branch});
+class RestaurantHomeCard extends StatefulWidget {
+  const RestaurantHomeCard({super.key, required this.branch});
   final BranchModel branch;
   @override
-  State<RestaurantCard> createState() => _RestaurantCardState();
+  State<RestaurantHomeCard> createState() => _RestaurantHomeCardState();
 }
 
-class _RestaurantCardState extends State<RestaurantCard> {
+class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
   bool _isFavourite = false;
 
   num _distance = 0;

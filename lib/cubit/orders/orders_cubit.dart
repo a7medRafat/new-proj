@@ -18,7 +18,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
   static OrdersCubit get(context) => BlocProvider.of(context);
 
   List<OrderModel>? orders;
-  List<OrderModel>? lastOrders;
+  List<OrderModel>? lastOrders = [];
 
   Future<void> applyOrder(
       {required String invoiceId, required String paymentId}) async {

@@ -21,6 +21,8 @@ class BranchesCubit extends Cubit<BranchesStates> {
   var logger = Logger();
 
   List<BranchModel>? branches;
+  List<BranchModel>? allBranches;
+
   List<BranchModel>? filterBranches;
   List<BranchModel>? mapBranches;
   List<BranchModel>? searchedBranches;
@@ -125,20 +127,13 @@ class BranchesCubit extends Cubit<BranchesStates> {
         emit(GetBranchesSuccessState(
           message: data['message'] ?? "",
         ));
-      } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
-        emit(GetBranchesErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(GetBranchesErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(GetBranchesErrorState(data['message']));
       } else {
-        if (data['message'] != null) {
-          emit(GetBranchesErrorState('${data['message']}'));
-        } else {
-          emit(GetBranchesErrorState(tr('server_error')));
+        if (value.statusCode == 401) {
+          UserModel.deleteToken();
         }
+
+        emit(GetBranchesErrorState(data['message'] ?? tr('server_error'),
+            statusCode: value.statusCode));
       }
     }).catchError((e, s) {
       logger.e('error:$e message :$s');
@@ -157,7 +152,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
     if (isFilter) {
       filterBranches = null;
     } else {
-      branches = null;
+      allBranches = null;
     }
 
     await _api
@@ -177,12 +172,11 @@ class BranchesCubit extends Cubit<BranchesStates> {
 
       if (value.statusCode == 200 && data['status']) {
         if (isFilter) {
-          debugPrint('kokokokoko');
           filterBranches = data['data']
               .map<BranchModel>((branch) => BranchModel.fromJson(branch))
               .toList();
         } else {
-          branches = data['data']
+          allBranches = data['data']
               .map<BranchModel>((branch) => BranchModel.fromJson(branch))
               .toList();
         }

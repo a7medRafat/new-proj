@@ -24,7 +24,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
 
   List<GeneralModel>? generalsData;
   List<FaqModel>? faqs;
-  List<SliderModel>? sliders;
+
   List<CancelReasonModel>? cancelReasons;
   SettingsModel? settings;
   List<BranchMealCategoryModel>? categories;
@@ -136,7 +136,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
 
   Future<void> getSliders() async {
     emit(GetSlidersLoadingState());
-    sliders = null;
+    List<SliderModel> sliders = [];
     await _api.getData(ApiNames.sliders).then((value) async {
       final data = value.data;
 
@@ -145,13 +145,14 @@ class GeneralCubit extends Cubit<GeneralStates> {
             .map<SliderModel>((branch) => SliderModel.fromJson(branch))
             .toList();
         emit(GetSlidersSuccessState(
+          sliders: sliders,
+          sliderCount: sliders.length,
           message: data['message'] ?? "",
         ));
+      } else {
+        emit(GetSlidersErrorState(data['message'] ?? tr('server_error')));
       }
-      emit(GetSlidersErrorState(data['message'] ?? tr('server_error')));
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
       emit(GetSlidersErrorState(e.toString()));
     });
   }
@@ -179,20 +180,15 @@ class GeneralCubit extends Cubit<GeneralStates> {
         emit(GetCancelReasonsSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
         UserModel.deleteToken();
-        emit(GetCancelReasonsErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(GetCancelReasonsErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(GetCancelReasonsErrorState(data['message']));
-      } else if (value.statusCode == 402) {
-        emit(GetCancelReasonsErrorState(data['message']));
+        emit(GetCancelReasonsErrorState(
+          data['message'],
+        ));
       } else {
-        if (data['message'] != null) {
-          emit(GetCancelReasonsErrorState('${data['message']}'));
-        } else {
-          emit(GetCancelReasonsErrorState(tr('server_error')));
+        if (value.statusCode == 401) {
+          UserModel.deleteToken();
         }
+        emit(GetCancelReasonsErrorState(data['message'] ?? tr('server_error'),
+            statusCode: value.statusCode));
       }
     }).catchError((e, s) {
       debugPrint(e.toString());

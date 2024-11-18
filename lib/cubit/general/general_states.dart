@@ -1,4 +1,5 @@
 import 'package:jai/models/settings_model.dart';
+import 'package:jai/models/slider_model.dart';
 
 abstract class GeneralStates {}
 
@@ -42,7 +43,12 @@ class GetSettingsErrorState extends GeneralStates {
 class GetSettingsLoadingState extends GeneralStates {}
 
 class GetSlidersSuccessState extends GeneralStates {
-  GetSlidersSuccessState({required this.message});
+  GetSlidersSuccessState(
+      {required this.message,
+      required this.sliders,
+      required this.sliderCount});
+  List<SliderModel> sliders;
+  int sliderCount;
   String message;
 }
 

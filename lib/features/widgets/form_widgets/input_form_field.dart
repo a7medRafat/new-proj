@@ -117,11 +117,13 @@ class InputFormField extends StatelessWidget {
                       8), // Optional: Adjust for your design
                 ),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     SvgPicture.asset(
                       'arabic'.toSvg,
-                      height: 10,
-                      width: 10,
+                      height: 13,
+                      width: 13,
                       fit: BoxFit.scaleDown,
                     ),
                     4.pw,
