@@ -229,7 +229,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: Theme.of(context).primaryColor,
+                          color: Theme.of(context).colorScheme.secondary,
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(

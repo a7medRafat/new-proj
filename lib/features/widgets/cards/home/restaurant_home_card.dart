@@ -124,33 +124,12 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                             const Icon(Icons.error),
                       ),
                     ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        if (widget.branch.hasSpecialOffer ?? false)
-                          Container(
-                            margin: const EdgeInsets.all(10),
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).primaryColor,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: Text(
-                              tr('special_offer'),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displaySmall
-                                  ?.copyWith(
-                                      fontSize:
-                                          Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                      fontWeight: FontWeight.w400),
-                            ),
-                          )
-                        else
-                          SizedBox.shrink()
-                      ],
-                    ),
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //   children: [
+
+                    //   ],
+                    // ),
                   ],
                 ),
                 8.ph,
@@ -238,6 +217,28 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                           // 14.pw,
                         ],
                       ),
+                      // 8.ph,
+                      if (widget.branch.hasSpecialOffer ?? false)
+                        Container(
+                          // margin: const EdgeInsets.all(10),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.secondary,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            tr('special_offer'),
+                            style: Theme.of(context)
+                                .textTheme
+                                .displaySmall
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                    fontWeight: FontWeight.w400),
+                          ),
+                        )
+                      else
+                        SizedBox.shrink()
                     ],
                   ),
                 ),

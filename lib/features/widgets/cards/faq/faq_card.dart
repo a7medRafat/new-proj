@@ -43,23 +43,33 @@ class _FaqCardState extends State<FaqCard> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      SvgPicture.asset(
-                        'help'.toSvg,
-                        height: 20,
-                        width: 20,
-                        color: Theme.of(context).colorScheme.surface,
-                      ),
-                      12.pw,
-                      Text(
-                        widget.faq.question ?? '',
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w700),
-                      ),
-                    ],
+                  Flexible(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SvgPicture.asset(
+                          'help'.toSvg,
+                          height: 20,
+                          width: 20,
+                          color: Theme.of(context).colorScheme.surface,
+                        ),
+                        12.pw,
+                        Expanded(
+                          child: Text(
+                            widget.faq.question ?? '',
+                            softWrap: true,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                    fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
+                  12.pw,
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 350),
                     transitionBuilder: (child, anim) => RotationTransition(
@@ -91,7 +101,8 @@ class _FaqCardState extends State<FaqCard> {
                         Theme.of(context).dividerTheme.color?.withOpacity(0.5),
                   ),
                   Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     child: DefaultTextStyle(
                       style: Theme.of(context)
                           .textTheme
