@@ -73,8 +73,8 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
     if (_plateCharactersController.text.length < 2 ||
-        ((_plateNumberController.text.length ?? 0) < 3) ||
-        (_plateNumberController.text.length ?? 0) > 12) {
+        ((_plateNumberController.text.length) < 3) ||
+        (_plateNumberController.text.length) > 12) {
       showCustomSnackBar(tr('car_plate_validation'), context, isToast: true);
       return;
     }

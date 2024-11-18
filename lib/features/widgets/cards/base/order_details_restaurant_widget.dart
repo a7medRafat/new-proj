@@ -6,6 +6,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
+import 'package:jai/models/branch_model.dart';
 import 'package:quiver/strings.dart';
 
 class OrderDetailRestaurantWidget extends StatefulWidget {
@@ -13,11 +14,13 @@ class OrderDetailRestaurantWidget extends StatefulWidget {
       {super.key,
       required this.orderStatus,
       this.onShare,
-      this.isReservation = false});
+      this.isReservation = false,
+      required this.branch});
 
   final bool isReservation;
   final int orderStatus;
   final VoidCallback? onShare;
+  final BranchModel branch;
 
   @override
   State<OrderDetailRestaurantWidget> createState() =>
@@ -31,16 +34,13 @@ class _OrderDetailRestaurantWidgetState
   @override
   void initState() {
     super.initState();
-    final BranchCubit branchCubit = BranchCubit.get(context);
 
-    _rated = branchCubit.branch.ratedByMe ?? false;
+    _rated = widget.branch.ratedByMe ?? false;
     setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
-    final BranchCubit branchCubit = BranchCubit.get(context);
-
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -48,7 +48,7 @@ class _OrderDetailRestaurantWidgetState
           child: Row(
             children: [
               CachedNetworkImage(
-                imageUrl: branchCubit.branch.logo ?? '',
+                imageUrl: widget.branch.logo ?? '',
                 width: 88.w,
                 height: 88.h,
                 fit: BoxFit.cover,
@@ -67,15 +67,15 @@ class _OrderDetailRestaurantWidgetState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      branchCubit.branch.name ?? '',
+                      widget.branch.name ?? '',
                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
                           fontSize: Dimensions.FONT_SIZE_DEFAULT,
                           fontWeight: FontWeight.w400),
                     ),
-                    if (isNotBlank(branchCubit.branch.description)) ...{
+                    if (isNotBlank(widget.branch.description)) ...{
                       2.ph,
                       Text(
-                        branchCubit.branch.description ?? '',
+                        widget.branch.description ?? '',
                         style: Theme.of(context)
                             .textTheme
                             .displayMedium

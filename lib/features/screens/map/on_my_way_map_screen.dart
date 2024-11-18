@@ -468,7 +468,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                       if (_selectedBranch != null) ...{
                         24.ph,
                         BlocProvider<BranchCubit>(
-                          create: (_) => BranchCubit(_selectedBranch!),
+                          create: (_) => BranchCubit(),
                           child: RestaurantCard(
                             fromMap: true,
                             branch: _selectedBranch!,

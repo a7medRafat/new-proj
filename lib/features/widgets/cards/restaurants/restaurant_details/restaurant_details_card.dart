@@ -5,14 +5,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/favourite_button.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
-import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
+import 'package:jai/models/branch_model.dart';
 
 class RestaurantDetailsCard extends StatefulWidget {
-  const RestaurantDetailsCard({super.key});
+  const RestaurantDetailsCard({super.key, required this.branch});
+  final BranchModel branch;
 
   @override
   State<RestaurantDetailsCard> createState() => _RestaurantDetailsCardState();
@@ -24,8 +26,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
   @override
   void initState() {
     super.initState();
-    final BranchCubit branchCubit = BranchCubit.get(context);
-    _favourite = branchCubit.branch.favourite ?? false;
+    _favourite = widget.branch.favourite ?? false;
     setState(() {});
   }
 
@@ -54,7 +55,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
               child: Row(
                 children: [
                   CachedNetworkImage(
-                    imageUrl: branchCubit.branch.logo ?? '',
+                    imageUrl: widget.branch.logo ?? '',
                     width: 80.w,
                     height: 80.h,
                     fit: BoxFit.cover,
@@ -79,7 +80,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          branchCubit.branch.name ?? '',
+                          widget.branch.name ?? '',
                           style: Theme.of(context)
                               .textTheme
                               .labelLarge
@@ -89,9 +90,9 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                           overflow: TextOverflow.ellipsis,
                         ),
                         4.ph,
-                        branchCubit.branch.description?.isNotEmpty == true
+                        widget.branch.description?.isNotEmpty == true
                             ? Text(
-                                branchCubit.branch.description ?? '',
+                                widget.branch.description ?? '',
                                 style: Theme.of(context)
                                     .textTheme
                                     .displayMedium
@@ -138,13 +139,11 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                               children: [
                                 SvgPicture.asset('restaurant'.toSvg),
                                 4.pw,
-                                if (branchCubit.branch.tableBooking ??
-                                    false) ...{
+                                if (widget.branch.tableBooking ?? false) ...{
                                   SvgPicture.asset('booking'.toSvg),
                                   4.pw,
                                 },
-                                if (branchCubit.branch.carDelivering ??
-                                    false) ...{
+                                if (widget.branch.carDelivering ?? false) ...{
                                   SvgPicture.asset('car'.toSvg),
                                   4.pw,
                                 },
@@ -158,31 +157,15 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                 ],
               ),
             ),
-            IconButton(
+            FavoriteButton(
+              isFavourite: _favourite,
               onPressed: () {
+                branchCubit.addFavBranch(
+                    widget.branch.id!, widget.branch.favourite ?? false);
                 setState(() {
                   _favourite = !_favourite;
-                  branchCubit.addFavBranch();
                 });
               },
-              icon: CustomAnimatedSwitcher(
-                asset: _favourite
-                    ? SvgPicture.asset(
-                        'favourite_filled'.toSvg,
-                        height: 16,
-                        width: 16,
-                        key: const ValueKey('icon1'),
-                        fit: BoxFit.cover,
-                      )
-                    : SvgPicture.asset(
-                        'favourite'.toSvg,
-                        height: 16,
-                        width: 16,
-                        color: Theme.of(context).primaryColor,
-                        key: const ValueKey('icon2'),
-                        fit: BoxFit.cover,
-                      ),
-              ),
             ),
           ],
         );

@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/wigets/favourite_button.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/cart/cart_states.dart' as cart_state;
 import 'package:jai/cubit/meals/meal_cubit.dart';
@@ -17,7 +18,6 @@ import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_extras_widget.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_sizes_widget.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/order_with_card.dart';
-import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
@@ -351,31 +351,13 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                 Column(
                                   children: [
                                     const Close(),
-                                    IconButton(
+                                    FavoriteButton(
+                                      isFavourite: _favourite,
                                       onPressed: () {
                                         cubit.addFavMeal();
                                         _favourite = !_favourite;
                                         setState(() {});
                                       },
-                                      icon: CustomAnimatedSwitcher(
-                                        asset: _favourite
-                                            ? SvgPicture.asset(
-                                                'favourite_filled'.toSvg,
-                                                height: 16,
-                                                width: 16,
-                                                key: const ValueKey('icon1'),
-                                                fit: BoxFit.cover,
-                                              )
-                                            : SvgPicture.asset(
-                                                'favourite'.toSvg,
-                                                height: 16,
-                                                width: 16,
-                                                color: Theme.of(context)
-                                                    .primaryColor,
-                                                key: const ValueKey('icon2'),
-                                                fit: BoxFit.cover,
-                                              ),
-                                      ),
                                     ),
                                   ],
                                 ),

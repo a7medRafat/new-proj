@@ -48,8 +48,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
-
-  int _currentIndex = 0;
   String? _subLocality;
   String? _location;
   bool _isLoading = true;
@@ -132,12 +130,10 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Future<void> _showSearch() async {
-    await showSearch(
+  _showSearch() {
+    showSearch(
       context: context,
-      delegate: SearchScreen(
-        context: context,
-      ),
+      delegate: SearchScreen(BranchCubit()),
       query: "",
     );
   }
@@ -257,7 +253,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ],
                             ),
-                            16.ph,
+                            12.ph,
                             isOnMyWayActive == true
                                 ? InkWell(
                                     onTap: () => Navigator.push(
@@ -272,23 +268,26 @@ class _HomeScreenState extends State<HomeScreen> {
                                       width: double.infinity,
                                     ))
                                 : SizedBox.shrink(),
-                            16.ph,
+                            12.ph,
                             Row(
                               children: [
                                 Expanded(
-                                  child: InputFormField(
-                                    onTap: _showSearch,
-                                    readOnly: true,
-                                    fillColor: Theme.of(context).cardColor,
-                                    hintText: tr('search_store'),
-                                    prefixIcon: SvgPicture.asset(
-                                      'search'.toSvg,
-                                      matchTextDirection: true,
+                                  child: BlocProvider<BranchCubit>(
+                                    create: (context) => BranchCubit(),
+                                    child: InputFormField(
+                                      onTap: _showSearch,
+                                      readOnly: true,
+                                      fillColor: Theme.of(context).cardColor,
+                                      hintText: tr('search_store'),
+                                      prefixIcon: SvgPicture.asset(
+                                        'search'.toSvg,
+                                        matchTextDirection: true,
+                                      ),
+                                      onChanged: (search) {
+                                        return null;
+                                      },
+                                      borderRadius: BorderRadius.circular(40),
                                     ),
-                                    onChanged: (search) {
-                                      return null;
-                                    },
-                                    borderRadius: BorderRadius.circular(40),
                                   ),
                                 ),
                                 10.pw,
@@ -404,10 +403,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           1,
                                                   scrollDirection:
                                                       Axis.horizontal,
-                                                  onPageChanged: (index, _) {
-                                                    _currentIndex = index;
-                                                    setState(() {});
-                                                  },
                                                 ),
                                                 itemCount: generalCubit
                                                     .sliders!.length,
@@ -554,10 +549,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                                         BlocProvider<
                                                             BranchCubit>(
                                                           create: (_) =>
-                                                              BranchCubit(
-                                                                  branch),
-                                                          child:
-                                                              const RestaurantCard(),
+                                                              BranchCubit(),
+                                                          child: RestaurantCard(
+                                                              branch: branch),
                                                         ))
                                                     .toList() ??
                                                 [],
@@ -589,12 +583,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 horizontal: 8),
                                             children: branchesCubit.branches
                                                     ?.take(5)
-                                                    .map((branch) => BlocProvider<
-                                                            BranchCubit>(
-                                                        create: (_) =>
-                                                            BranchCubit(branch),
-                                                        child:
-                                                            const RestaurantCard()))
+                                                    .map((branch) =>
+                                                        BlocProvider<
+                                                                BranchCubit>(
+                                                            create: (_) =>
+                                                                BranchCubit(),
+                                                            child:
+                                                                RestaurantCard(
+                                                                    branch:
+                                                                        branch)))
                                                     .toList() ??
                                                 [],
                                           ),

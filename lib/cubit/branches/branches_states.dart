@@ -1,3 +1,5 @@
+import 'package:jai/models/branch_model.dart';
+
 abstract class BranchesStates {}
 
 class BranchesInitState extends BranchesStates {}
@@ -42,8 +44,9 @@ class SearchBranchesErrorState extends BranchesStates {
 class SearchBranchesLoadingState extends BranchesStates {}
 
 class GetBranchDetailsSuccessState extends BranchesStates {
-  GetBranchDetailsSuccessState({required this.message});
+  GetBranchDetailsSuccessState({required this.message, required this.branch});
   String message;
+  BranchModel branch;
 }
 
 class GetBranchDetailsErrorState extends BranchesStates {
@@ -68,14 +71,16 @@ class GetSpecialOfferBranchesErrorState extends BranchesStates {
 class GetSpecialOfferBranchesLoadingState extends BranchesStates {}
 
 class AddFavBranchSuccessState extends BranchesStates {
-  AddFavBranchSuccessState({required this.message});
+  AddFavBranchSuccessState({required this.message, required this.isFav});
   String message;
+  bool isFav;
 }
 
 class AddFavBranchErrorState extends BranchesStates {
-  AddFavBranchErrorState(this.error, {this.statusCode});
+  AddFavBranchErrorState(this.error, this.oldFav, {this.statusCode});
   String error;
   int? statusCode;
+  bool oldFav;
 }
 
 class AddFavBranchLoadingState extends BranchesStates {}

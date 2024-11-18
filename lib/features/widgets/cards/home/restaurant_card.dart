@@ -7,43 +7,43 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/wigets/favourite_button.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
 import 'package:jai/features/widgets/cards/home/status_card.dart';
-import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
+import 'package:jai/models/branch_model.dart';
 
 class RestaurantCard extends StatefulWidget {
-  const RestaurantCard({super.key});
-
+  const RestaurantCard({super.key, required this.branch});
+  final BranchModel branch;
   @override
   State<RestaurantCard> createState() => _RestaurantCardState();
 }
 
 class _RestaurantCardState extends State<RestaurantCard> {
-  bool _favourite = false;
+  bool _isFavourite = false;
 
   num _distance = 0;
 
   @override
   void initState() {
     super.initState();
-    final branchCubit = BranchCubit.get(context);
-    _favourite = branchCubit.branch.favourite ?? false;
+    _isFavourite = widget.branch.favourite ?? false;
 
     final LocationCubit cubit = LocationCubit.get(context);
     if (cubit.selectedLocation != null &&
         cubit.selectedLocation != null &&
-        branchCubit.branch.addressLat != null &&
-        branchCubit.branch.addressLong != null) {
+        widget.branch.addressLat != null &&
+        widget.branch.addressLong != null) {
       _distance = Utils.calculateDistance(
           myLat: cubit.selectedLocation!.latitude.toString(),
           myLng: cubit.selectedLocation!.longitude.toString(),
-          branchLat: branchCubit.branch.addressLat!,
-          branchLng: branchCubit.branch.addressLong!);
+          branchLat: widget.branch.addressLat!,
+          branchLng: widget.branch.addressLong!);
     }
 
     setState(() {});
@@ -56,7 +56,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
         if (state is AddFavBranchErrorState) {
           showCustomSnackBar(state.error, context);
           setState(() {
-            _favourite = !_favourite;
+            _isFavourite = !state.oldFav;
           });
           if (state.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
@@ -65,23 +65,25 @@ class _RestaurantCardState extends State<RestaurantCard> {
                 (route) => false);
           }
         } else if (state is AddFavBranchSuccessState) {
-          final branchCubit = BranchCubit.get(context);
-          _favourite = branchCubit.branch.favourite ?? false;
+          setState(() {
+            _isFavourite = state.isFav;
+          });
         }
       },
       builder: (context, state) {
         final branchCubit = BranchCubit.get(context);
         return InkWell(
           onTap: () {
-            if (branchCubit.branch.status == 2) {
+            if (widget.branch.status == 2) {
               Navigator.push(
                   context,
                   CupertinoPageRoute(
                       builder: (_) => BlocProvider.value(
                           value: branchCubit,
                           child: RestaurantDetailsScreen(
+                            branchId: widget.branch.id!,
                             isHasTableBooking:
-                                branchCubit.branch.tableBooking ?? false,
+                                widget.branch.tableBooking ?? false,
                           ))));
             } else {
               showCustomSnackBar(tr('branch_not_available'), context);
@@ -110,7 +112,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                       borderRadius:
                           const BorderRadius.vertical(top: Radius.circular(10)),
                       child: CachedNetworkImage(
-                        imageUrl: branchCubit.branch.logo ?? '',
+                        imageUrl: widget.branch.logo ?? '',
                         width: 200.w,
                         height: 100.h,
                         fit: BoxFit.cover,
@@ -127,7 +129,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        if (branchCubit.branch.hasSpecialOffer ?? false)
+                        if (widget.branch.hasSpecialOffer ?? false)
                           Container(
                             margin: const EdgeInsets.all(10),
                             padding: const EdgeInsets.symmetric(
@@ -163,7 +165,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                         children: [
                           Expanded(
                             child: Text(
-                              branchCubit.branch.name ?? '',
+                              widget.branch.name ?? '',
                               style: Theme.of(context)
                                   .textTheme
                                   .labelLarge
@@ -174,7 +176,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                             ),
                           ),
                           StatusCard(
-                            status: branchCubit.branch.status ?? 1,
+                            status: widget.branch.status ?? 1,
                           ),
                         ],
                       ),
@@ -206,44 +208,24 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                 children: [
                                   SvgPicture.asset('restaurant'.toSvg),
                                   6.pw,
-                                  if (branchCubit.branch.tableBooking ??
-                                      false) ...{
+                                  if (widget.branch.tableBooking ?? false) ...{
                                     SvgPicture.asset('booking'.toSvg),
                                     6.pw,
                                   },
-                                  if (branchCubit.branch.carDelivering ?? false)
+                                  if (widget.branch.carDelivering ?? false)
                                     SvgPicture.asset('car'.toSvg),
                                 ],
                               )
                             ],
                           ),
-                          IconButton(
-                            iconSize: 24,
+                          FavoriteButton(
+                            isFavourite: _isFavourite,
                             onPressed: () {
-                              branchCubit.addFavBranch();
-                              // final branchesCubit = BranchesCubit.get(context);
-
-                              setState(() {
-                                _favourite = !_favourite;
-                              });
-                              // branchesCubit.checkFavInSpecialOffers(
-                              //     branchCubit.branch.id!, _favourite);
+                              branchCubit.addFavBranch(
+                                  widget.branch.id!, _isFavourite);
                             },
-                            icon: CustomAnimatedSwitcher(
-                              asset: SvgPicture.asset(
-                                _favourite
-                                    ? 'favourite_filled'.toSvg
-                                    : 'favourite'.toSvg,
-                                height: 16,
-                                width: 16,
-                                color: _favourite
-                                    ? null
-                                    : Theme.of(context).primaryColor,
-                                key: ValueKey(_favourite),
-                                fit: BoxFit.cover,
-                              ),
-                            ),
                           ),
+
                           // SvgPicture.asset('clock'.toSvg),
                           // 4.pw,
                           // Text(

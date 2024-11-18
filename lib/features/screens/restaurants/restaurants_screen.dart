@@ -187,7 +187,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                                     const EdgeInsets.symmetric(vertical: 20),
                                 children: filterList
                                     .map((branch) => BlocProvider<BranchCubit>(
-                                          create: (_) => BranchCubit(branch),
+                                          create: (_) => BranchCubit(),
                                           child: RestaurantCard(branch: branch),
                                         ))
                                     .toList(),

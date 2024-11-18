@@ -22,11 +22,13 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_details/bookin
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
+import 'package:jai/models/branch_model.dart';
 import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 import 'package:quiver/strings.dart';
 
 class TableBookingView extends StatefulWidget {
-  const TableBookingView({super.key});
+  const TableBookingView({super.key, required this.branch});
+  final BranchModel branch;
 
   @override
   State<TableBookingView> createState() => _TableBookingViewState();
@@ -60,7 +62,6 @@ class _TableBookingViewState extends State<TableBookingView> {
     FocusScope.of(context).unfocus();
 
     final cubit = ReservationsCubit.get(context);
-    final branchCubit = BranchCubit.get(context);
 
     // if (branchCubit.branch.invoiceShare != null &&
     //     branchCubit.branch.invoiceShare != 0) {
@@ -71,12 +72,12 @@ class _TableBookingViewState extends State<TableBookingView> {
                   isReservation: true,
                   members: _membersCount,
                   mfCardView: mfCardView,
-                  supplierDetails: branchCubit.branch.supplierDetails,
-                  total: branchCubit.branch.invoiceShare,
+                  supplierDetails: widget.branch.supplierDetails,
+                  total: widget.branch.invoiceShare,
                   submitReservation: (invoiceId, paymentId) {
                     cubit.addReservation(
                       name: _name,
-                      branchId: branchCubit.branch.id,
+                      branchId: widget.branch.id,
                       date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
                       membersCount: _membersCount,
                       note: _notes,
@@ -177,8 +178,8 @@ class _TableBookingViewState extends State<TableBookingView> {
               ),
               child: Column(
                 children: [
-                  if (cubit.branch.invoiceShare != null &&
-                      cubit.branch.invoiceShare != 0) ...{
+                  if (widget.branch.invoiceShare != null &&
+                      widget.branch.invoiceShare != 0) ...{
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 4),
@@ -191,7 +192,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                       ),
                       child: Text(
                         tr('table_fees', namedArgs: {
-                          'amount': '${cubit.branch.invoiceShare}',
+                          'amount': '${widget.branch.invoiceShare}',
                           'currency': tr('rs')
                         }),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(

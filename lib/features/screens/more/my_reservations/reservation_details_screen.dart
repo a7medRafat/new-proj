@@ -91,9 +91,10 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
           ),
           24.ph,
           BlocProvider<BranchCubit>(
-            create: (_) => BranchCubit(reservation.branch!),
+            create: (_) => BranchCubit(),
             child: OrderDetailRestaurantWidget(
               orderStatus: reservation.statusId ?? 1,
+              branch: reservation.branch!,
             ),
           ),
           24.ph,
@@ -265,8 +266,9 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                 ),
                 24.ph,
                 BlocProvider<BranchCubit>(
-                  create: (_) => BranchCubit(reservation.branch!),
+                  create: (_) => BranchCubit(),
                   child: OrderDetailRestaurantWidget(
+                    branch: reservation.branch!,
                     orderStatus: reservation.statusId ?? 1,
                     onShare: _takeAndShareScreenshot,
                   ),

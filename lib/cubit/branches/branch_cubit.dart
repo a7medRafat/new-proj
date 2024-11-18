@@ -11,23 +11,22 @@ import 'branches_states.dart';
 export 'package:flutter_bloc/flutter_bloc.dart';
 
 class BranchCubit extends Cubit<BranchesStates> {
-  BranchCubit(this.branch) : super(BranchesInitState());
+  BranchCubit() : super(BranchesInitState());
 
   final _api = DioHelper.instance;
 
   static BranchCubit get(context) => BlocProvider.of(context);
 
-  BranchModel branch;
-
-  Future<void> addFavBranch() async {
+  Future<bool> addFavBranch(int branchId, bool isBranchFavourite) async {
     emit(AddFavBranchLoadingState());
     final token = await UserModel.getToken;
+    bool isFavorite = false;
 
     await _api
         .postData(
       ApiNames.addFavBranch,
       body: {
-        'branch_id': branch.id,
+        'branch_id': branchId,
       },
       token: token,
     )
@@ -35,47 +34,44 @@ class BranchCubit extends Cubit<BranchesStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        branch.favourite = !(branch.favourite ?? false);
+        isFavorite = !isBranchFavourite;
 
-        emit(AddFavBranchSuccessState(message: data['message']));
-      } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
-        emit(AddFavBranchErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(AddFavBranchErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(AddFavBranchErrorState(data['message']));
+        emit(AddFavBranchSuccessState(
+            message: data['message'], isFav: isFavorite));
       } else {
-        if (data['message'] != null) {
-          emit(AddFavBranchErrorState('${data['message']}'));
-        } else {
-          emit(AddFavBranchErrorState(tr('server_error')));
+        if (value.statusCode == 401) {
+          UserModel.deleteToken();
         }
+        emit(AddFavBranchErrorState(
+          data['message'] ?? tr('server_error'),
+          isBranchFavourite,
+          statusCode: value.statusCode,
+        ));
       }
     }).catchError((e, s) {
       debugPrint(e.toString());
       debugPrint(s.toString());
-      emit(AddFavBranchErrorState(e.toString()));
+      emit(AddFavBranchErrorState(e.toString(), isBranchFavourite));
     });
+    return isFavorite;
   }
 
-  Future<void> getBranchDetails() async {
+  Future<void> getBranchDetails(int branchId) async {
     emit(GetBranchDetailsLoadingState());
     final token = await UserModel.getToken;
 
     await _api
         .getData(
-      '${ApiNames.getBranches}/${branch.id}',
+      '${ApiNames.getBranches}/$branchId',
       token: token,
     )
         .then((value) async {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        branch = BranchModel.fromJson(data['data']);
-
-        emit(GetBranchDetailsSuccessState(message: data['message'] ?? ""));
+        emit(GetBranchDetailsSuccessState(
+            message: data['message'] ?? "",
+            branch: BranchModel.fromJson(data['data'])));
       } else {
         if (value.statusCode == 401) {
           UserModel.deleteToken();
@@ -90,7 +86,7 @@ class BranchCubit extends Cubit<BranchesStates> {
     });
   }
 
-  Future<void> rateBranch({double? rate, String? body}) async {
+  Future<void> rateBranch({double? rate, String? body, int? branchId}) async {
     emit(RateBranchLoadingState());
     final token = await UserModel.getToken;
 
@@ -98,7 +94,7 @@ class BranchCubit extends Cubit<BranchesStates> {
         .postData(
       ApiNames.rateBranch,
       body: {
-        'branch_id': branch.id,
+        'branch_id': branchId,
         'rate': rate,
         'body': body,
       },

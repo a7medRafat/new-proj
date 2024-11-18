@@ -46,15 +46,7 @@ class PaymentScreen extends StatefulWidget {
 }
 
 class _PaymentScreenState extends State<PaymentScreen> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final bool _autoValidate = false;
-  String? _cardNumber;
-  String? _cardHolderName;
-  String? _date;
-  String? _ccv;
   String? _savedCardCvv;
-  String? _selectedPayMethod;
-  final bool _saveCard = false;
   int? _selectedCard;
   late List<CreditCard> _creditCards;
   var logger = Logger();

@@ -7,12 +7,12 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/wigets/favourite_button.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
-import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/branch_model.dart';
 
@@ -26,25 +26,25 @@ class RestaurantCard extends StatefulWidget {
 }
 
 class _RestaurantCardState extends State<RestaurantCard> {
-  bool _favourite = false;
-
+  bool _isFavourite = false;
+  late final BranchModel branch;
   num _distance = 0;
 
   @override
   void initState() {
     super.initState();
-
-    _favourite = widget.branch.favourite ?? false;
+    branch = widget.branch;
+    _isFavourite = branch.favourite ?? false;
     final LocationCubit cubit = LocationCubit.get(context);
     if (cubit.selectedLocation != null &&
         cubit.selectedLocation != null &&
-        widget.branch.addressLat != null &&
-        widget.branch.addressLong != null) {
+        branch.addressLat != null &&
+        branch.addressLong != null) {
       _distance = Utils.calculateDistance(
           myLat: cubit.selectedLocation!.latitude.toString(),
           myLng: cubit.selectedLocation!.longitude.toString(),
-          branchLat: widget.branch.addressLat!,
-          branchLng: widget.branch.addressLong!);
+          branchLat: branch.addressLat!,
+          branchLng: branch.addressLong!);
     }
     setState(() {});
   }
@@ -57,7 +57,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
           showCustomSnackBar(state.error, context);
 
           setState(() {
-            _favourite = !_favourite;
+            _isFavourite = state.oldFav;
           });
           if (state.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
@@ -66,12 +66,12 @@ class _RestaurantCardState extends State<RestaurantCard> {
                 (route) => false);
           }
         } else if (state is AddFavBranchSuccessState) {
-          final branchCubit = BranchCubit.get(context);
-          _favourite = branchCubit.branch.favourite ?? false;
+          setState(() {
+            _isFavourite = state.isFav;
+          });
         }
       },
       builder: (context, state) {
-        final BranchCubit branchCubit = BranchCubit.get(context);
         return InkWell(
           onTap: () {
             if (widget.branch.status == 2) {
@@ -81,8 +81,9 @@ class _RestaurantCardState extends State<RestaurantCard> {
                       builder: (_) => BlocProvider.value(
                           value: BranchCubit.get(context),
                           child: RestaurantDetailsScreen(
+                              branchId: widget.branch.id!,
                               isHasTableBooking:
-                                  branchCubit.branch.tableBooking ?? false))));
+                                  branch.tableBooking ?? false))));
             } else {
               showCustomSnackBar(tr('branch_not_available'), context);
             }
@@ -101,7 +102,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                   child: Row(
                     children: [
                       CachedNetworkImage(
-                        imageUrl: widget.branch.logo ?? '',
+                        imageUrl: branch.logo ?? '',
                         width: 80.w,
                         height: 80.h,
                         fit: BoxFit.cover,
@@ -129,7 +130,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              widget.branch.name ?? '',
+                              branch.name ?? '',
                               style: Theme.of(context)
                                   .textTheme
                                   .labelLarge
@@ -204,12 +205,11 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                   children: [
                                     SvgPicture.asset('restaurant'.toSvg),
                                     6.pw,
-                                    if (widget.branch.tableBooking ??
-                                        false) ...{
+                                    if (branch.tableBooking ?? false) ...{
                                       SvgPicture.asset('booking'.toSvg),
                                       6.pw,
                                     },
-                                    if (widget.branch.carDelivering ?? false)
+                                    if (branch.carDelivering ?? false)
                                       SvgPicture.asset('car'.toSvg),
                                   ],
                                 ),
@@ -224,7 +224,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    if (widget.branch.hasSpecialOffer ?? false)
+                    if (branch.hasSpecialOffer ?? false)
                       Container(
                         margin: const EdgeInsets.all(10),
                         padding: const EdgeInsets.symmetric(
@@ -244,27 +244,12 @@ class _RestaurantCardState extends State<RestaurantCard> {
                         ),
                       ),
                     if (!widget.fromMap)
-                      IconButton(
+                      FavoriteButton(
+                        isFavourite: _isFavourite,
                         onPressed: () {
-                          branchCubit.addFavBranch();
-
-                          _favourite = !_favourite;
-                          setState(() {});
+                          BranchCubit.get(context)
+                              .addFavBranch(widget.branch.id!, _isFavourite);
                         },
-                        icon: CustomAnimatedSwitcher(
-                          asset: SvgPicture.asset(
-                            _favourite
-                                ? 'favourite_filled'.toSvg
-                                : 'favourite'.toSvg,
-                            height: 16,
-                            width: 16,
-                            key: ValueKey(_favourite),
-                            color: _favourite
-                                ? null
-                                : Theme.of(context).primaryColor,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
                       ),
                   ],
                 ),

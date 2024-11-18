@@ -33,7 +33,6 @@ class _PaymentFormState extends State<PaymentForm> {
   final TextEditingController _dateController = TextEditingController();
   String? _date = DateFormat('yyyy-MM-dd', 'en').format(DateTime.now());
   DateTime? date;
-  final bool _saveCard = false;
   String? _selectedMethod;
 
   @override

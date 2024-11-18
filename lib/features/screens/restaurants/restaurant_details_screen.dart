@@ -8,6 +8,7 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/wigets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart' as branches_states;
+import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/cart/cart_states.dart' as cart_states;
 import 'package:jai/features/screens/auth/login_screen.dart';
@@ -20,8 +21,9 @@ import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 
 class RestaurantDetailsScreen extends StatefulWidget {
-  const RestaurantDetailsScreen({super.key, required this.isHasTableBooking});
-
+  const RestaurantDetailsScreen(
+      {super.key, required this.isHasTableBooking, required this.branchId});
+  final int branchId;
   final bool isHasTableBooking;
 
   @override
@@ -45,7 +47,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
   }
 
   _getData() {
-    BranchCubit.get(context).getBranchDetails();
+    BranchCubit.get(context).getBranchDetails(widget.branchId);
     CartCubit.get(context).getCartCounts();
   }
 
@@ -69,214 +71,237 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
               }
             }
           },
+          buildWhen: (previous, current) {
+            return current is GetBranchDetailsSuccessState ||
+                current is GetBranchDetailsLoadingState;
+          },
           builder: (context, branchState) {
             if (branchState is branches_states.GetBranchDetailsLoadingState) {
               return AppProgressBar();
-            }
-
-            return Stack(
-              alignment: Alignment.bottomCenter,
-              children: [
-                CustomScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  slivers: <Widget>[
-                    SliverAppBar(
-                      pinned: true,
-                      snap: false,
-                      floating: false,
-                      backgroundColor: Theme.of(context).cardColor,
-                      expandedHeight: 275.h,
-                      leading: Container(
-                        margin: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor.withOpacity(0.5),
-                          shape: BoxShape.circle,
-                        ),
-                        child: IconButton(
-                          onPressed: () => Navigator.pop(context),
-                          icon: SvgPicture.asset(
-                            'arrow_back'.toSvg,
-                            matchTextDirection: true,
-                            height: 24,
-                            width: 24,
+            } else if (branchState is GetBranchDetailsSuccessState) {
+              return Stack(
+                alignment: Alignment.bottomCenter,
+                children: [
+                  CustomScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    slivers: <Widget>[
+                      SliverAppBar(
+                        pinned: true,
+                        snap: false,
+                        floating: false,
+                        backgroundColor: Theme.of(context).cardColor,
+                        expandedHeight: 275.h,
+                        leading: Container(
+                          margin: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor.withOpacity(0.5),
+                            shape: BoxShape.circle,
+                          ),
+                          child: IconButton(
+                            onPressed: () => Navigator.pop(context),
+                            icon: SvgPicture.asset(
+                              'arrow_back'.toSvg,
+                              matchTextDirection: true,
+                              height: 24,
+                              width: 24,
+                            ),
                           ),
                         ),
+                        flexibleSpace: FlexibleSpaceBar(
+                          background: RestaurantImagesCarouselSlidersWidget(
+                              data: branchState.branch.coverImages ?? []),
+                        ),
                       ),
-                      flexibleSpace: FlexibleSpaceBar(
-                        background: RestaurantImagesCarouselSlidersWidget(
-                            data: branchCubit.branch.coverImages ?? []),
+                      SliverToBoxAdapter(
+                        child: Column(
+                          children: [
+                            Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 16),
+                              child: Column(
+                                children: [
+                                  16.ph,
+                                  BlocProvider<BranchCubit>.value(
+                                    value: branchCubit,
+                                    child: RestaurantDetailsCard(
+                                        branch: branchState.branch),
+                                  ),
+                                  16.ph,
+                                  if (_tabs.length > 1)
+                                    CustomTabBar(
+                                        onTap: (value) {
+                                          _selectedTab = value;
+                                          setState(() {});
+                                        },
+                                        tabs: _tabs),
+                                ],
+                              ),
+                            ),
+                            _selectedTab == 0
+                                ? MenuView(
+                                    branchId: widget.branchId,
+                                  )
+                                : BlocProvider<BranchCubit>.value(
+                                    value: branchCubit,
+                                    child: TableBookingView(
+                                      branch: branchState.branch,
+                                    ),
+                                  ),
+                            80.ph,
+                          ],
+                        ),
                       ),
-                    ),
-                    SliverToBoxAdapter(
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            child: Column(
+                    ],
+                  ),
+                  if (_selectedTab == 0)
+                    BlocConsumer<CartCubit, cart_states.CartStates>(
+                      listener: (context, cartState) {
+                        if (cartState is cart_states.GetCartCountsErrorState) {
+                          showCustomSnackBar(cartState.error, context);
+                          if (cartState.statusCode == 401) {
+                            Navigator.pushAndRemoveUntil(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) => const LoginScreen()),
+                                (route) => false);
+                          }
+                        }
+                      },
+                      builder: (context, cartState) {
+                        if (cartState
+                            is cart_states.GetCartCountsLoadingState) {
+                          return AppProgressBar();
+                        }
+                        return InkWell(
+                          onTap: cartCubit.cartCounts?.amount != 0
+                              ? () => Navigator.push(
+                                  context,
+                                  CupertinoPageRoute(
+                                      builder: (_) => const CartScreen()))
+                              : null,
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 10),
+                            child: Stack(
                               children: [
-                                16.ph,
-                                BlocProvider<BranchCubit>.value(
-                                  value: branchCubit,
-                                  child: const RestaurantDetailsCard(),
+                                Container(
+                                  margin: EdgeInsetsDirectional.fromSTEB(
+                                      32, 0, 0, 0),
+                                  height: 50,
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 8),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    color: Theme.of(context)
+                                        .primaryColor
+                                        .withOpacity(
+                                            cartCubit.cartCounts?.amount != 0
+                                                ? 1
+                                                : 0.5),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Theme.of(context)
+                                            .shadowColor
+                                            .withOpacity(0.02),
+                                        offset: const Offset(0, 0),
+                                        blurRadius: 5,
+                                      ),
+                                    ],
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          40.pw,
+                                          Text(
+                                            tr('cart_orders'),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(
+                                                    fontSize: Dimensions
+                                                        .FONT_SIZE_DEFAULT,
+                                                    fontWeight:
+                                                        FontWeight.w700),
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ],
+                                      ),
+                                      Row(
+                                        children: [
+                                          Text(
+                                            '${cartCubit.cartCounts?.amount} ${tr('rs')}',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .displaySmall
+                                                ?.copyWith(
+                                                    fontSize: Dimensions
+                                                        .FONT_SIZE_DEFAULT,
+                                                    fontWeight:
+                                                        FontWeight.w700),
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          12.pw,
+                                        ],
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                                16.ph,
-                                if (_tabs.length > 1)
-                                  CustomTabBar(
-                                      onTap: (value) {
-                                        _selectedTab = value;
-                                        setState(() {});
-                                      },
-                                      tabs: _tabs),
+                                Container(
+                                  height: 50,
+                                  width: 50,
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .secondary
+                                        .withOpacity(
+                                            cartCubit.cartCounts?.amount != 0
+                                                ? 1
+                                                : 0.5),
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: Theme.of(context)
+                                          .scaffoldBackgroundColor,
+                                      width: 6,
+                                    ),
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    cartCubit.cartCounts?.itemsCount
+                                            ?.toString() ??
+                                        '0',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall
+                                        ?.copyWith(
+                                            fontSize:
+                                                Dimensions.FONT_SIZE_DEFAULT,
+                                            fontWeight: FontWeight.w700),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
-                          _selectedTab == 0
-                              ? MenuView(
-                                  branchId: branchCubit.branch.id ?? 0,
-                                )
-                              : BlocProvider<BranchCubit>.value(
-                                  value: branchCubit,
-                                  child: const TableBookingView(),
-                                ),
-                          80.ph,
-                        ],
-                      ),
+                        );
+                      },
                     ),
-                  ],
-                ),
-                if (_selectedTab == 0)
-                  BlocConsumer<CartCubit, cart_states.CartStates>(
-                    listener: (context, cartState) {
-                      if (cartState is cart_states.GetCartCountsErrorState) {
-                        showCustomSnackBar(cartState.error, context);
-                        if (cartState.statusCode == 401) {
-                          Navigator.pushAndRemoveUntil(
-                              context,
-                              CupertinoPageRoute(
-                                  builder: (_) => const LoginScreen()),
-                              (route) => false);
-                        }
-                      }
-                    },
-                    builder: (context, cartState) {
-                      if (cartState is cart_states.GetCartCountsLoadingState) {
-                        return AppProgressBar();
-                      }
-                      return InkWell(
-                        onTap: cartCubit.cartCounts?.amount != 0
-                            ? () => Navigator.push(
-                                context,
-                                CupertinoPageRoute(
-                                    builder: (_) => const CartScreen()))
-                            : null,
-                        child: Container(
-                          margin: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 10),
-                          child: Stack(
-                            children: [
-                              Container(
-                                margin:
-                                    EdgeInsetsDirectional.fromSTEB(32, 0, 0, 0),
-                                height: 50,
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 8),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10),
-                                  color: Theme.of(context)
-                                      .primaryColor
-                                      .withOpacity(
-                                          cartCubit.cartCounts?.amount != 0
-                                              ? 1
-                                              : 0.5),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Theme.of(context)
-                                          .shadowColor
-                                          .withOpacity(0.02),
-                                      offset: const Offset(0, 0),
-                                      blurRadius: 5,
-                                    ),
-                                  ],
-                                ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        40.pw,
-                                        Text(
-                                          tr('cart_orders'),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(
-                                                  fontSize: Dimensions
-                                                      .FONT_SIZE_DEFAULT,
-                                                  fontWeight: FontWeight.w700),
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ],
-                                    ),
-                                    Row(
-                                      children: [
-                                        Text(
-                                          '${cartCubit.cartCounts?.amount} ${tr('rs')}',
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displaySmall
-                                              ?.copyWith(
-                                                  fontSize: Dimensions
-                                                      .FONT_SIZE_DEFAULT,
-                                                  fontWeight: FontWeight.w700),
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                        12.pw,
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Container(
-                                height: 50,
-                                width: 50,
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .secondary
-                                      .withOpacity(
-                                          cartCubit.cartCounts?.amount != 0
-                                              ? 1
-                                              : 0.5),
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: Theme.of(context)
-                                        .scaffoldBackgroundColor,
-                                    width: 6,
-                                  ),
-                                ),
-                                alignment: Alignment.center,
-                                child: Text(
-                                  cartCubit.cartCounts?.itemsCount
-                                          ?.toString() ??
-                                      '0',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displaySmall
-                                      ?.copyWith(
-                                          fontSize:
-                                              Dimensions.FONT_SIZE_DEFAULT,
-                                          fontWeight: FontWeight.w700),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-              ],
-            );
+                ],
+              );
+            } else if (branchState is GetBranchDetailsErrorState) {
+              return Center(
+                  child: Text(
+                branchState.error,
+                softWrap: true,
+                style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                      fontWeight: FontWeight.w600,
+                    ),
+              ));
+            } else {
+              return SizedBox.shrink();
+            }
           },
         ),
       ),

@@ -9,11 +9,9 @@ import 'package:jai/models/branch_model.dart';
 import 'package:quiver/strings.dart';
 
 class SearchScreen extends SearchDelegate<String> {
-  SearchScreen({this.context});
-
-  BuildContext? context;
-
-  Future<List<BranchModel>?> _search() async {
+  SearchScreen(this.branchCubit);
+  final BranchCubit branchCubit;
+  Future<List<BranchModel>?> _search(BuildContext context) async {
     final cubit = BranchesCubit.get(context);
     if (isBlank(query)) return null;
     return cubit.searchBranches(query);
@@ -50,7 +48,7 @@ class SearchScreen extends SearchDelegate<String> {
   @override
   buildResults(BuildContext context) {
     return FutureBuilder<List<BranchModel>?>(
-      future: _search(),
+      future: _search(context),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return AppProgressBar();
@@ -69,12 +67,15 @@ class SearchScreen extends SearchDelegate<String> {
           );
         }
 
-        return ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 24),
-            itemCount: data.length,
-            itemBuilder: (context, index) => BlocProvider<BranchCubit>(
-                create: (_) => BranchCubit(data[index]),
-                child: RestaurantCard(branch: data[index])));
+        return BlocProvider<BranchCubit>.value(
+          value: branchCubit,
+          child: ListView.builder(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 24),
+              itemCount: data.length,
+              itemBuilder: (context, index) =>
+                  RestaurantCard(branch: data[index])),
+        );
       },
     );
   }

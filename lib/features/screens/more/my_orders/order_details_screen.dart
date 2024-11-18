@@ -100,9 +100,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           ),
           24.ph,
           BlocProvider<BranchCubit>(
-              create: (_) => BranchCubit(order.branch!),
+              create: (_) => BranchCubit(),
               child: OrderDetailRestaurantWidget(
-                  orderStatus: order.statusId ?? 1)),
+                  orderStatus: order.statusId ?? 1, branch: order.branch!)),
           24.ph,
           CustomDataRow(
             title: tr('status'),
@@ -301,9 +301,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ),
                 24.ph,
                 BlocProvider<BranchCubit>(
-                  create: (_) => BranchCubit(order.branch!),
+                  create: (_) => BranchCubit(),
                   child: OrderDetailRestaurantWidget(
                       orderStatus: order.statusId ?? 1,
+                      branch: order.branch!,
                       // isHistory: order.statusId != 1 && order.statusId != 2,
                       onShare: _takeAndShareScreenshot),
                 ),
