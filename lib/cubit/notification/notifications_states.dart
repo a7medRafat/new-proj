@@ -3,8 +3,8 @@ abstract class NotificationsStates {}
 class NotificationsInitState extends NotificationsStates {}
 
 class GetNotificationsSuccessState extends NotificationsStates {
-  GetNotificationsSuccessState({required this.message});
-  String message;
+  GetNotificationsSuccessState({required this.unreadMessages});
+  bool unreadMessages;
 }
 
 class GetNotificationsErrorState extends NotificationsStates {

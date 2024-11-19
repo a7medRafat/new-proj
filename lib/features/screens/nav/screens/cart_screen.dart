@@ -134,19 +134,29 @@ class _CartScreenState extends State<CartScreen> {
           // child: SvgPicture.asset('map'.toSvg)),
           8.pw,
           BlocBuilder<NotificationsCubit, NotificationsStates>(
-              builder: (context, state) {
-            final NotificationsCubit notificationsCubit =
-                NotificationsCubit.get(context);
-            return InkWell(
+            buildWhen: (previous, current) =>
+                current is GetNotificationsErrorState ||
+                current is GetNotificationsSuccessState,
+            builder: (context, state) {
+              bool hasUnreadMessages = false;
+
+              if (state is GetNotificationsErrorState) {
+                hasUnreadMessages = false;
+              } else if (state is GetNotificationsSuccessState) {
+                hasUnreadMessages = state.unreadMessages;
+              }
+              return InkWell(
                 onTap: () => Navigator.push(
                     context,
                     CupertinoPageRoute(
                         builder: (_) => const NotificationsScreen())),
-                child: SvgPicture.asset((notificationsCubit.unreadMessages
-                        ? 'notifications'
-                        : 'bell-notification')
-                    .toSvg));
-          }),
+                child: SvgPicture.asset(
+                  (hasUnreadMessages ? 'notifications' : 'bell-notification')
+                      .toSvg,
+                ),
+              );
+            },
+          ),
           8.pw,
         ],
       ),

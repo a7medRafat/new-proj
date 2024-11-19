@@ -36,15 +36,18 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
 
       if (value.statusCode == 200 && data['status']) {
         notifications = [];
+        final notificationsData = data['data']['notifications'];
 
-        for (final notification in data['data']['notifications']) {
-          if (!notification['read']) {
-            unreadMessages = true;
-          }
-          notifications?.add(NotificationModel.fromJson(notification));
-        }
+        bool unreadMessages = false;
+        notifications = notificationsData
+            .map<NotificationModel>(
+                (notification) => NotificationModel.fromJson(notification))
+            .toList();
 
-        emit(GetNotificationsSuccessState(message: data['message'] ?? ""));
+        unreadMessages =
+            notificationsData.any((notification) => !notification['read']);
+        this.unreadMessages = unreadMessages;
+        emit(GetNotificationsSuccessState(unreadMessages: unreadMessages));
       } else if (value.statusCode == 401) {
         UserModel.deleteToken();
         emit(GetNotificationsErrorState(data['message'],
@@ -73,6 +76,12 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
     if (index != null) {
       notifications?[index].read = isRead;
     }
+
+    unreadMessages =
+        notifications?.any((notification) => notification.read == false) ??
+            false;
+
+    emit(GetNotificationsSuccessState(unreadMessages: unreadMessages));
   }
 
   Future<void> deleteNotification(int id) async {

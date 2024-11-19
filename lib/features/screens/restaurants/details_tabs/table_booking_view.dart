@@ -129,9 +129,21 @@ class _TableBookingViewState extends State<TableBookingView> {
     _getData();
   }
 
+  List<DateTime> getDaysFromStartOfMonth() {
+    DateTime now = DateTime.now();
+    DateTime firstDayOfMonth = DateTime(now.year, now.month, 1);
+
+    List<DateTime> days = [];
+    for (int i = 0; i < now.difference(firstDayOfMonth).inDays; i++) {
+      // Stop one day before today
+      days.add(firstDayOfMonth.add(Duration(days: i)));
+    }
+
+    return days;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final cubit = BranchCubit.get(context);
     return Form(
       key: _formKey,
       autovalidateMode:
@@ -146,10 +158,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                 _selectedDate = date;
                 setState(() {});
               },
-              disabledDates: const [
-                // DateTime.now().add(const Duration(days: 1)),
-                // DateTime.now().add(const Duration(days: 5)),
-              ],
+              disabledDates: getDaysFromStartOfMonth(),
             ),
             16.ph,
             TimeWidget(

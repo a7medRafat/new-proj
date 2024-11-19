@@ -37,6 +37,7 @@ import 'package:quiver/strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../cubit/general/general_states.dart';
+import '../../../../cubit/notification/notifications_states.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -146,8 +147,6 @@ class _HomeScreenState extends State<HomeScreen> {
         return BlocBuilder<OrdersCubit, OrdersStates>(
           builder: (context, ordersState) {
             final ordersCubit = OrdersCubit.get(context);
-            final NotificationsCubit notificationsCubit =
-                NotificationsCubit.get(context);
             return SafeArea(
               child: Column(
                 children: [
@@ -227,17 +226,34 @@ class _HomeScreenState extends State<HomeScreen> {
                                 // },
                                 // child: SvgPicture.asset('map'.toSvg)),
                                 8.pw,
-                                InkWell(
-                                  onTap: () => Navigator.push(
-                                      context,
-                                      CupertinoPageRoute(
-                                          builder: (_) =>
-                                              const NotificationsScreen())),
-                                  child: SvgPicture.asset(
-                                      (notificationsCubit.unreadMessages
-                                              ? 'notifications'
-                                              : 'bell-notification')
-                                          .toSvg),
+                                BlocBuilder<NotificationsCubit,
+                                    NotificationsStates>(
+                                  buildWhen: (previous, current) =>
+                                      current is GetNotificationsErrorState ||
+                                      current is GetNotificationsSuccessState,
+                                  builder: (context, state) {
+                                    bool hasUnreadMessages = false;
+
+                                    if (state is GetNotificationsErrorState) {
+                                      hasUnreadMessages = false;
+                                    } else if (state
+                                        is GetNotificationsSuccessState) {
+                                      hasUnreadMessages = state.unreadMessages;
+                                    }
+                                    return InkWell(
+                                      onTap: () => Navigator.push(
+                                          context,
+                                          CupertinoPageRoute(
+                                              builder: (_) =>
+                                                  const NotificationsScreen())),
+                                      child: SvgPicture.asset(
+                                        (hasUnreadMessages
+                                                ? 'notifications'
+                                                : 'bell-notification')
+                                            .toSvg,
+                                      ),
+                                    );
+                                  },
                                 ),
                               ],
                             ),
