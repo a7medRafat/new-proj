@@ -36,6 +36,7 @@ class ApiNames {
   static const String resendOTP = 'client/resendVerifiyOtp';
   static const String getProfile = 'client/getProfile';
   static const String updateProfile = 'client/updateProfile';
+  static const String updateLanguage = 'client/update-lang';
   static const String updateFCM = 'client/update-fcm';
   static const String deleteAccount = 'client/delete-account';
 

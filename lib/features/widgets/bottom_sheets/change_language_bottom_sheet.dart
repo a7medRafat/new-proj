@@ -61,7 +61,7 @@ class _ChangeLanguageBottomSheetState extends State<ChangeLanguageBottomSheet> {
                     await context.setLocale(const Locale('ar'));
                     if (!mounted) return;
                     final AuthCubit cubit = AuthCubit.get(context);
-                    cubit.updateProfile(lang: context.locale.languageCode);
+                    cubit.updateLang(lang: context.locale.languageCode);
                     Navigator.pop(context);
                   },
                   selected: context.locale.languageCode == 'ar',
@@ -77,8 +77,8 @@ class _ChangeLanguageBottomSheetState extends State<ChangeLanguageBottomSheet> {
                     AppConstants.LANGUAGE = 'en';
                     await context.setLocale(const Locale('en'));
                     if (!mounted) return;
-                    final AuthCubit cubit = AuthCubit.get(context);
-                    cubit.updateProfile(lang: context.locale.languageCode);
+                    AuthCubit.get(context)
+                        .updateLang(lang: context.locale.languageCode);
                     Navigator.pop(context);
                   },
                   selected: context.locale.languageCode == 'en',

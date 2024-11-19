@@ -304,6 +304,45 @@ class AuthCubit extends Cubit<AuthStates> {
     });
   }
 
+  Future<void> updateLang({String? lang}) async {
+    emit(UpdateProfileLoadingState());
+    final token = await UserModel.getToken;
+
+    await _api
+        .postData(ApiNames.updateLanguage,
+            body: {
+              'lang': lang,
+            },
+            token: token)
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        currentUser = UserModel.fromJson(data['client']);
+
+        emit(UpdateProfileSuccessState());
+      } else if (value.statusCode == 401) {
+        UserModel.deleteToken();
+        emit(UpdateProfileErrorState(data['message'],
+            statusCode: value.statusCode));
+      } else if (value.statusCode == 404) {
+        emit(UpdateProfileErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(UpdateProfileErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(UpdateProfileErrorState('${data['message']}'));
+        } else {
+          emit(UpdateProfileErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      debugPrint(e.toString());
+      debugPrint(s.toString());
+      emit(UpdateProfileErrorState(e.toString()));
+    });
+  }
+
   Future<void> updateFCM(String fcmToken) async {
     emit(UpdateFCMLoadingState());
     final token = await UserModel.getToken;
