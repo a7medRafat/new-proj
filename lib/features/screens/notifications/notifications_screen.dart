@@ -10,6 +10,7 @@ import 'package:jai/cubit/notification/notification_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
+import 'package:jai/features/screens/notifications/notificaiton_sheet.dart';
 import 'package:jai/features/widgets/cards/base/empty_widget.dart';
 import 'package:jai/features/widgets/cards/notifications/notification_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
@@ -153,8 +154,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                           NotificationCubit(notification),
                                       child: NotificationCard(
                                         openPopUp: () {
-                                          _showPopupDialog(
-                                              context, notification);
+                                          showModalBottomSheet(
+                                            context: context,
+                                            backgroundColor: Colors.transparent,
+                                            isScrollControlled: true,
+                                            useSafeArea: true,
+                                            builder: (builder) =>
+                                                NotificationSheet(
+                                              notification: notification,
+                                            ),
+                                          );
                                         },
                                         onDelete: cubit.deleteNotification,
                                       ),
@@ -174,47 +183,69 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return Dialog(
-          backgroundColor: Theme.of(context).cardColor,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10.0),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: <Widget>[
-                const Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
+        return Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(children: [
+                    Container(
+                      width: 29,
+                      height: 29,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF9B9B3).withOpacity(0.5),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: SvgPicture.asset(
+                          'red_notification'.toSvg,
+                          height: 12,
+                          width: 12,
+                        ),
+                      ),
+                    ),
+                    8.pw,
+                    Text(tr('notification_details'),
+                        style:
+                            Theme.of(context).textTheme.displayMedium?.copyWith(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                ))
+                  ]),
+                  Close(),
+                ],
+              ),
+              const Divider(),
+              24.ph,
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
                   children: [
-                    Close(),
+                    Text(
+                      notification.title ?? '',
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_LARGE,
+                            fontWeight: FontWeight.w700,
+                          ),
+                      textAlign: TextAlign.center,
+                    ),
+                    12.ph,
+                    Text(notification.body ?? '',
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                              fontWeight: FontWeight.w400,
+                            ),
+                        textAlign: TextAlign.center),
                   ],
                 ),
-                SvgPicture.asset(
-                  'notification_logo'.toSvg,
-                ),
-                12.ph,
-                Text(
-                  notification.title ?? '',
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_LARGE,
-                        fontWeight: (notification.read ?? false)
-                            ? FontWeight.w500
-                            : FontWeight.w700,
-                      ),
-                ),
-                12.ph,
-                Text(
-                  notification.body ?? '',
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                        fontWeight: FontWeight.w600,
-                      ),
-                ),
-                16.ph,
-              ],
-            ),
+              ),
+              24.ph,
+            ],
           ),
         );
       },
