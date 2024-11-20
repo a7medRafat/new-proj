@@ -12,7 +12,7 @@ class CartModel {
   bool? isBranchCarDelivering;
   String? deliveryType;
   int? carId;
-  String? processingTime;
+  int? processingTime;
   num? amount;
   num? invoiceShare;
   num? discountAmount;

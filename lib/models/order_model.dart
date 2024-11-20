@@ -9,7 +9,7 @@ class OrderModel {
   BranchModel? branch;
   int? deliveryTypeId;
   String? deliveryType;
-  String? processingTime;
+  int? processingTime;
   num? amount;
   int? statusId;
   String? status;

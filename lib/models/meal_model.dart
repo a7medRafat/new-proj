@@ -13,7 +13,7 @@ class MealModel {
   int? branchId;
   bool? orderTogether;
   bool? favourite;
-  num? processingTime;
+  int? processingTime;
   String? imagePath;
   List<MealSizeModel>? sizes;
   List<ExtraModel>? extras;
