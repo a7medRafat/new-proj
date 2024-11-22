@@ -153,7 +153,6 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
           builder: (context, state) {
             final cubit = BranchesCubit.get(context);
 
-            // Determine the branch list based on widget settings
             final branchesList = widget.specialOffers
                 ? cubit.specialOfferBranches
                 : widget.fromFilter
@@ -191,16 +190,20 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                                       ),
                                 ),
                               )
-                            : ListView(
-                                physics: const BouncingScrollPhysics(),
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 20),
-                                children: filterList
-                                    .map((branch) => BlocProvider<BranchCubit>(
-                                          create: (_) => BranchCubit(),
-                                          child: RestaurantCard(branch: branch),
-                                        ))
-                                    .toList(),
+                            : BlocProvider<BranchCubit>(
+                                create: (context) => BranchCubit(),
+                                child: ListView.builder(
+                                  physics: const BouncingScrollPhysics(),
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 20),
+                                  itemCount: filterList.length,
+                                  itemBuilder: (context, index) {
+                                    final branch = filterList[index];
+                                    return RestaurantCard(
+                                        key: ValueKey(branch.id),
+                                        branch: branch);
+                                  },
+                                ),
                               ),
                   ),
                 ],

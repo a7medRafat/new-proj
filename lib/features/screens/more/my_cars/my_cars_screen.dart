@@ -37,10 +37,7 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
   _getData() async {
     var cubit = CarsCubit.get(context);
 
-    await Future.wait([
-      cubit.getCarColors(),
-      cubit.getCars(),
-    ]);
+    cubit.getCars();
   }
 
   @override
@@ -87,19 +84,15 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                           (route) => false);
                     }
                   } else if (state is DeleteCarSuccessState) {
-                    showCustomSnackBar(state.message, context,
-                        isError: false, isToast: true);
-                  } else if (state is GetColorsErrorState) {
                     showCustomSnackBar(state.message, context, isError: false);
                   }
                 },
                 builder: (context, state) {
                   final CarsCubit cubit = CarsCubit.get(context);
                   if (state is GetCarsLoadingState ||
-                      state is DeleteCarLoadingState ||
-                      state is GetColorsLoadingState) {
+                      state is DeleteCarLoadingState) {
                     return AppProgressBar();
-                  } else if (state is GetCarsSuccessState) {
+                  } else {
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -169,8 +162,6 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                         ),
                       ],
                     );
-                  } else {
-                    return SizedBox.shrink();
                   }
                 },
               ),

@@ -1,3 +1,5 @@
+import 'package:jai/models/user_model.dart';
+
 abstract class AuthStates {}
 
 class AuthInitState extends AuthStates {}
@@ -74,7 +76,11 @@ class DeleteAccountErrorState extends AuthStates {
 
 class DeleteAccountLoadingState extends AuthStates {}
 
-class GetProfileSuccessState extends AuthStates {}
+class GetProfileSuccessState extends AuthStates {
+  GetProfileSuccessState({required this.userModel});
+
+  final UserModel? userModel;
+}
 
 class GetProfileErrorState extends AuthStates {
   GetProfileErrorState(this.message, {this.statusCode});

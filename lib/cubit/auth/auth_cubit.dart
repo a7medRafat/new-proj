@@ -233,7 +233,7 @@ class AuthCubit extends Cubit<AuthStates> {
 
         final String fcmToken = await getFCMToken() ?? '';
         updateFCM(fcmToken);
-        emit(GetProfileSuccessState());
+        emit(GetProfileSuccessState(userModel: currentUser));
       } else if (value.statusCode == 401) {
         UserModel.deleteToken();
         emit(GetProfileErrorState(data['message'],

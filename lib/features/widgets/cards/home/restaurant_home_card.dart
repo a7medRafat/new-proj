@@ -186,7 +186,9 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                                   SvgPicture.asset('restaurant'.toSvg),
                                   6.pw,
                                   if (widget.branch.tableBooking ?? false) ...{
-                                    SvgPicture.asset('booking'.toSvg),
+                                    SvgPicture.asset(
+                                      'booking'.toSvg,
+                                    ),
                                     6.pw,
                                   },
                                   if (widget.branch.carDelivering ?? false)

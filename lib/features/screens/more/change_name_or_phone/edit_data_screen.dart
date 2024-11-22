@@ -66,9 +66,8 @@ class _EditDataScreenState extends State<EditDataScreen> {
     final GeneralCubit generalCubit = GeneralCubit.get(context);
     final AuthCubit cubit = AuthCubit.get(context);
 
-    generalCubit.getGeneralData(endpoint: ApiNames.genders);
     await cubit.getProfile();
-
+    await generalCubit.getGeneralData(endpoint: ApiNames.genders);
     _phoneController.text =
         cubit.currentUser?.phone?.replaceFirst('966', '') ?? '';
     _name = cubit.currentUser?.name ?? '';
@@ -246,8 +245,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                       isError: true);
                                 }
                               }, builder: (context, state) {
-                                if (state is GetDataLoadingState ||
-                                    state is GetProfileLoadingState) {
+                                if (state is GetDataLoadingState) {
                                   return AppProgressBar();
                                 }
                                 return SimpleDropDown<GeneralModel>(

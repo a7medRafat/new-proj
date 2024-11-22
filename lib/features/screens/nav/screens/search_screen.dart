@@ -73,8 +73,8 @@ class SearchScreen extends SearchDelegate<String> {
               padding:
                   const EdgeInsets.symmetric(horizontal: 12.0, vertical: 24),
               itemCount: data.length,
-              itemBuilder: (context, index) =>
-                  RestaurantCard(branch: data[index])),
+              itemBuilder: (context, index) => RestaurantCard(
+                  key: ValueKey(data[index].id), branch: data[index])),
         );
       },
     );
