@@ -9,26 +9,20 @@ class StatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(5),
-          color: isReceiving == true
-              ? Theme.of(context)
-                  .textTheme
-                  .headlineMedium
-                  ?.color
-                  ?.withOpacity(0.1)
-              : Theme.of(context).colorScheme.secondary.withOpacity(0.1)),
-      child: Text(
-        tr(isReceiving ? 'open' : 'closed'),
-        style: (isReceiving
-                ? Theme.of(context).textTheme.headlineMedium
-                : Theme.of(context).textTheme.labelMedium)
-            ?.copyWith(
-                fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                fontWeight: FontWeight.w400),
-      ),
-    );
+    return !isReceiving
+        ? Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(5),
+                color:
+                    Theme.of(context).colorScheme.secondary.withOpacity(0.1)),
+            child: Text(
+              tr('closed'),
+              style: (Theme.of(context).textTheme.labelMedium)?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                  fontWeight: FontWeight.w400),
+            ),
+          )
+        : SizedBox.shrink();
   }
 }
