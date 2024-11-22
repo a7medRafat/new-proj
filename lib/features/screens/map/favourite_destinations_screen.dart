@@ -133,7 +133,7 @@ class _FavouriteDestinationsScreenState
       body: BlocConsumer<FavouriteLocationsCubit, FavouriteLocationsStates>(
         listener: (context, state) {
           if (state is GetFavLocationErrorState) {
-            showCustomSnackBar(state.error, context, isError: true);
+            showCustomSnackBar(state.message, context, isError: true);
             if (state.statusCode == 401) {
               Navigator.pushAndRemoveUntil(
                   context,

@@ -111,7 +111,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
     return BlocConsumer<MealCubit, meal_state.MealsStates>(
       listener: (context, mealState) {
         if (mealState is meal_state.GetMealDetailsErrorState) {
-          showCustomSnackBar(mealState.error, context,
+          showCustomSnackBar(mealState.message, context,
               isError: true, isToast: true);
           if (mealState.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
@@ -125,7 +125,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
           _selectedSize = cubit.meal.sizes?.firstOrNull;
         }
         if (mealState is meal_state.GetMealsErrorState) {
-          showCustomSnackBar(mealState.error, context,
+          showCustomSnackBar(mealState.message, context,
               isError: true, isToast: true);
           if (mealState.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
@@ -135,7 +135,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
           }
         }
         if (mealState is meal_state.AddFavMealErrorState) {
-          showCustomSnackBar(mealState.error, context);
+          showCustomSnackBar(mealState.message, context);
           _favourite = !_favourite;
           setState(() {});
           if (mealState.statusCode == 401) {
@@ -150,7 +150,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
         return BlocConsumer<CartCubit, cart_state.CartStates>(
           listener: (context, cartState) async {
             if (cartState is cart_state.AddToCartErrorState) {
-              showCustomSnackBar(cartState.error, context,
+              showCustomSnackBar(cartState.message, context,
                   isError: true, isToast: true);
               if (cartState.statusCode == 401) {
                 Navigator.pushAndRemoveUntil(
@@ -163,7 +163,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
               cubit.getCartCounts();
             }
             if (cartState is cart_state.GetCartCountsErrorState) {
-              showCustomSnackBar(cartState.error, context,
+              showCustomSnackBar(cartState.message, context,
                   isError: true, isToast: true);
             } else if (cartState is cart_state.GetCartCountsSuccessState) {
               Navigator.pop(context);

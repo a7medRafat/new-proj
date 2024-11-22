@@ -8,8 +8,8 @@ class GetNotificationsSuccessState extends NotificationsStates {
 }
 
 class GetNotificationsErrorState extends NotificationsStates {
-  GetNotificationsErrorState(this.error, {this.statusCode});
-  String error;
+  GetNotificationsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -21,8 +21,8 @@ class ReadNotificationsSuccessState extends NotificationsStates {
 }
 
 class ReadNotificationsErrorState extends NotificationsStates {
-  ReadNotificationsErrorState(this.error, {this.statusCode});
-  String error;
+  ReadNotificationsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -34,8 +34,8 @@ class DeleteNotificationSuccessState extends NotificationsStates {
 }
 
 class DeleteNotificationErrorState extends NotificationsStates {
-  DeleteNotificationErrorState(this.error, {this.statusCode});
-  String error;
+  DeleteNotificationErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 

@@ -8,8 +8,8 @@ class AddFavLocationSuccessState extends FavouriteLocationsStates {
 }
 
 class AddFavLocationErrorState extends FavouriteLocationsStates {
-  AddFavLocationErrorState(this.error, {this.statusCode});
-  String error;
+  AddFavLocationErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -21,8 +21,8 @@ class GetFavLocationSuccessState extends FavouriteLocationsStates {
 }
 
 class GetFavLocationErrorState extends FavouriteLocationsStates {
-  GetFavLocationErrorState(this.error, {this.statusCode});
-  String error;
+  GetFavLocationErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 

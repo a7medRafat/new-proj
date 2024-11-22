@@ -251,10 +251,10 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               (route) => false);
                         } else if (state is GetProfileErrorState) {
-                          showCustomSnackBar(state.error, context,
+                          showCustomSnackBar(state.message, context,
                               isError: true);
                         } else if (state is LoginErrorState) {
-                          showCustomSnackBar(state.error, context,
+                          showCustomSnackBar(state.message, context,
                               isError: true);
                         }
                       },

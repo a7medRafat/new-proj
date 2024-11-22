@@ -96,7 +96,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
       body: BlocConsumer<AuthCubit, AuthStates>(
         listener: (context, state) {
           if (state is GetProfileErrorState) {
-            showCustomSnackBar(state.error, context, isError: true);
+            showCustomSnackBar(state.message, context, isError: true);
             if (state.statusCode == 401) {
               Navigator.pushAndRemoveUntil(
                   context,
@@ -242,7 +242,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                               BlocConsumer<GeneralCubit, GeneralStates>(
                                   listener: (context, state) {
                                 if (state is GetDataErrorState) {
-                                  showCustomSnackBar(state.error, context,
+                                  showCustomSnackBar(state.message, context,
                                       isError: true);
                                 }
                               }, builder: (context, state) {
@@ -280,7 +280,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                           if (state is UpdateProfileSuccessState) {
                             Navigator.pop(context);
                           } else if (state is UpdateProfileErrorState) {
-                            showCustomSnackBar(state.error, context,
+                            showCustomSnackBar(state.message, context,
                                 isError: true);
                           }
                         }, builder: (context, state) {

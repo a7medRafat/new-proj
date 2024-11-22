@@ -346,7 +346,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                           title: tr('table_reserved_successfully',
                               namedArgs: {'members': _membersCount ?? ''})));
                 } else if (state is AddReservationErrorState) {
-                  showCustomSnackBar(state.error, context, isError: true);
+                  showCustomSnackBar(state.message, context, isError: true);
                   if (state.statusCode == 401) {
                     Navigator.pushAndRemoveUntil(
                         context,

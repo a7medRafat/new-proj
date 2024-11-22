@@ -54,7 +54,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
     return BlocConsumer<BranchCubit, BranchesStates>(
       listener: (context, state) {
         if (state is AddFavBranchErrorState) {
-          showCustomSnackBar(state.error, context);
+          showCustomSnackBar(state.message, context);
           setState(() {
             _isFavourite = !state.oldFav;
           });
@@ -74,7 +74,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
         final branchCubit = BranchCubit.get(context);
         return InkWell(
           onTap: () {
-            if (widget.branch.status == 2) {
+            if (widget.branch.receiving == true) {
               Navigator.push(
                   context,
                   CupertinoPageRoute(
@@ -153,7 +153,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                             ),
                           ),
                           StatusCard(
-                            status: widget.branch.status ?? 1,
+                            isReceiving: widget.branch.receiving ?? true,
                           ),
                         ],
                       ),

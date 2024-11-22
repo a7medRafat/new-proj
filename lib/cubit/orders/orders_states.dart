@@ -8,8 +8,8 @@ class ApplyOrderSuccessState extends OrdersStates {
 }
 
 class ApplyOrderErrorState extends OrdersStates {
-  ApplyOrderErrorState(this.error, {this.statusCode});
-  String error;
+  ApplyOrderErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -21,8 +21,8 @@ class GetOrdersSuccessState extends OrdersStates {
 }
 
 class GetOrdersErrorState extends OrdersStates {
-  GetOrdersErrorState(this.error, {this.statusCode});
-  String error;
+  GetOrdersErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -34,8 +34,8 @@ class GetOrderDetailsSuccessState extends OrdersStates {
 }
 
 class GetOrderDetailsErrorState extends OrdersStates {
-  GetOrderDetailsErrorState(this.error, {this.statusCode});
-  String error;
+  GetOrderDetailsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -47,8 +47,8 @@ class CancelOrderSuccessState extends OrdersStates {
 }
 
 class CancelOrderErrorState extends OrdersStates {
-  CancelOrderErrorState(this.error, {this.statusCode});
-  String error;
+  CancelOrderErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -60,8 +60,8 @@ class ConfirmArrivalSuccessState extends OrdersStates {
 }
 
 class ConfirmArrivalErrorState extends OrdersStates {
-  ConfirmArrivalErrorState(this.error, {this.statusCode});
-  String error;
+  ConfirmArrivalErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 

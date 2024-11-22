@@ -10,8 +10,8 @@ class GetBranchesSuccessState extends BranchesStates {
 }
 
 class GetBranchesErrorState extends BranchesStates {
-  GetBranchesErrorState(this.error, {this.statusCode});
-  String error;
+  GetBranchesErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -23,8 +23,8 @@ class GetFilterBranchesSuccessState extends BranchesStates {
 }
 
 class GetFilterBranchesErrorState extends BranchesStates {
-  GetFilterBranchesErrorState(this.error, {this.statusCode});
-  String error;
+  GetFilterBranchesErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -36,8 +36,8 @@ class SearchBranchesSuccessState extends BranchesStates {
 }
 
 class SearchBranchesErrorState extends BranchesStates {
-  SearchBranchesErrorState(this.error, {this.statusCode});
-  String error;
+  SearchBranchesErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -50,8 +50,8 @@ class GetBranchDetailsSuccessState extends BranchesStates {
 }
 
 class GetBranchDetailsErrorState extends BranchesStates {
-  GetBranchDetailsErrorState(this.error, {this.statusCode});
-  String error;
+  GetBranchDetailsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -63,8 +63,8 @@ class GetSpecialOfferBranchesSuccessState extends BranchesStates {
 }
 
 class GetSpecialOfferBranchesErrorState extends BranchesStates {
-  GetSpecialOfferBranchesErrorState(this.error, {this.statusCode});
-  String error;
+  GetSpecialOfferBranchesErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -77,8 +77,8 @@ class AddFavBranchSuccessState extends BranchesStates {
 }
 
 class AddFavBranchErrorState extends BranchesStates {
-  AddFavBranchErrorState(this.error, this.oldFav, {this.statusCode});
-  String error;
+  AddFavBranchErrorState(this.message, this.oldFav, {this.statusCode});
+  String message;
   int? statusCode;
   bool oldFav;
 }
@@ -91,8 +91,8 @@ class GetFavBranchesSuccessState extends BranchesStates {
 }
 
 class GetFavBranchesErrorState extends BranchesStates {
-  GetFavBranchesErrorState(this.error, {this.statusCode});
-  String error;
+  GetFavBranchesErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -104,8 +104,8 @@ class RateBranchSuccessState extends BranchesStates {
 }
 
 class RateBranchErrorState extends BranchesStates {
-  RateBranchErrorState(this.error, {this.statusCode});
-  String error;
+  RateBranchErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 

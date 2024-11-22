@@ -35,7 +35,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
     return BlocConsumer<BranchCubit, BranchesStates>(
       listener: (context, state) {
         if (state is AddFavBranchErrorState) {
-          showCustomSnackBar(state.error, context);
+          showCustomSnackBar(state.message, context);
           _favourite = !_favourite;
           setState(() {});
           if (state.statusCode == 401) {

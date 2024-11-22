@@ -164,11 +164,11 @@ class _OTPScreenState extends State<OTPScreen> {
                       (route) => false);
                 } else if (state is VerifyOtpErrorState) {
                   // if (state.statusCode == 429) {
-                  //   showCustomSnackBar(state.error, context, isError: true);
+                  //   showCustomSnackBar(state.message, context, isError: true);
                   //   // Navigator.pop(context);
                   //   return;
                   // }
-                  showCustomSnackBar(state.error, context, isError: true);
+                  showCustomSnackBar(state.message, context, isError: true);
                 }
               },
               builder: (context, state) {
@@ -208,7 +208,7 @@ class _OTPScreenState extends State<OTPScreen> {
                               isError: false);
                           _setTimer();
                         } else if (state is ResendOtpErrorState) {
-                          showCustomSnackBar(state.error, context,
+                          showCustomSnackBar(state.message, context,
                               isError: true);
                         }
                       },

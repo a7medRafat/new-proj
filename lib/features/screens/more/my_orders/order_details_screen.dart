@@ -246,7 +246,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
         body: BlocConsumer<OrderCubit, OrdersStates>(
           listener: (context, state) {
             if (state is GetOrderDetailsErrorState) {
-              showCustomSnackBar(state.error, context, isError: true);
+              showCustomSnackBar(state.message, context, isError: true);
+              Navigator.pop(context);
               if (state.statusCode == 401) {
                 Navigator.pushAndRemoveUntil(
                     context,
@@ -384,7 +385,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     BlocConsumer<OrderCubit, OrdersStates>(
                       listener: (context, state) {
                         if (state is ConfirmArrivalErrorState) {
-                          showCustomSnackBar(state.error, context);
+                          showCustomSnackBar(state.message, context);
                           if (state.statusCode == 401) {
                             Navigator.pushAndRemoveUntil(
                                 context,

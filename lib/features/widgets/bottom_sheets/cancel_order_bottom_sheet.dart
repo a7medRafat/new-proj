@@ -89,7 +89,7 @@ class _CancelOrderBottomSheetState extends State<CancelOrderBottomSheet> {
                 BlocConsumer<GeneralCubit, GeneralStates>(
                   listener: (context, state) {
                     if (state is GetCancelReasonsErrorState) {
-                      showCustomSnackBar(state.error, context, isToast: true);
+                      showCustomSnackBar(state.message, context, isToast: true);
                     }
                   },
                   builder: (context, state) {
@@ -150,7 +150,7 @@ class _CancelOrderBottomSheetState extends State<CancelOrderBottomSheet> {
                 BlocConsumer<OrderCubit, OrdersStates>(
                   listener: (context, state) {
                     if (state is CancelOrderErrorState) {
-                      showCustomSnackBar(state.error, context, isToast: true);
+                      showCustomSnackBar(state.message, context, isToast: true);
                       if (state.statusCode == 401) {
                         Navigator.pushAndRemoveUntil(
                             context,

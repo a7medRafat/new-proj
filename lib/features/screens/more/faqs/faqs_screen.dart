@@ -44,7 +44,7 @@ class _FaqsScreenState extends State<FaqsScreen> {
       body: BlocConsumer<GeneralCubit, GeneralStates>(
         listener: (context, state) {
           if (state is GetFaqErrorState) {
-            showCustomSnackBar(state.error, context, isError: true);
+            showCustomSnackBar(state.message, context, isError: true);
           }
         },
         builder: (context, state) {

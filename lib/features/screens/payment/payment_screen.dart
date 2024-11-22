@@ -256,7 +256,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 ? BlocConsumer<ReservationsCubit, ReservationsStates>(
                     listener: (context, state) async {
                       if (state is AddReservationErrorState) {
-                        showCustomSnackBar(state.error, context,
+                        showCustomSnackBar(state.message, context,
                             isError: true, isToast: true);
                         if (state.statusCode == 401) {
                           Navigator.pushAndRemoveUntil(
@@ -289,7 +289,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 : BlocConsumer<OrdersCubit, OrdersStates>(
                     listener: (context, state) async {
                       if (state is ApplyOrderErrorState) {
-                        showCustomSnackBar(state.error, context,
+                        showCustomSnackBar(state.message, context,
                             isError: true, isToast: true);
                         if (state.statusCode == 401) {
                           Navigator.pushAndRemoveUntil(

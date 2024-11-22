@@ -12,8 +12,8 @@ class GetBranchMealCategoriesSuccessState extends MealsStates {
 }
 
 class GetBranchMealCategoriesErrorState extends MealsStates {
-  GetBranchMealCategoriesErrorState(this.error, {this.statusCode});
-  String error;
+  GetBranchMealCategoriesErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -25,8 +25,8 @@ class GetMealsSuccessState extends MealsStates {
 }
 
 class GetMealsErrorState extends MealsStates {
-  GetMealsErrorState(this.error, {this.statusCode});
-  String error;
+  GetMealsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -38,8 +38,8 @@ class GetMealDetailsSuccessState extends MealsStates {
 }
 
 class GetMealDetailsErrorState extends MealsStates {
-  GetMealDetailsErrorState(this.error, {this.statusCode});
-  String error;
+  GetMealDetailsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -51,8 +51,8 @@ class AddFavMealSuccessState extends MealsStates {
 }
 
 class AddFavMealErrorState extends MealsStates {
-  AddFavMealErrorState(this.error, {this.statusCode});
-  String error;
+  AddFavMealErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -64,8 +64,8 @@ class GetFavMealsSuccessState extends MealsStates {
 }
 
 class GetFavMealsErrorState extends MealsStates {
-  GetFavMealsErrorState(this.error, {this.statusCode});
-  String error;
+  GetFavMealsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 

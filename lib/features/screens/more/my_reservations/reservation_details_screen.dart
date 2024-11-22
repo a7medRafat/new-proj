@@ -198,7 +198,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
         body: BlocConsumer<ReservationCubit, ReservationsStates>(
           listener: (context, state) {
             if (state is GetReservationDetailsErrorState) {
-              showCustomSnackBar(state.error, context, isError: true);
+              showCustomSnackBar(state.message, context, isError: true);
               Navigator.pop(context);
               if (state.statusCode == 401) {
                 Navigator.pushAndRemoveUntil(
@@ -208,7 +208,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
               }
             }
             if (state is CancelReservationErrorState) {
-              showCustomSnackBar(state.error, context);
+              showCustomSnackBar(state.message, context);
               if (state.statusCode == 401) {
                 Navigator.pushAndRemoveUntil(
                     context,

@@ -11,8 +11,8 @@ class GetDataSuccessState extends GeneralStates {
 }
 
 class GetDataErrorState extends GeneralStates {
-  GetDataErrorState(this.error);
-  String error;
+  GetDataErrorState(this.message);
+  String message;
 }
 
 class GetDataLoadingState extends GeneralStates {}
@@ -23,8 +23,8 @@ class GetFaqSuccessState extends GeneralStates {
 }
 
 class GetFaqErrorState extends GeneralStates {
-  GetFaqErrorState(this.error);
-  String error;
+  GetFaqErrorState(this.message);
+  String message;
 }
 
 class GetFaqLoadingState extends GeneralStates {}
@@ -36,8 +36,8 @@ class GetSettingsSuccessState extends GeneralStates {
 }
 
 class GetSettingsErrorState extends GeneralStates {
-  GetSettingsErrorState(this.error);
-  String error;
+  GetSettingsErrorState(this.message);
+  String message;
 }
 
 class GetSettingsLoadingState extends GeneralStates {}
@@ -53,8 +53,8 @@ class GetSlidersSuccessState extends GeneralStates {
 }
 
 class GetSlidersErrorState extends GeneralStates {
-  GetSlidersErrorState(this.error);
-  String error;
+  GetSlidersErrorState(this.message);
+  String message;
 }
 
 class GetSlidersLoadingState extends GeneralStates {}
@@ -65,8 +65,8 @@ class GetCancelReasonsSuccessState extends GeneralStates {
 }
 
 class GetCancelReasonsErrorState extends GeneralStates {
-  GetCancelReasonsErrorState(this.error, {this.statusCode});
-  String error;
+  GetCancelReasonsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -78,8 +78,8 @@ class GetCategoriesSuccessState extends GeneralStates {
 }
 
 class GetCategoriesErrorState extends GeneralStates {
-  GetCategoriesErrorState(this.error, {this.statusCode});
-  String error;
+  GetCategoriesErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 

@@ -8,8 +8,8 @@ class ApplyPaymentSuccessState extends PaymentsStates {
 }
 
 class ApplyPaymentErrorState extends PaymentsStates {
-  ApplyPaymentErrorState(this.error, {this.statusCode});
-  String error;
+  ApplyPaymentErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -25,8 +25,8 @@ class GetPaymentSuccessState extends PaymentsStates {
 }
 
 class GetPaymentErrorState extends PaymentsStates {
-  GetPaymentErrorState(this.error, {this.statusCode});
-  String error;
+  GetPaymentErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 

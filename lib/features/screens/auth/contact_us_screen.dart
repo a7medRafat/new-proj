@@ -231,7 +231,8 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                             isError: false);
                         Navigator.pop(context);
                       } else if (state is ContactUsErrorState) {
-                        showCustomSnackBar(state.error, context, isError: true);
+                        showCustomSnackBar(state.message, context,
+                            isError: true);
                       }
                     },
                     builder: (context, state) {

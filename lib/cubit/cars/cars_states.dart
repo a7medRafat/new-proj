@@ -10,8 +10,8 @@ class GetCarsSuccessState extends CarsStates {
 }
 
 class GetCarsErrorState extends CarsStates {
-  GetCarsErrorState(this.error, {this.statusCode});
-  String error;
+  GetCarsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -23,8 +23,8 @@ class GetColorsSuccessState extends CarsStates {
 }
 
 class GetColorsErrorState extends CarsStates {
-  GetColorsErrorState(this.error, {this.statusCode});
-  String error;
+  GetColorsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -36,8 +36,8 @@ class AddCarSuccessState extends CarsStates {
 }
 
 class AddCarErrorState extends CarsStates {
-  AddCarErrorState(this.error, {this.statusCode});
-  String error;
+  AddCarErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -49,8 +49,8 @@ class EditCarSuccessState extends CarsStates {
 }
 
 class EditCarErrorState extends CarsStates {
-  EditCarErrorState(this.error, {this.statusCode});
-  String error;
+  EditCarErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -62,8 +62,8 @@ class DeleteCarImageSuccessState extends CarsStates {
 }
 
 class DeleteCarImageErrorState extends CarsStates {
-  DeleteCarImageErrorState(this.error, {this.statusCode});
-  String error;
+  DeleteCarImageErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -75,8 +75,8 @@ class DeleteCarSuccessState extends CarsStates {
 }
 
 class DeleteCarErrorState extends CarsStates {
-  DeleteCarErrorState(this.error, {this.statusCode});
-  String error;
+  DeleteCarErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 

@@ -65,11 +65,11 @@ class _MenuViewState extends State<MenuView>
             cubit.getMeals(widget.branchId, tabs[_selectedTab].id ?? 0);
           }
         } else if (state is GetBranchMealCategoriesErrorState) {
-          showCustomSnackBar(state.error, context, isError: true);
+          showCustomSnackBar(state.message, context, isError: true);
         }
 
         if (state is GetMealsErrorState) {
-          showCustomSnackBar(state.error, context, isError: true);
+          showCustomSnackBar(state.message, context, isError: true);
           if (state.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
                 context,

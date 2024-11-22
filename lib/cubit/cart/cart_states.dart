@@ -8,8 +8,8 @@ class AddToCartSuccessState extends CartStates {
 }
 
 class AddToCartErrorState extends CartStates {
-  AddToCartErrorState(this.error, {this.statusCode});
-  String error;
+  AddToCartErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -21,8 +21,8 @@ class UpdateCartItemSuccessState extends CartStates {
 }
 
 class UpdateCartItemErrorState extends CartStates {
-  UpdateCartItemErrorState(this.error, {this.statusCode});
-  String error;
+  UpdateCartItemErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -34,8 +34,8 @@ class DeleteCartItemSuccessState extends CartStates {
 }
 
 class DeleteCartItemErrorState extends CartStates {
-  DeleteCartItemErrorState(this.error, {this.statusCode});
-  String error;
+  DeleteCartItemErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -47,8 +47,8 @@ class ApplyCouponSuccessState extends CartStates {
 }
 
 class ApplyCouponErrorState extends CartStates {
-  ApplyCouponErrorState(this.error, {this.statusCode});
-  String error;
+  ApplyCouponErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -60,8 +60,8 @@ class DeleteCouponSuccessState extends CartStates {
 }
 
 class DeleteCouponErrorState extends CartStates {
-  DeleteCouponErrorState(this.error, {this.statusCode});
-  String error;
+  DeleteCouponErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -73,8 +73,8 @@ class UpdateDeliveryTypeSuccessState extends CartStates {
 }
 
 class UpdateDeliveryTypeErrorState extends CartStates {
-  UpdateDeliveryTypeErrorState(this.error, {this.statusCode});
-  String error;
+  UpdateDeliveryTypeErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -86,8 +86,8 @@ class CheckCouponSuccessState extends CartStates {
 }
 
 class CheckCouponErrorState extends CartStates {
-  CheckCouponErrorState(this.error, {this.statusCode});
-  String error;
+  CheckCouponErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -99,8 +99,8 @@ class GetCartCountsSuccessState extends CartStates {
 }
 
 class GetCartCountsErrorState extends CartStates {
-  GetCartCountsErrorState(this.error, {this.statusCode});
-  String error;
+  GetCartCountsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -112,8 +112,8 @@ class GetCartSuccessState extends CartStates {
 }
 
 class GetCartErrorState extends CartStates {
-  GetCartErrorState(this.error, {this.statusCode});
-  String error;
+  GetCartErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 

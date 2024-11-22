@@ -55,9 +55,9 @@ class _AddFavouriteLocationBottomSheetState
         if (state is AddFavLocationErrorState) {
           if (state.statusCode == 200) {
             Navigator.pop(context, false);
-            showCustomSnackBar(state.error, context, isError: false);
+            showCustomSnackBar(state.message, context, isError: false);
           } else {
-            showCustomSnackBar(state.error, context,
+            showCustomSnackBar(state.message, context,
                 isError: true, isToast: true);
             if (state.statusCode == 401) {
               Navigator.pushAndRemoveUntil(

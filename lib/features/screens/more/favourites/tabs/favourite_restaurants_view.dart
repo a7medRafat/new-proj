@@ -19,7 +19,7 @@ class FavouriteRestaurantsView extends StatelessWidget {
     return BlocConsumer<BranchesCubit, BranchesStates>(
       listener: (context, state) {
         if (state is GetFavBranchesErrorState) {
-          showCustomSnackBar(state.error, context, isError: true);
+          showCustomSnackBar(state.message, context, isError: true);
           if (state.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
                 context,

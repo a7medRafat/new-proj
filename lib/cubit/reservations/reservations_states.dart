@@ -8,8 +8,8 @@ class AddReservationSuccessState extends ReservationsStates {
 }
 
 class AddReservationErrorState extends ReservationsStates {
-  AddReservationErrorState(this.error, {this.statusCode});
-  String error;
+  AddReservationErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -21,8 +21,8 @@ class GetReservationsSuccessState extends ReservationsStates {
 }
 
 class GetReservationsErrorState extends ReservationsStates {
-  GetReservationsErrorState(this.error, {this.statusCode});
-  String error;
+  GetReservationsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -34,8 +34,8 @@ class GetReservationDetailsSuccessState extends ReservationsStates {
 }
 
 class GetReservationDetailsErrorState extends ReservationsStates {
-  GetReservationDetailsErrorState(this.error, {this.statusCode});
-  String error;
+  GetReservationDetailsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -47,8 +47,8 @@ class CancelReservationSuccessState extends ReservationsStates {
 }
 
 class CancelReservationErrorState extends ReservationsStates {
-  CancelReservationErrorState(this.error, {this.statusCode});
-  String error;
+  CancelReservationErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 

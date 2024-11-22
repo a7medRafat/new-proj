@@ -62,7 +62,7 @@ class _MoreScreenState extends State<MoreScreen> {
               ),
               (route) => false);
         } else if (state is DeleteAccountErrorState) {
-          showCustomSnackBar(state.error, context, isError: true);
+          showCustomSnackBar(state.message, context, isError: true);
         }
       },
       builder: (context, state) {

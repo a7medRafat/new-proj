@@ -163,7 +163,7 @@ class _CartScreenState extends State<CartScreen> {
       body: BlocConsumer<CartCubit, CartStates>(
         listener: (context, state) async {
           if (state is GetCartErrorState) {
-            showCustomSnackBar(state.error, context,
+            showCustomSnackBar(state.message, context,
                 isError: true, isToast: true);
             if (state.statusCode == 401) {
               Navigator.pushAndRemoveUntil(
@@ -180,7 +180,7 @@ class _CartScreenState extends State<CartScreen> {
             _couponController.text = '';
             _autoValidate = false;
           } else if (state is ApplyCouponErrorState) {
-            showCustomSnackBar(state.error, context,
+            showCustomSnackBar(state.message, context,
                 isError: true, isToast: true);
           } else if (state is DeleteCartItemSuccessState) {
             final CartCubit cubit = CartCubit.get(context);

@@ -18,7 +18,7 @@ class FavouriteMealsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<MealsCubit, MealsStates>(listener: (context, state) {
       if (state is GetFavMealsErrorState) {
-        showCustomSnackBar(state.error, context, isError: true);
+        showCustomSnackBar(state.message, context, isError: true);
         if (state.statusCode == 401) {
           Navigator.pushAndRemoveUntil(
               context,

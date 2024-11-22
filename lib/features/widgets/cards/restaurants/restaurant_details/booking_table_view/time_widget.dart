@@ -115,7 +115,7 @@ class _TimeWidgetState extends State<TimeWidget> {
               BlocConsumer<GeneralCubit, GeneralStates>(
                 listener: (context, state) {
                   if (state is GetDataErrorState) {
-                    showCustomSnackBar(state.error, context, isError: true);
+                    showCustomSnackBar(state.message, context, isError: true);
                     tabs = [];
                   }
                   if (state is GetDataSuccessState) {

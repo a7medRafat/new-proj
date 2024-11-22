@@ -33,7 +33,7 @@ class ReorderCard extends StatelessWidget {
 //                     mfCardView: mfCardView,
 //                   ))
 
-        if (order.branch?.status == 2) {
+        if (order.branch?.receiving == true) {
           Navigator.push(
               context,
               CupertinoPageRoute(

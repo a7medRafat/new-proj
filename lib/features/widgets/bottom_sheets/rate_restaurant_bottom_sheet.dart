@@ -32,7 +32,7 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
     return BlocConsumer<BranchCubit, BranchesStates>(
       listener: (context, state) {
         if (state is RateBranchErrorState) {
-          showCustomSnackBar(state.error, context, isToast: true);
+          showCustomSnackBar(state.message, context, isToast: true);
           if (state.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
                 context,

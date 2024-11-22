@@ -48,7 +48,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return BlocConsumer<NotificationsCubit, NotificationsStates>(
       listener: (context, state) {
         if (state is GetNotificationsErrorState) {
-          showCustomSnackBar(state.error, context);
+          showCustomSnackBar(state.message, context);
           if (state.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
                 context,

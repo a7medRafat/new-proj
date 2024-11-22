@@ -162,7 +162,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
       child: BlocConsumer<CarsCubit, CarsStates>(
         listener: (context, state) {
           if (state is AddCarErrorState) {
-            showCustomSnackBar(state.error, context,
+            showCustomSnackBar(state.message, context,
                 isError: true, isToast: true);
             if (state.statusCode == 401) {
               Navigator.pushAndRemoveUntil(
@@ -254,7 +254,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                         BlocConsumer<CarsCubit, CarsStates>(
                           listener: (context, state) {
                             if (state is GetColorsErrorState) {
-                              showCustomSnackBar(state.error, context,
+                              showCustomSnackBar(state.message, context,
                                   isError: true);
                               if (state.statusCode == 401) {
                                 Navigator.pushAndRemoveUntil(

@@ -217,7 +217,8 @@ class _SignupScreenState extends State<SignupScreen> {
                   BlocConsumer<GeneralCubit, GeneralStates>(
                     listener: (context, state) {
                       if (state is GetDataErrorState) {
-                        showCustomSnackBar(state.error, context, isError: true);
+                        showCustomSnackBar(state.message, context,
+                            isError: true);
                       }
                     },
                     builder: (context, state) {
@@ -304,7 +305,8 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                         );
                       } else if (state is RegisterErrorState) {
-                        showCustomSnackBar(state.error, context, isError: true);
+                        showCustomSnackBar(state.message, context,
+                            isError: true);
                       }
                     },
                     builder: (context, state) {

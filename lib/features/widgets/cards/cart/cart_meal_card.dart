@@ -103,7 +103,7 @@ class _CartMealCardState extends State<CartMealCard> {
       child: BlocConsumer<CartCubit, CartStates>(
         listener: (context, state) async {
           if (state is UpdateCartItemErrorState) {
-            showCustomSnackBar(state.error, context,
+            showCustomSnackBar(state.message, context,
                 isError: true, isToast: true);
             if (state.statusCode == 401) {
               Navigator.pushAndRemoveUntil(

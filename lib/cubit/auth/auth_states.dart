@@ -8,8 +8,8 @@ class LoginSuccessState extends AuthStates {
 }
 
 class LoginErrorState extends AuthStates {
-  LoginErrorState(this.error);
-  String error;
+  LoginErrorState(this.message);
+  String message;
 }
 
 class LoginLoadingState extends AuthStates {}
@@ -20,8 +20,8 @@ class RegisterSuccessState extends AuthStates {
 }
 
 class RegisterErrorState extends AuthStates {
-  RegisterErrorState(this.error);
-  String error;
+  RegisterErrorState(this.message);
+  String message;
 }
 
 class RegisterLoadingState extends AuthStates {}
@@ -32,8 +32,8 @@ class ResendOtpSuccessState extends AuthStates {
 }
 
 class ResendOtpErrorState extends AuthStates {
-  ResendOtpErrorState(this.error);
-  String error;
+  ResendOtpErrorState(this.message);
+  String message;
 }
 
 class ResendOtpLoadingState extends AuthStates {}
@@ -41,8 +41,8 @@ class ResendOtpLoadingState extends AuthStates {}
 class VerifyOtpSuccessState extends AuthStates {}
 
 class VerifyOtpErrorState extends AuthStates {
-  VerifyOtpErrorState(this.error, {this.statusCode});
-  String error;
+  VerifyOtpErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -54,8 +54,8 @@ class LogoutSuccessState extends AuthStates {
 }
 
 class LogoutErrorState extends AuthStates {
-  LogoutErrorState(this.error, {this.statusCode});
-  String error;
+  LogoutErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -67,8 +67,8 @@ class DeleteAccountSuccessState extends AuthStates {
 }
 
 class DeleteAccountErrorState extends AuthStates {
-  DeleteAccountErrorState(this.error, {this.statusCode});
-  String error;
+  DeleteAccountErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -77,8 +77,8 @@ class DeleteAccountLoadingState extends AuthStates {}
 class GetProfileSuccessState extends AuthStates {}
 
 class GetProfileErrorState extends AuthStates {
-  GetProfileErrorState(this.error, {this.statusCode});
-  String error;
+  GetProfileErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -87,8 +87,8 @@ class GetProfileLoadingState extends AuthStates {}
 class UpdateProfileSuccessState extends AuthStates {}
 
 class UpdateProfileErrorState extends AuthStates {
-  UpdateProfileErrorState(this.error, {this.statusCode});
-  String error;
+  UpdateProfileErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -97,8 +97,8 @@ class UpdateProfileLoadingState extends AuthStates {}
 class UpdateFCMSuccessState extends AuthStates {}
 
 class UpdateFCMErrorState extends AuthStates {
-  UpdateFCMErrorState(this.error, {this.statusCode});
-  String error;
+  UpdateFCMErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 
@@ -110,8 +110,8 @@ class ContactUsSuccessState extends AuthStates {
 }
 
 class ContactUsErrorState extends AuthStates {
-  ContactUsErrorState(this.error, {this.statusCode});
-  String error;
+  ContactUsErrorState(this.message, {this.statusCode});
+  String message;
   int? statusCode;
 }
 

@@ -13,6 +13,7 @@ import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
+import 'package:jai/features/widgets/cards/home/status_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/branch_model.dart';
 
@@ -54,7 +55,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
     return BlocConsumer<BranchCubit, BranchesStates>(
       listener: (context, state) {
         if (state is AddFavBranchErrorState) {
-          showCustomSnackBar(state.error, context);
+          showCustomSnackBar(state.message, context);
 
           setState(() {
             _isFavourite = state.oldFav;
@@ -74,7 +75,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
       builder: (context, state) {
         return InkWell(
           onTap: () {
-            if (widget.branch.status == 2) {
+            if (widget.branch.receiving == true) {
               Navigator.push(
                   context,
                   CupertinoPageRoute(
@@ -223,7 +224,11 @@ class _RestaurantCardState extends State<RestaurantCard> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    if (branch.hasSpecialOffer ?? false)
+                    StatusCard(
+                      isReceiving: widget.branch.receiving ?? true,
+                    ),
+                    if ((branch.hasSpecialOffer ?? false) &&
+                        widget.branch.receiving == true)
                       Container(
                         margin: const EdgeInsets.all(10),
                         padding: const EdgeInsets.symmetric(

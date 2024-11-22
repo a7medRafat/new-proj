@@ -57,7 +57,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
         body: BlocConsumer<BranchCubit, branches_states.BranchesStates>(
           listener: (context, branchState) {
             if (branchState is branches_states.GetBranchDetailsErrorState) {
-              showCustomSnackBar(branchState.error, context);
+              showCustomSnackBar(branchState.message, context);
               if (branchState.statusCode == 401) {
                 Navigator.pushAndRemoveUntil(
                     context,
@@ -159,7 +159,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                     BlocConsumer<CartCubit, cart_states.CartStates>(
                       listener: (context, cartState) {
                         if (cartState is cart_states.GetCartCountsErrorState) {
-                          showCustomSnackBar(cartState.error, context);
+                          showCustomSnackBar(cartState.message, context);
                           if (cartState.statusCode == 401) {
                             Navigator.pushAndRemoveUntil(
                                 context,
@@ -294,7 +294,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
             } else if (branchState is GetBranchDetailsErrorState) {
               return Center(
                   child: Text(
-                branchState.error,
+                branchState.message,
                 softWrap: true,
                 style: Theme.of(context).textTheme.displayMedium!.copyWith(
                       fontSize: Dimensions.FONT_SIZE_LARGE,
