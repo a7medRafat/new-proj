@@ -7,7 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/models/add_meal_to_cart_params.dart';
 
 class OrderTogetherCard extends StatefulWidget {

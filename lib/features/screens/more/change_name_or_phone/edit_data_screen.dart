@@ -10,7 +10,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/auth/auth_states.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
@@ -37,13 +37,13 @@ class _EditDataScreenState extends State<EditDataScreen> {
       TextEditingController(text: '24-09-2023');
   bool _autoValidate = false;
   final TextEditingController _phoneController = TextEditingController();
-  String? _name;
+  final TextEditingController _nameController = TextEditingController();
   GeneralModel? _gender;
 
   @override
   void initState() {
     super.initState();
-    _initData();
+    _getData();
   }
 
   _submit() async {
@@ -57,12 +57,12 @@ class _EditDataScreenState extends State<EditDataScreen> {
 
     AuthCubit.get(context).updateProfile(
         phone: _phoneController.text,
-        name: _name,
+        name: _nameController.text,
         gender: _gender?.id,
         birthDate: _birthdateController.text);
   }
 
-  _initData() async {
+  _getData() async {
     final GeneralCubit generalCubit = GeneralCubit.get(context);
     final AuthCubit cubit = AuthCubit.get(context);
 
@@ -70,13 +70,15 @@ class _EditDataScreenState extends State<EditDataScreen> {
     await generalCubit.getGeneralData(endpoint: ApiNames.genders);
     _phoneController.text =
         cubit.currentUser?.phone?.replaceFirst('966', '') ?? '';
-    _name = cubit.currentUser?.name ?? '';
+    _nameController.text = cubit.currentUser?.name ?? '';
     _birthdateController.text = cubit.currentUser?.birthDate ?? '';
     if (cubit.currentUser?.gender != null) {
       _gender = generalCubit.generalsData
           ?.firstWhereOrNull((data) => data.id == cubit.currentUser!.gender!);
     }
   }
+
+  _initData() {}
 
   @override
   Widget build(BuildContext context) {
@@ -174,18 +176,14 @@ class _EditDataScreenState extends State<EditDataScreen> {
                               ),
                               12.ph,
                               InputFormField(
+                                controller: _nameController,
                                 above: true,
                                 isShowRequired: true,
                                 // readOnly: _isLoading,
                                 labelText: tr('full_name'),
                                 hintText: tr('enter_full_name'),
-                                initialValue: _name,
+
                                 suffixIcon: SvgPicture.asset('user'.toSvg),
-                                onChanged: (name) {
-                                  _name = name;
-                                  setState(() {});
-                                  return null;
-                                },
                                 validator: Validator(
                                   rules: [
                                     RequiredRule(

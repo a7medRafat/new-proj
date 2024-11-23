@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/meals/meal_cubit.dart';
 import 'package:jai/cubit/meals/meals_cubit.dart';
 import 'package:jai/cubit/meals/meals_states.dart';
@@ -102,6 +102,8 @@ class _MenuViewState extends State<MenuView>
           child: Column(
             children: [
               Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
@@ -197,7 +199,7 @@ class _MenuViewState extends State<MenuView>
                         ? Column(
                             children: cubit.meals!
                                 .map((meal) => BlocProvider<MealCubit>(
-                                      create: (_) => MealCubit(meal),
+                                      create: (_) => MealCubit(),
                                       child: MealCard(meal: meal),
                                     ))
                                 .toList(),

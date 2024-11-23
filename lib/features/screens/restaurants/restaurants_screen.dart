@@ -5,7 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';

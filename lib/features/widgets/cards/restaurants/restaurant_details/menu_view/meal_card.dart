@@ -34,7 +34,14 @@ class _MealCardState extends State<MealCard> {
           useSafeArea: true,
           builder: (builder) => BlocProvider<MealCubit>.value(
               value: mealCubit,
-              child: AddMealToCartBottomSheet(context: context)),
+              child: AddMealToCartBottomSheet(
+                context: context,
+                quantity: 1,
+                mealId: widget.meal.id!,
+                branchId: widget.meal.branchId!,
+                isFavorite: widget.meal.favourite ?? false,
+                mealCategoryId: widget.meal.mealCategoryId!,
+              )),
         );
       },
       child: Stack(
@@ -127,7 +134,6 @@ class _MealCardState extends State<MealCard> {
                   height: 22,
                   width: 22,
                   iconPath: 'plus'.toSvg,
-                  color: Theme.of(context).colorScheme.secondary,
                 ),
                 8.pw,
               ],

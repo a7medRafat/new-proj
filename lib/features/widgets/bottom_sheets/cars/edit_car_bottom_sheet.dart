@@ -12,7 +12,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/cars/cars_cubit.dart';
 import 'package:jai/cubit/cars/cars_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
@@ -46,7 +46,9 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   bool _imagesNotSet = false;
   int pinLength = 3;
   bool hasError = false;
-  String? _carType;
+
+  final TextEditingController _carTypeController = TextEditingController();
+
   CarColorModel? _carColor;
   final List<XFile> _images = [];
   final List<int> removedImages = [];
@@ -81,7 +83,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
 
     CarsCubit.get(context).editCar(
       carId: widget.car.id,
-      type: _carType ?? '',
+      type: _carTypeController.text,
       color: _carColor?.id ?? 0,
       removedImages: removedImages,
       plate:
@@ -182,7 +184,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
 
     _plateCharactersController.text =
         widget.car.plate?.split(' ').first.replaceAll(' ', '') ?? '';
-    _carType = widget.car.type ?? '';
+    _carTypeController.text = widget.car.type ?? '';
     _plateNumberController.text =
         widget.car.plate?.split(' ').last.trim() ?? '';
 
@@ -282,11 +284,10 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                           InputFormField(
                             above: true,
                             isShowRequired: true,
+                            controller: _carTypeController,
                             readOnly: state is EditCarLoadingState,
-                            initialValue: _carType,
                             labelText: tr('car_type'),
                             hintText: tr('enter_car_type'),
-                            onSaved: (carType) => _carType = carType,
                             validator: Validator(
                               rules: [
                                 RequiredRule(

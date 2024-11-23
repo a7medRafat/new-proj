@@ -7,7 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/auth/auth_states.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
@@ -42,11 +42,12 @@ class _SignupScreenState extends State<SignupScreen> {
   _submit() async {
     if (!_formKey.currentState!.validate()) {
       if (!_autoValidate) setState(() => _autoValidate = true);
-      if (!_isTermsChecked) {
-        setState(() {
-          _checkboxError = true; // Show checkbox error
-        });
-      }
+      return;
+    }
+    if (!_isTermsChecked) {
+      setState(() {
+        _checkboxError = true; // Show checkbox error
+      });
       return;
     }
 
@@ -166,7 +167,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     // readOnly: _isLoading,
                     labelText: tr('full_name'),
                     hintText: tr('enter_full_name'),
-                    suffixIcon: SvgPicture.asset('user'.toSvg),
+
                     controller: _nameController,
                     validator: Validator(
                       rules: [
@@ -227,7 +228,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       }
                       return SimpleDropDown<GeneralModel>(
                         list: context.read<GeneralCubit>().generalsData,
-                        // above: true,
+                        above: true,
                         labelText: tr('gender'),
                         hintText: tr('select_gender'),
                         onChanged: (v) {},

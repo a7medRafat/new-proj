@@ -5,7 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
@@ -52,9 +52,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
   var logger = Logger();
   int _counter = 5;
   Timer? _timer;
+
   bool _isLoading = true;
   // late MFCardPaymentView mfCardView;
   late String sessionId;
+  String environment = MFEnvironment.TEST;
   @override
   void initState() {
     super.initState();
@@ -63,8 +65,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   _initiateMyFatoorah() async {
-    await MFSDK.init(
-        myFatoorahApiToken, MFCountry.SAUDIARABIA, MFEnvironment.LIVE);
+    await MFSDK.init(myFatoorahApiToken, MFCountry.SAUDIARABIA, environment);
 
     await initiateSession();
   }
@@ -415,7 +416,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         title: Text(
-          tr('payment_ways'),
+          '${tr('payment_ways')} ${environment == MFEnvironment.TEST ? '(test)' : ''}',
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
               fontWeight: FontWeight.w700),

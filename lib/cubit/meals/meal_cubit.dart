@@ -11,45 +11,38 @@ import 'meals_states.dart';
 export 'package:flutter_bloc/flutter_bloc.dart';
 
 class MealCubit extends Cubit<MealsStates> {
-  MealCubit(this.meal) : super(MealsInitState());
+  MealCubit() : super(MealsInitState());
 
   final _api = DioHelper.instance;
 
   static MealCubit get(context) => BlocProvider.of(context);
 
-  MealModel meal;
+  // MealModel meal;
   List<MealModel>? orderTogetherMeals;
 
-  Future<void> getMealDetails() async {
+  Future<void> getMealDetails({required int? mealId}) async {
     emit(GetMealDetailsLoadingState());
     final token = await UserModel.getToken;
 
     await _api
         .getData(
-      '${ApiNames.getMeals}/${meal.id}',
+      '${ApiNames.getMeals}/$mealId',
       token: token,
     )
         .then((value) async {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        meal = MealModel.fromJson(data['data']);
+        MealModel meal = MealModel.fromJson(data['data']);
 
-        emit(GetMealDetailsSuccessState(message: data['message'] ?? ""));
-      } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
-        emit(GetMealDetailsErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(GetMealDetailsErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(GetMealDetailsErrorState(data['message']));
+        emit(GetMealDetailsSuccessState(
+            message: data['message'] ?? "", meal: meal));
       } else {
-        if (data['message'] != null) {
-          emit(GetMealDetailsErrorState('${data['message']}'));
-        } else {
-          emit(GetMealDetailsErrorState(tr('server_error')));
+        if (value.statusCode == 401) {
+          UserModel.deleteToken();
         }
+        emit(GetMealDetailsErrorState(data['message'] ?? tr('server_error'),
+            statusCode: value.statusCode));
       }
     }).catchError((e, s) {
       debugPrint(e.toString());
@@ -58,7 +51,7 @@ class MealCubit extends Cubit<MealsStates> {
     });
   }
 
-  Future<void> addFavMeal() async {
+  Future<void> addFavMeal({required int? mealId}) async {
     emit(AddFavMealLoadingState());
     final token = await UserModel.getToken;
 
@@ -66,7 +59,7 @@ class MealCubit extends Cubit<MealsStates> {
         .postData(
       ApiNames.addFavMeal,
       body: {
-        'meal_id': meal.id,
+        'meal_id': mealId,
       },
       token: token,
     )
@@ -97,7 +90,8 @@ class MealCubit extends Cubit<MealsStates> {
     });
   }
 
-  Future<void> getOrderTogetherMeals() async {
+  Future<void> getOrderTogetherMeals(
+      {required int? branchId, required int? mealCategoryId}) async {
     emit(GetMealsLoadingState());
     final token = await UserModel.getToken;
 
@@ -106,8 +100,8 @@ class MealCubit extends Cubit<MealsStates> {
         .getData(
       ApiNames.getMeals,
       query: {
-        'branch_id': meal.branchId,
-        'meal_category_id': meal.mealCategoryId,
+        'branch_id': branchId,
+        'meal_category_id': mealCategoryId,
         'order_together': 1,
       },
       token: token,

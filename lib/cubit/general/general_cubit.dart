@@ -157,14 +157,14 @@ class GeneralCubit extends Cubit<GeneralStates> {
     });
   }
 
-  Future<void> getCancelReasons(int type) async {
+  Future<void> getCancelReasons(String url, int type) async {
     emit(GetCancelReasonsLoadingState());
     final token = await UserModel.getToken;
 
     cancelReasons = null;
     await _api
         .getData(
-      ApiNames.getCancelReasons,
+      url,
       query: {'type': type},
       token: token,
     )

@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/models/image_model.dart';
 
 class RestaurantImagesCarouselSlidersWidget extends StatefulWidget {
@@ -80,8 +80,8 @@ class _RestaurantImagesCarouselSlidersWidgetState
                 spacing: const EdgeInsets.symmetric(horizontal: 2),
                 size: const Size(5.0, 5.0),
                 activeSize: const Size(15.0, 5.0),
-                activeColor: Theme.of(context).primaryColor,
-                color: Theme.of(context).primaryColor.withOpacity(0.5),
+                activeColor: Colors.white,
+                color: Colors.white,
                 activeShape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5.0)),
               ),

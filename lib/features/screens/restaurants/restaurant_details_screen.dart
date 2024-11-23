@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart' as branches_states;
 import 'package:jai/cubit/branches/branches_states.dart';
@@ -94,9 +94,9 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                         backgroundColor: Theme.of(context).cardColor,
                         expandedHeight: 275.h,
                         leading: Container(
-                          margin: const EdgeInsets.all(4),
+                          margin: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor.withOpacity(0.5),
+                            color: Theme.of(context).cardColor,
                             shape: BoxShape.circle,
                           ),
                           child: IconButton(
@@ -182,8 +182,9 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                       builder: (_) => const CartScreen()))
                               : null,
                           child: Container(
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 10),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 16),
+                            color: Colors.white,
                             child: Stack(
                               children: [
                                 Container(
@@ -193,7 +194,11 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 8),
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
+                                    borderRadius: BorderRadiusDirectional.only(
+                                        topEnd: Radius.circular(50),
+                                        bottomEnd: Radius.circular(50),
+                                        topStart: Radius.circular(10),
+                                        bottomStart: Radius.circular(10)),
                                     color: Theme.of(context)
                                         .primaryColor
                                         .withOpacity(

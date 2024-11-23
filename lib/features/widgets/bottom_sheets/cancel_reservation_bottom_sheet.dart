@@ -2,9 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/general/general_states.dart';
 import 'package:jai/cubit/reservations/reservation_cubit.dart';
@@ -39,7 +40,7 @@ class _CancelReservationBottomSheetState
   _getData() async {
     final GeneralCubit cubit = GeneralCubit.get(context);
 
-    cubit.getCancelReasons(2);
+    cubit.getCancelReasons(ApiNames.getReservationCancelReasons, 2);
   }
 
   @override

@@ -5,7 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
@@ -191,11 +191,11 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                                 )
                               : _selectedTab == 0
                                   ? TweenAnimation(
-                                      key: UniqueKey(),
+                                      key: ValueKey(_selectedTab),
                                       child: const CurrentOrdersView(),
                                     )
                                   : TweenAnimation(
-                                      key: UniqueKey(),
+                                      key: ValueKey(_selectedTab),
                                       child: const HistoryOrdersView(),
                                     ),
                     ),

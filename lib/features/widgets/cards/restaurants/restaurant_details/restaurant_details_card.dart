@@ -3,9 +3,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/favourite_button.dart';
+import 'package:jai/core/widgets/favourite_button.dart';
+import 'package:jai/core/widgets/restaurant_name.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
@@ -79,15 +81,9 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          widget.branch.name ?? '',
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelLarge
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_SMALL,
-                                  fontWeight: FontWeight.w400),
-                          overflow: TextOverflow.ellipsis,
+                        RestaurantName(
+                          branchName: widget.branch.name,
+                          maxLine: 2,
                         ),
                         4.ph,
                         widget.branch.description?.isNotEmpty == true
@@ -137,16 +133,27 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                             // 12.pw,
                             Row(
                               children: [
-                                SvgPicture.asset('restaurant'.toSvg),
-                                4.pw,
+                                if (widget.branch.carDelivering ?? false)
+                                  SvgPicture.asset(
+                                    'car'.toSvg,
+                                    width: 14,
+                                    height: 14,
+                                  ),
+                                6.pw,
                                 if (widget.branch.tableBooking ?? false) ...{
-                                  SvgPicture.asset('booking'.toSvg),
-                                  4.pw,
+                                  SvgPicture.asset(
+                                    'booking'.toSvg,
+                                    width: 14,
+                                    height: 14,
+                                  ),
+                                  6.pw,
                                 },
-                                if (widget.branch.carDelivering ?? false) ...{
-                                  SvgPicture.asset('car'.toSvg),
-                                  4.pw,
-                                },
+                                SvgPicture.asset(
+                                  'restaurant'.toSvg,
+                                  width: 14,
+                                  height: 14,
+                                ),
+                                6.pw,
                               ],
                             ),
                           ],
@@ -166,6 +173,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                   _favourite = !_favourite;
                 });
               },
+              unSelectedColor: ColorsManager.primaryColor,
             ),
           ],
         );

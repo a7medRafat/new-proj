@@ -25,7 +25,7 @@ class CurrentReservationsView extends StatelessWidget {
           )
         : ListView(
             physics: const BouncingScrollPhysics(),
-      padding: const EdgeInsets.only(top: 20, bottom: 80),
+            padding: const EdgeInsets.only(top: 20, bottom: 80),
             children: reservations?.map((reservation) {
                   if (reservation.statusId != 1) {
                     return const SizedBox();
@@ -33,6 +33,7 @@ class CurrentReservationsView extends StatelessWidget {
                   return BlocProvider<ReservationCubit>(
                     create: (_) => ReservationCubit(reservation),
                     child: ReservationCard(
+                      key: ValueKey(reservation.id),
                       statusTextStyle: Theme.of(context)
                           .textTheme
                           .bodyLarge

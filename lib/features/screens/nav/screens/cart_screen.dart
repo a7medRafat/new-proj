@@ -6,17 +6,17 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
-import 'package:jai/cubit/branches/branch_cubit.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/cart/cart_states.dart';
+import 'package:jai/cubit/meals/meal_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/more/my_cars/my_cars_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/payment/payment_screen.dart';
-import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
+import 'package:jai/features/widgets/bottom_sheets/add_meal_to_cart_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/empty_widget.dart';
 import 'package:jai/features/widgets/cards/cart/cart_meal_card.dart';
@@ -236,18 +236,28 @@ class _CartScreenState extends State<CartScreen> {
                             children: _meals
                                     ?.map(
                                       (meal) => CartMealCard(
+                                        key: ValueKey(meal.id),
                                         onPressed: () {
-                                          Navigator.push(
-                                              context,
-                                              CupertinoPageRoute(
-                                                  builder: (_) =>
-                                                      BlocProvider.value(
-                                                          value: BranchCubit(),
-                                                          child:
-                                                              RestaurantDetailsScreen(
-                                                            branchId: meal.meal!
-                                                                .branchId!,
-                                                          ))));
+                                          showModalBottomSheet(
+                                            context: context,
+                                            backgroundColor: Colors.transparent,
+                                            isScrollControlled: true,
+                                            useSafeArea: true,
+                                            builder: (builder) => BlocProvider<
+                                                    MealCubit>(
+                                                create: (_) => MealCubit(),
+                                                child: AddMealToCartBottomSheet(
+                                                  context: context,
+                                                  quantity: meal.quantity ?? 1,
+                                                  mealId: meal.meal?.id,
+                                                  branchId: meal.meal?.branchId,
+                                                  isFavorite:
+                                                      meal.meal?.favourite ??
+                                                          false,
+                                                  mealCategoryId:
+                                                      meal.meal?.mealCategoryId,
+                                                )),
+                                          );
                                         },
                                         onDelete: (id) {
                                           _meals?.removeWhere(

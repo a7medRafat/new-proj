@@ -4,10 +4,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
-import 'package:jai/core/wigets/favourite_button.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
+import 'package:jai/core/widgets/favourite_button.dart';
+import 'package:jai/core/widgets/restaurant_name.dart';
+import 'package:jai/core/widgets/special_label.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
@@ -101,43 +104,86 @@ class _RestaurantCardState extends State<RestaurantCard> {
                 Expanded(
                   child: Row(
                     children: [
-                      CachedNetworkImage(
-                        imageUrl: branch.logo ?? '',
-                        width: 80.w,
-                        height: 80.h,
-                        fit: BoxFit.cover,
-                        imageBuilder: (context, imageProvider) => Container(
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            image: DecorationImage(
-                              image: imageProvider,
-                              fit: BoxFit.cover,
+                      Stack(children: [
+                        CachedNetworkImage(
+                          imageUrl: branch.logo ?? '',
+                          width: 80.w,
+                          height: 80.h,
+                          fit: BoxFit.cover,
+                          imageBuilder: (context, imageProvider) => Container(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              image: DecorationImage(
+                                image: imageProvider,
+                                fit: BoxFit.cover,
+                              ),
                             ),
                           ),
+                          progressIndicatorBuilder:
+                              (context, url, downloadProgress) => Center(
+                                  child: SizedBox(
+                                      height: 20.0,
+                                      width: 20.0,
+                                      child: AppProgressBar())),
+                          errorWidget: (context, url, error) =>
+                              const Icon(Icons.error),
                         ),
-                        progressIndicatorBuilder:
-                            (context, url, downloadProgress) => Center(
-                                child: SizedBox(
-                                    height: 20.0,
-                                    width: 20.0,
-                                    child: AppProgressBar())),
-                        errorWidget: (context, url, error) =>
-                            const Icon(Icons.error),
-                      ),
+                        widget.branch.receiving == false
+                            ? ClipRRect(
+                                borderRadius: BorderRadius.circular(50),
+                                child: Container(
+                                  color: Colors.black.withOpacity(0.4),
+                                  width: 80.w,
+                                  height: 80.h,
+                                  child: Center(
+                                    child: StatusCard(
+                                      isReceiving:
+                                          widget.branch.receiving ?? true,
+                                    ),
+                                  ),
+                                ))
+                            : PositionedDirectional(
+                                bottom: 0,
+                                child: widget.branch.hasSpecialOffer ?? false
+                                    ? SpecialLabel()
+                                    : const SizedBox.shrink()),
+                      ]),
                       12.pw,
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              branch.name ?? '',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelLarge
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                                      fontWeight: FontWeight.w400),
-                              overflow: TextOverflow.ellipsis,
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: RestaurantName(
+                                    branchName: widget.branch.name,
+                                    maxLine: 1,
+                                  ),
+                                ),
+                                8.pw,
+                                if (!widget.fromMap)
+                                  Container(
+                                    width: 30,
+                                    height: 30,
+                                    margin: const EdgeInsets.all(4),
+                                    decoration: BoxDecoration(
+                                      color: ColorsManager.lightGrayColor,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: FavoriteButton(
+                                      isFavourite: _isFavourite,
+                                      onPressed: () {
+                                        BranchCubit.get(context).addFavBranch(
+                                            widget.branch.id!, _isFavourite);
+                                      },
+                                      unSelectedColor:
+                                          ColorsManager.primaryColor,
+                                    ),
+                                  ),
+                              ],
                             ),
                             8.ph,
                             Row(
@@ -203,14 +249,28 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                 // 12.pw,
                                 Row(
                                   children: [
-                                    SvgPicture.asset('restaurant'.toSvg),
-                                    6.pw,
-                                    if (branch.tableBooking ?? false) ...{
-                                      SvgPicture.asset('booking'.toSvg),
+                                    if (branch.carDelivering ?? false) ...{
+                                      SvgPicture.asset(
+                                        'car'.toSvg,
+                                        width: 14,
+                                        height: 14,
+                                      ),
                                       6.pw,
                                     },
-                                    if (branch.carDelivering ?? false)
-                                      SvgPicture.asset('car'.toSvg),
+                                    if (branch.tableBooking ?? false) ...{
+                                      SvgPicture.asset(
+                                        'booking'.toSvg,
+                                        width: 14,
+                                        height: 14,
+                                      ),
+                                      6.pw,
+                                    },
+                                    SvgPicture.asset(
+                                      'restaurant'.toSvg,
+                                      width: 14,
+                                      height: 14,
+                                    ),
+                                    6.pw,
                                   ],
                                 ),
                               ],
@@ -220,42 +280,6 @@ class _RestaurantCardState extends State<RestaurantCard> {
                       ),
                     ],
                   ),
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    StatusCard(
-                      isReceiving: widget.branch.receiving ?? true,
-                    ),
-                    if ((branch.hasSpecialOffer ?? false) &&
-                        widget.branch.receiving == true)
-                      Container(
-                        margin: const EdgeInsets.all(10),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.secondary,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          tr('special_offer'),
-                          style: Theme.of(context)
-                              .textTheme
-                              .displaySmall
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                  fontWeight: FontWeight.w400),
-                        ),
-                      ),
-                    if (!widget.fromMap)
-                      FavoriteButton(
-                        isFavourite: _isFavourite,
-                        onPressed: () {
-                          BranchCubit.get(context)
-                              .addFavBranch(widget.branch.id!, _isFavourite);
-                        },
-                      ),
-                  ],
                 ),
               ],
             ),

@@ -1,14 +1,14 @@
-import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/favourite_button.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
+import 'package:jai/core/widgets/favourite_button.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/cart/cart_states.dart' as cart_state;
 import 'package:jai/cubit/meals/meal_cubit.dart';
@@ -23,13 +23,26 @@ import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 import 'package:jai/models/add_meal_to_cart_params.dart';
 import 'package:jai/models/extra_model.dart';
+import 'package:jai/models/meal_model.dart';
 import 'package:jai/models/meal_size_model.dart';
 import 'package:quiver/strings.dart';
 
 class AddMealToCartBottomSheet extends StatefulWidget {
-  const AddMealToCartBottomSheet({super.key, required this.context});
-
+  const AddMealToCartBottomSheet({
+    super.key,
+    required this.context,
+    required this.quantity,
+    required this.mealId,
+    required this.branchId,
+    required this.isFavorite,
+    required this.mealCategoryId,
+  });
+  final int? mealId;
+  final int? branchId;
+  final bool isFavorite;
+  final int? mealCategoryId;
   final BuildContext context;
+  final int quantity;
 
   @override
   State<AddMealToCartBottomSheet> createState() =>
@@ -44,10 +57,9 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   num _quantity = 1;
   final List<ExtraModel> _selectedExtras = [];
   final List<AddMealToCartParams> _selectedOrderTogetherMeals = [];
-
+  MealModel? _meal;
   _submit() async {
     CartCubit cubit = CartCubit.get(context);
-    final MealCubit mealCubit = MealCubit.get(context);
 
     List<AddMealToCartParams> extrasData = [];
 
@@ -56,8 +68,8 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
     }
 
     cubit.addToCart(
-      branchId: mealCubit.meal.branchId!,
-      mealId: mealCubit.meal.id!,
+      branchId: widget.branchId!,
+      mealId: widget.mealId!,
       quantity: _quantity,
       notes: _notes,
       sizeId: _selectedSize?.id,
@@ -69,8 +81,8 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   @override
   void initState() {
     super.initState();
-    final MealCubit cubit = MealCubit.get(context);
-    _favourite = cubit.meal.favourite ?? false;
+    _quantity = widget.quantity;
+    _favourite = widget.isFavorite;
     _getData();
   }
 
@@ -78,20 +90,22 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
     MealCubit cubit = MealCubit.get(context);
 
     Future.wait({
-      cubit.getOrderTogetherMeals(),
-      cubit.getMealDetails(),
+      cubit.getOrderTogetherMeals(
+        branchId: widget.branchId,
+        mealCategoryId: widget.mealCategoryId,
+      ),
+      cubit.getMealDetails(mealId: widget.mealId),
     });
   }
 
-  _calculatePrice() {
-    final MealCubit cubit = MealCubit.get(context);
+  _calculatePrice(MealModel? meal) {
     final totalPrice = _quantity *
         ((_selectedSize?.offerPrice == null || _selectedSize?.offerPrice == 0
                 ? _selectedSize?.price
                 : _selectedSize?.offerPrice) ??
-            (cubit.meal.offerPrice == null || cubit.meal.offerPrice == 0
-                ? (cubit.meal.price ?? 0)
-                : (cubit.meal.offerPrice ?? 0)));
+            (meal?.offerPrice == null || meal?.offerPrice == 0
+                ? (meal?.price ?? 0)
+                : (meal?.offerPrice ?? 0)));
     num extrasPrice = 0;
     for (final selectedExtra in _selectedExtras) {
       extrasPrice += selectedExtra.price ?? 0;
@@ -113,6 +127,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
         if (mealState is meal_state.GetMealDetailsErrorState) {
           showCustomSnackBar(mealState.message, context,
               isError: true, isToast: true);
+          Navigator.pop(context);
           if (mealState.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
                 context,
@@ -120,9 +135,9 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                 (route) => false);
           }
         } else if (mealState is meal_state.GetMealDetailsSuccessState) {
-          final MealCubit cubit = MealCubit.get(context);
-          _favourite = cubit.meal.favourite ?? false;
-          _selectedSize = cubit.meal.sizes?.firstOrNull;
+          _meal = mealState.meal;
+          _favourite = mealState.meal.favourite ?? false;
+          _selectedSize = mealState.meal.sizes?.firstOrNull;
         }
         if (mealState is meal_state.GetMealsErrorState) {
           showCustomSnackBar(mealState.message, context,
@@ -201,7 +216,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                   child: Row(
                                     children: [
                                       CachedNetworkImage(
-                                        imageUrl: cubit.meal.imagePath ?? '',
+                                        imageUrl: _meal?.imagePath ?? '',
                                         height: 80.h,
                                         width: 80.w,
                                         fit: BoxFit.cover,
@@ -217,9 +232,9 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                             ),
                                           ),
                                         ),
-                                        progressIndicatorBuilder: (context, url,
-                                                downloadProgress) =>
-                                            const CupertinoActivityIndicator(),
+                                        progressIndicatorBuilder:
+                                            (context, url, downloadProgress) =>
+                                                const AppProgressBar(),
                                         errorWidget: (context, url, error) =>
                                             const Icon(Icons.error),
                                       ),
@@ -229,7 +244,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            cubit.meal.name ?? '',
+                                            _meal?.name ?? '',
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .labelLarge
@@ -243,8 +258,8 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                           Row(
                                             children: [
                                               Text(
-                                                '${_selectedSize?.price ?? cubit.meal.price} ${tr('rs')}',
-                                                style: ((cubit.meal.offerPrice ?? 0) > 0 &&
+                                                '${_selectedSize?.price ?? _meal?.price} ${tr('rs')}',
+                                                style: ((_meal?.offerPrice ?? 0) > 0 &&
                                                             _selectedSize ==
                                                                 null) ||
                                                         ((_selectedSize?.offerPrice ?? 0) > 0 &&
@@ -270,8 +285,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                             fontWeight:
                                                                 FontWeight.w700),
                                               ),
-                                              if (((cubit.meal.offerPrice ??
-                                                              0) >
+                                              if (((_meal?.offerPrice ?? 0) >
                                                           0 &&
                                                       _selectedSize == null) ||
                                                   ((_selectedSize?.offerPrice ??
@@ -281,7 +295,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                           null)) ...{
                                                 4.pw,
                                                 Text(
-                                                  '${_selectedSize?.offerPrice ?? cubit.meal.offerPrice} ${tr('rs')}',
+                                                  '${_selectedSize?.offerPrice ?? _meal?.offerPrice} ${tr('rs')}',
                                                   style: Theme.of(context)
                                                       .textTheme
                                                       .labelMedium
@@ -354,10 +368,12 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                     FavoriteButton(
                                       isFavourite: _favourite,
                                       onPressed: () {
-                                        cubit.addFavMeal();
+                                        cubit.addFavMeal(mealId: _meal?.id);
                                         _favourite = !_favourite;
                                         setState(() {});
                                       },
+                                      unSelectedColor:
+                                          ColorsManager.primaryColor,
                                     ),
                                   ],
                                 ),
@@ -366,11 +382,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                             mealState is meal_state
                                         .GetMealDetailsLoadingState ||
                                     mealState is meal_state.GetMealsLoadingState
-                                ? Center(
-                                    child: Platform.isAndroid
-                                        ? const CircularProgressIndicator()
-                                        : const CupertinoActivityIndicator(),
-                                  )
+                                ? AppProgressBar()
                                 : Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
@@ -382,8 +394,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                               CrossAxisAlignment.start,
                                           children: [
                                             // 24.ph,
-                                            if (isNotBlank(
-                                                cubit.meal.note)) ...{
+                                            if (isNotBlank(_meal?.note)) ...{
                                               Text(
                                                 tr('desc'),
                                                 style: Theme.of(context)
@@ -397,7 +408,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                               ),
                                               8.ph,
                                               Text(
-                                                cubit.meal.note ?? '',
+                                                _meal?.note ?? '',
                                                 style: Theme.of(context)
                                                     .textTheme
                                                     .labelLarge
@@ -409,7 +420,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                               ),
                                               30.ph,
                                             },
-                                            if (cubit.meal.sizes?.isNotEmpty ??
+                                            if (_meal?.sizes?.isNotEmpty ??
                                                 false) ...{
                                               MealSizesWidget(
                                                 title: tr('size'),
@@ -417,24 +428,22 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                   if (_selectedSize?.id == id) {
                                                     return;
                                                   }
-                                                  _selectedSize = cubit
-                                                      .meal.sizes
+                                                  _selectedSize = _meal?.sizes
                                                       ?.firstWhere((size) =>
                                                           size.id == id);
                                                   setState(() {});
                                                 },
-                                                sizes: cubit.meal.sizes ?? [],
+                                                sizes: _meal?.sizes ?? [],
                                                 selectedSize: _selectedSize,
                                               ),
                                               24.ph,
                                             },
-                                            if (cubit.meal.extras?.isNotEmpty ??
+                                            if (_meal?.extras?.isNotEmpty ??
                                                 false) ...{
                                               MealExtrasWidget(
                                                 title: tr('extra_options'),
                                                 onSelect: (id) {
-                                                  final extra = cubit
-                                                      .meal.extras
+                                                  final extra = _meal?.extras
                                                       ?.firstWhere((extra) =>
                                                           extra.id == id);
                                                   if (_selectedExtras
@@ -452,7 +461,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                   setState(() {});
                                                 },
                                                 selectedExtras: _selectedExtras,
-                                                extras: cubit.meal.extras ?? [],
+                                                extras: _meal?.extras ?? [],
                                               ),
                                               24.ph,
                                             },
@@ -570,7 +579,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                               FontWeight.w700),
                                                 ),
                                                 Text(
-                                                  '${_calculatePrice()} ${tr('rs')}',
+                                                  '${_calculatePrice(_meal)} ${tr('rs')}',
                                                   style: Theme.of(context)
                                                       .textTheme
                                                       .labelLarge
@@ -585,11 +594,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                             40.ph,
                                             cartState is cart_state
                                                     .AddToCartLoadingState
-                                                ? Center(
-                                                    child: Platform.isAndroid
-                                                        ? const CircularProgressIndicator()
-                                                        : const CupertinoActivityIndicator(),
-                                                  )
+                                                ? AppProgressBar()
                                                 : CustomButton(
                                                     onTap: _submit,
                                                     title: tr('add_cart'),

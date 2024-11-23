@@ -19,7 +19,7 @@ import 'package:vibration/vibration.dart';
 
 class CartMealCard extends StatefulWidget {
   const CartMealCard(
-      {super.key,
+      {required super.key,
       required this.cartDetails,
       required this.onDelete,
       required this.onPressed});
@@ -45,7 +45,7 @@ class _CartMealCardState extends State<CartMealCard> {
   _updateItem() {
     CartCubit cubit = CartCubit.get(context);
     if (_debounce?.isActive ?? false) _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 1000), () async {
+    _debounce = Timer(const Duration(milliseconds: 700), () async {
       await cubit.updateCartItem(
           itemId: widget.cartDetails.id!, quantity: _quantity);
       cubit.getCart(withoutReload: true);
@@ -154,6 +154,7 @@ class _CartMealCardState extends State<CartMealCard> {
                           4.pw,
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               IconButton(
                                 onPressed: () {
@@ -175,14 +176,14 @@ class _CartMealCardState extends State<CartMealCard> {
                               ),
                               IconButton(
                                 onPressed: () {
-                                  if (_quantity == 1) return;
+                                  if (_quantity <= 1) return;
                                   _quantity--;
                                   setState(() {});
                                   _updateItem();
                                 },
                                 icon: SvgPicture.asset(
                                   'minus'.toSvg,
-                                  color: _quantity == 1
+                                  color: _quantity <= 1
                                       ? null
                                       : Theme.of(context).colorScheme.secondary,
                                 ),

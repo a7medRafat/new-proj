@@ -7,7 +7,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
@@ -37,8 +37,9 @@ class _TableBookingViewState extends State<TableBookingView> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _autoValidate = false;
   final bool _isLoading = false;
-  String? _name;
-  String? _phone;
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _phoneController = TextEditingController();
+
   String? _membersCount;
   String? _notes;
   DateTime _selectedDate = DateTime.now();
@@ -75,14 +76,14 @@ class _TableBookingViewState extends State<TableBookingView> {
                   total: widget.branch.invoiceShare,
                   submitReservation: (invoiceId, paymentId) {
                     cubit.addReservation(
-                      name: _name,
+                      name: _nameController.text,
                       branchId: widget.branch.id,
                       date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
                       membersCount: _membersCount,
                       note: _notes,
-                      phone: _phone!.startsWith('966')
-                          ? _phone?.replaceRange(0, 3, '')
-                          : _phone,
+                      phone: _phoneController.text.startsWith('966')
+                          ? _phoneController.text.replaceRange(0, 3, '')
+                          : _phoneController.text,
                       shift: _selectedShift,
                       tablePosition: _tablePosition,
                       invoiceId: invoiceId,
@@ -113,8 +114,11 @@ class _TableBookingViewState extends State<TableBookingView> {
 
   _getData() async {
     final user = AuthCubit.get(context).currentUser;
-    _name = user?.name;
-    _phone = user?.phone;
+    _nameController.text = user?.name ?? '';
+    _phoneController.text = ((user?.phone?.startsWith('966') ?? false)
+            ? user?.phone?.replaceRange(0, 3, '')
+            : user?.phone) ??
+        '';
     final GeneralCubit cubit = GeneralCubit.get(context);
     await cubit.getGeneralData(endpoint: ApiNames.shiftTypes);
     _selectedShift = cubit.generalsData?.first.id;
@@ -221,11 +225,10 @@ class _TableBookingViewState extends State<TableBookingView> {
                     above: true,
                     isShowRequired: true,
                     readOnly: _isLoading,
-                    initialValue: _name,
+                    controller: _nameController,
                     labelText: tr('full_name'),
                     hintText: tr('enter_full_name'),
                     suffixIcon: SvgPicture.asset('user'.toSvg),
-                    onSaved: (name) => _name = name,
                     validator: Validator(
                       rules: [
                         RequiredRule(
@@ -243,13 +246,11 @@ class _TableBookingViewState extends State<TableBookingView> {
                   ),
                   12.ph,
                   InputFormField(
+                    controller: _phoneController,
                     above: true,
                     isShowRequired: true,
                     readOnly: _isLoading,
-                    initialValue: ((_phone?.startsWith('966') ?? false)
-                            ? _phone?.replaceRange(0, 3, '')
-                            : _phone) ??
-                        '',
+
                     labelText: tr('phone'),
                     hintText: '543543543',
                     suffixIcon: SvgPicture.asset('phone'.toSvg),
@@ -258,7 +259,6 @@ class _TableBookingViewState extends State<TableBookingView> {
                       FilteringTextInputFormatter.digitsOnly,
                       LengthLimitingTextInputFormatter(9)
                     ],
-                    onChanged: (phone) => _phone = phone,
                     validator: (phone) {
                       if (isBlank(phone)) {
                         return tr('phone_validation');

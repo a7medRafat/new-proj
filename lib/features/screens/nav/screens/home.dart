@@ -11,7 +11,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart' as branches_state;
@@ -83,9 +83,9 @@ class _HomeScreenState extends State<HomeScreen> {
     GeneralCubit.get(context).getSliders();
     await _getLocation(searchedLocation: locationCubit.selectedLocation);
 
-    branchesCubit.getBranches(location: locationCubit.selectedLocation);
-    ordersCubit.getOrders(isLastOrders: true);
-    branchesCubit.getSpecialOfferBranches(
+    await branchesCubit.getBranches(location: locationCubit.selectedLocation);
+    await ordersCubit.getOrders(isLastOrders: true);
+    await branchesCubit.getSpecialOfferBranches(
         location: locationCubit.selectedLocation);
     _refreshController.refreshCompleted();
   }
@@ -241,11 +241,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                       hasUnreadMessages = state.unreadMessages;
                                     }
                                     return InkWell(
-                                      onTap: () => Navigator.push(
-                                          context,
-                                          CupertinoPageRoute(
-                                              builder: (_) =>
-                                                  const NotificationsScreen())),
+                                      onTap: () => _selectedLocation == null
+                                          ? Navigator.push(
+                                              context,
+                                              CupertinoPageRoute(
+                                                  builder: (_) =>
+                                                      const NotificationsScreen()))
+                                          : null,
                                       child: SvgPicture.asset(
                                         (hasUnreadMessages
                                                 ? 'notifications'
@@ -262,11 +264,13 @@ class _HomeScreenState extends State<HomeScreen> {
                         12.ph,
                         isOnMyWayActive == true
                             ? InkWell(
-                                onTap: () => Navigator.push(
-                                    context,
-                                    CupertinoPageRoute(
-                                        builder: (_) =>
-                                            const YourDestinationScreen())),
+                                onTap: () => _selectedLocation != null
+                                    ? Navigator.push(
+                                        context,
+                                        CupertinoPageRoute(
+                                            builder: (_) =>
+                                                const YourDestinationScreen()))
+                                    : null,
                                 child: Image.asset(
                                   context.locale.languageCode == 'ar'
                                       ? 'on_your_way_ar_img'.toPng
@@ -283,6 +287,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 child: InputFormField(
                                   onTap: _showSearch,
                                   readOnly: true,
+                                  enabled: _selectedLocation != null,
                                   fillColor: Theme.of(context).cardColor,
                                   hintText: tr('search_store'),
                                   prefixIcon: SvgPicture.asset(
@@ -298,10 +303,12 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             10.pw,
                             IconContainer(
-                              onTap: () => Navigator.push(
-                                  context,
-                                  CupertinoPageRoute(
-                                      builder: (_) => const FilterScreen())),
+                              onTap: () => _selectedLocation != null
+                                  ? Navigator.push(
+                                      context,
+                                      CupertinoPageRoute(
+                                          builder: (_) => const FilterScreen()))
+                                  : null,
                               iconPath: 'filter'.toSvg,
                               iconColor: Theme.of(context).primaryColor,
                             )
@@ -325,22 +332,39 @@ class _HomeScreenState extends State<HomeScreen> {
                     _selectedLocation == null
                         ? Expanded(
                             child: Padding(
-                              padding: const EdgeInsets.all(16),
+                              padding: const EdgeInsets.all(32),
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
+                                  Image.asset(
+                                    'open_location'.toPng,
+                                    height: 250,
+                                  ),
+                                  16.ph,
+                                  Text(
+                                    tr('hey_there'),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelLarge
+                                        ?.copyWith(
+                                            fontSize:
+                                                Dimensions.FONT_SIZE_LARGE,
+                                            fontWeight: FontWeight.w800),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  8.ph,
                                   Text(
                                     tr('location_validation'),
                                     style: Theme.of(context)
                                         .textTheme
                                         .labelLarge
                                         ?.copyWith(
-                                            fontSize: Dimensions
-                                                .FONT_SIZE_EXTRA_LARGE,
-                                            fontWeight: FontWeight.w700),
+                                            fontSize:
+                                                Dimensions.FONT_SIZE_LARGE,
+                                            fontWeight: FontWeight.w500),
                                     textAlign: TextAlign.center,
                                   ),
-                                  32.ph,
+                                  24.ph,
                                   CustomButton(
                                     onTap: _getLocation,
                                     title: tr('get_location'),
@@ -546,6 +570,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                       create: (_) =>
                                                           BranchCubit(),
                                                       child: RestaurantHomeCard(
+                                                          key: ValueKey(
+                                                              branch.id),
                                                           branch: branch),
                                                     ))
                                                 .toList() ??
@@ -577,14 +603,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                             horizontal: 8),
                                         children: branchesCubit.branches
                                                 ?.take(5)
-                                                .map((branch) =>
-                                                    BlocProvider<BranchCubit>(
-                                                        create: (_) =>
-                                                            BranchCubit(),
-                                                        child:
-                                                            RestaurantHomeCard(
-                                                                branch:
-                                                                    branch)))
+                                                .map((branch) => BlocProvider<
+                                                        BranchCubit>(
+                                                    create: (_) =>
+                                                        BranchCubit(),
+                                                    child: RestaurantHomeCard(
+                                                        key:
+                                                            ValueKey(branch.id),
+                                                        branch: branch)))
                                                 .toList() ??
                                             [],
                                       ),
@@ -619,6 +645,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                             create: (_) =>
                                                                 BranchCubit(),
                                                             child: ReorderCard(
+                                                                key: ValueKey(
+                                                                    order.id),
                                                                 order: order)),
                                                         8.pw,
                                                       ],

@@ -50,8 +50,7 @@ class FavouriteMealsView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 20),
         children: cubit.favMeals
                 ?.map((meal) => BlocProvider<MealCubit>(
-                    create: (_) => MealCubit(meal),
-                    child: MealCard(meal: meal)))
+                    create: (_) => MealCubit(), child: MealCard(meal: meal)))
                 .toList() ??
             [],
       );

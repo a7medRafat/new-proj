@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:jai/core/utils/colors.dart';
 
 class LightAppTheme {
   static ThemeData get() {
-    final primaryColor = const Color(0xFF1E3B4B);
     final secondaryColor = const Color(0xFFEB1700);
     final errorColor = const Color(0xFFDB1D1D);
 
@@ -15,9 +15,9 @@ class LightAppTheme {
       shadowColor: const Color(0xFF000000),
       cardColor: const Color(0xFFFFFFFF),
       disabledColor: const Color(0xFF797979),
-      primaryColor: primaryColor,
+      primaryColor: ColorsManager.primaryColor,
       colorScheme: ColorScheme.light(
-        primary: primaryColor,
+        primary: ColorsManager.primaryColor,
         secondary: secondaryColor,
         error: errorColor,
         surface: const Color(0xFFE8EBEC),
@@ -38,7 +38,7 @@ class LightAppTheme {
         labelMedium: TextStyle(color: secondaryColor),
         headlineMedium: TextStyle(color: const Color(0xFF00ADAB)),
         headlineLarge: TextStyle(color: const Color(0xFFFFC10E)),
-        labelLarge: TextStyle(color: primaryColor),
+        labelLarge: TextStyle(color: ColorsManager.primaryColor),
       ),
       timePickerTheme: _timePickerTheme(),
       inputDecorationTheme: _inputDecorationTheme(),

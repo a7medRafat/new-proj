@@ -24,7 +24,6 @@ class InputFormField extends StatelessWidget {
   final String? Function(String?)? onChanged;
   final Iterable<String>? autofillHints;
   final TextInputAction? textInputAction;
-  final String? initialValue;
   final bool isShowRequired;
   final Color? borderColor;
   final Color? fillColor;
@@ -68,7 +67,6 @@ class InputFormField extends StatelessWidget {
     this.maxLines,
     this.autofillHints,
     this.textInputAction,
-    this.initialValue,
     this.borderColor,
     this.borderRadius,
     this.controller,
@@ -119,21 +117,40 @@ class InputFormField extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
+                  textDirection: Directionality.of(
+                      context), // Dynamically respects RTL/LTR
                   children: [
-                    SvgPicture.asset(
-                      'arabic'.toSvg,
-                      height: 13,
-                      width: 13,
-                      fit: BoxFit.scaleDown,
-                    ),
-                    4.pw,
-                    Text(
-                      '+966',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontWeight: FontWeight.w400,
-                            fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE,
-                          ),
-                    ),
+                    if (Directionality.of(context) == TextDirection.rtl) ...[
+                      Text(
+                        '+966',
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.w400,
+                              fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE,
+                            ),
+                      ),
+                      4.pw,
+                      SvgPicture.asset(
+                        'arabic'.toSvg,
+                        height: 13,
+                        width: 13,
+                        fit: BoxFit.scaleDown,
+                      ),
+                    ] else ...[
+                      SvgPicture.asset(
+                        'arabic'.toSvg,
+                        height: 13,
+                        width: 13,
+                        fit: BoxFit.scaleDown,
+                      ),
+                      4.pw,
+                      Text(
+                        '+966',
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.w400,
+                              fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE,
+                            ),
+                      ),
+                    ]
                   ],
                 ),
               ),
@@ -164,7 +181,6 @@ class InputFormField extends StatelessWidget {
                         fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE,
                       ),
                   cursorColor: Theme.of(context).primaryColor,
-                  initialValue: initialValue,
                   readOnly: readOnly,
                   decoration: InputDecoration(
                     filled: true,

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="7.521" height="9.341" viewBox="0 0 7.521 9.341">
+<svg xmlns="http://www.w3.org/2000/svg" width="9.508" height="11.823" viewBox="0 0 9.508 11.823">
   <g id="pin-alt" transform="translate(-3.5 -1.5)">
-    <path id="Path_84072" data-name="Path 84072" d="M10.521,5.261c0,1.8-3.261,4.891-3.261,4.891S4,7.061,4,5.261a3.261,3.261,0,0,1,6.521,0Z" fill="none" stroke="#9b9b9b" stroke-width="1"/>
-    <path id="Path_84073" data-name="Path 84073" d="M11.408,9.815A.408.408,0,1,0,11,9.408.408.408,0,0,0,11.408,9.815Z" transform="translate(-4.147 -4.147)" fill="#9b9b9b" stroke="#9b9b9b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    <path id="Path_84072" data-name="Path 84072" d="M12.508,6.254c0,2.349-4.254,6.381-4.254,6.381S4,8.6,4,6.254a4.254,4.254,0,1,1,8.508,0Z" fill="none" stroke="#888" stroke-width="1"/>
+    <path id="Path_84073" data-name="Path 84073" d="M11.532,10.063A.532.532,0,1,0,11,9.532.532.532,0,0,0,11.532,10.063Z" transform="translate(-3.278 -3.278)" fill="#888" stroke="#888" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
   </g>
 </svg>

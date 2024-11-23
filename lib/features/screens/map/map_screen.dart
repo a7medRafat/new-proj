@@ -15,7 +15,7 @@ import 'package:google_places_flutter/model/prediction.dart';
 import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 
 class MapScreen extends StatefulWidget {

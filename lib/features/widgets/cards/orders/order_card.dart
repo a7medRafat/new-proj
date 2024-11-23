@@ -25,7 +25,6 @@ class OrderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = OrderCubit.get(context);
-    final order = cubit.order;
     return InkWell(
       onTap: () => Navigator.push(
           context,

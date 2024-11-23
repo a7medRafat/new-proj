@@ -1,7 +1,7 @@
 name: jai
 description: A new Flutter project.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
-version: 1.0.60+060
+version: 1.0.62+062
 
 environment:
   sdk: '>=3.0.5 <4.0.0'
@@ -12,7 +12,6 @@ dependencies:
   carousel_slider: ^5.0.0
   chucker_flutter: ^1.8.1
   collection: ^1.17.1
-  # cupertino_icons: ^1.0.6
   curved_labeled_navigation_bar: ^2.0.5
   dio: ^5.7.0
   dots_indicator: ^3.0.0

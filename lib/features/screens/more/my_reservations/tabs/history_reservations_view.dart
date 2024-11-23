@@ -33,6 +33,7 @@ class HistoryReservationsView extends StatelessWidget {
                   return BlocProvider<ReservationCubit>(
                     create: (_) => ReservationCubit(reservation),
                     child: ReservationCard(
+                      key: ValueKey(reservation.id),
                       statusTextStyle: Theme.of(context)
                           .textTheme
                           .bodyLarge

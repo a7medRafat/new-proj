@@ -33,6 +33,7 @@ class CurrentOrdersView extends StatelessWidget {
                   return BlocProvider<OrderCubit>(
                     create: (_) => OrderCubit(order),
                     child: OrderCard(
+                      key: ValueKey(order.id),
                       statusTextStyle: Theme.of(context)
                           .textTheme
                           .bodyLarge

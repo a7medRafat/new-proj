@@ -82,7 +82,7 @@ class ApiNames {
   ///======================= Orders =======================///
   static const String applyOrder = 'client/orders/add';
   static const String getOrders = 'client/orders';
-  static const String getCancelReasons = 'client/orders/cancel-reason';
+  static const String getOrderCancelReasons = 'client/orders/cancel-reason';
   static const String cancelOrder = 'client/orders/cancel';
   static const String clientArrived = 'client/orders/arrived';
   static const String reorder = 'client/orders/reorder';
@@ -91,6 +91,8 @@ class ApiNames {
   static const String addReservation = 'client/reservations/add';
   static const String getReservations = 'client/reservations';
   static const String cancelReservation = 'client/reservations/cancel';
+  static const String getReservationCancelReasons =
+      'client/reservations/cancel-reason';
 
   ///======================= Notifications =======================///
   static const String getNotifications = 'client/notifications';

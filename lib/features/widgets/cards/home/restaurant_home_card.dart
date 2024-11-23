@@ -4,10 +4,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/wigets/app_progress_bar.dart';
-import 'package:jai/core/wigets/favourite_button.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
+import 'package:jai/core/widgets/favourite_button.dart';
+import 'package:jai/core/widgets/restaurant_name.dart';
+import 'package:jai/core/widgets/special_label.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
@@ -18,7 +21,7 @@ import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/branch_model.dart';
 
 class RestaurantHomeCard extends StatefulWidget {
-  const RestaurantHomeCard({super.key, required this.branch});
+  const RestaurantHomeCard({required super.key, required this.branch});
   final BranchModel branch;
   @override
   State<RestaurantHomeCard> createState() => _RestaurantHomeCardState();
@@ -130,117 +133,115 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
 
                     //   ],
                     // ),
+
+                    PositionedDirectional(
+                      end: 4,
+                      child: Container(
+                        width: 30,
+                        height: 30,
+                        margin: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          shape: BoxShape.circle,
+                        ),
+                        child: FavoriteButton(
+                          isFavourite: _isFavourite,
+                          onPressed: () {
+                            branchCubit.addFavBranch(
+                                widget.branch.id!, _isFavourite);
+                          },
+                          unSelectedColor: ColorsManager.grayColor,
+                        ),
+                      ),
+                    ),
+
+                    widget.branch.receiving == false
+                        ? ClipRRect(
+                            borderRadius: const BorderRadius.vertical(
+                                top: Radius.circular(10)),
+                            child: Container(
+                              color: Colors.black.withOpacity(0.4),
+                              width: 200.w,
+                              height: 100.h,
+                              child: Center(
+                                child: StatusCard(
+                                  isReceiving: widget.branch.receiving ?? true,
+                                ),
+                              ),
+                            ))
+                        : PositionedDirectional(
+                            start: 0,
+                            child: widget.branch.hasSpecialOffer ?? false
+                                ? SpecialLabel()
+                                : const SizedBox.shrink()),
                   ],
                 ),
-                8.ph,
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   child: Column(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              widget.branch.name ?? '',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelLarge
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                                      fontWeight: FontWeight.w400),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          StatusCard(
-                            isReceiving: widget.branch.receiving ?? true,
-                          ),
-                        ],
+                      RestaurantName(
+                        branchName: widget.branch.name,
+                        maxLine: 2,
                       ),
                       8.ph,
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          Column(
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Row(
-                                children: [
-                                  SvgPicture.asset('location'.toSvg),
-                                  4.pw,
-                                  Text(
-                                    '${_distance.toStringAsFixed(2)} ${tr('km')}',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displayMedium
-                                        ?.copyWith(
-                                            fontSize: Dimensions
-                                                .FONT_SIZE_EXTRA_SMALL,
-                                            fontWeight: FontWeight.w400),
-                                  ),
-                                ],
+                              SvgPicture.asset(
+                                'location'.toSvg,
+                                height: 16,
+                                width: 16,
                               ),
-                              6.ph,
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  SvgPicture.asset('restaurant'.toSvg),
-                                  6.pw,
-                                  if (widget.branch.tableBooking ?? false) ...{
-                                    SvgPicture.asset(
-                                      'booking'.toSvg,
-                                    ),
-                                    6.pw,
-                                  },
-                                  if (widget.branch.carDelivering ?? false)
-                                    SvgPicture.asset('car'.toSvg),
-                                ],
-                              )
+                              6.pw,
+                              Text(
+                                '${_distance.toStringAsFixed(2)} ${tr('km')}',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displayMedium
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                                        fontWeight: FontWeight.w400),
+                              ),
                             ],
                           ),
-                          FavoriteButton(
-                            isFavourite: _isFavourite,
-                            onPressed: () {
-                              branchCubit.addFavBranch(
-                                  widget.branch.id!, _isFavourite);
-                            },
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              if (widget.branch.carDelivering ?? false) ...{
+                                SvgPicture.asset(
+                                  'car'.toSvg,
+                                  width: 14,
+                                  height: 14,
+                                ),
+                                6.pw,
+                              },
+                              if (widget.branch.tableBooking ?? false) ...{
+                                SvgPicture.asset(
+                                  'booking'.toSvg,
+                                  width: 14,
+                                  height: 14,
+                                ),
+                                6.pw,
+                              },
+                              SvgPicture.asset(
+                                'restaurant'.toSvg,
+                                width: 14,
+                                height: 14,
+                              ),
+                            ],
                           ),
-
-                          // SvgPicture.asset('clock'.toSvg),
-                          // 4.pw,
-                          // Text(
-                          //   '${branchCubit.branch.processingTime} ${tr('minute')}',
-                          //   style: Theme.of(context)
-                          //       .textTheme
-                          //       .displayMedium
-                          //       ?.copyWith(
-                          //           fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                          //           fontWeight: FontWeight.w400),
-                          // ),
-                          // 14.pw,
                         ],
                       ),
-                      // 8.ph,
-                      if (widget.branch.hasSpecialOffer ?? false)
-                        Container(
-                          // margin: const EdgeInsets.all(10),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.secondary,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Text(
-                            tr('special_offer'),
-                            style: Theme.of(context)
-                                .textTheme
-                                .displaySmall
-                                ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                    fontWeight: FontWeight.w400),
-                          ),
-                        )
-                      else
-                        SizedBox.shrink()
                     ],
                   ),
                 ),

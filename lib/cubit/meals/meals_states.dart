@@ -1,4 +1,5 @@
 import 'package:jai/models/branch_meal_category_model.dart';
+import 'package:jai/models/meal_model.dart';
 
 abstract class MealsStates {}
 
@@ -33,8 +34,9 @@ class GetMealsErrorState extends MealsStates {
 class GetMealsLoadingState extends MealsStates {}
 
 class GetMealDetailsSuccessState extends MealsStates {
-  GetMealDetailsSuccessState({required this.message});
+  GetMealDetailsSuccessState({required this.message, required this.meal});
   String message;
+  MealModel meal;
 }
 
 class GetMealDetailsErrorState extends MealsStates {
