@@ -241,7 +241,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       hasUnreadMessages = state.unreadMessages;
                                     }
                                     return InkWell(
-                                      onTap: () => _selectedLocation == null
+                                      onTap: () => _selectedLocation != null
                                           ? Navigator.push(
                                               context,
                                               CupertinoPageRoute(
@@ -556,7 +556,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                     8.ph,
                                     SizedBox(
-                                      height: 210.h,
+                                      height: 200.h,
                                       child: ListView(
                                         physics: const BouncingScrollPhysics(),
                                         scrollDirection: Axis.horizontal,

@@ -92,6 +92,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
           },
           child: Container(
             width: 200.w,
+            height: 190.h,
             margin: const EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
