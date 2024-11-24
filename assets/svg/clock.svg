@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="9.652" height="9.652" viewBox="0 0 9.652 9.652">
-  <g id="clock" transform="translate(-1.652 -1.652)">
-    <path id="Path_84100" data-name="Path 84100" d="M12,6V8.6h2.6" transform="translate(-5.848 -1.848)" fill="none" stroke="#9b9b9b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
-    <path id="Path_84101" data-name="Path 84101" d="M6.326,10.652A4.326,4.326,0,1,0,2,6.326,4.326,4.326,0,0,0,6.326,10.652Z" transform="translate(0.152 0.152)" fill="none" stroke="#9b9b9b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <g id="Group_180802" data-name="Group 180802" transform="translate(-0.317)">
+    <rect id="Rectangle_29496" data-name="Rectangle 29496" width="16" height="16" transform="translate(0.317)" fill="none" opacity="0"/>
+    <g id="Group_180797" data-name="Group 180797" transform="translate(2.861 2.971)">
+      <path id="Path_84115" data-name="Path 84115" d="M12,6v4.267h4.267" transform="translate(-7.863 -4.346)" fill="none" stroke="#474749" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      <path id="Path_84116" data-name="Path 84116" d="M7.029,12.059A5.029,5.029,0,1,0,2,7.029,5.029,5.029,0,0,0,7.029,12.059Z" transform="translate(-2 -2)" fill="none" stroke="#474749" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    </g>
   </g>
 </svg>

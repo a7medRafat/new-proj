@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_google_maps_webservices/directions.dart' as direction;
@@ -15,11 +13,14 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
+import 'package:jai/features/screens/map/on_my_way_map_screen.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/models/branch_model.dart';
-import 'package:jai/providers/app_provider.dart';
+
+export 'package:dio/dio.dart';
 
 class OnMyWayMapScreen extends StatefulWidget {
   const OnMyWayMapScreen(
@@ -147,31 +148,10 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       return;
     }
 
-    // _currentLocation = tappedPoint;
     _myMarker = [];
 
     await _loadMarkers();
     await Future.delayed(const Duration(seconds: 2));
-
-    // _myMarker.insert(
-    //     0,
-    //     Marker(
-    //       markerId: const MarkerId('currentLocation'), //tappedPoint.toString()
-    //       position: tappedPoint,
-    //     ));
-
-    // _myMarker.add(Marker(
-    //   markerId: const MarkerId('Start'),
-    //   position: widget.startLocation,
-    //   infoWindow: InfoWindow(title: tr('starting_point')),
-    //   icon: BitmapDescriptor.fromBytes(_startLocationMarkerIcon),
-    // ));
-    // _myMarker.add(Marker(
-    //   markerId: const MarkerId('End'),
-    //   position: widget.endLocation, // End point coordinates
-    //   infoWindow: InfoWindow(title: tr('arrival_point')),
-    //   icon: BitmapDescriptor.fromBytes(_endLocationMarkerIcon),
-    // ));
 
     setState(() {});
   }
@@ -319,7 +299,6 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       fit: BoxFit.cover,
     );
 
-    // Convert the circular canvas to an image
     final ui.Image circularImage = await pictureRecorder.endRecording().toImage(
           size.toInt(),
           size.toInt(),
@@ -356,9 +335,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
         children: [
           _isLoading
               ? Center(
-                  child: Platform.isAndroid
-                      ? const CircularProgressIndicator()
-                      : const CupertinoActivityIndicator(),
+                  child: AppProgressBar(),
                 )
               : GoogleMap(
                   myLocationEnabled: true,

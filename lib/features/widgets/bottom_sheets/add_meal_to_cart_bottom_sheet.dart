@@ -309,6 +309,8 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                             ],
                                           ),
                                           Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
                                             children: [
                                               Text(
                                                 tr('quantity'),
@@ -366,7 +368,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                   children: [
                                     const Close(),
                                     FavoriteButton(
-                                      isFavourite: _favourite,
+                                      isFavorite: _favourite,
                                       onPressed: () {
                                         cubit.addFavMeal(mealId: _meal?.id);
                                         _favourite = !_favourite;

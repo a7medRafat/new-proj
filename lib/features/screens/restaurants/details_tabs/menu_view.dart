@@ -106,7 +106,7 @@ class _MenuViewState extends State<MenuView>
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 0, 0),
+                    padding: const EdgeInsets.fromLTRB(16, 24, 0, 0),
                     child: PopupMenuButton<int>(
                       onSelected: (index) {
                         setState(() {
@@ -137,12 +137,12 @@ class _MenuViewState extends State<MenuView>
                       },
                       child: Container(
                         padding: const EdgeInsets.all(8.0),
-                        width: 40,
-                        height: 40,
+                        width: 45,
+                        height: 45,
                         child: SvgPicture.asset(
                           'menu_circle'.toSvg,
-                          width: 24,
-                          height: 24,
+                          width: 30,
+                          height: 30,
                         ),
                       ),
                     ),
@@ -179,7 +179,7 @@ class _MenuViewState extends State<MenuView>
                           child: Text(
                             tab.name ?? '',
                             style: textStyle?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_SMALL,
+                              fontSize: Dimensions.FONT_SIZE_DEFAULT,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -190,7 +190,7 @@ class _MenuViewState extends State<MenuView>
                   16.pw,
                 ],
               ),
-              26.ph,
+              8.ph,
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: state is GetMealsLoadingState

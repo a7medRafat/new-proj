@@ -4,13 +4,13 @@ import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/utils.dart';
 
 class FavoriteButton extends StatelessWidget {
-  final bool isFavourite;
+  final bool isFavorite;
   final Color unSelectedColor;
   final Function() onPressed;
 
   const FavoriteButton({
     super.key,
-    required this.isFavourite,
+    required this.isFavorite,
     required this.onPressed,
     required this.unSelectedColor,
   });
@@ -26,15 +26,15 @@ class FavoriteButton extends StatelessWidget {
           return ScaleTransition(scale: animation, child: child);
         },
         child: SvgPicture.asset(
-          isFavourite ? 'favourite_filled'.toSvg : 'favourite'.toSvg,
+          isFavorite ? 'favourite_filled'.toSvg : 'favourite'.toSvg,
           height: 12,
           width: 12,
           colorFilter: ColorFilter.mode(
-            isFavourite ? ColorsManager.secondaryColor : unSelectedColor,
+            isFavorite ? ColorsManager.secondaryColor : unSelectedColor,
             BlendMode.srcIn,
           ),
           key: ValueKey(
-              isFavourite), // Ensures the widget rebuilds when the state changes.
+              isFavorite), // Ensures the widget rebuilds when the state changes.
           fit: BoxFit.cover,
         ),
       ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/widgets/restaurant_name.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 import 'package:jai/models/branch_model.dart';
 import 'package:quiver/strings.dart';
@@ -65,12 +66,7 @@ class _OrderDetailRestaurantWidgetState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      widget.branch.name ?? '',
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                          fontWeight: FontWeight.w400),
-                    ),
+                    RestaurantName(branchName: widget.branch.name, maxLine: 2),
                     if (isNotBlank(widget.branch.description)) ...{
                       2.ph,
                       Text(

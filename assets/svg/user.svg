@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="18" height="19" viewBox="0 0 18 19">
-  <path id="bx-user" d="M12,2a5,5,0,1,0,5,5A5,5,0,0,0,12,2Zm0,8a3,3,0,1,1,3-3A3,3,0,0,1,12,10Zm9,11V20a7,7,0,0,0-7-7H10a7,7,0,0,0-7,7v1H5V20a5,5,0,0,1,5-5h4a5,5,0,0,1,5,5v1Z" transform="translate(-3 -2)" fill="#b4b4b4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="10.958" height="12.381" viewBox="0 0 10.958 12.381">
+  <g id="Group_180777" data-name="Group 180777" transform="translate(0.5 0.5)">
+    <path id="Path_85991" data-name="Path 85991" d="M5,17.691v-.711A4.979,4.979,0,0,1,9.979,12h0a4.979,4.979,0,0,1,4.979,4.979v.711" transform="translate(-5 -6.309)" fill="none" stroke="#474749" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    <path id="Path_85992" data-name="Path 85992" d="M10.845,9.691A2.845,2.845,0,1,0,8,6.845,2.845,2.845,0,0,0,10.845,9.691Z" transform="translate(-5.866 -4)" fill="none" stroke="#474749" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  </g>
 </svg>

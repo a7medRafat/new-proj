@@ -3,9 +3,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
+import 'package:jai/core/widgets/favourite_button.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart' as branches_states;
 import 'package:jai/cubit/branches/branches_states.dart';
@@ -33,11 +35,10 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
   int _selectedTab = 0;
 
   List<String> _tabs = [];
-
+  bool _favorite = false;
   @override
   void initState() {
     super.initState();
-
     _getData();
   }
 
@@ -66,11 +67,23 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
               }
             } else if (branchState
                 is branches_states.GetBranchDetailsSuccessState) {
+              _favorite = branchState.branch.favourite ?? false;
+
               _tabs = [
                 tr('menu'),
                 if (branchState.branch.tableBooking ?? false)
                   tr('table_booking'),
               ];
+            } else if (branchState is branches_states.AddFavBranchErrorState) {
+              showCustomSnackBar(branchState.message, context);
+
+              setState(() {});
+              if (branchState.statusCode == 401) {
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                    (route) => false);
+              }
             }
           },
           buildWhen: (previous, current) {
@@ -109,9 +122,39 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                             ),
                           ),
                         ),
-                        flexibleSpace: FlexibleSpaceBar(
-                          background: RestaurantImagesCarouselSlidersWidget(
-                              data: branchState.branch.coverImages ?? []),
+                        flexibleSpace: Stack(
+                          children: [
+                            FlexibleSpaceBar(
+                              background: RestaurantImagesCarouselSlidersWidget(
+                                  data: branchState.branch.coverImages ?? []),
+                            ),
+                            PositionedDirectional(
+                              end: 16,
+                              top: 35,
+                              // bottom: 16,
+                              child: Container(
+                                width: 36,
+                                height: 36,
+                                margin: const EdgeInsets.all(4),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: FavoriteButton(
+                                  isFavorite: _favorite,
+                                  onPressed: () {
+                                    branchCubit.addFavBranch(
+                                        branchState.branch.id!,
+                                        branchState.branch.favourite ?? false);
+                                    setState(() {
+                                      _favorite = !_favorite;
+                                    });
+                                  },
+                                  unSelectedColor: ColorsManager.primaryColor,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                       SliverToBoxAdapter(
@@ -201,10 +244,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                         bottomStart: Radius.circular(10)),
                                     color: Theme.of(context)
                                         .primaryColor
-                                        .withOpacity(
-                                            cartCubit.cartCounts?.amount != 0
-                                                ? 1
-                                                : 0.5),
+                                        .withOpacity(1),
                                     boxShadow: [
                                       BoxShadow(
                                         color: Theme.of(context)
@@ -260,13 +300,12 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                   height: 50,
                                   width: 50,
                                   decoration: BoxDecoration(
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .secondary
-                                        .withOpacity(
-                                            cartCubit.cartCounts?.amount != 0
-                                                ? 1
-                                                : 0.5),
+                                    color: (cartCubit.cartCounts?.amount != 0
+                                            ? Theme.of(context)
+                                                .colorScheme
+                                                .secondary
+                                            : ColorsManager.grayColor)
+                                        .withOpacity(1),
                                     shape: BoxShape.circle,
                                     border: Border.all(
                                       color: Theme.of(context)

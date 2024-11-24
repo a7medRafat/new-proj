@@ -30,7 +30,7 @@ class RestaurantCard extends StatefulWidget {
 }
 
 class _RestaurantCardState extends State<RestaurantCard> {
-  bool _isFavourite = false;
+  bool _isFavorite = false;
   late final BranchModel branch;
   num _distance = 0;
 
@@ -38,7 +38,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
   void initState() {
     super.initState();
     branch = widget.branch;
-    _isFavourite = branch.favourite ?? false;
+    _isFavorite = branch.favourite ?? false;
     final LocationCubit cubit = LocationCubit.get(context);
     if (cubit.selectedLocation != null &&
         cubit.selectedLocation != null &&
@@ -61,7 +61,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
           showCustomSnackBar(state.message, context);
 
           setState(() {
-            _isFavourite = state.oldFav;
+            _isFavorite = state.oldFav;
           });
           if (state.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
@@ -71,7 +71,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
           }
         } else if (state is AddFavBranchSuccessState) {
           setState(() {
-            _isFavourite = state.isFav;
+            _isFavorite = state.isFav;
           });
         }
       },
@@ -174,10 +174,10 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                       shape: BoxShape.circle,
                                     ),
                                     child: FavoriteButton(
-                                      isFavourite: _isFavourite,
+                                      isFavorite: _isFavorite,
                                       onPressed: () {
                                         BranchCubit.get(context).addFavBranch(
-                                            widget.branch.id!, _isFavourite);
+                                            widget.branch.id!, _isFavorite);
                                       },
                                       unSelectedColor:
                                           ColorsManager.primaryColor,

@@ -3,10 +3,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/core/widgets/favourite_button.dart';
 import 'package:jai/core/widgets/restaurant_name.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
@@ -23,33 +21,17 @@ class RestaurantDetailsCard extends StatefulWidget {
 }
 
 class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
-  bool _favourite = false;
-
   @override
   void initState() {
     super.initState();
-    _favourite = widget.branch.favourite ?? false;
+
     setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<BranchCubit, BranchesStates>(
-      listener: (context, state) {
-        if (state is AddFavBranchErrorState) {
-          showCustomSnackBar(state.message, context);
-          _favourite = !_favourite;
-          setState(() {});
-          if (state.statusCode == 401) {
-            Navigator.pushAndRemoveUntil(
-                context,
-                CupertinoPageRoute(builder: (_) => const LoginScreen()),
-                (route) => false);
-          }
-        }
-      },
+    return BlocBuilder<BranchCubit, BranchesStates>(
       builder: (context, state) {
-        final BranchCubit branchCubit = BranchCubit.get(context);
         return Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -163,17 +145,6 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                   ),
                 ],
               ),
-            ),
-            FavoriteButton(
-              isFavourite: _favourite,
-              onPressed: () {
-                branchCubit.addFavBranch(
-                    widget.branch.id!, widget.branch.favourite ?? false);
-                setState(() {
-                  _favourite = !_favourite;
-                });
-              },
-              unSelectedColor: ColorsManager.primaryColor,
             ),
           ],
         );

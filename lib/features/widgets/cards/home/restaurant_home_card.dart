@@ -28,14 +28,14 @@ class RestaurantHomeCard extends StatefulWidget {
 }
 
 class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
-  bool _isFavourite = false;
+  bool _isFavorite = false;
 
   num _distance = 0;
 
   @override
   void initState() {
     super.initState();
-    _isFavourite = widget.branch.favourite ?? false;
+    _isFavorite = widget.branch.favourite ?? false;
 
     final LocationCubit cubit = LocationCubit.get(context);
     if (cubit.selectedLocation != null &&
@@ -59,7 +59,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
         if (state is AddFavBranchErrorState) {
           showCustomSnackBar(state.message, context);
           setState(() {
-            _isFavourite = !state.oldFav;
+            _isFavorite = !state.oldFav;
           });
           if (state.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
@@ -69,7 +69,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
           }
         } else if (state is AddFavBranchSuccessState) {
           setState(() {
-            _isFavourite = state.isFav;
+            _isFavorite = state.isFav;
           });
         }
       },
@@ -146,10 +146,10 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                           shape: BoxShape.circle,
                         ),
                         child: FavoriteButton(
-                          isFavourite: _isFavourite,
+                          isFavorite: _isFavorite,
                           onPressed: () {
                             branchCubit.addFavBranch(
-                                widget.branch.id!, _isFavourite);
+                                widget.branch.id!, _isFavorite);
                           },
                           unSelectedColor: ColorsManager.grayColor,
                         ),
@@ -180,70 +180,72 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                 Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      RestaurantName(
-                        branchName: widget.branch.name,
-                        maxLine: 2,
-                      ),
-                      8.ph,
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              SvgPicture.asset(
-                                'location'.toSvg,
-                                height: 16,
-                                width: 16,
-                              ),
-                              6.pw,
-                              Text(
-                                '${_distance.toStringAsFixed(2)} ${tr('km')}',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displayMedium
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_SMALL,
-                                        fontWeight: FontWeight.w400),
-                              ),
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              if (widget.branch.carDelivering ?? false) ...{
+                  child: SizedBox(
+                    height: 80,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        RestaurantName(
+                          branchName: widget.branch.name,
+                          maxLine: 2,
+                        ),
+                        8.ph,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
                                 SvgPicture.asset(
-                                  'car'.toSvg,
+                                  'location'.toSvg,
+                                  height: 16,
+                                  width: 16,
+                                ),
+                                6.pw,
+                                Text(
+                                  '${_distance.toStringAsFixed(2)} ${tr('km')}',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayMedium
+                                      ?.copyWith(
+                                          fontSize: Dimensions.FONT_SIZE_SMALL,
+                                          fontWeight: FontWeight.w400),
+                                ),
+                              ],
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                if (widget.branch.carDelivering ?? false) ...{
+                                  SvgPicture.asset(
+                                    'car'.toSvg,
+                                    width: 14,
+                                    height: 14,
+                                  ),
+                                  6.pw,
+                                },
+                                if (widget.branch.tableBooking ?? false) ...{
+                                  SvgPicture.asset(
+                                    'booking'.toSvg,
+                                    width: 14,
+                                    height: 14,
+                                  ),
+                                  6.pw,
+                                },
+                                SvgPicture.asset(
+                                  'restaurant'.toSvg,
                                   width: 14,
                                   height: 14,
                                 ),
-                                6.pw,
-                              },
-                              if (widget.branch.tableBooking ?? false) ...{
-                                SvgPicture.asset(
-                                  'booking'.toSvg,
-                                  width: 14,
-                                  height: 14,
-                                ),
-                                6.pw,
-                              },
-                              SvgPicture.asset(
-                                'restaurant'.toSvg,
-                                width: 14,
-                                height: 14,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ],
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],

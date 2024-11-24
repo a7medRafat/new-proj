@@ -72,7 +72,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
               errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
           ),
-          8.ph,
+          // 8.ph,
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,

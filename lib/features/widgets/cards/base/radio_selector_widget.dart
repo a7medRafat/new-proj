@@ -27,7 +27,7 @@ class RadioSelectorWidget extends StatelessWidget {
     return InkWell(
       onTap: () => onTap!(id),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           isCheckbox
               ? Expanded(
@@ -53,13 +53,15 @@ class RadioSelectorWidget extends StatelessWidget {
                     ),
                   ],
                 ),
-          if (price != null)
+          if (price != null) ...{
+            8.pw,
             Text(
-              '+ $price ${tr('rs')}',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              '(+$price ${tr('rs')})',
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   fontSize: Dimensions.FONT_SIZE_SMALL,
                   fontWeight: FontWeight.w400),
             ),
+          }
         ],
       ),
     );

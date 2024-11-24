@@ -45,6 +45,8 @@ class _SignupScreenState extends State<SignupScreen> {
       return;
     }
     if (!_isTermsChecked) {
+      showCustomSnackBar(tr('terms_conation_validation'), context,
+          isError: true);
       setState(() {
         _checkboxError = true; // Show checkbox error
       });

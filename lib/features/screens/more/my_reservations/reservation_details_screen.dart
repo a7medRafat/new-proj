@@ -18,6 +18,8 @@ import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/cancel_reservation_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/order_details_restaurant_widget.dart';
+import 'package:jai/features/widgets/cards/base/status_card.dart';
+import 'package:jai/features/widgets/cards/reservations/reservation_details/customer_details_widget.dart';
 import 'package:jai/features/widgets/cards/reservations/reservation_details/reservation_details_widget.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
@@ -58,17 +60,22 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  '${tr('reservation_number')}:',
+                  '${tr('reservation_status')}:',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                       fontWeight: FontWeight.w400),
                 ),
                 4.pw,
-                Text(
-                  '#${reservation.id}',
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                StatusCard(
+                  title: reservation.status ?? '',
+                  textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_SMALL,
                       fontWeight: FontWeight.w700),
+                  color: Theme.of(context)
+                      .textTheme
+                      .bodyLarge!
+                      .color!
+                      .withOpacity(0.2),
                 ),
                 12.pw,
                 SvgPicture.asset(
@@ -98,9 +105,14 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
             ),
           ),
           24.ph,
-          BlocProvider<ReservationCubit>.value(
-              value: cubit,
-              child: ReservationDetailsWidget(languageCode: languageCode)),
+          ReservationDetailsWidget(
+            languageCode: languageCode,
+            reservation: reservation,
+          ),
+          12.ph,
+          CustomerDetailsWidget(
+            reservation: reservation,
+          ),
         ],
       ),
     );
@@ -244,17 +256,25 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        '${tr('reservation_number')}:',
+                        '${tr('reservation_status')}:',
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_DEFAULT,
                             fontWeight: FontWeight.w400),
                       ),
                       4.pw,
-                      Text(
-                        '#${reservation.id}',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w700),
+                      StatusCard(
+                        title: reservation.status ?? '',
+                        textStyle: Theme.of(context)
+                            .textTheme
+                            .bodyLarge
+                            ?.copyWith(
+                                fontSize: Dimensions.FONT_SIZE_SMALL,
+                                fontWeight: FontWeight.w700),
+                        color: Theme.of(context)
+                            .textTheme
+                            .bodyLarge!
+                            .color!
+                            .withOpacity(0.2),
                       ),
                       12.pw,
                       SvgPicture.asset(
@@ -290,9 +310,12 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                     child: AppProgressBar(),
                   ),
                 } else ...{
-                  BlocProvider<ReservationCubit>.value(
-                    value: cubit,
-                    child: const ReservationDetailsWidget(),
+                  ReservationDetailsWidget(
+                    reservation: reservation,
+                  ),
+                  12.ph,
+                  CustomerDetailsWidget(
+                    reservation: reservation,
                   ),
                   12.ph,
                   if (reservation.statusId == 1 && !_canceled) ...{
@@ -316,11 +339,11 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                             },
                             hasVibration: true,
                             title: tr('cancel_reservation'),
-                            color: Theme.of(context).colorScheme.surface,
                             textStyle: Theme.of(context)
                                 .textTheme
                                 .bodyLarge
                                 ?.copyWith(
+                                    color: Colors.white,
                                     fontSize: Dimensions.FONT_SIZE_LARGE,
                                     fontWeight: FontWeight.w700),
                           ),

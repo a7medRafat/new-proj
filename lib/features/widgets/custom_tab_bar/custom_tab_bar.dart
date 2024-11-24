@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 
 class CustomTabBar extends StatefulWidget {
@@ -33,11 +34,11 @@ class _CustomTabBarState extends State<CustomTabBar>
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 44,
+      height: 40,
       padding: const EdgeInsets.all(2),
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.secondary,
+        color: ColorsManager.primaryTeal,
         borderRadius: BorderRadius.circular(30),
       ),
       alignment: Alignment.center,
@@ -70,6 +71,9 @@ class _CustomTabBarState extends State<CustomTabBar>
                               ? Theme.of(context).textTheme.labelMedium
                               : Theme.of(context).textTheme.displaySmall)
                           ?.copyWith(
+                              color: widget.tabs[_tabController.index] == tab
+                                  ? ColorsManager.primaryTeal
+                                  : null,
                               fontSize: Dimensions.FONT_SIZE_DEFAULT,
                               fontWeight: FontWeight.w700),
                     ),

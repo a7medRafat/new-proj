@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -50,11 +51,25 @@ class DetailsRow extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              title,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                  fontWeight: FontWeight.w400),
+            Row(
+              children: [
+                if (dataAssetPath != null) ...{
+                  SvgPicture.asset(dataAssetPath!.toSvg,
+                      height: 16,
+                      width: 16,
+                      colorFilter: ColorFilter.mode(
+                        ColorsManager.primaryColor,
+                        BlendMode.srcIn,
+                      )),
+                  8.pw
+                },
+                Text(
+                  title,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                      fontWeight: FontWeight.w400),
+                ),
+              ],
             ),
             Row(
               children: [
@@ -77,9 +92,6 @@ class DetailsRow extends StatelessWidget {
                                 fontWeight: FontWeight.w700),
                   ),
                 ),
-                4.pw,
-                if (dataAssetPath != null)
-                  SvgPicture.asset(dataAssetPath!.toSvg),
               ],
             ),
           ],
