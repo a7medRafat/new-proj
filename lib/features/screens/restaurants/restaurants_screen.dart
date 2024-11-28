@@ -190,20 +190,20 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                                       ),
                                 ),
                               )
-                            : BlocProvider<BranchCubit>(
-                                create: (context) => BranchCubit(),
-                                child: ListView.builder(
-                                  physics: const BouncingScrollPhysics(),
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 20),
-                                  itemCount: filterList.length,
-                                  itemBuilder: (context, index) {
-                                    final branch = filterList[index];
-                                    return RestaurantCard(
+                            : ListView.builder(
+                                physics: const BouncingScrollPhysics(),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 20),
+                                itemCount: filterList.length,
+                                itemBuilder: (context, index) {
+                                  final branch = filterList[index];
+                                  return BlocProvider<BranchCubit>(
+                                    create: (context) => BranchCubit(),
+                                    child: RestaurantCard(
                                         key: ValueKey(branch.id),
-                                        branch: branch);
-                                  },
-                                ),
+                                        branch: branch),
+                                  );
+                                },
                               ),
                   ),
                 ],

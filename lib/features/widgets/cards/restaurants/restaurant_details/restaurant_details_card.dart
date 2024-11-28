@@ -8,8 +8,6 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/restaurant_name.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
-import 'package:jai/features/screens/auth/login_screen.dart';
-import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/branch_model.dart';
 
 class RestaurantDetailsCard extends StatefulWidget {

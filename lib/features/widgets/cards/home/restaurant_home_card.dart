@@ -146,6 +146,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                           shape: BoxShape.circle,
                         ),
                         child: FavoriteButton(
+                          key: ValueKey(widget.branch.id),
                           isFavorite: _isFavorite,
                           onPressed: () {
                             branchCubit.addFavBranch(

@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/base/details_row.dart';
 import 'package:jai/features/widgets/custom_packages/divider/half_and_quarter_divider.dart';
 import 'package:jai/models/reservation_model.dart';
@@ -15,24 +16,22 @@ class ReservationDetailsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Text(
-              tr('reservation_details'),
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                  fontWeight: FontWeight.w700),
-            ),
-          ],
+        Text(
+          tr('reservation_details'),
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              fontSize: Dimensions.FONT_SIZE_DEFAULT,
+              fontWeight: FontWeight.w700),
         ),
         const Divider(),
-        // DetailsRow(
-        //   title: tr('the_table'),
-        //   data: '${tr('table')} (${reservation.tableId})',
-        //   languageCode: languageCode,
-        // ),
-        // const HalfAndQuarterDivider(),
+        DetailsRow(
+          title: tr('reservation_number'),
+          data: '#${reservation.id}',
+          languageCode: languageCode,
+          dataAssetPath: 'ic_number',
+        ),
+        const HalfAndQuarterDivider(),
         DetailsRow(
           title: tr('reservation_date'),
           data: reservation.date ?? '',
@@ -69,6 +68,27 @@ class ReservationDetailsWidget extends StatelessWidget {
           languageCode: languageCode,
           dataAssetPath: 'note',
         ),
+        12.ph,
+        Text(
+          tr('customer_details'),
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              fontSize: Dimensions.FONT_SIZE_DEFAULT,
+              fontWeight: FontWeight.w700),
+        ),
+        const Divider(),
+        DetailsRow(
+          title: tr('name'),
+          data: reservation.name ?? '',
+          languageCode: languageCode,
+          dataAssetPath: 'user',
+        ),
+        const HalfAndQuarterDivider(),
+        DetailsRow(
+          title: tr('phone'),
+          data: reservation.phone.toString(),
+          languageCode: languageCode,
+          dataAssetPath: 'phone',
+        )
       ],
     );
   }

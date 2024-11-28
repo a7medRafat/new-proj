@@ -406,56 +406,72 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         if (state is ConfirmArrivalLoadingState) {
                           return AppProgressBar();
                         }
-                        return Row(
+                        return Column(
                           children: [
-                            if ((order.deliveryTypeId == 2 ||
-                                    order.deliveryTypeId == 1) &&
-                                !(order.arrived ?? false) &&
-                                order.car != null)
-                              Expanded(
-                                child: CustomButton(
-                                  onTap: cubit.confirmArrival,
-                                  hasVibration: true,
-                                  title: tr('confirm_arrival'),
-                                  color: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium
-                                      ?.color,
+                            Row(
+                              children: [
+                                if ((order.deliveryTypeId == 2 ||
+                                        order.deliveryTypeId == 1) &&
+                                    !(order.arrived ?? false) &&
+                                    order.car != null)
+                                  Expanded(
+                                    child: CustomButton(
+                                      onTap: cubit.confirmArrival,
+                                      hasVibration: true,
+                                      title: tr('confirm_arrival'),
+                                      color: Theme.of(context)
+                                          .textTheme
+                                          .headlineMedium
+                                          ?.color,
+                                    ),
+                                  ),
+                                if ((
+                                        // order.deliveryTypeId == 2 ||
+                                        order.deliveryTypeId == 1) &&
+                                    !(order.arrived ?? false) &&
+                                    order.car != null)
+                                  10.pw,
+                                Expanded(
+                                  child: CustomButton(
+                                    onTap: () async {
+                                      _canceled = await showModalBottomSheet(
+                                            context: context,
+                                            backgroundColor: Colors.transparent,
+                                            isScrollControlled: true,
+                                            builder: (builder) => BlocProvider<
+                                                    OrderCubit>.value(
+                                                value: cubit,
+                                                child:
+                                                    const CancelOrderBottomSheet()),
+                                          ) ??
+                                          false;
+                                      setState(() {});
+                                    },
+                                    hasVibration: true,
+                                    title: tr('cancel_order'),
+                                    color:
+                                        Theme.of(context).colorScheme.surface,
+                                    textStyle: Theme.of(context)
+                                        .textTheme
+                                        .bodyLarge
+                                        ?.copyWith(
+                                            fontSize:
+                                                Dimensions.FONT_SIZE_LARGE,
+                                            fontWeight: FontWeight.w700),
+                                  ),
                                 ),
-                              ),
-                            if ((
-                                    // order.deliveryTypeId == 2 ||
-                                    order.deliveryTypeId == 1) &&
-                                !(order.arrived ?? false) &&
-                                order.car != null)
-                              10.pw,
-                            Expanded(
-                              child: CustomButton(
-                                onTap: () async {
-                                  _canceled = await showModalBottomSheet(
-                                        context: context,
-                                        backgroundColor: Colors.transparent,
-                                        isScrollControlled: true,
-                                        builder: (builder) => BlocProvider<
-                                                OrderCubit>.value(
-                                            value: cubit,
-                                            child:
-                                                const CancelOrderBottomSheet()),
-                                      ) ??
-                                      false;
-                                  setState(() {});
-                                },
-                                hasVibration: true,
-                                title: tr('cancel_order'),
-                                color: Theme.of(context).colorScheme.surface,
-                                textStyle: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_LARGE,
-                                        fontWeight: FontWeight.w700),
-                              ),
+                              ],
                             ),
+                            12.ph,
+                            Text(
+                              tr('refund_not_available'),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                      fontWeight: FontWeight.w400),
+                            )
                           ],
                         );
                       },

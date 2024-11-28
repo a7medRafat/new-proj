@@ -14,11 +14,13 @@ import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
+import 'package:jai/core/widgets/open_location_widget.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/features/screens/map/on_my_way_map_screen.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/models/branch_model.dart';
+import 'package:logger/logger.dart';
 
 export 'package:dio/dio.dart';
 
@@ -38,6 +40,8 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   List<Marker> _myMarker = [];
   late Uint8List _startLocationMarkerIcon;
   late Uint8List _endLocationMarkerIcon;
+
+  var logger = Logger();
   bool _isLoading = false;
   bool _navigationMode = false;
   LatLng? _currentLocation;
@@ -96,6 +100,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       }
     } catch (e) {
       _isLoading = false;
+      logger.e(e.toString());
       if (mounted) setState(() {});
     }
   }
@@ -337,47 +342,52 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
               ? Center(
                   child: AppProgressBar(),
                 )
-              : GoogleMap(
-                  myLocationEnabled: true,
-                  myLocationButtonEnabled: false,
-                  mapToolbarEnabled: false,
-                  // markers: Set.from(_myMarker),
-                  markers: {
-                    ..._myMarker.map((marker) => marker),
-                    Marker(
-                      markerId: const MarkerId(
-                          'currentLocation'), //tappedPoint.toString()
-                      position: _currentLocation!,
-                    ),
-                    Marker(
-                      markerId: const MarkerId('Start'),
-                      position: widget.startLocation,
-                      infoWindow: InfoWindow(title: tr('starting_point')),
-                      icon: BitmapDescriptor.bytes(_startLocationMarkerIcon),
-                    ),
-                    Marker(
-                      markerId: const MarkerId('End'),
-                      position: widget.endLocation, // End point coordinates
-                      infoWindow: InfoWindow(title: tr('arrival_point')),
-                      icon: BitmapDescriptor.bytes(_endLocationMarkerIcon),
-                    ),
-                  },
-                  zoomControlsEnabled: false,
-                  // onCameraMove: (CameraPosition p) =>
-                  //     _handleTap(p.target, isUpdate: true),
-                  polylines: polyLines,
-                  initialCameraPosition: CameraPosition(
-                    target: _currentLocation ??
-                        const LatLng(
-                          29.9728896,
-                          31.2377344,
+              : _currentLocation != null
+                  ? GoogleMap(
+                      myLocationEnabled: true,
+                      myLocationButtonEnabled: false,
+                      mapToolbarEnabled: false,
+                      // markers: Set.from(_myMarker),
+                      markers: {
+                        ..._myMarker.map((marker) => marker),
+                        Marker(
+                          markerId: const MarkerId(
+                              'currentLocation'), //tappedPoint.toString()
+                          position: _currentLocation!,
                         ),
+                        Marker(
+                          markerId: const MarkerId('Start'),
+                          position: widget.startLocation,
+                          infoWindow: InfoWindow(title: tr('starting_point')),
+                          icon:
+                              BitmapDescriptor.bytes(_startLocationMarkerIcon),
+                        ),
+                        Marker(
+                          markerId: const MarkerId('End'),
+                          position: widget.endLocation, // End point coordinates
+                          infoWindow: InfoWindow(title: tr('arrival_point')),
+                          icon: BitmapDescriptor.bytes(_endLocationMarkerIcon),
+                        ),
+                      },
+                      zoomControlsEnabled: false,
+                      // onCameraMove: (CameraPosition p) =>
+                      //     _handleTap(p.target, isUpdate: true),
+                      polylines: polyLines,
+                      initialCameraPosition: CameraPosition(
+                        target: _currentLocation ??
+                            const LatLng(
+                              29.9728896,
+                              31.2377344,
+                            ),
 
-                    ///TODO: make it 15.0
-                    zoom: 10.0,
-                  ),
-                  onMapCreated: _onMapCreated,
-                ),
+                        ///TODO: make it 15.0
+                        zoom: 10.0,
+                      ),
+                      onMapCreated: _onMapCreated,
+                    )
+                  : OpenLocationWidget(
+                      onClick: _getLocation,
+                    ),
           SafeArea(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

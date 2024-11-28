@@ -9,7 +9,7 @@ class FavoriteButton extends StatelessWidget {
   final Function() onPressed;
 
   const FavoriteButton({
-    super.key,
+    required super.key,
     required this.isFavorite,
     required this.onPressed,
     required this.unSelectedColor,

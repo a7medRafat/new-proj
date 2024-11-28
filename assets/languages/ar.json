@@ -29,6 +29,7 @@
   "camera": "الكاميرا",
   "cancel": "إلغاء",
   "cancel_order": "إلغاء الطلب",
+  "refund_not_available": "لا يمكن استرداد قيمة الطلبات أقل من 10 ر.س.",
   "cancel_reason": "حدد سبب الإلغاء",
   "cancel_reservation": "إلغاء الحجز",
   "canceled": "ملغي",

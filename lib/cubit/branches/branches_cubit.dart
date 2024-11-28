@@ -20,12 +20,13 @@ class BranchesCubit extends Cubit<BranchesStates> {
   var logger = Logger();
 
   List<BranchModel>? branches;
+  List<BranchModel>? specialOfferBranches;
+
   List<BranchModel>? allBranches;
 
   List<BranchModel>? filterBranches;
   List<BranchModel>? mapBranches;
   List<BranchModel>? searchedBranches;
-  List<BranchModel>? specialOfferBranches;
   List<BranchModel>? favBranches;
 
   Future<List<BranchModel>?> searchBranches(String name) async {
@@ -234,6 +235,87 @@ class BranchesCubit extends Cubit<BranchesStates> {
       logger.e('error:$e message :$s');
       emit(GetSpecialOfferBranchesErrorState(e.toString()));
     });
+  }
+
+  Future<void> getHomeBranchesData({LatLng? location}) async {
+    try {
+      emit(GetHomeBranchesDataLoadingState());
+      final token = await UserModel.getToken;
+
+      // Initialize local variables to store data
+      List<BranchModel>? branches = [];
+      List<BranchModel>? specialOffersBranches = [];
+
+      // Fetch branches
+      final branchResponse = await _api.getData(
+        ApiNames.getBranches,
+        query: {
+          'address_lat': location?.latitude,
+          'address_long': location?.longitude,
+        },
+        token: token,
+      );
+
+      if (branchResponse.statusCode == 200 && branchResponse.data['status']) {
+        final data = branchResponse.data['data'] as List;
+        branches = data
+            .where((branch) => !branch['has_special_offer'])
+            .map((branch) => BranchModel.fromJson(branch))
+            .toList();
+      } else if (branchResponse.statusCode == 401) {
+        UserModel.deleteToken();
+        emit(GetHomeBranchesDataErrorState(
+          branchResponse.data['message'] ?? tr('server_error'),
+          statusCode: branchResponse.statusCode,
+        ));
+        return;
+      } else {
+        emit(GetHomeBranchesDataErrorState(
+          branchResponse.data['message'] ?? tr('server_error'),
+          statusCode: branchResponse.statusCode,
+        ));
+        return;
+      }
+
+      // Fetch special offer branches
+      final specialOfferResponse = await _api.getData(
+        ApiNames.getSpecialOfferBranches,
+        query: {
+          'address_lat': location?.latitude ?? '',
+          'address_long': location?.longitude ?? '',
+        },
+        token: token,
+      );
+
+      if (specialOfferResponse.statusCode == 200 &&
+          specialOfferResponse.data['status']) {
+        final data = specialOfferResponse.data['data'] as List;
+        specialOffersBranches =
+            data.map((branch) => BranchModel.fromJson(branch)).toList();
+      } else if (specialOfferResponse.statusCode == 401) {
+        UserModel.deleteToken();
+        emit(GetHomeBranchesDataErrorState(
+          specialOfferResponse.data['message'],
+          statusCode: specialOfferResponse.statusCode,
+        ));
+        return;
+      } else {
+        emit(GetHomeBranchesDataErrorState(
+          specialOfferResponse.data['message'] ?? tr('server_error'),
+        ));
+        return;
+      }
+
+      // Emit success state with both branches and special offers
+      emit(GetHomeBranchesDataSuccessState(
+        branches: branches,
+        specialOffersBranches: specialOffersBranches,
+      ));
+    } catch (e, s) {
+      // General error handling
+      logger.e('Error: $e, Stacktrace: $s');
+      emit(GetHomeBranchesDataErrorState(e.toString()));
+    }
   }
 
   Future<void> getFavBranches() async {

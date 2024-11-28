@@ -153,6 +153,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                       create: (_) =>
                                           NotificationCubit(notification),
                                       child: NotificationCard(
+                                        key: ValueKey(notification.id),
                                         openPopUp: () {
                                           showModalBottomSheet(
                                             context: context,

@@ -512,10 +512,10 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                 )
                               : Row(
                                   children: [
-                                    if ((_images.isNotEmpty ||
-                                            _uploadedImages.isNotEmpty) &&
-                                        _images.length <
-                                            (5 - _uploadedImages.length)) ...{
+                                    if ((5 -
+                                            _images.length -
+                                            _uploadedImages.length) >
+                                        0) ...{
                                       InkWell(
                                         onTap: _putMultiImage,
                                         child: SvgPicture.asset(

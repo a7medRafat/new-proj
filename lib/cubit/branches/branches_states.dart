@@ -68,6 +68,21 @@ class GetSpecialOfferBranchesErrorState extends BranchesStates {
   int? statusCode;
 }
 
+class GetHomeBranchesDataLoadingState extends BranchesStates {}
+
+class GetHomeBranchesDataSuccessState extends BranchesStates {
+  GetHomeBranchesDataSuccessState(
+      {required this.branches, required this.specialOffersBranches});
+  List<BranchModel>? branches;
+  List<BranchModel>? specialOffersBranches;
+}
+
+class GetHomeBranchesDataErrorState extends BranchesStates {
+  GetHomeBranchesDataErrorState(this.message, {this.statusCode});
+  String message;
+  int? statusCode;
+}
+
 class GetSpecialOfferBranchesLoadingState extends BranchesStates {}
 
 class AddFavBranchSuccessState extends BranchesStates {

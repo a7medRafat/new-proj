@@ -141,6 +141,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                   shape: BoxShape.circle,
                                 ),
                                 child: FavoriteButton(
+                                  key: ValueKey(branchState.branch.id),
                                   isFavorite: _favorite,
                                   onPressed: () {
                                     branchCubit.addFavBranch(

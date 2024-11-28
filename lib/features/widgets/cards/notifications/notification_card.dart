@@ -19,7 +19,7 @@ import 'package:vibration/vibration.dart';
 
 class NotificationCard extends StatelessWidget {
   const NotificationCard(
-      {super.key, required this.onDelete, required this.openPopUp});
+      {required super.key, required this.onDelete, required this.openPopUp});
 
   final Function(int) onDelete;
   final VoidCallback openPopUp;

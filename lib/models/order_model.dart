@@ -20,6 +20,7 @@ class OrderModel {
   PaymentSummaryModel? paymentSummary;
   String? paid;
   DateTime? createdAt;
+  bool? isRefundable;
   List<CartDetails>? details;
 
   OrderModel(
@@ -36,6 +37,7 @@ class OrderModel {
       this.arrived,
       this.createdAt,
       this.car,
+      this.isRefundable,
       this.paymentSummary});
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -51,6 +53,7 @@ class OrderModel {
     status = json['status'];
     arrived = json['arrived'];
     paid = json['paid'];
+    isRefundable = json['isRefundable'];
     car = json['car'] != null ? CarModel.fromJson(json['car']) : null;
     cancelReason = json['cancel_reason'] != null
         ? CancelReasonModel.fromJson(json['cancel_reason'])

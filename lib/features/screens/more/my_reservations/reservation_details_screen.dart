@@ -19,7 +19,6 @@ import 'package:jai/features/widgets/bottom_sheets/cancel_reservation_bottom_she
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/order_details_restaurant_widget.dart';
 import 'package:jai/features/widgets/cards/base/status_card.dart';
-import 'package:jai/features/widgets/cards/reservations/reservation_details/customer_details_widget.dart';
 import 'package:jai/features/widgets/cards/reservations/reservation_details/reservation_details_widget.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
@@ -107,10 +106,6 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
           24.ph,
           ReservationDetailsWidget(
             languageCode: languageCode,
-            reservation: reservation,
-          ),
-          12.ph,
-          CustomerDetailsWidget(
             reservation: reservation,
           ),
         ],
@@ -311,10 +306,6 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                   ),
                 } else ...{
                   ReservationDetailsWidget(
-                    reservation: reservation,
-                  ),
-                  12.ph,
-                  CustomerDetailsWidget(
                     reservation: reservation,
                   ),
                   12.ph,

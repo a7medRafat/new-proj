@@ -12,6 +12,7 @@ import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
+import 'package:jai/core/widgets/open_location_widget.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart' as branches_state;
@@ -25,7 +26,6 @@ import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/nav/screens/search_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurants_screen.dart';
-import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/base/title_widget.dart';
 import 'package:jai/features/widgets/cards/home/order_type_card.dart';
 import 'package:jai/features/widgets/cards/home/reorder_card.dart';
@@ -330,48 +330,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     )
                   else
                     _selectedLocation == null
-                        ? Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.all(32),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Image.asset(
-                                    'open_location'.toPng,
-                                    height: 250,
-                                  ),
-                                  16.ph,
-                                  Text(
-                                    tr('hey_there'),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelLarge
-                                        ?.copyWith(
-                                            fontSize:
-                                                Dimensions.FONT_SIZE_LARGE,
-                                            fontWeight: FontWeight.w800),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                  8.ph,
-                                  Text(
-                                    tr('location_validation'),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelLarge
-                                        ?.copyWith(
-                                            fontSize:
-                                                Dimensions.FONT_SIZE_LARGE,
-                                            fontWeight: FontWeight.w500),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                  24.ph,
-                                  CustomButton(
-                                    onTap: _getLocation,
-                                    title: tr('get_location'),
-                                  ),
-                                ],
-                              ),
-                            ),
+                        ? OpenLocationWidget(
+                            onClick: _getLocation,
                           )
                         : Expanded(
                             child: SmartRefresher(

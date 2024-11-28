@@ -368,6 +368,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                   children: [
                                     const Close(),
                                     FavoriteButton(
+                                      key: ValueKey(_meal?.id),
                                       isFavorite: _favourite,
                                       onPressed: () {
                                         cubit.addFavMeal(mealId: _meal?.id);
