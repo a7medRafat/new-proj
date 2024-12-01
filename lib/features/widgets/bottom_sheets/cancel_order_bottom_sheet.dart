@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -98,7 +96,7 @@ class _CancelOrderBottomSheetState extends State<CancelOrderBottomSheet> {
                       return Padding(
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         child: Center(
-                          child: AppProgressBar(),
+                          child: const AppProgressBar(),
                         ),
                       );
                     } else if (generalCubit.cancelReasons?.isEmpty ?? true) {
@@ -179,9 +177,7 @@ class _CancelOrderBottomSheetState extends State<CancelOrderBottomSheet> {
                       return Padding(
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         child: Center(
-                          child: Platform.isAndroid
-                              ? const CircularProgressIndicator()
-                              : const CupertinoActivityIndicator(),
+                          child: const AppProgressBar(),
                         ),
                       );
                     }

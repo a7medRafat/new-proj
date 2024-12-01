@@ -26,8 +26,8 @@ import 'package:screenshot/screenshot.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ReservationDetailsScreen extends StatefulWidget {
-  const ReservationDetailsScreen({super.key});
-
+  const ReservationDetailsScreen({super.key, required this.reservationId});
+  final int? reservationId;
   @override
   State<ReservationDetailsScreen> createState() =>
       _ReservationDetailsScreenState();
@@ -142,7 +142,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
   _getData() async {
     final cubit = ReservationCubit.get(context);
 
-    cubit.getReservationDetails();
+    cubit.getReservationDetails(widget.reservationId);
   }
 
   @override
@@ -168,23 +168,22 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                         CupertinoPageRoute(
                             builder: (_) => const YourDestinationScreen())),
                     child: SvgPicture.asset('route'.toSvg))
-                : SizedBox.shrink(),
+                : const SizedBox.shrink(),
             // 8.pw,
             // InkWell(
             // onTap: () => Navigator.push(context,
             //     CupertinoPageRoute(builder: (_) => const MapScreen())),
             // child: SvgPicture.asset('map'.toSvg)),
             8.pw,
-            BlocBuilder<NotificationsCubit, NotificationsStates>(
+            BlocBuilder<NotificationsCubit, NotificationsState>(
               buildWhen: (previous, current) =>
-                  current is GetNotificationsErrorState ||
-                  current is GetNotificationsSuccessState,
+                  current.isError || current.isLoaded,
               builder: (context, state) {
-                bool hasUnreadMessages = false;
+                bool? hasUnreadMessages = false;
 
-                if (state is GetNotificationsErrorState) {
+                if (state.isError) {
                   hasUnreadMessages = false;
-                } else if (state is GetNotificationsSuccessState) {
+                } else if (state.isLoaded) {
                   hasUnreadMessages = state.unreadMessages;
                 }
                 return InkWell(
@@ -193,7 +192,9 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                       CupertinoPageRoute(
                           builder: (_) => const NotificationsScreen())),
                   child: SvgPicture.asset(
-                    (hasUnreadMessages ? 'notifications' : 'bell-notification')
+                    (hasUnreadMessages ?? false
+                            ? 'notifications'
+                            : 'bell-notification')
                         .toSvg,
                   ),
                 );
@@ -233,7 +234,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
             final reservation = cubit.reservation;
 
             if (reservation.branch == null) {
-              return AppProgressBar();
+              return const AppProgressBar();
             }
             return ListView(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -302,7 +303,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                 if (state is GetReservationDetailsLoadingState) ...{
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
-                    child: AppProgressBar(),
+                    child: const AppProgressBar(),
                   ),
                 } else ...{
                   ReservationDetailsWidget(

@@ -21,7 +21,7 @@ class EmptyWidget extends StatelessWidget {
     return Container(
       height: height ?? double.infinity,
       width: width ?? double.infinity,
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 40),
+      margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(10),
@@ -35,7 +35,7 @@ class EmptyWidget extends StatelessWidget {
           Text(
             title,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                fontSize: Dimensions.FONT_SIZE_LARGE,
                 fontWeight: FontWeight.w700),
           ),
         ],

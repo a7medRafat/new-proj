@@ -12,13 +12,13 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
-import 'package:jai/cubit/favourite_locations/favourite_locations_cubit.dart';
-import 'package:jai/cubit/favourite_locations/favourite_locations_states.dart';
+import 'package:jai/cubit/favorite_locations/favorite_locations_cubit.dart';
+import 'package:jai/cubit/favorite_locations/favorite_locations_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/map_screen.dart';
 import 'package:jai/features/screens/map/on_my_way_map_screen.dart';
-import 'package:jai/features/widgets/bottom_sheets/add_favourite_location_bottom_sheet.dart';
+import 'package:jai/features/widgets/bottom_sheets/add_favorite_location_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/map/location_card.dart';
 import 'package:jai/features/widgets/custom_packages/animations/custom_animated_switcher.dart';
@@ -60,7 +60,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
   _getData() async {
     BranchesCubit.get(context)
         .getBranches(isMap: true, location: _startLocation);
-    FavouriteLocationsCubit.get(context).getFavLocations();
+    favoriteLocationsCubit.get(context).getFavLocations();
   }
 
   Future<void> _getLocation(
@@ -142,7 +142,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
         leading: const Back(),
         elevation: 0,
       ),
-      body: BlocConsumer<FavouriteLocationsCubit, FavouriteLocationsStates>(
+      body: BlocConsumer<favoriteLocationsCubit, favoriteLocationsStates>(
         listener: (context, state) {
           if (state is GetFavLocationErrorState) {
             showCustomSnackBar(state.message, context, isError: true);
@@ -155,10 +155,10 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
           }
         },
         builder: (context, state) {
-          final FavouriteLocationsCubit cubit =
-              FavouriteLocationsCubit.get(context);
+          final favoriteLocationsCubit cubit =
+              favoriteLocationsCubit.get(context);
           if (state is GetFavLocationLoadingState || _isLoading) {
-            return AppProgressBar();
+            return const AppProgressBar();
           }
           return LayoutBuilder(
             builder: (context, constraints) {
@@ -209,7 +209,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                                     isScrollControlled: true,
                                                     useSafeArea: true,
                                                     builder: (builder) =>
-                                                        AddFavouriteLocationBottomSheet(
+                                                        AddfavoriteLocationBottomSheet(
                                                       name:
                                                           _fromController.text,
                                                       lat: _startLocation
@@ -310,7 +310,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                             ],
                                           ),
                                         )
-                                      : SizedBox.shrink();
+                                      : const SizedBox.shrink();
                                 },
                                 seperatedBuilder: const Divider(),
                                 isCrossBtnShown: false,
@@ -355,7 +355,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                                     isScrollControlled: true,
                                                     useSafeArea: true,
                                                     builder: (builder) =>
-                                                        AddFavouriteLocationBottomSheet(
+                                                        AddfavoriteLocationBottomSheet(
                                                       name: _toController.text,
                                                       lat: _endLocation
                                                               ?.latitude
@@ -467,7 +467,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                             ],
                                           ),
                                         )
-                                      : SizedBox.shrink();
+                                      : const SizedBox.shrink();
                                 },
                                 seperatedBuilder: 2.ph,
                                 isCrossBtnShown: false,
@@ -541,17 +541,17 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                     title: tr('current_location'),
                                     assetPath: 'current_location'.toSvg,
                                   ),
-                                  if (cubit.favouriteLocations?.isNotEmpty ??
+                                  if (cubit.favoriteLocations?.isNotEmpty ??
                                       false)
                                     LocationCard(
-                                      title: tr('favourites'),
+                                      title: tr('favorites'),
                                       assetPath: 'fav_locations'.toSvg,
                                     ),
                                   Padding(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 24),
                                     child: Column(
-                                      children: cubit.favouriteLocations
+                                      children: cubit.favoriteLocations
                                               ?.map(
                                                 (favLocation) => LocationCard(
                                                   onTap: () async {
@@ -584,16 +584,16 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                                       'location_icon'.toSvg,
                                                   canFav: true,
                                                   onDeleteLocation: () async {
-                                                    final FavouriteLocationsCubit
+                                                    final favoriteLocationsCubit
                                                         cubit =
-                                                        FavouriteLocationsCubit
+                                                        favoriteLocationsCubit
                                                             .get(context);
 
                                                     cubit.deleteFavLocation(
                                                         favLocation.id!);
                                                   },
                                                   isLast: favLocation.id ==
-                                                      cubit.favouriteLocations
+                                                      cubit.favoriteLocations
                                                           ?.last.id,
                                                 ),
                                               )

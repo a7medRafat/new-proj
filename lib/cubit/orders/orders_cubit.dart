@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/order_model.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:logger/logger.dart';
 
 import 'orders_states.dart';
 
@@ -14,14 +14,16 @@ class OrdersCubit extends Cubit<OrdersStates> {
   OrdersCubit() : super(OrdersInitState());
 
   final _api = DioHelper.instance;
-
+  var logger = Logger();
   static OrdersCubit get(context) => BlocProvider.of(context);
 
   List<OrderModel>? orders;
   List<OrderModel>? lastOrders = [];
 
   Future<void> applyOrder(
-      {required String invoiceId, required String paymentId}) async {
+      {required String? invoiceId,
+      required String? paymentId,
+      required bool? skipPayment}) async {
     emit(ApplyOrderLoadingState());
     final token = await UserModel.getToken;
 
@@ -29,8 +31,9 @@ class OrdersCubit extends Cubit<OrdersStates> {
         .postData(
       ApiNames.applyOrder,
       body: {
-        'invoice_id': invoiceId,
-        'payment_id': paymentId,
+        if (invoiceId != null) 'invoice_id': invoiceId,
+        if (paymentId != null) 'payment_id': paymentId,
+        'skip_payment': skipPayment
       },
       token: token,
     )
@@ -55,8 +58,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(ApplyOrderErrorState(e.toString()));
     });
   }
@@ -96,8 +98,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(ApplyOrderErrorState(e.toString()));
     });
   }
@@ -157,8 +158,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetOrdersErrorState(e.toString()));
     });
   }

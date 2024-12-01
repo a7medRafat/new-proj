@@ -356,7 +356,7 @@ class _TableBookingViewState extends State<TableBookingView> {
               },
               builder: (context, state) {
                 if (state is AddReservationLoadingState) {
-                  return AppProgressBar();
+                  return const AppProgressBar();
                 }
                 return CustomButton(
                   onTap: _submit,

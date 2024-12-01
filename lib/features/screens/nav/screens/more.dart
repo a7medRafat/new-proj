@@ -11,10 +11,10 @@ import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/general/general_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
-import 'package:jai/features/screens/map/favourite_destinations_screen.dart';
+import 'package:jai/features/screens/map/favorite_destinations_screen.dart';
 import 'package:jai/features/screens/more/change_name_or_phone/edit_data_screen.dart';
 import 'package:jai/features/screens/more/faqs/faqs_screen.dart';
-import 'package:jai/features/screens/more/favourites/favourites_screen.dart';
+import 'package:jai/features/screens/more/favorites/favorites_screen.dart';
 import 'package:jai/features/screens/more/my_cars/my_cars_screen.dart';
 import 'package:jai/features/screens/more/terms_conditions/terms_conditions_screen.dart';
 import 'package:jai/features/screens/nav/screens/my_orders_screen.dart';
@@ -171,10 +171,10 @@ class _MoreScreenState extends State<MoreScreen> {
                             onTap: () => Navigator.push(
                                 context,
                                 CupertinoPageRoute(
-                                  builder: (_) => const FavouritesScreen(),
+                                  builder: (_) => const FavoritesScreen(),
                                 )),
                             assetPath: 'more_fav',
-                            title: 'favourites',
+                            title: 'favorites',
                           ),
                           MoreCircleCard(
                             onTap: () => Navigator.push(
@@ -225,7 +225,7 @@ class _MoreScreenState extends State<MoreScreen> {
                                 context,
                                 CupertinoPageRoute(
                                     builder: (_) =>
-                                        const FavouriteDestinationsScreen()));
+                                        const favoriteDestinationsScreen()));
 
                             if (!mounted) return;
 

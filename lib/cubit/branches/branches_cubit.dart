@@ -360,7 +360,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
   //       specialOfferBranches?.indexWhere((branch) => branch.id == branchId) ??
   //           -1;
   //   if (tmpIndex >= 0) {
-  //     specialOfferBranches![tmpIndex].favourite = fav;
+  //     specialOfferBranches![tmpIndex].favourite= fav;
   //     final tmpData = List.of(specialOfferBranches!);
   //     specialOfferBranches = null;
   //     emit(GetSpecialOfferBranchesSuccessState());

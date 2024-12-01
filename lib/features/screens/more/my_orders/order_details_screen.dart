@@ -136,20 +136,28 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             isLast: true,
           ),
           12.ph,
+          CustomDataRow(
+            title: tr('preparing_time'),
+            tileWidget: StatusCard(
+              title: order.processingTime.toString(),
+              textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                  fontWeight: FontWeight.w400),
+              color: Colors.transparent,
+            ),
+            isLast: true,
+          ),
+          12.ph,
           if (order.deliveryTypeId == 2 && order.car != null) ...{
             CarDetailsWidget(car: order.car!),
             24.ph,
           },
-          BlocProvider<OrderCubit>.value(
-            value: cubit,
-            child: OrderDetailsWidget(languageCode: languageCode),
+          OrderDetailsWidget(
+            languageCode: languageCode,
+            order: cubit.order,
           ),
           24.ph,
-          BlocProvider<OrderCubit>.value(
-            value: cubit,
-            child: PriceDetailsWidget(
-                languageCode: languageCode, order: cubit.order),
-          ),
+          PriceDetailsWidget(languageCode: languageCode, order: cubit.order),
         ],
       ),
     );
@@ -209,23 +217,22 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         CupertinoPageRoute(
                             builder: (_) => const YourDestinationScreen())),
                     child: SvgPicture.asset('route'.toSvg))
-                : SizedBox.shrink(),
+                : const SizedBox.shrink(),
             // 8.pw,
             // InkWell(
             // onTap: () => Navigator.push(context,
             //     CupertinoPageRoute(builder: (_) => const MapScreen())),
             // child: SvgPicture.asset('map'.toSvg)),
             8.pw,
-            BlocBuilder<NotificationsCubit, NotificationsStates>(
+            BlocBuilder<NotificationsCubit, NotificationsState>(
               buildWhen: (previous, current) =>
-                  current is GetNotificationsErrorState ||
-                  current is GetNotificationsSuccessState,
+                  current.isError || current.isLoaded,
               builder: (context, state) {
-                bool hasUnreadMessages = false;
+                bool? hasUnreadMessages = false;
 
-                if (state is GetNotificationsErrorState) {
+                if (state.isError) {
                   hasUnreadMessages = false;
-                } else if (state is GetNotificationsSuccessState) {
+                } else if (state.isLoaded) {
                   hasUnreadMessages = state.unreadMessages;
                 }
                 return InkWell(
@@ -234,7 +241,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       CupertinoPageRoute(
                           builder: (_) => const NotificationsScreen())),
                   child: SvgPicture.asset(
-                    (hasUnreadMessages ? 'notifications' : 'bell-notification')
+                    (hasUnreadMessages ?? false
+                            ? 'notifications'
+                            : 'bell-notification')
                         .toSvg,
                   ),
                 );
@@ -262,7 +271,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             final order = cubit.order;
 
             if (order.branch == null) {
-              return AppProgressBar();
+              return const AppProgressBar();
             }
             return ListView(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -355,6 +364,18 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   isLast: true,
                 ),
                 12.ph,
+                CustomDataRow(
+                  title: tr('preparing_time'),
+                  tileWidget: StatusCard(
+                    title: order.processingTime.toString(),
+                    textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        fontWeight: FontWeight.w400),
+                    color: Colors.transparent,
+                  ),
+                  isLast: true,
+                ),
+                12.ph,
                 if (order.deliveryTypeId == 2 && order.car != null) ...{
                   CarDetailsWidget(car: order.car!),
                   24.ph,
@@ -362,18 +383,15 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 if (state is GetOrderDetailsLoadingState) ...{
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
-                    child: AppProgressBar(),
+                    child: const AppProgressBar(),
                   ),
                 } else ...{
-                  BlocProvider<OrderCubit>.value(
-                    value: cubit,
-                    child: const OrderDetailsWidget(),
+                  OrderDetailsWidget(
+                    languageCode: context.locale.languageCode,
+                    order: cubit.order,
                   ),
                   24.ph,
-                  BlocProvider<OrderCubit>.value(
-                    value: cubit,
-                    child: PriceDetailsWidget(order: order),
-                  ),
+                  PriceDetailsWidget(order: order),
                   if ((order.statusId == 1
                       // || order.statusId == 2
                       ) &&
@@ -404,7 +422,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       },
                       builder: (context, state) {
                         if (state is ConfirmArrivalLoadingState) {
-                          return AppProgressBar();
+                          return const AppProgressBar();
                         }
                         return Column(
                           children: [

@@ -20,6 +20,7 @@ class OpenLocationWidget extends StatelessWidget {
             Image.asset(
               'open_location'.toPng,
               height: 250,
+              cacheHeight: 250.cacheSize(context),
             ),
             16.ph,
             Text(

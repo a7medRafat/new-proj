@@ -63,7 +63,7 @@ class _RestaurantImagesCarouselSlidersWidgetState
                 child: SizedBox(
                   height: 40.0,
                   width: 40.0,
-                  child: AppProgressBar(),
+                  child: const AppProgressBar(),
                 ),
               );
             },

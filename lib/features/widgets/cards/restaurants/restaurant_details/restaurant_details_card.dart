@@ -78,7 +78,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                                       fontWeight: FontWeight.w400,
                                     ),
                               )
-                            : SizedBox.shrink(),
+                            : const SizedBox.shrink(),
                         4.ph,
                         Row(
                           children: [

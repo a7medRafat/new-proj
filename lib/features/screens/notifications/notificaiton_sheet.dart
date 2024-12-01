@@ -8,7 +8,7 @@ import 'package:jai/models/notification_model.dart';
 
 class NotificationSheet extends StatelessWidget {
   const NotificationSheet({super.key, required this.notification});
-  final NotificationModel notification;
+  final NotificationModel? notification;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -63,7 +63,7 @@ class NotificationSheet extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    notification.title ?? '',
+                    notification?.title ?? '',
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           fontSize: Dimensions.FONT_SIZE_LARGE,
                           fontWeight: FontWeight.w700,
@@ -71,7 +71,7 @@ class NotificationSheet extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                   12.ph,
-                  Text(notification.body ?? '',
+                  Text(notification?.body ?? '',
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_DEFAULT,
                             fontWeight: FontWeight.w400,

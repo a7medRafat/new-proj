@@ -11,7 +11,7 @@ import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/cars/cars_cubit.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
-import 'package:jai/cubit/favourite_locations/favourite_locations_cubit.dart';
+import 'package:jai/cubit/favorite_locations/favorite_locations_cubit.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/cubit/meals/meals_cubit.dart';
@@ -47,9 +47,9 @@ void main() async {
             lazy: true, create: (BuildContext context) => BranchesCubit()),
         BlocProvider<MealsCubit>(
             lazy: true, create: (BuildContext context) => MealsCubit()),
-        BlocProvider<FavouriteLocationsCubit>(
+        BlocProvider<favoriteLocationsCubit>(
             lazy: true,
-            create: (BuildContext context) => FavouriteLocationsCubit()),
+            create: (BuildContext context) => favoriteLocationsCubit()),
         BlocProvider<CartCubit>(
             lazy: true, create: (BuildContext context) => CartCubit()),
         BlocProvider(

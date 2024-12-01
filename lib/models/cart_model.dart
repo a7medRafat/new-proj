@@ -20,6 +20,7 @@ class CartModel {
   CouponModel? coupon;
   CarModel? car;
   PaymentSummaryModel? paymentSummary;
+  bool? skipPayment;
 
   CartModel(
       {this.id,
@@ -36,6 +37,7 @@ class CartModel {
       this.coupon,
       this.car,
       this.invoiceShare,
+      this.skipPayment,
       this.details});
 
   CartModel.fromJson(Map<String, dynamic> json) {
@@ -51,6 +53,7 @@ class CartModel {
     carId = json['car_id'];
     processingTime = json['processing_time'];
     invoiceShare = json['invoiceShare'];
+    skipPayment = json['skip_payment'];
     amount = json['amount'];
     discountAmount = json['discount'];
     if (json['details'] != null) {

@@ -7,7 +7,7 @@ import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
-import 'package:jai/core/widgets/favourite_button.dart';
+import 'package:jai/core/widgets/favorite_button.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart' as branches_states;
 import 'package:jai/cubit/branches/branches_states.dart';
@@ -67,7 +67,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
               }
             } else if (branchState
                 is branches_states.GetBranchDetailsSuccessState) {
-              _favorite = branchState.branch.favourite ?? false;
+              _favorite = branchState.branch.favorite ?? false;
 
               _tabs = [
                 tr('menu'),
@@ -92,7 +92,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
           },
           builder: (context, branchState) {
             if (branchState is branches_states.GetBranchDetailsLoadingState) {
-              return AppProgressBar();
+              return const AppProgressBar();
             } else if (branchState is GetBranchDetailsSuccessState) {
               return Stack(
                 alignment: Alignment.bottomCenter,
@@ -146,7 +146,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                   onPressed: () {
                                     branchCubit.addFavBranch(
                                         branchState.branch.id!,
-                                        branchState.branch.favourite ?? false);
+                                        branchState.branch.favorite ?? false);
                                     setState(() {
                                       _favorite = !_favorite;
                                     });
@@ -216,7 +216,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                       builder: (context, cartState) {
                         if (cartState
                             is cart_states.GetCartCountsLoadingState) {
-                          return AppProgressBar();
+                          return const AppProgressBar();
                         }
                         return InkWell(
                           onTap: cartCubit.cartCounts?.amount != 0
@@ -347,7 +347,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                     ),
               ));
             } else {
-              return SizedBox.shrink();
+              return const SizedBox.shrink();
             }
           },
         ),

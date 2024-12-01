@@ -1,30 +1,30 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/notification_model.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:logger/logger.dart';
 
 import 'notifications_states.dart';
 
 export 'package:flutter_bloc/flutter_bloc.dart';
 
-class NotificationsCubit extends Cubit<NotificationsStates> {
-  NotificationsCubit() : super(NotificationsInitState());
+class NotificationsCubit extends Cubit<NotificationsState> {
+  NotificationsCubit()
+      : super(NotificationsState(status: NotificationsStatus.initial));
 
   final _api = DioHelper.instance;
 
   static NotificationsCubit get(context) => BlocProvider.of(context);
 
-  List<NotificationModel>? notifications;
-  bool unreadMessages = false;
+  // List<NotificationModel>? notifications;
+
+  var logger = Logger();
 
   Future<void> getNotifications() async {
-    emit(GetNotificationsLoadingState());
+    emit(state.copyWith(status: NotificationsStatus.loading));
     final token = await UserModel.getToken;
-
-    notifications = null;
 
     await _api
         .getData(
@@ -35,7 +35,7 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        notifications = [];
+        List<NotificationModel> notifications = [];
         final notificationsData = data['data']['notifications'];
 
         bool unreadMessages = false;
@@ -46,46 +46,32 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
 
         unreadMessages =
             notificationsData.any((notification) => !notification['read']);
-        this.unreadMessages = unreadMessages;
-        emit(GetNotificationsSuccessState(unreadMessages: unreadMessages));
-      } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
-        emit(GetNotificationsErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(GetNotificationsErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(GetNotificationsErrorState(data['message']));
+
+        emit(state.copyWith(
+            status: NotificationsStatus.loaded,
+            unreadMessages: unreadMessages,
+            notifications: notifications));
       } else {
-        if (data['message'] != null) {
-          emit(GetNotificationsErrorState('${data['message']}'));
-        } else {
-          emit(GetNotificationsErrorState(tr('server_error')));
+        if (value.statusCode == 401) {
+          UserModel.deleteToken();
         }
+
+        emit(NotificationsState(
+            status: NotificationsStatus.error,
+            errorMessage: data['message'] ?? tr('server_error'),
+            statusCode: value.statusCode));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
-      emit(GetNotificationsErrorState(e.toString()));
+      logger.e('error:$e message :$s');
+      emit(NotificationsState(
+        status: NotificationsStatus.error,
+        errorMessage: e.toString(),
+      ));
     });
   }
 
-  void updateReadStatus(int id, bool isRead) {
-    var index =
-        notifications?.indexWhere((notification) => notification.id == id);
-    if (index != null) {
-      notifications?[index].read = isRead;
-    }
-
-    unreadMessages =
-        notifications?.any((notification) => notification.read == false) ??
-            false;
-
-    emit(GetNotificationsSuccessState(unreadMessages: unreadMessages));
-  }
-
-  Future<void> deleteNotification(int id) async {
-    emit(DeleteNotificationLoadingState());
+  Future<void> deleteNotification(int? id) async {
+    emit(state.copyWith(status: NotificationsStatus.loading));
     final token = await UserModel.getToken;
 
     await _api
@@ -97,33 +83,33 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        notifications?.removeWhere((notification) => notification.id == id);
+        var newNotifications = [...state.notifications!];
+        newNotifications.removeWhere((notification) => notification.id == id);
 
-        emit(DeleteNotificationSuccessState(message: data['message'] ?? ""));
-      } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
-        emit(DeleteNotificationErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(DeleteNotificationErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(DeleteNotificationErrorState(data['message']));
+        emit(state.copyWith(
+            status: NotificationsStatus.loaded,
+            notifications: newNotifications));
       } else {
-        if (data['message'] != null) {
-          emit(DeleteNotificationErrorState('${data['message']}'));
-        } else {
-          emit(DeleteNotificationErrorState(tr('server_error')));
+        if (value.statusCode == 401) {
+          UserModel.deleteToken();
         }
+
+        emit(NotificationsState(
+            status: NotificationsStatus.error,
+            errorMessage: data['message'] ?? tr('server_error'),
+            statusCode: value.statusCode));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
-      emit(DeleteNotificationErrorState(e.toString()));
+      logger.e('error:$e message :$s');
+      emit(NotificationsState(
+        status: NotificationsStatus.error,
+        errorMessage: e.toString(),
+      ));
     });
   }
 
   Future<void> deleteNotifications() async {
-    emit(DeleteNotificationLoadingState());
+    emit(state.copyWith(status: NotificationsStatus.loading));
     final token = await UserModel.getToken;
 
     await _api
@@ -135,28 +121,68 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        notifications?.clear();
-
-        emit(DeleteNotificationSuccessState(message: data['message'] ?? ""));
-      } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
-        emit(DeleteNotificationErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(DeleteNotificationErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(DeleteNotificationErrorState(data['message']));
+        emit(NotificationsState(
+            status: NotificationsStatus.loaded,
+            unreadMessages: false,
+            notifications: []));
       } else {
-        if (data['message'] != null) {
-          emit(DeleteNotificationErrorState('${data['message']}'));
-        } else {
-          emit(DeleteNotificationErrorState(tr('server_error')));
+        if (value.statusCode == 401) {
+          UserModel.deleteToken();
         }
+
+        emit(NotificationsState(
+            status: NotificationsStatus.error,
+            errorMessage: data['message'] ?? tr('server_error'),
+            statusCode: value.statusCode));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
-      emit(DeleteNotificationErrorState(e.toString()));
+      logger.e('error:$e message :$s');
+      emit(NotificationsState(
+        status: NotificationsStatus.error,
+        errorMessage: e.toString(),
+      ));
+    });
+  }
+
+  Future<void> readNotification(int? notificationId) async {
+    // emit(state.copyWith(status: NotificationsStatus.loading));
+    final token = await UserModel.getToken;
+
+    await _api
+        .getData(
+      '${ApiNames.readNotification}/$notificationId',
+      token: token,
+    )
+        .then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        var index = state.notifications
+            ?.indexWhere((notification) => notification.id == notificationId);
+        var newNotifications = [...state.notifications!];
+        if (index != null) {
+          newNotifications[index].read = true;
+        }
+
+        emit(state.copyWith(
+            status: NotificationsStatus.loaded,
+            notifications: newNotifications));
+      } else {
+        if (value.statusCode == 401) {
+          UserModel.deleteToken();
+        }
+
+        emit(state.copyWith(
+            status: NotificationsStatus.error,
+            errorMessage: data['message'] ?? tr('server_error'),
+            statusCode: value.statusCode));
+      }
+    }).catchError((e, s) {
+      logger.e('error:$e message :$s');
+      emit(state.copyWith(
+        status: NotificationsStatus.error,
+        errorMessage: e.toString(),
+      ));
     });
   }
 }

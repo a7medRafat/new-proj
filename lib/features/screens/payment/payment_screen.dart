@@ -56,7 +56,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   bool _isLoading = true;
   // late MFCardPaymentView mfCardView;
   late String sessionId;
-  String environment = MFEnvironment.LIVE;
+  String environment = MFEnvironment.TEST;
   @override
   void initState() {
     super.initState();
@@ -153,6 +153,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           cubit.reorder(widget.id!, invoiceId, paymentId);
         } else {
           cubit.applyOrder(
+            skipPayment: false,
             invoiceId: invoiceId,
             paymentId: paymentId,
           );
@@ -278,7 +279,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     },
                     builder: (context, state) {
                       if (state is AddReservationLoadingState) {
-                        return AppProgressBar();
+                        return const AppProgressBar();
                       }
                       return CustomButton(
                         onTap: _submit,
@@ -309,7 +310,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     },
                     builder: (context, state) {
                       if (state is ApplyOrderLoadingState) {
-                        return AppProgressBar();
+                        return const AppProgressBar();
                       }
                       return _isLoading == false
                           ? CustomButton(
@@ -317,7 +318,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                               hasVibration: true,
                               title: tr('confirm_pay'),
                             )
-                          : SizedBox.shrink();
+                          : const SizedBox.shrink();
                     },
                   ),
           ],

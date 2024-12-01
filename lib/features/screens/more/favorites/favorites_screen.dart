@@ -10,22 +10,22 @@ import 'package:jai/cubit/meals/meals_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
-import 'package:jai/features/screens/more/favourites/tabs/favourite_meals_view.dart';
-import 'package:jai/features/screens/more/favourites/tabs/favourite_restaurants_view.dart';
+import 'package:jai/features/screens/more/favorites/tabs/favorite_meals_view.dart';
+import 'package:jai/features/screens/more/favorites/tabs/favorite_restaurants_view.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/custom_packages/animations/tween_animation.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class FavouritesScreen extends StatefulWidget {
-  const FavouritesScreen({super.key});
+class FavoritesScreen extends StatefulWidget {
+  const FavoritesScreen({super.key});
 
   @override
-  State<FavouritesScreen> createState() => _FavouritesScreenState();
+  State<FavoritesScreen> createState() => _FavoritesScreenState();
 }
 
-class _FavouritesScreenState extends State<FavouritesScreen> {
+class _FavoritesScreenState extends State<FavoritesScreen> {
   final List<String> tabs = [
     tr('meals'),
     tr('stores'),
@@ -68,7 +68,7 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
         appBar: AppBar(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           title: Text(
-            tr('favourites'),
+            tr('favorites'),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
                 fontWeight: FontWeight.w700),
@@ -83,18 +83,17 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
                         CupertinoPageRoute(
                             builder: (_) => const YourDestinationScreen())),
                     child: SvgPicture.asset('route'.toSvg))
-                : SizedBox.shrink(),
+                : const SizedBox.shrink(),
             8.pw,
-            BlocBuilder<NotificationsCubit, NotificationsStates>(
+            BlocBuilder<NotificationsCubit, NotificationsState>(
               buildWhen: (previous, current) =>
-                  current is GetNotificationsErrorState ||
-                  current is GetNotificationsSuccessState,
+                  current.isError || current.isLoaded,
               builder: (context, state) {
-                bool hasUnreadMessages = false;
+                bool? hasUnreadMessages = false;
 
-                if (state is GetNotificationsErrorState) {
+                if (state.isError) {
                   hasUnreadMessages = false;
-                } else if (state is GetNotificationsSuccessState) {
+                } else if (state.isLoaded) {
                   hasUnreadMessages = state.unreadMessages;
                 }
                 return InkWell(
@@ -103,7 +102,9 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
                       CupertinoPageRoute(
                           builder: (_) => const NotificationsScreen())),
                   child: SvgPicture.asset(
-                    (hasUnreadMessages ? 'notifications' : 'bell-notification')
+                    (hasUnreadMessages ?? false
+                            ? 'notifications'
+                            : 'bell-notification')
                         .toSvg,
                   ),
                 );
@@ -128,11 +129,11 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
                 child: _selectedTab == 0
                     ? TweenAnimation(
                         key: UniqueKey(),
-                        child: const FavouriteMealsView(),
+                        child: const favoriteMealsView(),
                       )
                     : TweenAnimation(
                         key: UniqueKey(),
-                        child: const FavouriteRestaurantsView(),
+                        child: const favoriteRestaurantsView(),
                       ),
               ),
             ],

@@ -8,7 +8,7 @@ import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
-import 'package:jai/core/widgets/favourite_button.dart';
+import 'package:jai/core/widgets/favorite_button.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/cart/cart_states.dart' as cart_state;
 import 'package:jai/cubit/meals/meal_cubit.dart';
@@ -28,21 +28,24 @@ import 'package:jai/models/meal_size_model.dart';
 import 'package:quiver/strings.dart';
 
 class AddMealToCartBottomSheet extends StatefulWidget {
-  const AddMealToCartBottomSheet({
-    super.key,
-    required this.context,
-    required this.quantity,
-    required this.mealId,
-    required this.branchId,
-    required this.isFavorite,
-    required this.mealCategoryId,
-  });
+  const AddMealToCartBottomSheet(
+      {super.key,
+      required this.context,
+      required this.quantity,
+      required this.mealId,
+      required this.branchId,
+      required this.isFavorite,
+      required this.mealCategoryId,
+      required this.onUpdate,
+      required this.fromCart});
   final int? mealId;
   final int? branchId;
   final bool isFavorite;
   final int? mealCategoryId;
   final BuildContext context;
   final int quantity;
+  final Function(num) onUpdate;
+  final bool fromCart;
 
   @override
   State<AddMealToCartBottomSheet> createState() =>
@@ -51,7 +54,7 @@ class AddMealToCartBottomSheet extends StatefulWidget {
 
 class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   final ScrollController _scrollController = ScrollController();
-  bool _favourite = false;
+  bool _favorite = false;
   MealSizeModel? _selectedSize;
   String? _notes;
   num _quantity = 1;
@@ -82,7 +85,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   void initState() {
     super.initState();
     _quantity = widget.quantity;
-    _favourite = widget.isFavorite;
+    _favorite = widget.isFavorite;
     _getData();
   }
 
@@ -136,7 +139,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
           }
         } else if (mealState is meal_state.GetMealDetailsSuccessState) {
           _meal = mealState.meal;
-          _favourite = mealState.meal.favourite ?? false;
+          _favorite = mealState.meal.favorite ?? false;
           _selectedSize = mealState.meal.sizes?.firstOrNull;
         }
         if (mealState is meal_state.GetMealsErrorState) {
@@ -151,7 +154,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
         }
         if (mealState is meal_state.AddFavMealErrorState) {
           showCustomSnackBar(mealState.message, context);
-          _favourite = !_favourite;
+          _favorite = !_favorite;
           setState(() {});
           if (mealState.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
@@ -181,6 +184,9 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
               showCustomSnackBar(cartState.message, context,
                   isError: true, isToast: true);
             } else if (cartState is cart_state.GetCartCountsSuccessState) {
+              if (widget.fromCart == true) {
+                widget.onUpdate(_quantity);
+              }
               Navigator.pop(context);
             }
           },
@@ -369,10 +375,10 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                     const Close(),
                                     FavoriteButton(
                                       key: ValueKey(_meal?.id),
-                                      isFavorite: _favourite,
+                                      isFavorite: _favorite,
                                       onPressed: () {
                                         cubit.addFavMeal(mealId: _meal?.id);
-                                        _favourite = !_favourite;
+                                        _favorite = !_favorite;
                                         setState(() {});
                                       },
                                       unSelectedColor:
@@ -421,8 +427,37 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                         fontWeight:
                                                             FontWeight.w400),
                                               ),
-                                              30.ph,
+                                              16.ph,
                                             },
+
+                                            Text(
+                                              tr('preparing_time'),
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .labelLarge
+                                                  ?.copyWith(
+                                                      fontSize: Dimensions
+                                                          .FONT_SIZE_DEFAULT,
+                                                      fontWeight:
+                                                          FontWeight.w700),
+                                            ),
+
+                                            8.ph,
+                                            Text(
+                                              _meal?.processingTime
+                                                      ?.toString() ??
+                                                  '',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .labelLarge
+                                                  ?.copyWith(
+                                                      fontSize: Dimensions
+                                                          .FONT_SIZE_SMALL,
+                                                      fontWeight:
+                                                          FontWeight.w400),
+                                            ),
+                                            16.ph,
+
                                             if (_meal?.sizes?.isNotEmpty ??
                                                 false) ...{
                                               MealSizesWidget(

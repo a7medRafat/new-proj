@@ -12,7 +12,7 @@ class MealModel {
   int? mealCategoryId;
   int? branchId;
   bool? orderTogether;
-  bool? favourite;
+  bool? favorite;
   int? processingTime;
   String? imagePath;
   List<MealSizeModel>? sizes;
@@ -28,7 +28,7 @@ class MealModel {
     this.status,
     this.mealCategoryId,
     this.branchId,
-    this.favourite,
+    this.favorite,
     this.orderTogether,
     this.processingTime,
     this.imagePath,
@@ -39,12 +39,12 @@ class MealModel {
   MealModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
-    note = json['note'];
+    note = json['note'] ?? '';
     price = json['price'];
     offerPrice = json['offer_price'];
     statusId = json['status_id'];
     processingTime = json['processing_time'];
-    favourite = json['favourite'];
+    favorite = json['favourite'];
     mealCategoryId = json['meal_category_id'];
     branchId = json['branch_id'];
     orderTogether = json['order_together'];

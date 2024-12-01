@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/reservation_model.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:logger/logger.dart';
 
 import 'reservations_states.dart';
 
@@ -14,18 +14,18 @@ class ReservationCubit extends Cubit<ReservationsStates> {
   ReservationCubit(this.reservation) : super(ReservationsInitState());
 
   final _api = DioHelper.instance;
-
+  var logger = Logger();
   static ReservationCubit get(context) => BlocProvider.of(context);
 
   ReservationModel reservation;
 
-  Future<void> getReservationDetails() async {
+  Future<void> getReservationDetails(int? reservationId) async {
     emit(GetReservationDetailsLoadingState());
     final token = await UserModel.getToken;
 
     await _api
         .getData(
-      '${ApiNames.getReservations}/${reservation.id}/details',
+      '${ApiNames.getReservations}/$reservationId/details',
       token: token,
     )
         .then((value) async {
@@ -53,20 +53,19 @@ class ReservationCubit extends Cubit<ReservationsStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetReservationDetailsErrorState(e.toString()));
     });
   }
 
-  Future<void> cancelReservation(int cancelReason) async {
+  Future<void> cancelReservation(int cancelReason, int? reservationId) async {
     emit(CancelReservationLoadingState());
     final token = await UserModel.getToken;
 
     await _api
         .getData(
       ApiNames.cancelReservation,
-      query: {'id': reservation.id, 'cancel_reason': cancelReason},
+      query: {'id': reservationId, 'cancel_reason': cancelReason},
       token: token,
     )
         .then((value) async {
@@ -82,8 +81,7 @@ class ReservationCubit extends Cubit<ReservationsStates> {
             statusCode: value.statusCode));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(CancelReservationErrorState(e.toString()));
     });
   }

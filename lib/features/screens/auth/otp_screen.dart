@@ -40,8 +40,11 @@ class _OTPScreenState extends State<OTPScreen> {
 
   _setTimer() {
     _timer?.cancel();
-    _counter = 60;
-    if (mounted) setState(() {});
+
+    if (mounted)
+      setState(() {
+        _counter = 60;
+      });
 
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (_counter > 0) _counter--;
@@ -175,7 +178,7 @@ class _OTPScreenState extends State<OTPScreen> {
                 AuthCubit cubit = AuthCubit.get(context);
 
                 if (state is VerifyOtpLoadingState) {
-                  return AppProgressBar();
+                  return const AppProgressBar();
                 }
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -206,7 +209,9 @@ class _OTPScreenState extends State<OTPScreen> {
                         if (state is ResendOtpSuccessState) {
                           showCustomSnackBar(state.message, context,
                               isError: false);
+
                           _setTimer();
+                          setState(() {});
                         } else if (state is ResendOtpErrorState) {
                           showCustomSnackBar(state.message, context,
                               isError: true);
@@ -214,7 +219,7 @@ class _OTPScreenState extends State<OTPScreen> {
                       },
                       builder: (context, state) {
                         if (state is ResendOtpLoadingState) {
-                          return AppProgressBar();
+                          return const AppProgressBar();
                         }
                         return InkWell(
                           onTap: _counter == 0

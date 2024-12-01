@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flrx_validator/flrx_validator.dart';
 import 'package:flutter/cupertino.dart';
@@ -7,16 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/cubit/favourite_locations/favourite_locations_cubit.dart';
-import 'package:jai/cubit/favourite_locations/favourite_locations_states.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
+import 'package:jai/cubit/favorite_locations/favorite_locations_cubit.dart';
+import 'package:jai/cubit/favorite_locations/favorite_locations_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 
-class AddFavouriteLocationBottomSheet extends StatefulWidget {
-  const AddFavouriteLocationBottomSheet(
+class AddfavoriteLocationBottomSheet extends StatefulWidget {
+  const AddfavoriteLocationBottomSheet(
       {super.key, required this.name, required this.lat, required this.long});
 
   final String name;
@@ -24,12 +23,12 @@ class AddFavouriteLocationBottomSheet extends StatefulWidget {
   final String long;
 
   @override
-  State<AddFavouriteLocationBottomSheet> createState() =>
-      _AddFavouriteLocationBottomSheetState();
+  State<AddfavoriteLocationBottomSheet> createState() =>
+      _AddfavoriteLocationBottomSheetState();
 }
 
-class _AddFavouriteLocationBottomSheetState
-    extends State<AddFavouriteLocationBottomSheet> {
+class _AddfavoriteLocationBottomSheetState
+    extends State<AddfavoriteLocationBottomSheet> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _autoValidate = false;
   String? _locationName;
@@ -43,14 +42,14 @@ class _AddFavouriteLocationBottomSheetState
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
 
-    final FavouriteLocationsCubit cubit = FavouriteLocationsCubit.get(context);
+    final favoriteLocationsCubit cubit = favoriteLocationsCubit.get(context);
 
     cubit.addFavLocation(_locationName ?? '', widget.lat, widget.long);
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<FavouriteLocationsCubit, FavouriteLocationsStates>(
+    return BlocConsumer<favoriteLocationsCubit, favoriteLocationsStates>(
       listener: (context, state) {
         if (state is AddFavLocationErrorState) {
           if (state.statusCode == 200) {
@@ -151,9 +150,7 @@ class _AddFavouriteLocationBottomSheetState
                                     title: tr('confirm'),
                                   )
                                 : Center(
-                                    child: Platform.isAndroid
-                                        ? const CircularProgressIndicator()
-                                        : const CupertinoActivityIndicator(),
+                                    child: const AppProgressBar(),
                                   ),
                             20.ph,
                           ],

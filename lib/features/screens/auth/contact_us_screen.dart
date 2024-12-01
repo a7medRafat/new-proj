@@ -237,7 +237,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                     },
                     builder: (context, state) {
                       if (state is ContactUsLoadingState) {
-                        return AppProgressBar();
+                        return const AppProgressBar();
                       }
                       return CustomButton(
                         onTap: _submit,

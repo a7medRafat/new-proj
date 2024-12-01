@@ -495,7 +495,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                           20.ph,
                           state is AddCarLoadingState
                               ? Center(
-                                  child: AppProgressBar(),
+                                  child: const AppProgressBar(),
                                 )
                               : Column(
                                   children: [
@@ -539,7 +539,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                       top: Radius.circular(16),
                     ),
                     color: Theme.of(context).cardColor),
-                child: AppProgressBar());
+                child: const AppProgressBar());
           }
         },
       ),

@@ -29,13 +29,13 @@ class OrderDetailRestaurantWidget extends StatefulWidget {
 
 class _OrderDetailRestaurantWidgetState
     extends State<OrderDetailRestaurantWidget> {
-  bool _rated = true;
+  // bool _rated = true;
 
   @override
   void initState() {
     super.initState();
 
-    _rated = widget.branch.ratedByMe ?? false;
+    // _rated = widget.branch.ratedByMe ?? false;
     setState(() {});
   }
 

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
@@ -79,6 +80,7 @@ class InputFormField extends StatelessWidget {
       children: [
         if (labelText != null && above) ...{
           Row(
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Text(
                 labelText!,
@@ -105,63 +107,12 @@ class InputFormField extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (isPhone) ...{
-              Container(
-                height: height,
-                padding: const EdgeInsets.all(10.0),
-                decoration: BoxDecoration(
-                  color: fillColor ?? Theme.of(context).scaffoldBackgroundColor,
-                  borderRadius: BorderRadius.circular(
-                      8), // Optional: Adjust for your design
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  textDirection: Directionality.of(
-                      context), // Dynamically respects RTL/LTR
-                  children: [
-                    if (Directionality.of(context) == TextDirection.rtl) ...[
-                      Text(
-                        '+966',
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontWeight: FontWeight.w400,
-                              fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE,
-                            ),
-                      ),
-                      4.pw,
-                      SvgPicture.asset(
-                        'arabic'.toSvg,
-                        height: 13,
-                        width: 13,
-                        fit: BoxFit.scaleDown,
-                      ),
-                    ] else ...[
-                      SvgPicture.asset(
-                        'arabic'.toSvg,
-                        height: 13,
-                        width: 13,
-                        fit: BoxFit.scaleDown,
-                      ),
-                      4.pw,
-                      Text(
-                        '+966',
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontWeight: FontWeight.w400,
-                              fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE,
-                            ),
-                      ),
-                    ]
-                  ],
-                ),
-              ),
-              8.pw,
-            },
             Expanded(
               flex: 3,
               child: SizedBox(
                 height: height,
                 child: TextFormField(
-                  textDirection: textDirection,
+                  // textDirection: textDirection,
                   onTap: onTap,
                   controller: controller,
                   enabled: enabled ?? true,
@@ -169,6 +120,7 @@ class InputFormField extends StatelessWidget {
                   keyboardType: keyboardType,
                   maxLength: maxLength,
                   autofillHints: autofillHints,
+                  textAlign: isPhone ? TextAlign.end : TextAlign.start,
                   inputFormatters: inputFormatters,
                   textInputAction: textInputAction,
                   validator: validator,
@@ -248,6 +200,40 @@ class InputFormField extends StatelessWidget {
                 ),
               ),
             ),
+            if (isPhone) ...{
+              8.pw,
+              Container(
+                height: height,
+                padding: const EdgeInsets.all(10.0),
+                decoration: BoxDecoration(
+                  color: fillColor ?? Theme.of(context).scaffoldBackgroundColor,
+                  borderRadius: BorderRadius.circular(
+                      8), // Optional: Adjust for your design
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  textDirection: Directionality.of(
+                      context), // Dynamically respects RTL/LTR
+                  children: [
+                    SvgPicture.asset(
+                      'arabic'.toSvg,
+                      height: 13,
+                      width: 13,
+                      fit: BoxFit.scaleDown,
+                    ),
+                    4.pw,
+                    Text(
+                      tr('saudi_code'),
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            fontWeight: FontWeight.w400,
+                            fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+            },
           ],
         ),
       ],

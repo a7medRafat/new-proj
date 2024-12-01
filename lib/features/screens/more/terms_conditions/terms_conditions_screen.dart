@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
@@ -20,11 +21,6 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
   void initState() {
     super.initState();
     GeneralCubit.get(context).getSettings();
-  }
-
-  String htmlToString(String htmlContent) {
-    // Regex to remove HTML tags
-    return htmlContent.replaceAll(RegExp(r'<[^>]*>'), '');
   }
 
   @override
@@ -50,7 +46,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
           },
           builder: (context, state) {
             if (state is GetSettingsLoadingState) {
-              return AppProgressBar();
+              return const AppProgressBar();
             } else if (state is GetSettingsSuccessState) {
               final termsText = context.locale.languageCode == 'ar'
                   ? state.settings?.termsAr ?? ''
@@ -69,21 +65,11 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
                       padding: const EdgeInsets.all(16),
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          htmlToString(termsText),
-                          softWrap: true,
-                          style: Theme.of(context)
-                              .textTheme
-                              .displayMedium!
-                              .copyWith(
-                                fontSize: Dimensions.FONT_SIZE_LARGE,
-                                fontWeight: FontWeight.w600,
-                              ),
-                        ),
+                        child: HtmlWidget(termsText),
                       ),
                     );
             } else {
-              return SizedBox.shrink();
+              return const SizedBox.shrink();
             }
           },
         ));

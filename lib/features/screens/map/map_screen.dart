@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
@@ -146,9 +144,7 @@ class _MapScreenState extends State<MapScreen> {
         children: [
           _isLoading
               ? Center(
-                  child: Platform.isAndroid
-                      ? const CircularProgressIndicator()
-                      : const CupertinoActivityIndicator(),
+                  child: const AppProgressBar(),
                 )
               : GoogleMap(
                   myLocationEnabled: true,
@@ -247,7 +243,7 @@ class _MapScreenState extends State<MapScreen> {
                 ),
                 if (_isLocationChangeLoading)
                   Expanded(
-                    child: AppProgressBar(),
+                    child: const AppProgressBar(),
                   )
                 else
                   Padding(

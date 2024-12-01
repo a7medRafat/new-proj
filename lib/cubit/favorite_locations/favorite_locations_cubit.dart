@@ -1,23 +1,23 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
-import 'package:jai/models/favourite_location_model.dart';
+import 'package:jai/models/favorite_location_model.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:logger/logger.dart';
 
-import 'favourite_locations_states.dart';
+import 'favorite_locations_states.dart';
 
 export 'package:flutter_bloc/flutter_bloc.dart';
 
-class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
-  FavouriteLocationsCubit() : super(FavouriteLocationsInitState());
+class favoriteLocationsCubit extends Cubit<favoriteLocationsStates> {
+  favoriteLocationsCubit() : super(favoriteLocationsInitState());
 
   final _api = DioHelper.instance;
+  var logger = Logger();
+  static favoriteLocationsCubit get(context) => BlocProvider.of(context);
 
-  static FavouriteLocationsCubit get(context) => BlocProvider.of(context);
-
-  List<FavouriteLocationModel>? favouriteLocations;
+  List<FavoriteLocationModel>? favoriteLocations;
 
   Future<void> addFavLocation(String name, String lat, String long) async {
     emit(AddFavLocationLoadingState());
@@ -42,10 +42,9 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
           emit(AddFavLocationErrorState(data['message'],
               statusCode: value.statusCode));
         } else {
-          favouriteLocations ??= [];
+          favoriteLocations ??= [];
 
-          favouriteLocations
-              ?.add(FavouriteLocationModel.fromJson(data['data']));
+          favoriteLocations?.add(FavoriteLocationModel.fromJson(data['data']));
           emit(AddFavLocationSuccessState(message: data['message']));
         }
       } else if (value.statusCode == 401) {
@@ -64,8 +63,7 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(AddFavLocationErrorState(e.toString()));
     });
   }
@@ -84,7 +82,7 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        favouriteLocations?.removeWhere((location) => location.id == id);
+        favoriteLocations?.removeWhere((location) => location.id == id);
 
         emit(AddFavLocationSuccessState(message: data['message']));
       } else if (value.statusCode == 401) {
@@ -103,8 +101,7 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(AddFavLocationErrorState(e.toString()));
     });
   }
@@ -113,7 +110,7 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
     emit(GetFavLocationLoadingState());
     final token = await UserModel.getToken;
 
-    favouriteLocations = null;
+    favoriteLocations = null;
     await _api
         .getData(
       ApiNames.getFavLocations,
@@ -123,9 +120,9 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        favouriteLocations = data['data']
-            .map<FavouriteLocationModel>(
-                (location) => FavouriteLocationModel.fromJson(location))
+        favoriteLocations = data['data']
+            .map<FavoriteLocationModel>(
+                (location) => FavoriteLocationModel.fromJson(location))
             .toList();
 
         emit(GetFavLocationSuccessState(message: data['message'] ?? ""));
@@ -145,8 +142,7 @@ class FavouriteLocationsCubit extends Cubit<FavouriteLocationsStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetFavLocationErrorState(e.toString()));
     });
   }

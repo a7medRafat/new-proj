@@ -98,7 +98,7 @@ class _CancelReservationBottomSheetState
                       return Padding(
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         child: Center(
-                          child: AppProgressBar(),
+                          child: const AppProgressBar(),
                         ),
                       );
                     } else if (generalCubit.cancelReasons?.isEmpty ?? true) {
@@ -179,7 +179,7 @@ class _CancelReservationBottomSheetState
                       return Padding(
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         child: Center(
-                          child: AppProgressBar(),
+                          child: const AppProgressBar(),
                         ),
                       );
                     }
@@ -194,8 +194,9 @@ class _CancelReservationBottomSheetState
                                 setState(() {});
                                 return;
                               }
-                              reservationCubit
-                                  .cancelReservation(_selectedOption!);
+                              reservationCubit.cancelReservation(
+                                  _selectedOption!,
+                                  reservationCubit.reservation?.id);
                             },
                             hasVibration: true,
                             title: tr('confirm'),

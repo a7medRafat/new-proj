@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/branch_model.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:logger/logger.dart';
 
 import 'branches_states.dart';
 
@@ -14,10 +14,10 @@ class BranchCubit extends Cubit<BranchesStates> {
   BranchCubit() : super(BranchesInitState());
 
   final _api = DioHelper.instance;
-
+  var logger = Logger();
   static BranchCubit get(context) => BlocProvider.of(context);
 
-  Future<bool> addFavBranch(int branchId, bool isBranchFavourite) async {
+  Future<bool> addFavBranch(int branchId, bool isBranchfavorite) async {
     emit(AddFavBranchLoadingState());
     final token = await UserModel.getToken;
     bool isFavorite = false;
@@ -34,7 +34,7 @@ class BranchCubit extends Cubit<BranchesStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        isFavorite = !isBranchFavourite;
+        isFavorite = !isBranchfavorite;
 
         emit(AddFavBranchSuccessState(
             message: data['message'], isFav: isFavorite));
@@ -44,14 +44,13 @@ class BranchCubit extends Cubit<BranchesStates> {
         }
         emit(AddFavBranchErrorState(
           data['message'] ?? tr('server_error'),
-          isBranchFavourite,
+          isBranchfavorite,
           statusCode: value.statusCode,
         ));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
-      emit(AddFavBranchErrorState(e.toString(), isBranchFavourite));
+      logger.e('error:$e message :$s');
+      emit(AddFavBranchErrorState(e.toString(), isBranchfavorite));
     });
     return isFavorite;
   }
@@ -80,8 +79,7 @@ class BranchCubit extends Cubit<BranchesStates> {
             statusCode: value.statusCode));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetBranchDetailsErrorState(e.toString()));
     });
   }
@@ -113,8 +111,7 @@ class BranchCubit extends Cubit<BranchesStates> {
             statusCode: value.statusCode));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(RateBranchErrorState(e.toString()));
     });
   }

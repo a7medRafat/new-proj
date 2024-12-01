@@ -67,7 +67,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
               fit: BoxFit.cover,
               progressIndicatorBuilder: (context, url, downloadProgress) =>
                   Center(
-                      child: SizedBox(
+                      child: const SizedBox(
                           height: 20.0, width: 40, child: AppProgressBar())),
               errorWidget: (context, url, error) => const Icon(Icons.error),
             ),

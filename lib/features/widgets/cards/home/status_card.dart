@@ -23,6 +23,6 @@ class StatusCard extends StatelessWidget {
                   fontWeight: FontWeight.w400),
             ),
           )
-        : SizedBox.shrink();
+        : const SizedBox.shrink();
   }
 }

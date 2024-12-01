@@ -1,13 +1,13 @@
-class FavouriteLocationModel {
+class FavoriteLocationModel {
   int? id;
   String? name;
   String? addressLat;
   String? addressLong;
 
-  FavouriteLocationModel(
+  FavoriteLocationModel(
       {this.id, this.name, this.addressLat, this.addressLong});
 
-  FavouriteLocationModel.fromJson(Map<String, dynamic> json) {
+  FavoriteLocationModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     addressLat = json['address_lat'];

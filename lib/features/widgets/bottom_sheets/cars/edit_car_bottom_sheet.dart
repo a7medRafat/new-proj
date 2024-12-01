@@ -236,7 +236,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                       top: Radius.circular(16),
                     ),
                     color: Theme.of(context).cardColor),
-                child: AppProgressBar());
+                child: const AppProgressBar());
           } else if (state is GetColorsSuccessState) {
             return Form(
               key: _formKey,
@@ -593,9 +593,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                           20.ph,
                           state is EditCarLoadingState
                               ? Center(
-                                  child: Platform.isAndroid
-                                      ? const CircularProgressIndicator()
-                                      : const CupertinoActivityIndicator(),
+                                  child: const AppProgressBar(),
                                 )
                               : Column(
                                   children: [
@@ -631,7 +629,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
               ),
             );
           } else {
-            return SizedBox.shrink();
+            return const SizedBox.shrink();
           }
         },
       ),

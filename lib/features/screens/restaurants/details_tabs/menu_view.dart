@@ -82,7 +82,7 @@ class _MenuViewState extends State<MenuView>
         if (state is GetBranchMealCategoriesLoadingState) {
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
-            child: AppProgressBar(),
+            child: const AppProgressBar(),
           );
         } else if (tabs.isEmpty) {
           return Padding(
@@ -194,7 +194,7 @@ class _MenuViewState extends State<MenuView>
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: state is GetMealsLoadingState
-                    ? Center(child: AppProgressBar())
+                    ? const AppProgressBar()
                     : cubit.meals?.isNotEmpty == true
                         ? Column(
                             children: cubit.meals!

@@ -27,7 +27,8 @@ class BranchModel {
   int? invoiceShare;
   int? depositShare;
   int? proposedShare;
-  bool? favourite;
+  @JsonKey(name: 'favourite')
+  bool? favorite;
   @JsonKey(name: 'has_special_offer')
   bool? hasSpecialOffer;
   num? rates;
@@ -57,7 +58,7 @@ class BranchModel {
       // this.bookingFees,
       this.hasSpecialOffer,
       this.ratedByMe,
-      this.favourite,
+      this.favorite,
       this.rates,
       this.ratesCount,
       this.processingTime,

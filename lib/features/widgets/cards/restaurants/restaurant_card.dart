@@ -8,7 +8,7 @@ import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
-import 'package:jai/core/widgets/favourite_button.dart';
+import 'package:jai/core/widgets/favorite_button.dart';
 import 'package:jai/core/widgets/restaurant_name.dart';
 import 'package:jai/core/widgets/special_label.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
@@ -38,7 +38,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
   void initState() {
     super.initState();
     branch = widget.branch;
-    _isFavorite = branch.favourite ?? false;
+    _isFavorite = branch.favorite ?? false;
     final LocationCubit cubit = LocationCubit.get(context);
     if (cubit.selectedLocation != null &&
         cubit.selectedLocation != null &&
@@ -124,7 +124,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                   child: SizedBox(
                                       height: 20.0,
                                       width: 20.0,
-                                      child: AppProgressBar())),
+                                      child: const AppProgressBar())),
                           errorWidget: (context, url, error) =>
                               const Icon(Icons.error),
                         ),

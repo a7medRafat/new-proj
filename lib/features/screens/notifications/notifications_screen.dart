@@ -6,7 +6,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
-import 'package:jai/cubit/notification/notification_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
@@ -45,10 +44,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<NotificationsCubit, NotificationsStates>(
+    return _buildBody(context);
+  }
+
+  Widget _buildBody(BuildContext context) {
+    var cubit = NotificationsCubit.get(context);
+    return BlocConsumer<NotificationsCubit, NotificationsState>(
       listener: (context, state) {
-        if (state is GetNotificationsErrorState) {
-          showCustomSnackBar(state.message, context);
+        if (state.isError) {
+          showCustomSnackBar(state.errorMessage ?? tr('server_error'), context);
           if (state.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
                 context,
@@ -58,7 +62,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         }
       },
       builder: (context, state) {
-        final cubit = NotificationsCubit.get(context);
         return Scaffold(
           appBar: AppBar(
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -70,7 +73,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             ),
             leading: const Back(),
             actions: [
-              if (cubit.notifications?.isNotEmpty ?? false)
+              if (state.notifications?.isNotEmpty ?? false)
                 IconButton(
                   onPressed: () {
                     showDialog(
@@ -78,8 +81,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         builder: (_) => ConfirmCancelPopUp(
                               title: tr('sure_delete_notifications'),
                               onConfirm: () {
-                                NotificationsCubit.get(context)
-                                    .deleteNotifications();
+                                cubit.deleteNotifications();
                                 if (!mounted) return;
                                 Navigator.pop(context);
                               },
@@ -90,10 +92,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             ],
             elevation: 0,
           ),
-          body: state is GetNotificationsLoadingState ||
-                  state is DeleteNotificationLoadingState
+          body: state.isInitial || state.isLoading
               ? AppProgressBar()
-              : cubit.notifications?.isEmpty ?? true
+              : state.notifications?.isEmpty ?? true
                   ? SmartRefresher(
                       enablePullDown: true,
                       enablePullUp: false,
@@ -122,62 +123,61 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     )
                   : SlidableAutoCloseBehavior(
                       child: SmartRefresher(
-                        enablePullDown: true,
-                        enablePullUp: false,
-                        header: WaterDropHeader(
-                          complete: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
-                              const Icon(
-                                Icons.done,
-                                color: Colors.grey,
-                              ),
-                              15.pw,
-                              Text(
-                                tr('refresh_completed'),
-                                style: const TextStyle(color: Colors.grey),
-                              )
-                            ],
-                          ),
-                        ),
-                        controller: _refreshController,
-                        onRefresh: _getData,
-                        child: ListView(
-                          physics: const BouncingScrollPhysics(),
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 20, horizontal: 16),
-                          children: cubit.notifications
-                                  ?.map(
-                                    (notification) =>
-                                        BlocProvider<NotificationCubit>(
-                                      create: (_) =>
-                                          NotificationCubit(notification),
-                                      child: NotificationCard(
-                                        key: ValueKey(notification.id),
-                                        openPopUp: () {
-                                          showModalBottomSheet(
-                                            context: context,
-                                            backgroundColor: Colors.transparent,
-                                            isScrollControlled: true,
-                                            useSafeArea: true,
-                                            builder: (builder) =>
-                                                NotificationSheet(
-                                              notification: notification,
-                                            ),
-                                          );
-                                        },
-                                        onDelete: cubit.deleteNotification,
-                                      ),
-                                    ),
-                                  )
-                                  .toList() ??
-                              [],
+                      enablePullDown: true,
+                      enablePullUp: false,
+                      header: WaterDropHeader(
+                        complete: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            const Icon(
+                              Icons.done,
+                              color: Colors.grey,
+                            ),
+                            15.pw,
+                            Text(
+                              tr('refresh_completed'),
+                              style: const TextStyle(color: Colors.grey),
+                            )
+                          ],
                         ),
                       ),
-                    ),
+                      controller: _refreshController,
+                      onRefresh: _getData,
+                      child: ListView.builder(
+                        physics: const BouncingScrollPhysics(),
+                        itemCount: state.notifications?.length ?? 0,
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 20, horizontal: 16),
+                        itemBuilder: (context, index) {
+                          final notification =
+                              (state.notifications ?? [])[index];
+                          return NotificationCard(
+                            key: ValueKey(notification.id),
+                            onUpdate: () => _updateReadStatus(notification.id),
+                            notification: notification,
+                            openPopUp: () {
+                              showModalBottomSheet(
+                                context: context,
+                                backgroundColor: Colors.transparent,
+                                isScrollControlled: true,
+                                useSafeArea: true,
+                                builder: (builder) => NotificationSheet(
+                                  notification: notification,
+                                ),
+                              );
+                            },
+                            onDelete: cubit.deleteNotification,
+                          );
+                        },
+                      ),
+                    )),
         );
       },
     );
+  }
+
+  _updateReadStatus(int? id) async {
+    await context.read<NotificationsCubit>().readNotification(id);
   }
 
   void _showPopupDialog(BuildContext context, NotificationModel notification) {

@@ -119,18 +119,17 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                         CupertinoPageRoute(
                             builder: (_) => const YourDestinationScreen())),
                     child: SvgPicture.asset('route'.toSvg))
-                : SizedBox.shrink(),
+                : const SizedBox.shrink(),
             8.pw,
-            BlocBuilder<NotificationsCubit, NotificationsStates>(
+            BlocBuilder<NotificationsCubit, NotificationsState>(
               buildWhen: (previous, current) =>
-                  current is GetNotificationsErrorState ||
-                  current is GetNotificationsSuccessState,
+                  current.isError || current.isLoaded,
               builder: (context, state) {
-                bool hasUnreadMessages = false;
+                bool? hasUnreadMessages = false;
 
-                if (state is GetNotificationsErrorState) {
+                if (state.isError) {
                   hasUnreadMessages = false;
-                } else if (state is GetNotificationsSuccessState) {
+                } else if (state.isLoaded) {
                   hasUnreadMessages = state.unreadMessages;
                 }
                 return InkWell(
@@ -139,7 +138,9 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                       CupertinoPageRoute(
                           builder: (_) => const NotificationsScreen())),
                   child: SvgPicture.asset(
-                    (hasUnreadMessages ? 'notifications' : 'bell-notification')
+                    (hasUnreadMessages ?? false
+                            ? 'notifications'
+                            : 'bell-notification')
                         .toSvg,
                   ),
                 );

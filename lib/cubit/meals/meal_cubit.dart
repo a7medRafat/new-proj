@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/meal_model.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:logger/logger.dart';
 
 import 'meals_states.dart';
 
@@ -14,7 +14,7 @@ class MealCubit extends Cubit<MealsStates> {
   MealCubit() : super(MealsInitState());
 
   final _api = DioHelper.instance;
-
+  var logger = Logger();
   static MealCubit get(context) => BlocProvider.of(context);
 
   // MealModel meal;
@@ -45,8 +45,7 @@ class MealCubit extends Cubit<MealsStates> {
             statusCode: value.statusCode));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetMealDetailsErrorState(e.toString()));
     });
   }
@@ -84,8 +83,7 @@ class MealCubit extends Cubit<MealsStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(AddFavMealErrorState(e.toString()));
     });
   }
@@ -132,8 +130,7 @@ class MealCubit extends Cubit<MealsStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetMealsErrorState(e.toString()));
     });
   }

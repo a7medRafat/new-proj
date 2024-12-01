@@ -2,18 +2,17 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
-import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/features/widgets/cards/orders/order_details/order_meal_card.dart';
+import 'package:jai/models/order_model.dart';
 
 class OrderDetailsWidget extends StatelessWidget {
-  const OrderDetailsWidget({super.key, this.languageCode});
+  const OrderDetailsWidget({super.key, this.languageCode, required this.order});
 
   final String? languageCode;
+  final OrderModel order;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = OrderCubit.get(context);
-    final order = cubit.order;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

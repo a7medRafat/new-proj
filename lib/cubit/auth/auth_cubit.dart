@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:logger/logger.dart';
 import 'package:quiver/strings.dart';
 
 import 'auth_states.dart';
@@ -17,7 +17,7 @@ class AuthCubit extends Cubit<AuthStates> {
   final _api = DioHelper.instance;
 
   static AuthCubit get(context) => BlocProvider.of(context);
-
+  var logger = Logger();
   UserModel? currentUser;
 
   Future<String?> getFCMToken() async {
@@ -70,8 +70,7 @@ class AuthCubit extends Cubit<AuthStates> {
           emit(RegisterErrorState(message ?? tr('server_error')));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(RegisterErrorState(e.toString()));
     });
   }
@@ -115,8 +114,7 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(LoginErrorState(e.toString()));
     });
   }
@@ -145,8 +143,7 @@ class AuthCubit extends Cubit<AuthStates> {
         emit(VerifyOtpErrorState(data['message'] ?? tr('server_error')));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(VerifyOtpErrorState(e.toString()));
     });
   }
@@ -169,8 +166,7 @@ class AuthCubit extends Cubit<AuthStates> {
         emit(ResendOtpErrorState(data['message'] ?? tr('server_error')));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(ResendOtpErrorState(e.toString()));
     });
   }
@@ -210,8 +206,7 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(ContactUsErrorState(e.toString()));
     });
   }
@@ -250,8 +245,7 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetProfileErrorState(e.toString()));
     });
   }
@@ -298,8 +292,7 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(UpdateProfileErrorState(e.toString()));
     });
   }
@@ -337,8 +330,7 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(UpdateProfileErrorState(e.toString()));
     });
   }
@@ -371,8 +363,7 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(UpdateFCMErrorState(e.toString()));
     });
   }
@@ -407,8 +398,7 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(LogoutErrorState(e.toString()));
     });
   }
@@ -445,8 +435,7 @@ class AuthCubit extends Cubit<AuthStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(DeleteAccountErrorState(e.toString()));
     });
   }

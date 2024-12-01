@@ -141,7 +141,7 @@ class _CartMealCardState extends State<CartMealCard> {
                           64.pw,
                           Expanded(
                             child: Text(
-                              '${widget.cartDetails.meal?.name ?? ' '} ${widget.cartDetails.sizeId != 0 ? '(${widget.cartDetails.size ?? ''})' : ''} \n(${_getMealPrice()} ${tr('rs')})',
+                              '${widget.cartDetails.meal?.name ?? ' '} ${widget.cartDetails.sizeId != 0 && widget.cartDetails.size != null ? '(${widget.cartDetails.size ?? ''})' : ''} \n(${_getMealPrice()} ${tr('rs')})',
                               style: Theme.of(context)
                                   .textTheme
                                   .labelLarge

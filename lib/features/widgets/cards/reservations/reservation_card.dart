@@ -8,24 +8,31 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/reservations/reservation_cubit.dart';
 import 'package:jai/features/screens/more/my_reservations/reservation_details_screen.dart';
 import 'package:jai/features/widgets/cards/base/status_card.dart';
+import 'package:jai/models/reservation_model.dart';
 
 class ReservationCard extends StatelessWidget {
   const ReservationCard(
-      {super.key, required this.statusBackgroundColor, this.statusTextStyle});
+      {super.key,
+      required this.statusBackgroundColor,
+      this.statusTextStyle,
+      required this.reservation});
 
   final TextStyle? statusTextStyle;
   final Color statusBackgroundColor;
+  final ReservationModel reservation;
 
   @override
   Widget build(BuildContext context) {
     final cubit = ReservationCubit.get(context);
-    final reservation = cubit.reservation;
     return InkWell(
       onTap: () => Navigator.push(
           context,
           CupertinoPageRoute(
               builder: (_) => BlocProvider<ReservationCubit>.value(
-                  value: cubit, child: const ReservationDetailsScreen()))),
+                  value: cubit,
+                  child: ReservationDetailsScreen(
+                    reservationId: reservation.id,
+                  )))),
       child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),

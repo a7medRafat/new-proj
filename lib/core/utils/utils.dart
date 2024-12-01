@@ -77,6 +77,12 @@ extension ImagePath on String {
   String get toSvg => 'assets/svg/$this.svg';
 }
 
+extension ImageExtension on num {
+  int cacheSize(BuildContext context) {
+    return (this * MediaQuery.of(context).devicePixelRatio).round();
+  }
+}
+
 class EmailChecker {
   static bool isNotValid(String email) {
     return !RegExp(

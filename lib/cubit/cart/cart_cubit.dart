@@ -1,5 +1,4 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
@@ -8,6 +7,7 @@ import 'package:jai/models/cart_counts_model.dart';
 import 'package:jai/models/cart_model.dart';
 import 'package:jai/models/coupon_model.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:logger/logger.dart';
 
 import 'cart_states.dart';
 
@@ -17,7 +17,7 @@ class CartCubit extends Cubit<CartStates> {
   CartCubit() : super(CartInitState());
 
   final _api = DioHelper.instance;
-
+  var logger = Logger();
   static CartCubit get(context) => BlocProvider.of(context);
 
   CartCountsModel? cartCounts;
@@ -74,8 +74,7 @@ class CartCubit extends Cubit<CartStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(AddToCartErrorState(e.toString()));
     });
   }
@@ -112,8 +111,7 @@ class CartCubit extends Cubit<CartStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(UpdateCartItemErrorState(e.toString()));
     });
   }
@@ -149,8 +147,7 @@ class CartCubit extends Cubit<CartStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(DeleteCartItemErrorState(e.toString()));
     });
   }
@@ -175,8 +172,6 @@ class CartCubit extends Cubit<CartStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        // cart = CartModel.fromJson(data['data']);
-        // appliedCoupon = CouponModel.fromJson(data['data']);
         emit(UpdateDeliveryTypeSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
         UserModel.deleteToken();
@@ -199,8 +194,7 @@ class CartCubit extends Cubit<CartStates> {
       }
     }).catchError((e, s) {
       // appliedCoupon = null;
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(UpdateDeliveryTypeErrorState(e.toString()));
     });
   }
@@ -246,8 +240,7 @@ class CartCubit extends Cubit<CartStates> {
       }
     }).catchError((e, s) {
       appliedCoupon = CouponModel();
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(ApplyCouponErrorState(e.toString()));
     });
   }
@@ -286,8 +279,7 @@ class CartCubit extends Cubit<CartStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(DeleteCouponErrorState(e.toString()));
     });
   }
@@ -335,8 +327,7 @@ class CartCubit extends Cubit<CartStates> {
       }
     }).catchError((e, s) {
       appliedCoupon = null;
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(CheckCouponErrorState(e.toString()));
     });
   }
@@ -375,8 +366,7 @@ class CartCubit extends Cubit<CartStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetCartCountsErrorState(e.toString()));
     });
   }
@@ -420,8 +410,7 @@ class CartCubit extends Cubit<CartStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetCartErrorState(e.toString()));
     });
   }

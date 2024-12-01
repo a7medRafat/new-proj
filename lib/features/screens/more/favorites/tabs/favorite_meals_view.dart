@@ -1,9 +1,8 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/meals/meal_cubit.dart';
 import 'package:jai/cubit/meals/meals_cubit.dart';
 import 'package:jai/cubit/meals/meals_states.dart';
@@ -11,8 +10,8 @@ import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 
-class FavouriteMealsView extends StatelessWidget {
-  const FavouriteMealsView({super.key});
+class favoriteMealsView extends StatelessWidget {
+  const favoriteMealsView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +29,7 @@ class FavouriteMealsView extends StatelessWidget {
       final MealsCubit cubit = MealsCubit.get(context);
       if (state is GetFavMealsLoadingState) {
         return Center(
-          child: Platform.isAndroid
-              ? const CircularProgressIndicator()
-              : const CupertinoActivityIndicator(),
+          child: const AppProgressBar(),
         );
       }
       if (cubit.favMeals?.isEmpty ?? true) {

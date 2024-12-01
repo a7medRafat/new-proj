@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/order_model.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:logger/logger.dart';
 
 import 'orders_states.dart';
 
@@ -14,7 +14,7 @@ class OrderCubit extends Cubit<OrdersStates> {
   OrderCubit(this.order) : super(OrdersInitState());
 
   final _api = DioHelper.instance;
-
+  var logger = Logger();
   static OrderCubit get(context) => BlocProvider.of(context);
 
   OrderModel order;
@@ -53,8 +53,7 @@ class OrderCubit extends Cubit<OrdersStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetOrderDetailsErrorState(e.toString()));
     });
   }
@@ -92,8 +91,7 @@ class OrderCubit extends Cubit<OrdersStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(CancelOrderErrorState(e.toString()));
     });
   }
@@ -131,8 +129,7 @@ class OrderCubit extends Cubit<OrdersStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(ConfirmArrivalErrorState(e.toString()));
     });
   }

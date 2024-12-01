@@ -1,5 +1,4 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
@@ -10,6 +9,7 @@ import 'package:jai/models/general_model.dart';
 import 'package:jai/models/settings_model.dart';
 import 'package:jai/models/slider_model.dart';
 import 'package:jai/models/user_model.dart';
+import 'package:logger/logger.dart';
 
 import 'general_states.dart';
 
@@ -21,7 +21,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
   final _api = DioHelper.instance;
 
   static GeneralCubit get(context) => BlocProvider.of(context);
-
+  var logger = Logger();
   List<GeneralModel>? generalsData;
   List<FaqModel>? faqs;
 
@@ -63,8 +63,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetDataErrorState(e.toString()));
     });
   }
@@ -94,8 +93,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetSettingsErrorState(e.toString()));
     });
   }
@@ -128,8 +126,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetFaqErrorState(e.toString()));
     });
   }
@@ -191,8 +188,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
             statusCode: value.statusCode));
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetCancelReasonsErrorState(e.toString()));
     });
   }
@@ -233,8 +229,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
         }
       }
     }).catchError((e, s) {
-      debugPrint(e.toString());
-      debugPrint(s.toString());
+      logger.e('error:$e message :$s');
       emit(GetCategoriesErrorState(e.toString()));
     });
   }

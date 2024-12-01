@@ -91,7 +91,7 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                   final CarsCubit cubit = CarsCubit.get(context);
                   if (state is GetCarsLoadingState ||
                       state is DeleteCarLoadingState) {
-                    return AppProgressBar();
+                    return const AppProgressBar();
                   } else {
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -108,6 +108,7 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                                   children: cubit.cars!
                                       .map(
                                         (car) => CarCard(
+                                          key: ValueKey(car.id),
                                           car: car,
                                           onTap: () {
                                             _selectedCar = car;

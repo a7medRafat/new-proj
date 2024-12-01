@@ -34,6 +34,7 @@ class CurrentReservationsView extends StatelessWidget {
                     create: (_) => ReservationCubit(reservation),
                     child: ReservationCard(
                       key: ValueKey(reservation.id),
+                      reservation: reservation,
                       statusTextStyle: Theme.of(context)
                           .textTheme
                           .bodyLarge

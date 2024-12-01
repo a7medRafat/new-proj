@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:collection/collection.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flrx_validator/flrx_validator.dart';
@@ -108,7 +106,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
         },
         builder: (context, state) {
           if (state is GetProfileLoadingState) {
-            return AppProgressBar();
+            return const AppProgressBar();
           }
           return LayoutBuilder(
             builder: (context, constraints) {
@@ -244,7 +242,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                 }
                               }, builder: (context, state) {
                                 if (state is GetDataLoadingState) {
-                                  return AppProgressBar();
+                                  return const AppProgressBar();
                                 }
                                 return SimpleDropDown<GeneralModel>(
                                   list:
@@ -282,9 +280,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                         }, builder: (context, state) {
                           if (state is UpdateProfileLoadingState) {
                             return Center(
-                              child: Platform.isAndroid
-                                  ? const CircularProgressIndicator()
-                                  : const CupertinoActivityIndicator(),
+                              child: const AppProgressBar(),
                             );
                           }
                           return CustomButton(

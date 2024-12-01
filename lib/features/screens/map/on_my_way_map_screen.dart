@@ -340,7 +340,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
         children: [
           _isLoading
               ? Center(
-                  child: AppProgressBar(),
+                  child: const AppProgressBar(),
                 )
               : _currentLocation != null
                   ? GoogleMap(

@@ -127,7 +127,7 @@ class _TimeWidgetState extends State<TimeWidget> {
                 },
                 builder: (context, state) {
                   if (state is GetDataLoadingState) {
-                    return AppProgressBar();
+                    return const AppProgressBar();
                   }
                   return Center(
                     child: SizedBox(

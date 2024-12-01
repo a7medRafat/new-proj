@@ -18,6 +18,7 @@ class FavoriteButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
+      key: ValueKey(super.key),
       iconSize: 20,
       onPressed: onPressed,
       icon: AnimatedSwitcher(
@@ -26,7 +27,7 @@ class FavoriteButton extends StatelessWidget {
           return ScaleTransition(scale: animation, child: child);
         },
         child: SvgPicture.asset(
-          isFavorite ? 'favourite_filled'.toSvg : 'favourite'.toSvg,
+          isFavorite ? 'favorite_filled'.toSvg : 'favorite'.toSvg,
           height: 12,
           width: 12,
           colorFilter: ColorFilter.mode(
@@ -34,7 +35,7 @@ class FavoriteButton extends StatelessWidget {
             BlendMode.srcIn,
           ),
           key: ValueKey(
-              isFavorite), // Ensures the widget rebuilds when the state changes.
+              super.key), // Ensures the widget rebuilds when the state changes.
           fit: BoxFit.cover,
         ),
       ),

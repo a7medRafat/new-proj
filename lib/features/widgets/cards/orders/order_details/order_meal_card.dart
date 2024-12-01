@@ -164,6 +164,13 @@ class MealDescScreenshot extends StatelessWidget {
                         fontWeight: FontWeight.w400),
                   ),
                 ),
+                if (isNotBlank(orderDetail.notes))
+                  Text(
+                    orderDetail.notes ?? '',
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w700),
+                  ),
               ],
             ),
           ],

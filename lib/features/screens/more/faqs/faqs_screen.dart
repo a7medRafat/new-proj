@@ -50,7 +50,7 @@ class _FaqsScreenState extends State<FaqsScreen> {
         builder: (context, state) {
           final GeneralCubit cubit = GeneralCubit.get(context);
           if (state is GetFaqLoadingState) {
-            return AppProgressBar();
+            return const AppProgressBar();
           }
           if (cubit.faqs?.isEmpty ?? true) {
             return Center(
