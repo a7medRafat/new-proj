@@ -112,7 +112,7 @@ class _MoreScreenState extends State<MoreScreen> {
                                   color: Theme.of(context).primaryColor,
                                 ),
                               ),
-                              16.pw,
+                              const SizedBox(width: 16),
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -126,7 +126,7 @@ class _MoreScreenState extends State<MoreScreen> {
                                                 Dimensions.FONT_SIZE_LARGE,
                                             fontWeight: FontWeight.w700),
                                   ),
-                                  10.ph,
+                                  const SizedBox(height: 10),
                                   Text(
                                     '+${cubit.currentUser?.phone}',
                                     textDirection: TextDirection.ltr,

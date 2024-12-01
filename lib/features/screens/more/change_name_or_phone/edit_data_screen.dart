@@ -172,7 +172,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                 //   ],
                                 // ).call,
                               ),
-                              12.ph,
+                              const SizedBox(height: 12),
                               InputFormField(
                                 controller: _nameController,
                                 above: true,
@@ -199,7 +199,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                   ],
                                 ).call,
                               ),
-                              12.ph,
+                              const SizedBox(height: 12),
                               InputFormField(
                                 above: true,
                                 readOnly: true,
@@ -233,7 +233,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                 //   ],
                                 // ).call,
                               ),
-                              12.ph,
+                              const SizedBox(height: 12),
                               BlocConsumer<GeneralCubit, GeneralStates>(
                                   listener: (context, state) {
                                 if (state is GetDataErrorState) {

@@ -148,7 +148,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                     ? SpecialLabel()
                                     : const SizedBox.shrink()),
                       ]),
-                      12.pw,
+                      const SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -163,7 +163,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                     maxLine: 1,
                                   ),
                                 ),
-                                8.pw,
+                                const SizedBox(width: 8),
                                 if (!widget.fromMap)
                                   Container(
                                     width: 30,
@@ -186,11 +186,11 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                   ),
                               ],
                             ),
-                            8.ph,
+                            const SizedBox(height: 8),
                             Row(
                               children: [
                                 // SvgPicture.asset('clock'.toSvg),
-                                // 4.pw,
+                                // const SizedBox(width: 4),
                                 // Text(
                                 //   '${widget.branch.processingTime} ${tr('minute')}',
                                 //   style: Theme.of(context)
@@ -203,7 +203,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                 // ),
                                 // 14.pw,
                                 SvgPicture.asset('location'.toSvg),
-                                4.pw,
+                                const SizedBox(width: 4),
                                 Text(
                                   '${_distance.toStringAsFixed(2)} ${tr('km')}',
                                   style: Theme.of(context)
@@ -216,7 +216,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                 ),
                               ],
                             ),
-                            8.ph,
+                            const SizedBox(height: 8),
                             Row(
                               children: [
                                 // RatingBar(
@@ -236,7 +236,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                 //       const EdgeInsets.symmetric(horizontal: 1),
                                 //   onRatingUpdate: (rating) {},
                                 // ),
-                                // 4.pw,
+                                // const SizedBox(width: 4),
                                 // Text(
                                 //   '(${branchCubit.branch.ratesCount ?? 0})',
                                 //   style: Theme.of(context)
@@ -247,7 +247,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                 //               Dimensions.FONT_SIZE_EXTRA_SMALL,
                                 //           fontWeight: FontWeight.w400),
                                 // ),
-                                // 12.pw,
+                                // const SizedBox(width: 12),
                                 Row(
                                   children: [
                                     if (branch.carDelivering ?? false) ...{
@@ -256,7 +256,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                         width: 14,
                                         height: 14,
                                       ),
-                                      6.pw,
+                                      const SizedBox(width: 6),
                                     },
                                     if (branch.tableBooking ?? false) ...{
                                       SvgPicture.asset(
@@ -264,14 +264,14 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                         width: 14,
                                         height: 14,
                                       ),
-                                      6.pw,
+                                      const SizedBox(width: 6),
                                     },
                                     SvgPicture.asset(
                                       'restaurant'.toSvg,
                                       width: 14,
                                       height: 14,
                                     ),
-                                    6.pw,
+                                    const SizedBox(width: 6),
                                   ],
                                 ),
                               ],

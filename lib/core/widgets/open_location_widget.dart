@@ -30,7 +30,7 @@ class OpenLocationWidget extends StatelessWidget {
                   fontWeight: FontWeight.w800),
               textAlign: TextAlign.center,
             ),
-            8.ph,
+            const SizedBox(height: 8),
             Text(
               tr('location_validation'),
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
@@ -38,7 +38,7 @@ class OpenLocationWidget extends StatelessWidget {
                   fontWeight: FontWeight.w500),
               textAlign: TextAlign.center,
             ),
-            24.ph,
+            const SizedBox(height: 24),
             CustomButton(
               onTap: onClick,
               title: tr('get_location'),

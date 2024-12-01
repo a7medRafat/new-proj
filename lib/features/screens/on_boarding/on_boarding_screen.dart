@@ -157,7 +157,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                         activeColor: Theme.of(context).cardColor,
                       ),
                     ),
-                    32.ph,
+                    const SizedBox(height: 32),
                     InkWell(
                       onTap: () async {
                         if (indicatorIndex == 2) {

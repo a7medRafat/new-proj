@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/base/details_row.dart';
 import 'package:jai/models/cart_model.dart';
 import 'package:jai/models/coupon_model.dart';
@@ -43,7 +42,7 @@ class CartPriceDetailsWidget extends StatelessWidget {
               fontSize: Dimensions.FONT_SIZE_DEFAULT,
               fontWeight: FontWeight.w700),
         ),
-        6.ph,
+        const SizedBox(height: 6),
         DetailsRow(
           title: tr('product_price'),
           data: '${cart?.paymentSummary?.price ?? 0} ${tr('rs')}',

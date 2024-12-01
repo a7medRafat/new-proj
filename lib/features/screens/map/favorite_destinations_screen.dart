@@ -296,7 +296,7 @@ class _favoriteDestinationsScreenState
                                         children: [
                                           SvgPicture.asset(
                                               'location_icon'.toSvg),
-                                          7.pw,
+                                          const SizedBox(width: 7),
                                           Expanded(
                                               child: Text(
                                                   prediction.description ?? ""))
@@ -335,7 +335,7 @@ class _favoriteDestinationsScreenState
                                           children: [
                                             SvgPicture.asset(
                                                 'location_tap'.toSvg),
-                                            10.pw,
+                                            const SizedBox(width: 10),
                                             Text(
                                               tr('select_location_map'),
                                               style: Theme.of(context)
@@ -407,7 +407,7 @@ class _favoriteDestinationsScreenState
                                 ],
                               ),
                             ),
-                            24.ph,
+                            const SizedBox(height: 24),
                           ],
                         ),
                         CustomButton(

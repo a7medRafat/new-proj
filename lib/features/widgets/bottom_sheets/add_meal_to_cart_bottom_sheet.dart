@@ -244,7 +244,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                         errorWidget: (context, url, error) =>
                                             const Icon(Icons.error),
                                       ),
-                                      12.pw,
+                                      const SizedBox(width: 12),
                                       Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
@@ -260,7 +260,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                     fontWeight:
                                                         FontWeight.w700),
                                           ),
-                                          6.ph,
+                                          const SizedBox(height: 6),
                                           Row(
                                             children: [
                                               Text(
@@ -299,7 +299,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                           0 &&
                                                       _selectedSize !=
                                                           null)) ...{
-                                                4.pw,
+                                                const SizedBox(width: 4),
                                                 Text(
                                                   '${_selectedSize?.offerPrice ?? _meal?.offerPrice} ${tr('rs')}',
                                                   style: Theme.of(context)
@@ -402,7 +402,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                            // 24.ph,
+                                            // const SizedBox(height: 24),
                                             if (isNotBlank(_meal?.note)) ...{
                                               Text(
                                                 tr('desc'),
@@ -415,7 +415,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                         fontWeight:
                                                             FontWeight.w700),
                                               ),
-                                              8.ph,
+                                              const SizedBox(height: 8),
                                               Text(
                                                 _meal?.note ?? '',
                                                 style: Theme.of(context)
@@ -442,7 +442,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                           FontWeight.w700),
                                             ),
 
-                                            8.ph,
+                                            const SizedBox(height: 8),
                                             Text(
                                               _meal?.processingTime
                                                       ?.toString() ??
@@ -474,7 +474,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                 sizes: _meal?.sizes ?? [],
                                                 selectedSize: _selectedSize,
                                               ),
-                                              24.ph,
+                                              const SizedBox(height: 24),
                                             },
                                             if (_meal?.extras?.isNotEmpty ??
                                                 false) ...{
@@ -501,7 +501,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                 selectedExtras: _selectedExtras,
                                                 extras: _meal?.extras ?? [],
                                               ),
-                                              24.ph,
+                                              const SizedBox(height: 24),
                                             },
                                             if (cubit.orderTogetherMeals
                                                     ?.isNotEmpty ??
@@ -517,7 +517,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                         fontWeight:
                                                             FontWeight.w700),
                                               ),
-                                              8.ph,
+                                              const SizedBox(height: 8),
                                               SizedBox(
                                                 height: 220,
                                                 child: ListView(
@@ -566,7 +566,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                       [],
                                                 ),
                                               ),
-                                              24.ph,
+                                              const SizedBox(height: 24),
                                             },
                                             InputFormField(
                                               above: true,
@@ -589,7 +589,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                               onChanged: (notes) =>
                                                   _notes = notes,
                                             ),
-                                            24.ph,
+                                            const SizedBox(height: 24),
                                           ],
                                         ),
                                       ),
@@ -602,7 +602,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                             horizontal: 20),
                                         child: Column(
                                           children: [
-                                            24.ph,
+                                            const SizedBox(height: 24),
                                             Row(
                                               children: [
                                                 Text(

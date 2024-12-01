@@ -277,7 +277,7 @@ class _OTPScreenState extends State<OTPScreen> {
                                           fontSize: Dimensions.FONT_SIZE_SMALL,
                                           fontWeight: FontWeight.w400),
                                 ),
-                                12.pw,
+                                const SizedBox(width: 12),
                               ],
                             ),
                           ),

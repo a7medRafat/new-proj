@@ -158,7 +158,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     fontSize:
                                         Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
                                     fontWeight: FontWeight.w700)),
-                        WidgetSpan(child: 4.pw),
+                        WidgetSpan(child: const SizedBox(width: 4)),
                         TextSpan(
                             text: 'ツ',
                             style: Theme.of(context)
@@ -170,7 +170,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     fontWeight: FontWeight.w400)),
                       ],
                     )),
-                    8.ph,
+                    const SizedBox(height: 8),
                     Text.rich(
                       TextSpan(
                         children: [
@@ -183,7 +183,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           //             fontSize:
                           //                 Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
                           //             fontWeight: FontWeight.w700)),
-                          // WidgetSpan(child: 4.pw),
+                          // WidgetSpan(child: const SizedBox(width: 4)),
                           TextSpan(
                               text: tr('sign_continue'),
                               style: Theme.of(context)
@@ -196,7 +196,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       ),
                     ),
-                    18.ph,
+                    const SizedBox(height: 18),
                     InputFormField(
                       above: true,
                       isPhone: true,
@@ -274,7 +274,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             if (_hasBiometricLogin &&
                                 isNotBlank(_prefs?.getString('token'))) ...{
-                              10.pw,
+                              const SizedBox(width: 10),
                               Expanded(
                                 flex: 1,
                                 child: InkWell(
@@ -299,7 +299,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         );
                       },
                     ),
-                    30.ph,
+                    const SizedBox(height: 30),
                     Center(
                       child: TextButton(
                         onPressed: () => Navigator.push(
@@ -321,7 +321,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                           fontSize:
                                               Dimensions.FONT_SIZE_DEFAULT,
                                           fontWeight: FontWeight.w400)),
-                              WidgetSpan(child: 4.pw),
+                              WidgetSpan(child: const SizedBox(width: 4)),
                               TextSpan(
                                   text: tr('create_account'),
                                   style: Theme.of(context)
@@ -359,7 +359,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                           fontSize:
                                               Dimensions.FONT_SIZE_DEFAULT,
                                           fontWeight: FontWeight.w400)),
-                              WidgetSpan(child: 4.pw),
+                              WidgetSpan(child: const SizedBox(width: 4)),
                               TextSpan(
                                   text: tr('contact_us'),
                                   style: Theme.of(context)

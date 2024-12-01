@@ -62,7 +62,7 @@ class OrderCard extends StatelessWidget {
                             fontWeight: FontWeight.w400),
                         overflow: TextOverflow.ellipsis,
                       ),
-                      4.ph,
+                      const SizedBox(height: 4),
                       Text(
                         '${tr('order_number')}: #${order.id}',
                         style: Theme.of(context)
@@ -72,7 +72,7 @@ class OrderCard extends StatelessWidget {
                                 fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
                                 fontWeight: FontWeight.w400),
                       ),
-                      4.ph,
+                      const SizedBox(height: 4),
                       Text(
                         order.date ?? '',
                         style: Theme.of(context)
@@ -85,7 +85,7 @@ class OrderCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                8.pw,
+                const SizedBox(width: 8),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
@@ -93,7 +93,7 @@ class OrderCard extends StatelessWidget {
                       Row(
                         children: [
                           SvgPicture.asset('green_dot'.toSvg),
-                          4.pw,
+                          const SizedBox(width: 4),
                           Text(
                             order.status ?? '',
                             style: Theme.of(context)
@@ -114,7 +114,7 @@ class OrderCard extends StatelessWidget {
                       ),
                   ],
                 ),
-                8.pw,
+                const SizedBox(width: 8),
               ],
             ),
           ),

@@ -64,7 +64,7 @@ class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
                   textAlign: TextAlign.center,
                 ),
                 if (widget.isReservation) ...{
-                  14.ph,
+                  const SizedBox(height: 14),
                   Text(
                     tr('table_reserved_successfully',
                         namedArgs: {'members': widget.members ?? ''}),

@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/custom_packages/easy_date_timeline/easy_date_timeline.dart';
 
 class DateWidget extends StatelessWidget {
@@ -21,7 +20,7 @@ class DateWidget extends StatelessWidget {
               fontSize: Dimensions.FONT_SIZE_DEFAULT,
               fontWeight: FontWeight.w700),
         ),
-        12.pw,
+        const SizedBox(width: 12),
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(

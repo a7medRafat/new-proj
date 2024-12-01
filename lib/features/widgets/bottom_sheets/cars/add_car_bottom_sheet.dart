@@ -224,7 +224,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                         ),
                       ],
                     ),
-                    4.ph,
+                    const SizedBox(height: 4),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: Column(
@@ -248,7 +248,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                               ],
                             ).call,
                           ),
-                          12.ph,
+                          const SizedBox(height: 12),
                           // SimpleDropDown<int>(
                           //   list: [1, 2, 3, 4, 5, 6],
                           //   above: true,
@@ -283,7 +283,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                             ).call,
                           ),
 
-                          12.ph,
+                          const SizedBox(height: 12),
                           Row(
                             children: [
                               Text(
@@ -307,7 +307,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                               ),
                             ],
                           ),
-                          4.ph,
+                          const SizedBox(height: 4),
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -364,7 +364,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                               ),
                             ],
                           ),
-                          12.ph,
+                          const SizedBox(height: 12),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -404,7 +404,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                               ),
                             ],
                           ),
-                          4.ph,
+                          const SizedBox(height: 4),
                           _images.isEmpty
                               ? InkWell(
                                   onTap: _putMultiImage,
@@ -427,7 +427,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                         ),
                                       ),
                                     },
-                                    10.pw,
+                                    const SizedBox(width: 10),
                                     Expanded(
                                       child: SizedBox(
                                         height: 48.h,
@@ -443,7 +443,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                                   _removeSelectedImage(i),
                                               child: Row(
                                                 children: [
-                                                  7.pw,
+                                                  const SizedBox(width: 7),
                                                   Stack(
                                                     children: [
                                                       ClipRRect(
@@ -469,7 +469,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                                       )
                                                     ],
                                                   ),
-                                                  7.pw,
+                                                  const SizedBox(width: 7),
                                                 ],
                                               ),
                                             );
@@ -479,9 +479,9 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                     ),
                                   ],
                                 ),
-                          10.ph,
+                          const SizedBox(height: 10),
                           if (_imagesNotSet) ...{
-                            8.ph,
+                            const SizedBox(height: 8),
                             Text(
                               tr('car_images_validation'),
                               style: Theme.of(context)
@@ -492,19 +492,19 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                       fontWeight: FontWeight.w400),
                             ),
                           },
-                          20.ph,
+                          const SizedBox(height: 20),
                           state is AddCarLoadingState
                               ? Center(
                                   child: const AppProgressBar(),
                                 )
                               : Column(
                                   children: [
-                                    20.ph,
+                                    const SizedBox(height: 20),
                                     CustomButton(
                                       onTap: _submit,
                                       title: tr('save'),
                                     ),
-                                    8.ph,
+                                    const SizedBox(height: 8),
                                     CustomButton(
                                       onTap: () => Navigator.pop(context),
                                       title: tr('cancel'),
@@ -518,7 +518,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                                   Dimensions.FONT_SIZE_LARGE,
                                               fontWeight: FontWeight.w700),
                                     ),
-                                    20.ph,
+                                    const SizedBox(height: 20),
                                   ],
                                 ),
                         ],

@@ -67,14 +67,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                       fontWeight: FontWeight.w400),
                 ),
-                4.pw,
+                const SizedBox(width: 4),
                 Text(
                   '#${order.id}',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                       fontWeight: FontWeight.w700),
                 ),
-                12.pw,
+                const SizedBox(width: 12),
                 Row(
                   textDirection: Directionality.of(
                       context), // This respects the current locale's direction
@@ -98,12 +98,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               ],
             ),
           ),
-          24.ph,
+          const SizedBox(height: 24),
           BlocProvider<BranchCubit>(
               create: (_) => BranchCubit(),
               child: OrderDetailRestaurantWidget(
                   orderStatus: order.statusId ?? 1, branch: order.branch!)),
-          24.ph,
+          const SizedBox(height: 24),
           CustomDataRow(
             title: tr('status'),
             tileWidget: StatusCard(
@@ -135,7 +135,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             ),
             isLast: true,
           ),
-          12.ph,
+          const SizedBox(height: 12),
           CustomDataRow(
             title: tr('preparing_time'),
             tileWidget: StatusCard(
@@ -147,16 +147,16 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             ),
             isLast: true,
           ),
-          12.ph,
+          const SizedBox(height: 12),
           if (order.deliveryTypeId == 2 && order.car != null) ...{
             CarDetailsWidget(car: order.car!),
-            24.ph,
+            const SizedBox(height: 24),
           },
           OrderDetailsWidget(
             languageCode: languageCode,
             order: cubit.order,
           ),
-          24.ph,
+          const SizedBox(height: 24),
           PriceDetailsWidget(languageCode: languageCode, order: cubit.order),
         ],
       ),
@@ -218,12 +218,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                             builder: (_) => const YourDestinationScreen())),
                     child: SvgPicture.asset('route'.toSvg))
                 : const SizedBox.shrink(),
-            // 8.pw,
+            // const SizedBox(width: 8),
             // InkWell(
             // onTap: () => Navigator.push(context,
             //     CupertinoPageRoute(builder: (_) => const MapScreen())),
             // child: SvgPicture.asset('map'.toSvg)),
-            8.pw,
+            const SizedBox(width: 8),
             BlocBuilder<NotificationsCubit, NotificationsState>(
               buildWhen: (previous, current) =>
                   current.isError || current.isLoaded,
@@ -249,7 +249,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 );
               },
             ),
-            8.pw,
+            const SizedBox(width: 8),
           ],
         ),
         body: BlocConsumer<OrderCubit, OrdersStates>(
@@ -294,21 +294,21 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                             fontSize: Dimensions.FONT_SIZE_DEFAULT,
                             fontWeight: FontWeight.w400),
                       ),
-                      4.pw,
+                      const SizedBox(width: 4),
                       Text(
                         '${order.id}',
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_DEFAULT,
                             fontWeight: FontWeight.w700),
                       ),
-                      12.pw,
+                      const SizedBox(width: 12),
                       SvgPicture.asset(
                         'clock'.toSvg,
                         color: Theme.of(context).colorScheme.secondary,
                         height: 16,
                         width: 16,
                       ),
-                      4.pw,
+                      const SizedBox(width: 4),
                       Text(
                         order.date ?? '',
                         // '06/11/2023 9.00 ${tr('am')}',
@@ -319,7 +319,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ],
                   ),
                 ),
-                24.ph,
+                const SizedBox(height: 24),
                 BlocProvider<BranchCubit>(
                   create: (_) => BranchCubit(),
                   child: OrderDetailRestaurantWidget(
@@ -328,7 +328,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       // isHistory: order.statusId != 1 && order.statusId != 2,
                       onShare: _takeAndShareScreenshot),
                 ),
-                24.ph,
+                const SizedBox(height: 24),
                 CustomDataRow(
                   title: tr('status'),
                   tileWidget: StatusCard(
@@ -363,7 +363,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ),
                   isLast: true,
                 ),
-                12.ph,
+                const SizedBox(height: 12),
                 CustomDataRow(
                   title: tr('preparing_time'),
                   tileWidget: StatusCard(
@@ -375,10 +375,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ),
                   isLast: true,
                 ),
-                12.ph,
+                const SizedBox(height: 12),
                 if (order.deliveryTypeId == 2 && order.car != null) ...{
                   CarDetailsWidget(car: order.car!),
-                  24.ph,
+                  const SizedBox(height: 24),
                 },
                 if (state is GetOrderDetailsLoadingState) ...{
                   Padding(
@@ -390,7 +390,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     languageCode: context.locale.languageCode,
                     order: cubit.order,
                   ),
-                  24.ph,
+                  const SizedBox(height: 24),
                   PriceDetailsWidget(order: order),
                   if ((order.statusId == 1
                       // || order.statusId == 2
@@ -448,7 +448,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                         order.deliveryTypeId == 1) &&
                                     !(order.arrived ?? false) &&
                                     order.car != null)
-                                  10.pw,
+                                  const SizedBox(width: 10),
                                 Expanded(
                                   child: CustomButton(
                                     onTap: () async {
@@ -480,7 +480,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                 ),
                               ],
                             ),
-                            12.ph,
+                            const SizedBox(height: 12),
                             Text(
                               tr('refund_not_available'),
                               style: Theme.of(context)

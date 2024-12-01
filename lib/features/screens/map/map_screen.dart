@@ -191,7 +191,7 @@ class _MapScreenState extends State<MapScreen> {
                         ),
                       ],
                     ),
-                    20.ph,
+                    const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: GooglePlaceAutoCompleteTextField(
@@ -228,7 +228,7 @@ class _MapScreenState extends State<MapScreen> {
                             child: Row(
                               children: [
                                 SvgPicture.asset('location_icon'.toSvg),
-                                7.pw,
+                                const SizedBox(width: 7),
                                 Expanded(
                                     child: Text(prediction.description ?? ""))
                               ],
@@ -319,7 +319,7 @@ class _MapScreenState extends State<MapScreen> {
                               Navigator.pop(context, _selectedLocation),
                           title: tr('confirm'),
                         ),
-                        32.ph,
+                        const SizedBox(height: 32),
                       ],
                     ),
                   ),

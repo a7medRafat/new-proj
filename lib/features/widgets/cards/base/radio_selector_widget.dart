@@ -44,7 +44,7 @@ class RadioSelectorWidget extends StatelessWidget {
                         color: selected
                             ? Theme.of(context).colorScheme.secondary
                             : null),
-                    8.pw,
+                    const SizedBox(width: 8),
                     Text(
                       title,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -54,7 +54,7 @@ class RadioSelectorWidget extends StatelessWidget {
                   ],
                 ),
           if (price != null) ...{
-            8.pw,
+            const SizedBox(width: 8),
             Text(
               '(+$price ${tr('rs')})',
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(

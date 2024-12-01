@@ -67,7 +67,7 @@ class _CancelReservationBottomSheetState
                 child: Row(
                   children: [
                     SvgPicture.asset('cancel'.toSvg),
-                    6.pw,
+                    const SizedBox(width: 6),
                     Text(
                       tr('cancel_reason'),
                       textAlign: TextAlign.center,
@@ -82,7 +82,7 @@ class _CancelReservationBottomSheetState
             ],
           ),
           const Divider(),
-          12.ph,
+          const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
@@ -130,7 +130,7 @@ class _CancelReservationBottomSheetState
                                   selected: _selectedOption == reason.id,
                                   id: reason.id!,
                                 ),
-                                10.ph,
+                                const SizedBox(height: 10),
                               ],
                             ),
                           )
@@ -139,7 +139,7 @@ class _CancelReservationBottomSheetState
                   },
                 ),
                 if (_validation) ...{
-                  12.ph,
+                  const SizedBox(height: 12),
                   Text(
                     tr('select_reason'),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -202,7 +202,7 @@ class _CancelReservationBottomSheetState
                             title: tr('confirm'),
                           ),
                         ),
-                        12.pw,
+                        const SizedBox(width: 12),
                         Expanded(
                           child: CustomButton(
                             onTap: () => Navigator.pop(context, false),

@@ -59,7 +59,7 @@ class CarCard extends StatelessWidget {
                         'delete'.toSvg,
                         color: Theme.of(context).cardColor,
                       ),
-                      6.ph,
+                      const SizedBox(height: 6),
                       Text(
                         tr('delete'),
                         style: Theme.of(context)
@@ -112,7 +112,7 @@ class CarCard extends StatelessWidget {
                     const CupertinoActivityIndicator(),
                 errorWidget: (context, url, error) => const Icon(Icons.error),
               ),
-              16.pw,
+              const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   children: [
@@ -129,7 +129,7 @@ class CarCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    4.ph,
+                    const SizedBox(height: 4),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.end,
@@ -162,7 +162,7 @@ class CarCard extends StatelessWidget {
                           ),
                       ],
                     ),
-                    12.ph,
+                    const SizedBox(height: 12),
                   ],
                 ),
               ),

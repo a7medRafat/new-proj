@@ -4,7 +4,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/reservations/reservation_cubit.dart';
 import 'package:jai/features/screens/more/my_reservations/reservation_details_screen.dart';
 import 'package:jai/features/widgets/cards/base/status_card.dart';
@@ -80,7 +79,7 @@ class ReservationCard extends StatelessWidget {
                     errorWidget: (context, url, error) =>
                         const Icon(Icons.error),
                   ),
-                  12.pw,
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,7 +93,7 @@ class ReservationCard extends StatelessWidget {
                                   fontSize: Dimensions.FONT_SIZE_SMALL,
                                   fontWeight: FontWeight.w400),
                         ),
-                        4.ph,
+                        const SizedBox(height: 4),
                         Text(
                           '${tr('members_count')}: ${reservation.membersCount}',
                           style: Theme.of(context)
@@ -104,7 +103,7 @@ class ReservationCard extends StatelessWidget {
                                   fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
                                   fontWeight: FontWeight.w400),
                         ),
-                        4.ph,
+                        const SizedBox(height: 4),
                         Text(
                           reservation.date ?? '',
                           style: Theme.of(context)
@@ -120,7 +119,7 @@ class ReservationCard extends StatelessWidget {
                 ],
               ),
             ),
-            8.pw,
+            const SizedBox(width: 8),
             StatusCard(
               title: reservation.status ?? '',
               textStyle: statusTextStyle,

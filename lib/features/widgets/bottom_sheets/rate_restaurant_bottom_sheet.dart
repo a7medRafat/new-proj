@@ -69,14 +69,14 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Column(
                   children: [
-                    4.ph,
+                    const SizedBox(height: 4),
                     Text(
                       tr('rate_store'),
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
                           fontWeight: FontWeight.w700),
                     ),
-                    18.ph,
+                    const SizedBox(height: 18),
                     RatingBar(
                       initialRating: 3,
                       direction: Axis.horizontal,
@@ -120,7 +120,7 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
                   ? AppProgressBar()
                   : Row(
                       children: [
-                        20.pw,
+                        const SizedBox(width: 20),
                         Expanded(
                           child: CustomButton(
                             onTap: () {
@@ -133,7 +133,7 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
                             title: tr('rating'),
                           ),
                         ),
-                        12.pw,
+                        const SizedBox(width: 12),
                         Expanded(
                           child: CustomButton(
                             onTap: () => Navigator.pop(context),
@@ -147,7 +147,7 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
                                     fontWeight: FontWeight.w700),
                           ),
                         ),
-                        20.pw,
+                        const SizedBox(width: 20),
                       ],
                     ),
               38.ph,

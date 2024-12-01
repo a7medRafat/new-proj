@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/orders/order_details/order_meal_card.dart';
 import 'package:jai/models/order_model.dart';
 
@@ -22,7 +21,7 @@ class OrderDetailsWidget extends StatelessWidget {
               fontSize: Dimensions.FONT_SIZE_DEFAULT,
               fontWeight: FontWeight.w700),
         ),
-        12.ph,
+        const SizedBox(height: 12),
         ...?order.details?.map(
           (detail) => OrderMealCard(
             languageCode: languageCode,

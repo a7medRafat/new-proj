@@ -101,7 +101,7 @@ class _TimeWidgetState extends State<TimeWidget> {
             ),
           ],
         ),
-        12.pw,
+        const SizedBox(width: 12),
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(12),
@@ -148,7 +148,7 @@ class _TimeWidgetState extends State<TimeWidget> {
                   );
                 },
               ),
-              24.ph,
+              const SizedBox(height: 24),
               SizedBox(
                 height: 28,
                 child: ListView(

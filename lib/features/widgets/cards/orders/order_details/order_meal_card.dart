@@ -86,14 +86,14 @@ class MealDesc extends StatelessWidget {
                     fontWeight: FontWeight.w400),
                 overflow: TextOverflow.ellipsis,
               ),
-              4.ph,
+              const SizedBox(height: 4),
               Text(
                 '${tr('quantity')}: ${orderDetail.quantity ?? 0}',
                 style: Theme.of(context).textTheme.displayMedium?.copyWith(
                     fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
                     fontWeight: FontWeight.w400),
               ),
-              4.ph,
+              const SizedBox(height: 4),
               ...?orderDetail.extras?.map(
                 (extra) => Text(
                   extra.name ?? '',
@@ -148,14 +148,14 @@ class MealDescScreenshot extends StatelessWidget {
                       fontWeight: FontWeight.w400),
                   overflow: TextOverflow.ellipsis,
                 ),
-                4.ph,
+                const SizedBox(height: 4),
                 Text(
                   '${tr('quantity')}: ${orderDetail.quantity ?? 0}',
                   style: Theme.of(context).textTheme.displayMedium?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
                       fontWeight: FontWeight.w400),
                 ),
-                4.ph,
+                const SizedBox(height: 4),
                 ...?orderDetail.extras?.map(
                   (extra) => Text(
                     extra.name ?? '',

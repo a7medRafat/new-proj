@@ -91,7 +91,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                                     fontSize:
                                         Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
                                     fontWeight: FontWeight.w700)),
-                        WidgetSpan(child: 4.pw),
+                        WidgetSpan(child: const SizedBox(width: 4)),
                         TextSpan(
                             text: tr('dear_user'),
                             style: Theme.of(context)
@@ -104,7 +104,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                       ],
                     ),
                   ),
-                  10.ph,
+                  const SizedBox(height: 10),
                   Text(
                     tr('add_problem'),
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -144,7 +144,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                     //   ],
                     // ).call,
                   ),
-                  12.ph,
+                  const SizedBox(height: 12),
                   InputFormField(
                     above: true,
                     isShowRequired: true,
@@ -172,7 +172,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                       ],
                     ).call,
                   ),
-                  12.ph,
+                  const SizedBox(height: 12),
                   InputFormField(
                     above: true,
                     isShowRequired: true,
@@ -200,7 +200,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                       ],
                     ).call,
                   ),
-                  12.ph,
+                  const SizedBox(height: 12),
                   InputFormField(
                     above: true,
                     isShowRequired: true,
@@ -259,7 +259,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                                     ?.copyWith(
                                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                         fontWeight: FontWeight.w400)),
-                            WidgetSpan(child: 4.pw),
+                            WidgetSpan(child: const SizedBox(width: 4)),
                             TextSpan(
                                 text: tr('login_now'),
                                 style: Theme.of(context)
@@ -277,7 +277,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                 ],
               ),
             ),
-            20.ph,
+            const SizedBox(height: 20),
             Center(
               child: SvgPicture.asset(
                 'logo'.toSvg,

@@ -84,7 +84,7 @@ class ReorderCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
 
-                        // 8.ph,
+                        // const SizedBox(height: 8),
                         // Row(
                         //   children: [
                         //     Text(
@@ -96,9 +96,9 @@ class ReorderCard extends StatelessWidget {
                         //               fontSize: Dimensions.FONT_SIZE_SMALL,
                         //               fontWeight: FontWeight.w700),
                         //     ),
-                        //     16.pw,
+                        //     const SizedBox(width: 16),
                         //     SvgPicture.asset('clock'.toSvg),
-                        //     4.pw,
+                        //     const SizedBox(width: 4),
                         //     Text(
                         //       '${order.processingTime ?? 0} ${tr('minute')}',
                         //       style: Theme.of(context)
@@ -112,7 +112,7 @@ class ReorderCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  // 8.pw,
+                  // const SizedBox(width: 8),
                   // IconContainer(
                   //   onTap: () {},
                   //   height: 22,
@@ -120,7 +120,7 @@ class ReorderCard extends StatelessWidget {
                   //   iconPath: 'plus'.toSvg,
                   //   color: Theme.of(context).colorScheme.secondary,
                   // ),
-                  8.pw,
+                  const SizedBox(width: 8),
                 ],
               ),
             ),

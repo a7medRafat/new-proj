@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/base/details_row.dart';
 import 'package:jai/features/widgets/custom_packages/divider/half_and_quarter_divider.dart';
 import 'package:jai/models/reservation_model.dart';
@@ -68,7 +67,7 @@ class ReservationDetailsWidget extends StatelessWidget {
           languageCode: languageCode,
           dataAssetPath: 'note',
         ),
-        12.ph,
+        const SizedBox(height: 12),
         Text(
           tr('customer_details'),
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(

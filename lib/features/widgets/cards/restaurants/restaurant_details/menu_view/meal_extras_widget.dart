@@ -31,7 +31,7 @@ class MealExtrasWidget extends StatelessWidget {
                   fontSize: Dimensions.FONT_SIZE_DEFAULT,
                   fontWeight: FontWeight.w700),
             ),
-            4.pw,
+            const SizedBox(width: 4),
             Text(
               tr('optional'),
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
@@ -47,7 +47,7 @@ class MealExtrasWidget extends StatelessWidget {
               fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
               fontWeight: FontWeight.w400),
         ),
-        12.ph,
+        const SizedBox(height: 12),
         ...extras.map(
           (extra) => Column(
             children: [
@@ -59,7 +59,7 @@ class MealExtrasWidget extends StatelessWidget {
                 selected: selectedExtras.contains(extra),
                 id: extra.id!,
               ),
-              10.ph,
+              const SizedBox(height: 10),
             ],
           ),
         ),

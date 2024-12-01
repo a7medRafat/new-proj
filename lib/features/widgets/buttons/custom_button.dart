@@ -71,7 +71,7 @@ class CustomButton extends StatelessWidget {
                 width: 24,
                 color: assetColor,
               ),
-              8.pw,
+              const SizedBox(width: 8),
             },
             Text(
               title,

@@ -53,7 +53,7 @@ class _FaqCardState extends State<FaqCard> {
                           width: 20,
                           color: Theme.of(context).colorScheme.surface,
                         ),
-                        12.pw,
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Text(
                             widget.faq.question ?? '',
@@ -69,7 +69,7 @@ class _FaqCardState extends State<FaqCard> {
                       ],
                     ),
                   ),
-                  12.pw,
+                  const SizedBox(width: 12),
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 350),
                     transitionBuilder: (child, anim) => RotationTransition(

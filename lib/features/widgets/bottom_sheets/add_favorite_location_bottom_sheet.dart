@@ -96,7 +96,7 @@ class _AddfavoriteLocationBottomSheetState
                           child: Row(
                             children: [
                               SvgPicture.asset('location_circle'.toSvg),
-                              12.pw,
+                              const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
                                   widget.name,
@@ -110,7 +110,7 @@ class _AddfavoriteLocationBottomSheetState
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
-                              10.pw,
+                              const SizedBox(width: 10),
                             ],
                           ),
                         ),
@@ -118,7 +118,7 @@ class _AddfavoriteLocationBottomSheetState
                       const Close(),
                     ],
                   ),
-                  4.ph,
+                  const SizedBox(height: 4),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Column(
@@ -140,10 +140,10 @@ class _AddfavoriteLocationBottomSheetState
                             ],
                           ).call,
                         ),
-                        12.ph,
+                        const SizedBox(height: 12),
                         Column(
                           children: [
-                            20.ph,
+                            const SizedBox(height: 20),
                             state is! AddFavLocationLoadingState
                                 ? CustomButton(
                                     onTap: _submit,
@@ -152,7 +152,7 @@ class _AddfavoriteLocationBottomSheetState
                                 : Center(
                                     child: const AppProgressBar(),
                                   ),
-                            20.ph,
+                            const SizedBox(height: 20),
                           ],
                         ),
                       ],

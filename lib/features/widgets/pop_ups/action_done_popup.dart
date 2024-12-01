@@ -40,7 +40,7 @@ class ActionDonePopUp extends StatelessWidget {
                           fontSize: Dimensions.FONT_SIZE_DEFAULT,
                           fontWeight: FontWeight.w700),
                     ),
-                    20.ph,
+                    const SizedBox(height: 20),
                     CustomButton(
                       onTap: () => Navigator.pop(context),
                       title: tr('okay'),

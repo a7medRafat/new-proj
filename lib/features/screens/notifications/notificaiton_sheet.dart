@@ -28,7 +28,7 @@ class NotificationSheet extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(children: [
-                  8.pw,
+                  const SizedBox(width: 8),
                   Container(
                     width: 29,
                     height: 29,
@@ -45,7 +45,7 @@ class NotificationSheet extends StatelessWidget {
                       ),
                     ),
                   ),
-                  8.pw,
+                  const SizedBox(width: 8),
                   Text(tr('notification_details'),
                       style:
                           Theme.of(context).textTheme.displayMedium?.copyWith(
@@ -57,7 +57,7 @@ class NotificationSheet extends StatelessWidget {
               ],
             ),
             const Divider(),
-            24.ph,
+            const SizedBox(height: 24),
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
@@ -70,7 +70,7 @@ class NotificationSheet extends StatelessWidget {
                         ),
                     textAlign: TextAlign.center,
                   ),
-                  12.ph,
+                  const SizedBox(height: 12),
                   Text(notification?.body ?? '',
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_DEFAULT,
@@ -80,7 +80,7 @@ class NotificationSheet extends StatelessWidget {
                 ],
               ),
             ),
-            24.ph,
+            const SizedBox(height: 24),
           ],
         ),
       ),

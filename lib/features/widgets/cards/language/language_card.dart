@@ -36,7 +36,7 @@ class LanguageCard extends StatelessWidget {
             Row(
               children: [
                 SvgPicture.asset(assetPath.toSvg),
-                6.pw,
+                const SizedBox(width: 6),
                 Text(
                   title,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(

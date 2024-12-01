@@ -191,7 +191,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                           branchName: widget.branch.name,
                           maxLine: 2,
                         ),
-                        8.ph,
+                        const SizedBox(height: 8),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.end,
@@ -205,7 +205,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                                   height: 16,
                                   width: 16,
                                 ),
-                                6.pw,
+                                const SizedBox(width: 6),
                                 Text(
                                   '${_distance.toStringAsFixed(2)} ${tr('km')}',
                                   style: Theme.of(context)
@@ -226,7 +226,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                                     width: 14,
                                     height: 14,
                                   ),
-                                  6.pw,
+                                  const SizedBox(width: 6),
                                 },
                                 if (widget.branch.tableBooking ?? false) ...{
                                   SvgPicture.asset(
@@ -234,7 +234,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                                     width: 14,
                                     height: 14,
                                   ),
-                                  6.pw,
+                                  const SizedBox(width: 6),
                                 },
                                 SvgPicture.asset(
                                   'restaurant'.toSvg,

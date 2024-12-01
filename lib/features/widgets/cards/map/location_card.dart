@@ -39,7 +39,7 @@ class _LocationCardState extends State<LocationCard> {
               Row(
                 children: [
                   SvgPicture.asset(widget.assetPath),
-                  10.pw,
+                  const SizedBox(width: 10),
                   Text(
                     widget.title,
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
@@ -77,7 +77,7 @@ class _LocationCardState extends State<LocationCard> {
           ),
           if (!widget.isLast && !widget.canFav) ...{
             const Divider(),
-            // 10.ph,
+            // const SizedBox(height: 10),
           },
         ],
       ),

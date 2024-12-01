@@ -38,7 +38,7 @@ class MoreGroupWidget extends StatelessWidget {
                     assetPath!.toSvg,
                     color: Theme.of(context).colorScheme.secondary,
                   ),
-                  12.pw,
+                  const SizedBox(width: 12),
                   Text(
                     tr(title!),
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(

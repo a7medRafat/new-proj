@@ -72,7 +72,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
               errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
           ),
-          // 8.ph,
+          // const SizedBox(height: 8),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
@@ -84,7 +84,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                     fontSize: Dimensions.FONT_SIZE_SMALL,
                     fontWeight: FontWeight.w400),
               ),
-              4.pw,
+              const SizedBox(width: 4),
               Text(
                 '${widget.price} ${tr('rs')}',
                 textAlign: TextAlign.start,
@@ -94,7 +94,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
               ),
             ],
           ),
-          10.ph,
+          const SizedBox(height: 10),
           if (!_added)
             InkWell(
               onTap: () {
@@ -157,14 +157,14 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                     width: 24,
                   ),
                 ),
-                10.pw,
+                const SizedBox(width: 10),
                 Text(
                   '$_quantity',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
                       fontWeight: FontWeight.w700),
                 ),
-                10.pw,
+                const SizedBox(width: 10),
                 GestureDetector(
                   onTap: () {
                     if (_quantity == 1) {

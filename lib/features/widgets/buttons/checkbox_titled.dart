@@ -33,7 +33,7 @@ class CheckboxTitled extends StatelessWidget {
             ),
             child: selected ? SvgPicture.asset('check'.toSvg) : null,
           ),
-          8.pw,
+          const SizedBox(width: 8),
           Expanded(
             child: Text(
               title,

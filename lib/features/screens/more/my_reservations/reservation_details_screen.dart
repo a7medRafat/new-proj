@@ -64,7 +64,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                       fontWeight: FontWeight.w400),
                 ),
-                4.pw,
+                const SizedBox(width: 4),
                 StatusCard(
                   title: reservation.status ?? '',
                   textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -76,14 +76,14 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                       .color!
                       .withOpacity(0.2),
                 ),
-                12.pw,
+                const SizedBox(width: 12),
                 SvgPicture.asset(
                   'clock'.toSvg,
                   color: Theme.of(context).colorScheme.secondary,
                   height: 16,
                   width: 16,
                 ),
-                4.pw,
+                const SizedBox(width: 4),
                 Text(
                   // '06/11/2023 9.00 ${tr('am')}',
                   DateFormat('dd/MM/y h:m a')
@@ -95,7 +95,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
               ],
             ),
           ),
-          24.ph,
+          const SizedBox(height: 24),
           BlocProvider<BranchCubit>(
             create: (_) => BranchCubit(),
             child: OrderDetailRestaurantWidget(
@@ -103,7 +103,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
               branch: reservation.branch!,
             ),
           ),
-          24.ph,
+          const SizedBox(height: 24),
           ReservationDetailsWidget(
             languageCode: languageCode,
             reservation: reservation,
@@ -169,12 +169,12 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                             builder: (_) => const YourDestinationScreen())),
                     child: SvgPicture.asset('route'.toSvg))
                 : const SizedBox.shrink(),
-            // 8.pw,
+            // const SizedBox(width: 8),
             // InkWell(
             // onTap: () => Navigator.push(context,
             //     CupertinoPageRoute(builder: (_) => const MapScreen())),
             // child: SvgPicture.asset('map'.toSvg)),
-            8.pw,
+            const SizedBox(width: 8),
             BlocBuilder<NotificationsCubit, NotificationsState>(
               buildWhen: (previous, current) =>
                   current.isError || current.isLoaded,
@@ -200,7 +200,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                 );
               },
             ),
-            8.pw,
+            const SizedBox(width: 8),
           ],
         ),
         body: BlocConsumer<ReservationCubit, ReservationsStates>(
@@ -257,7 +257,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                             fontSize: Dimensions.FONT_SIZE_DEFAULT,
                             fontWeight: FontWeight.w400),
                       ),
-                      4.pw,
+                      const SizedBox(width: 4),
                       StatusCard(
                         title: reservation.status ?? '',
                         textStyle: Theme.of(context)
@@ -272,14 +272,14 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                             .color!
                             .withOpacity(0.2),
                       ),
-                      12.pw,
+                      const SizedBox(width: 12),
                       SvgPicture.asset(
                         'clock'.toSvg,
                         color: Theme.of(context).colorScheme.secondary,
                         height: 16,
                         width: 16,
                       ),
-                      4.pw,
+                      const SizedBox(width: 4),
                       Text(
                         DateFormat('dd/MM/y', 'en')
                             .format(reservation.createdAt ?? DateTime.now()),
@@ -290,7 +290,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                     ],
                   ),
                 ),
-                24.ph,
+                const SizedBox(height: 24),
                 BlocProvider<BranchCubit>(
                   create: (_) => BranchCubit(),
                   child: OrderDetailRestaurantWidget(
@@ -299,7 +299,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                     onShare: _takeAndShareScreenshot,
                   ),
                 ),
-                24.ph,
+                const SizedBox(height: 24),
                 if (state is GetReservationDetailsLoadingState) ...{
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
@@ -309,7 +309,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                   ReservationDetailsWidget(
                     reservation: reservation,
                   ),
-                  12.ph,
+                  const SizedBox(height: 12),
                   if (reservation.statusId == 1 && !_canceled) ...{
                     48.ph,
                     state is CancelReservationLoadingState

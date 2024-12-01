@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 
 class ConfirmCancelPopUp extends StatelessWidget {
@@ -26,7 +25,7 @@ class ConfirmCancelPopUp extends StatelessWidget {
                 fontSize: Dimensions.FONT_SIZE_DEFAULT,
                 fontWeight: FontWeight.w700),
           ),
-          20.ph,
+          const SizedBox(height: 20),
           Row(
             children: [
               Expanded(
@@ -36,7 +35,7 @@ class ConfirmCancelPopUp extends StatelessWidget {
                   isDynamic: true,
                 ),
               ),
-              10.pw,
+              const SizedBox(width: 10),
               Expanded(
                 child: CustomButton(
                   onTap: () {

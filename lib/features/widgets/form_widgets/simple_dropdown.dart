@@ -65,7 +65,7 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
                 fontSize: Dimensions.FONT_SIZE_DEFAULT,
                 fontWeight: FontWeight.w700),
           ),
-          4.ph,
+          const SizedBox(height: 4),
         },
         DropdownButtonFormField<T>(
           dropdownColor: Theme.of(context).cardColor,

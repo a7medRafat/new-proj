@@ -98,7 +98,7 @@ class CreditCard extends StatelessWidget {
                 ),
               ),
               if (selected) ...{
-                10.pw,
+                const SizedBox(width: 10),
                 Expanded(
                   flex: 2,
                   child: InputFormField(

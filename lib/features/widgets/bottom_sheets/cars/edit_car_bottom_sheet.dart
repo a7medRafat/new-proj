@@ -275,7 +275,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                         ),
                       ],
                     ),
-                    4.ph,
+                    const SizedBox(height: 4),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: Column(
@@ -299,7 +299,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                               ],
                             ).call,
                           ),
-                          12.ph,
+                          const SizedBox(height: 12),
                           SimpleDropDown<CarColorModel>(
                             list: state.colors,
                             above: true,
@@ -317,7 +317,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                             //   ],
                             // ).call,
                           ),
-                          12.ph,
+                          const SizedBox(height: 12),
                           Row(
                             children: [
                               Text(
@@ -341,7 +341,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                               ),
                             ],
                           ),
-                          4.ph,
+                          const SizedBox(height: 4),
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -369,7 +369,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                   ).call,
                                 ),
                               ),
-                              4.pw,
+                              const SizedBox(width: 4),
                               Expanded(
                                 flex: 5,
                                 child: InputFormField(
@@ -398,7 +398,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                               ),
                             ],
                           ),
-                          12.ph,
+                          const SizedBox(height: 12),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -438,7 +438,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                               ),
                             ],
                           ),
-                          4.ph,
+                          const SizedBox(height: 4),
                           if (_uploadedImages.isNotEmpty) ...{
                             SizedBox(
                               height: 48.h,
@@ -452,7 +452,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                         _uploadedImages[i].id!),
                                     child: Row(
                                       children: [
-                                        7.pw,
+                                        const SizedBox(width: 7),
                                         Stack(
                                           children: [
                                             CachedNetworkImage(
@@ -492,14 +492,14 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                             )
                                           ],
                                         ),
-                                        7.pw,
+                                        const SizedBox(width: 7),
                                       ],
                                     ),
                                   );
                                 },
                               ),
                             ),
-                            20.ph,
+                            const SizedBox(height: 20),
                           },
                           _images.isEmpty && _uploadedImages.isEmpty
                               ? InkWell(
@@ -525,7 +525,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                         ),
                                       ),
                                     },
-                                    10.pw,
+                                    const SizedBox(width: 10),
                                     Expanded(
                                       child: SizedBox(
                                         height: 48.h,
@@ -541,7 +541,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                                   _removeSelectedImage(i),
                                               child: Row(
                                                 children: [
-                                                  7.pw,
+                                                  const SizedBox(width: 7),
                                                   Stack(
                                                     children: [
                                                       ClipRRect(
@@ -567,7 +567,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                                       )
                                                     ],
                                                   ),
-                                                  7.pw,
+                                                  const SizedBox(width: 7),
                                                 ],
                                               ),
                                             );
@@ -577,9 +577,9 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                     ),
                                   ],
                                 ),
-                          10.ph,
+                          const SizedBox(height: 10),
                           if (_imagesNotSet && _uploadedImages.isEmpty) ...{
-                            8.ph,
+                            const SizedBox(height: 8),
                             Text(
                               tr('car_images_validation'),
                               style: Theme.of(context)
@@ -590,19 +590,19 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                       fontWeight: FontWeight.w400),
                             ),
                           },
-                          20.ph,
+                          const SizedBox(height: 20),
                           state is EditCarLoadingState
                               ? Center(
                                   child: const AppProgressBar(),
                                 )
                               : Column(
                                   children: [
-                                    20.ph,
+                                    const SizedBox(height: 20),
                                     CustomButton(
                                       onTap: _submit,
                                       title: tr('save'),
                                     ),
-                                    8.ph,
+                                    const SizedBox(height: 8),
                                     CustomButton(
                                       onTap: () => Navigator.pop(context),
                                       title: tr('cancel'),
@@ -616,7 +616,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                                   Dimensions.FONT_SIZE_LARGE,
                                               fontWeight: FontWeight.w700),
                                     ),
-                                    20.ph,
+                                    const SizedBox(height: 20),
                                   ],
                                 ),
                         ],

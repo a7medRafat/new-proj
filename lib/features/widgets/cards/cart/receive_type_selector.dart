@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 
 class ReceiveTypeSelector extends StatelessWidget {
   const ReceiveTypeSelector(
@@ -46,7 +45,7 @@ class ReceiveTypeSelector extends StatelessWidget {
                   ? Theme.of(context).cardColor
                   : Theme.of(context).colorScheme.secondary,
             ),
-            12.ph,
+            const SizedBox(height: 12),
             Text(
               title,
               style: (selected

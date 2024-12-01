@@ -102,7 +102,7 @@ class InputFormField extends StatelessWidget {
                 ),
             ],
           ),
-          4.ph,
+          const SizedBox(height: 4),
         },
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -201,7 +201,7 @@ class InputFormField extends StatelessWidget {
               ),
             ),
             if (isPhone) ...{
-              8.pw,
+              const SizedBox(width: 8),
               Container(
                 height: height,
                 padding: const EdgeInsets.all(10.0),
@@ -222,7 +222,7 @@ class InputFormField extends StatelessWidget {
                       width: 13,
                       fit: BoxFit.scaleDown,
                     ),
-                    4.pw,
+                    const SizedBox(width: 4),
                     Text(
                       tr('saudi_code'),
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(

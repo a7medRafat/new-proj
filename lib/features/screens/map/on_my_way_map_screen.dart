@@ -436,7 +436,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                                     color: Theme.of(context).cardColor,
                                     size: 20,
                                   ),
-                                  6.pw,
+                                  const SizedBox(width: 6),
                                   Text(
                                     tr(_navigationMode ? 'stop' : 'start'),
                                     style: Theme.of(context)
@@ -453,7 +453,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                         ],
                       ),
                       if (_selectedBranch != null) ...{
-                        24.ph,
+                        const SizedBox(height: 24),
                         BlocProvider<BranchCubit>(
                           create: (_) => BranchCubit(),
                           child: RestaurantCard(

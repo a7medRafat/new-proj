@@ -302,7 +302,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                             children: [
                                               SvgPicture.asset(
                                                   'location_icon'.toSvg),
-                                              7.pw,
+                                              const SizedBox(width: 7),
                                               Expanded(
                                                   child: Text(
                                                       prediction.description ??
@@ -317,7 +317,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                               ),
                             ),
                           ),
-                          4.ph,
+                          const SizedBox(height: 4),
                           FocusScope(
                             child: Focus(
                               onFocusChange: (focus) => setState(() {
@@ -450,7 +450,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                             children: [
                                               SvgPicture.asset(
                                                   'location_icon'.toSvg),
-                                              8.pw,
+                                              const SizedBox(width: 8),
                                               Expanded(
                                                   child: Text(
                                                       style: Theme.of(context)
@@ -509,7 +509,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                           children: [
                                             SvgPicture.asset(
                                                 'location_tap'.toSvg),
-                                            10.pw,
+                                            const SizedBox(width: 10),
                                             Text(
                                               tr('select_location_map'),
                                               style: Theme.of(context)
@@ -605,7 +605,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                               ),
                             ),
                           },
-                          24.ph,
+                          const SizedBox(height: 24),
                         ],
                       ),
                     ),

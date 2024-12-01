@@ -33,7 +33,7 @@ class _RateAppBottomSheetState extends State<RateAppBottomSheet> {
               Close(),
             ],
           ),
-          4.ph,
+          const SizedBox(height: 4),
           RatingBar(
             initialRating: 4,
             direction: Axis.horizontal,
@@ -58,14 +58,14 @@ class _RateAppBottomSheetState extends State<RateAppBottomSheet> {
             itemPadding: const EdgeInsets.symmetric(horizontal: 4),
             onRatingUpdate: (rating) {},
           ),
-          18.ph,
+          const SizedBox(height: 18),
           Text(
             tr('rate_app'),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
                 fontWeight: FontWeight.w700),
           ),
-          8.ph,
+          const SizedBox(height: 8),
           Text(
             tr('store_rating'),
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -75,14 +75,14 @@ class _RateAppBottomSheetState extends State<RateAppBottomSheet> {
           48.ph,
           Row(
             children: [
-              20.pw,
+              const SizedBox(width: 20),
               Expanded(
                 child: CustomButton(
                   onTap: () {},
                   title: tr('go_to_store'),
                 ),
               ),
-              12.pw,
+              const SizedBox(width: 12),
               Expanded(
                 child: CustomButton(
                   onTap: () => Navigator.pop(context),
@@ -93,7 +93,7 @@ class _RateAppBottomSheetState extends State<RateAppBottomSheet> {
                       fontWeight: FontWeight.w700),
                 ),
               ),
-              20.pw,
+              const SizedBox(width: 20),
             ],
           ),
           38.ph,

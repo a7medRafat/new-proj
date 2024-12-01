@@ -106,7 +106,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               Icons.done,
                               color: Colors.grey,
                             ),
-                            15.pw,
+                            const SizedBox(width: 15),
                             Text(
                               tr('refresh_completed'),
                               style: const TextStyle(color: Colors.grey),
@@ -133,7 +133,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               Icons.done,
                               color: Colors.grey,
                             ),
-                            15.pw,
+                            const SizedBox(width: 15),
                             Text(
                               tr('refresh_completed'),
                               style: const TextStyle(color: Colors.grey),
@@ -153,7 +153,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               (state.notifications ?? [])[index];
                           return NotificationCard(
                             key: ValueKey(notification.id),
-                            onUpdate: () => _updateReadStatus(notification.id),
+                            onUpdate: () =>
+                                _updateReadStatus(context, notification.id),
                             notification: notification,
                             openPopUp: () {
                               showModalBottomSheet(
@@ -176,8 +177,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     );
   }
 
-  _updateReadStatus(int? id) async {
-    await context.read<NotificationsCubit>().readNotification(id);
+  _updateReadStatus(BuildContext context, int? id) async {
+    await NotificationsCubit.get(context).readNotification(id);
   }
 
   void _showPopupDialog(BuildContext context, NotificationModel notification) {
@@ -210,7 +211,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         ),
                       ),
                     ),
-                    8.pw,
+                    const SizedBox(width: 8),
                     Text(tr('notification_details'),
                         style:
                             Theme.of(context).textTheme.displayMedium?.copyWith(
@@ -222,7 +223,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 ],
               ),
               const Divider(),
-              24.ph,
+              const SizedBox(height: 24),
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
@@ -235,7 +236,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           ),
                       textAlign: TextAlign.center,
                     ),
-                    12.ph,
+                    const SizedBox(height: 12),
                     Text(notification.body ?? '',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                               fontSize: Dimensions.FONT_SIZE_DEFAULT,
@@ -245,7 +246,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   ],
                 ),
               ),
-              24.ph,
+              const SizedBox(height: 24),
             ],
           ),
         );

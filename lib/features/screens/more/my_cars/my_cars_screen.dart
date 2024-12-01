@@ -146,7 +146,7 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                                   : null,
                             ),
                             if (widget.selector) ...{
-                              8.ph,
+                              const SizedBox(height: 8),
                               CustomButton(
                                 onTap: () {
                                   if (_selectedCar == null) {

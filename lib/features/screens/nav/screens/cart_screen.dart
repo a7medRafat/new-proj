@@ -129,12 +129,12 @@ class _CartScreenState extends State<CartScreen> {
           //         CupertinoPageRoute(
           //             builder: (_) => const YourDestinationScreen())),
           //     child: SvgPicture.asset('route'.toSvg)),
-          // 8.pw,
+          // const SizedBox(width: 8),
           // InkWell(
           // onTap: () => Navigator.push(context,
           //     CupertinoPageRoute(builder: (_) => const MapScreen())),
           // child: SvgPicture.asset('map'.toSvg)),
-          8.pw,
+          const SizedBox(width: 8),
           BlocBuilder<NotificationsCubit, NotificationsState>(
             buildWhen: (previous, current) =>
                 current.isError || current.isLoaded,
@@ -160,7 +160,7 @@ class _CartScreenState extends State<CartScreen> {
               );
             },
           ),
-          8.pw,
+          const SizedBox(width: 8),
         ],
       ),
       body: BlocListener<OrdersCubit, OrdersStates>(
@@ -258,7 +258,7 @@ class _CartScreenState extends State<CartScreen> {
                                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                     fontWeight: FontWeight.w700),
                           ),
-                          6.ph,
+                          const SizedBox(height: 6),
                           SlidableAutoCloseBehavior(
                             child: Column(
                               children: _meals
@@ -312,7 +312,7 @@ class _CartScreenState extends State<CartScreen> {
                                   [],
                             ),
                           ),
-                          24.ph,
+                          const SizedBox(height: 24),
                           if (cubit.cart?.isBranchCarDelivering ?? false) ...{
                             Text(
                               tr('receive_way'),
@@ -323,7 +323,7 @@ class _CartScreenState extends State<CartScreen> {
                                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                       fontWeight: FontWeight.w700),
                             ),
-                            6.ph,
+                            const SizedBox(height: 6),
                             Row(
                               children: [
                                 Expanded(
@@ -340,7 +340,7 @@ class _CartScreenState extends State<CartScreen> {
                                     selected: _selectedTab == 0,
                                   ),
                                 ),
-                                10.pw,
+                                const SizedBox(width: 10),
                                 Expanded(
                                   child: ReceiveTypeSelector(
                                     onTap: () async {
@@ -371,7 +371,7 @@ class _CartScreenState extends State<CartScreen> {
                                 ),
                               ],
                             ),
-                            24.ph,
+                            const SizedBox(height: 24),
                           },
                           InputFormField(
                             controller: _couponController,
@@ -412,7 +412,7 @@ class _CartScreenState extends State<CartScreen> {
                               ],
                             ).call,
                           ),
-                          8.ph,
+                          const SizedBox(height: 8),
                           if (cubit.appliedCoupon == null && _couponAdded) ...{
                             Row(
                               mainAxisAlignment: MainAxisAlignment.start,
@@ -423,7 +423,7 @@ class _CartScreenState extends State<CartScreen> {
                                       Theme.of(context).colorScheme.secondary,
                                   size: 16,
                                 ),
-                                4.pw,
+                                const SizedBox(width: 4),
                                 Text(
                                   isNotBlank(cubit.couponValidation)
                                       ? cubit.couponValidation ?? ''
@@ -453,7 +453,7 @@ class _CartScreenState extends State<CartScreen> {
                                           .color,
                                       size: 16,
                                     ),
-                                    4.pw,
+                                    const SizedBox(width: 4),
                                     Text(
                                       cubit.appliedCoupon?.code ?? '',
                                       style: Theme.of(context)
@@ -494,12 +494,12 @@ class _CartScreenState extends State<CartScreen> {
                               ],
                             ),
                           },
-                          12.ph,
+                          const SizedBox(height: 12),
                           CartPriceDetailsWidget(
                             cart: cubit.cart,
                             coupon: cubit.appliedCoupon,
                           ),
-                          24.ph,
+                          const SizedBox(height: 24),
                           CustomButton(
                             onTap: () {
                               cubit.cart?.skipPayment == false

@@ -28,7 +28,7 @@ class MoreCircleCard extends StatelessWidget {
             alignment: Alignment.center,
             child: SvgPicture.asset(assetPath.toSvg),
           ),
-          8.ph,
+          const SizedBox(height: 8),
           Text(
             tr(title),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(

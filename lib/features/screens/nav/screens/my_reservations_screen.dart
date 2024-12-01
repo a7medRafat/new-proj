@@ -91,12 +91,12 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
                             builder: (_) => const YourDestinationScreen())),
                     child: SvgPicture.asset('route'.toSvg))
                 : const SizedBox.shrink(),
-            // 8.pw,
+            // const SizedBox(width: 8),
             // InkWell(
             // onTap: () => Navigator.push(context,
             //     CupertinoPageRoute(builder: (_) => const MapScreen())),
             // child: SvgPicture.asset('map'.toSvg)),
-            8.pw,
+            const SizedBox(width: 8),
             BlocBuilder<NotificationsCubit, NotificationsState>(
               buildWhen: (previous, current) =>
                   current.isError || current.isLoaded,
@@ -122,7 +122,7 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
                 );
               },
             ),
-            8.pw,
+            const SizedBox(width: 8),
           ],
         ),
         body: SmartRefresher(
@@ -136,7 +136,7 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
                   Icons.done,
                   color: Colors.grey,
                 ),
-                15.pw,
+                const SizedBox(width: 15),
                 Text(
                   tr('refresh_completed'),
                   style: const TextStyle(color: Colors.grey),

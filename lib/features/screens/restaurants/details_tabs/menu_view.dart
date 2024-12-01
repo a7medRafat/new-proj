@@ -147,7 +147,7 @@ class _MenuViewState extends State<MenuView>
                       ),
                     ),
                   ),
-                  16.pw,
+                  const SizedBox(width: 16),
                   Expanded(
                     child: TabBar(
                       controller: _tabController,
@@ -187,10 +187,10 @@ class _MenuViewState extends State<MenuView>
                       }).toList(),
                     ),
                   ),
-                  16.pw,
+                  const SizedBox(width: 16),
                 ],
               ),
-              8.ph,
+              const SizedBox(height: 8),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: state is GetMealsLoadingState

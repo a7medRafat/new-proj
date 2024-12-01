@@ -105,7 +105,7 @@ class _FilterScreenState extends State<FilterScreen> {
                                                     fontWeight:
                                                         FontWeight.w700),
                                           ),
-                                          12.ph,
+                                          const SizedBox(height: 12),
                                           Wrap(
                                             spacing: 8,
                                             runSpacing: 8,
@@ -150,7 +150,7 @@ class _FilterScreenState extends State<FilterScreen> {
                             //           fontSize: Dimensions.FONT_SIZE_LARGE,
                             //           fontWeight: FontWeight.w700),
                             // ),
-                            // 12.ph,
+                            // const SizedBox(height: 12),
                             // Row(
                             //   children: [
                             //     RatingBar(
@@ -187,7 +187,7 @@ class _FilterScreenState extends State<FilterScreen> {
                             //         setState(() {});
                             //       },
                             //     ),
-                            //     10.pw,
+                            //     const SizedBox(width: 10),
                             //     Text(
                             //       '${_rating ?? 0} ${tr('stars')}',
                             //       style: Theme.of(context)
@@ -210,7 +210,7 @@ class _FilterScreenState extends State<FilterScreen> {
                                       fontSize: Dimensions.FONT_SIZE_LARGE,
                                       fontWeight: FontWeight.w700),
                             ),
-                            12.ph,
+                            const SizedBox(height: 12),
                             Slider(
                               value: _distanceValue,
                               onChanged: (value) {
@@ -297,7 +297,7 @@ class _FilterScreenState extends State<FilterScreen> {
                                 title: tr('apply'),
                               ),
                             ),
-                            12.pw,
+                            const SizedBox(width: 12),
                             Expanded(
                               child: CustomButton(
                                 onTap: () => Navigator.pop(context),

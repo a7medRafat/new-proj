@@ -56,7 +56,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                     errorWidget: (context, url, error) =>
                         const Icon(Icons.error),
                   ),
-                  12.pw,
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,7 +65,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                           branchName: widget.branch.name,
                           maxLine: 2,
                         ),
-                        4.ph,
+                        const SizedBox(height: 4),
                         widget.branch.description?.isNotEmpty == true
                             ? Text(
                                 widget.branch.description ?? '',
@@ -79,7 +79,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                                     ),
                               )
                             : const SizedBox.shrink(),
-                        4.ph,
+                        const SizedBox(height: 4),
                         Row(
                           children: [
                             // RatingBar(
@@ -99,7 +99,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                             //       const EdgeInsets.symmetric(horizontal: 1),
                             //   onRatingUpdate: (rating) {},
                             // ),
-                            // 4.pw,
+                            // const SizedBox(width: 4),
                             // Text(
                             //   '(${branchCubit.branch.ratesCount ?? 0})',
                             //   style: Theme.of(context)
@@ -110,7 +110,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                             //               Dimensions.FONT_SIZE_EXTRA_SMALL,
                             //           fontWeight: FontWeight.w400),
                             // ),
-                            // 12.pw,
+                            // const SizedBox(width: 12),
                             Row(
                               children: [
                                 if (widget.branch.carDelivering ?? false)
@@ -119,21 +119,21 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                                     width: 14,
                                     height: 14,
                                   ),
-                                6.pw,
+                                const SizedBox(width: 6),
                                 if (widget.branch.tableBooking ?? false) ...{
                                   SvgPicture.asset(
                                     'booking'.toSvg,
                                     width: 14,
                                     height: 14,
                                   ),
-                                  6.pw,
+                                  const SizedBox(width: 6),
                                 },
                                 SvgPicture.asset(
                                   'restaurant'.toSvg,
                                   width: 14,
                                   height: 14,
                                 ),
-                                6.pw,
+                                const SizedBox(width: 6),
                               ],
                             ),
                           ],

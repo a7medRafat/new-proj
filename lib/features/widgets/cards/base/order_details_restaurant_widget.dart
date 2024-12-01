@@ -61,7 +61,7 @@ class _OrderDetailRestaurantWidgetState
                     const CupertinoActivityIndicator(),
                 errorWidget: (context, url, error) => const Icon(Icons.error),
               ),
-              8.pw,
+              const SizedBox(width: 8),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

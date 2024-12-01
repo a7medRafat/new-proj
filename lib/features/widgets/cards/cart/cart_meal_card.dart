@@ -86,7 +86,7 @@ class _CartMealCardState extends State<CartMealCard> {
                       'delete'.toSvg,
                       color: Theme.of(context).cardColor,
                     ),
-                    6.ph,
+                    const SizedBox(height: 6),
                     Text(
                       tr('delete'),
                       style: Theme.of(context).textTheme.displaySmall?.copyWith(
@@ -151,7 +151,7 @@ class _CartMealCardState extends State<CartMealCard> {
                               // overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          4.pw,
+                          const SizedBox(width: 4),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.center,

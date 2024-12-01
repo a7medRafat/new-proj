@@ -84,7 +84,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                             builder: (_) => const YourDestinationScreen())),
                     child: SvgPicture.asset('route'.toSvg))
                 : const SizedBox.shrink(),
-            8.pw,
+            const SizedBox(width: 8),
             BlocBuilder<NotificationsCubit, NotificationsState>(
               buildWhen: (previous, current) =>
                   current.isError || current.isLoaded,
@@ -110,7 +110,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                 );
               },
             ),
-            8.pw,
+            const SizedBox(width: 8),
           ],
         ),
         body: Padding(

@@ -33,7 +33,7 @@ class OrderTypeCard extends StatelessWidget {
               textStyle.color!,
             ],
           ),
-          6.ph,
+          const SizedBox(height: 6),
           Text(title,
               style: textStyle.copyWith(
                   fontSize: Dimensions.FONT_SIZE_DEFAULT,

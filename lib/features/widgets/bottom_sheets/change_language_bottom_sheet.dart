@@ -46,7 +46,7 @@ class _ChangeLanguageBottomSheetState extends State<ChangeLanguageBottomSheet> {
               ),
             ],
           ),
-          20.ph,
+          const SizedBox(height: 20),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(

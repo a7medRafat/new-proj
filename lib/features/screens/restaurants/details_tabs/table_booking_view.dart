@@ -155,7 +155,7 @@ class _TableBookingViewState extends State<TableBookingView> {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           children: [
-            12.ph,
+            const SizedBox(height: 12),
             DateWidget(
               onChanged: (date) {
                 _selectedDate = date;
@@ -180,7 +180,7 @@ class _TableBookingViewState extends State<TableBookingView> {
               //   '1:00',
               // ],
             ),
-            24.ph,
+            const SizedBox(height: 24),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(12),
@@ -244,7 +244,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                       ],
                     ).call,
                   ),
-                  12.ph,
+                  const SizedBox(height: 12),
                   InputFormField(
                     controller: _phoneController,
                     above: true,
@@ -274,7 +274,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                     //   ],
                     // ).call,
                   ),
-                  12.ph,
+                  const SizedBox(height: 12),
                   Row(
                     children: [
                       Text(
@@ -285,7 +285,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                       ),
                     ],
                   ),
-                  6.ph,
+                  const SizedBox(height: 6),
                   Row(
                     children: [
                       TablePositionCard(
@@ -301,7 +301,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                       ),
                     ],
                   ),
-                  12.ph,
+                  const SizedBox(height: 12),
                   InputFormField(
                     above: true,
                     isShowRequired: true,
@@ -322,7 +322,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                       }
                     },
                   ),
-                  12.ph,
+                  const SizedBox(height: 12),
                   InputFormField(
                     above: true,
                     readOnly: _isLoading,
@@ -334,7 +334,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                 ],
               ),
             ),
-            24.ph,
+            const SizedBox(height: 24),
             BlocConsumer<ReservationsCubit, ReservationsStates>(
               listener: (context, state) {
                 if (state is AddReservationSuccessState) {

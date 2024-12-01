@@ -291,7 +291,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                                         FontWeight.w700),
                                             overflow: TextOverflow.ellipsis,
                                           ),
-                                          12.pw,
+                                          const SizedBox(width: 12),
                                         ],
                                       ),
                                     ],

@@ -57,7 +57,7 @@ class NotificationCard extends StatelessWidget {
                       'delete'.toSvg,
                       color: Theme.of(context).cardColor,
                     ),
-                    6.ph,
+                    const SizedBox(height: 6),
                     Text(
                       tr('delete'),
                       style: Theme.of(context).textTheme.displaySmall?.copyWith(
@@ -129,7 +129,7 @@ class NotificationCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SvgPicture.asset('notification_logo'.toSvg),
-              8.pw,
+              const SizedBox(width: 8),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,7 +141,7 @@ class NotificationCard extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                           ),
                     ),
-                    4.ph,
+                    const SizedBox(height: 4),
                     Text(
                       notification?.body ?? '',
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -149,11 +149,11 @@ class NotificationCard extends StatelessWidget {
                             fontWeight: FontWeight.w400,
                           ),
                     ),
-                    4.ph,
+                    const SizedBox(height: 4),
                     Row(
                       children: [
                         SvgPicture.asset('time'.toSvg),
-                        6.pw,
+                        const SizedBox(width: 6),
                         Text(
                           notification?.date ?? '',
                           textDirection: TextDirection.ltr,
@@ -170,7 +170,7 @@ class NotificationCard extends StatelessWidget {
                 ),
               ),
               if (!(notification?.read ?? false)) ...{
-                8.pw,
+                const SizedBox(width: 8),
                 SvgPicture.asset('new_notification'.toSvg),
               },
             ],

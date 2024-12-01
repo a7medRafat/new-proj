@@ -20,7 +20,7 @@ class TakePhotoPopUp extends StatelessWidget {
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          16.pw,
+          const SizedBox(width: 16),
           Flexible(
             child: Text(
               tr('put_image'),
@@ -47,7 +47,7 @@ class TakePhotoPopUp extends StatelessWidget {
                     assetColor: Theme.of(context).cardColor,
                   ),
                 ),
-                4.pw,
+                const SizedBox(width: 4),
                 Expanded(
                   child: CustomButton(
                     onTap: pickImageOnPressed,
@@ -58,7 +58,7 @@ class TakePhotoPopUp extends StatelessWidget {
                 ),
               ],
             ),
-            20.ph,
+            const SizedBox(height: 20),
           ],
         ),
       ),

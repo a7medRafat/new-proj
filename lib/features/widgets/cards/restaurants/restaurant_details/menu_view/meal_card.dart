@@ -77,12 +77,12 @@ class _MealCardState extends State<MealCard> {
                             fontWeight: FontWeight.w400),
                         overflow: TextOverflow.ellipsis,
                       ),
-                      4.ph,
+                      const SizedBox(height: 4),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SvgPicture.asset('clock'.toSvg),
-                          4.pw,
+                          const SizedBox(width: 4),
                           Text(
                             '${widget.meal.processingTime} ${tr('minute')}',
                             style: Theme.of(context)
@@ -94,7 +94,7 @@ class _MealCardState extends State<MealCard> {
                           ),
                         ],
                       ),
-                      4.ph,
+                      const SizedBox(height: 4),
                       Row(
                         children: [
                           Text(
@@ -115,7 +115,7 @@ class _MealCardState extends State<MealCard> {
                                         fontWeight: FontWeight.w700),
                           ),
                           if ((widget.meal.offerPrice ?? 0) > 0) ...{
-                            4.pw,
+                            const SizedBox(width: 4),
                             Text(
                               '${widget.meal.offerPrice} ${tr('rs')}',
                               style: Theme.of(context)
@@ -131,13 +131,13 @@ class _MealCardState extends State<MealCard> {
                     ],
                   ),
                 ),
-                8.pw,
+                const SizedBox(width: 8),
                 IconContainer(
                   height: 22,
                   width: 22,
                   iconPath: 'plus'.toSvg,
                 ),
-                8.pw,
+                const SizedBox(width: 8),
               ],
             ),
           ),

@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 
 class ConfirmDeliveredPopUp extends StatelessWidget {
@@ -21,7 +20,7 @@ class ConfirmDeliveredPopUp extends StatelessWidget {
                 fontSize: Dimensions.FONT_SIZE_DEFAULT,
                 fontWeight: FontWeight.w700),
           ),
-          20.ph,
+          const SizedBox(height: 20),
           Row(
             children: [
               Expanded(
@@ -30,7 +29,7 @@ class ConfirmDeliveredPopUp extends StatelessWidget {
                   title: tr('yes'),
                 ),
               ),
-              10.pw,
+              const SizedBox(width: 10),
               Expanded(
                 child: CustomButton(
                   onTap: () => Navigator.pop(context),

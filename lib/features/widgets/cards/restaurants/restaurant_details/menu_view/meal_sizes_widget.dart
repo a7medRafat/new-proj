@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/base/radio_selector_widget.dart';
 import 'package:jai/models/meal_size_model.dart';
 
@@ -28,7 +27,7 @@ class MealSizesWidget extends StatelessWidget {
               fontSize: Dimensions.FONT_SIZE_DEFAULT,
               fontWeight: FontWeight.w700),
         ),
-        12.ph,
+        const SizedBox(height: 12),
         ...sizes.map((size) => Column(
               children: [
                 RadioSelectorWidget(
@@ -38,7 +37,7 @@ class MealSizesWidget extends StatelessWidget {
                   selected: selectedSize?.id == size.id,
                   id: size.id!,
                 ),
-                10.ph,
+                const SizedBox(height: 10),
               ],
             )),
       ],

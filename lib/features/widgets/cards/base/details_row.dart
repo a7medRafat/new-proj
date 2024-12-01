@@ -61,7 +61,7 @@ class DetailsRow extends StatelessWidget {
                         ColorsManager.primaryColor,
                         BlendMode.srcIn,
                       )),
-                  8.pw
+                  const SizedBox(width: 8)
                 },
                 Text(
                   title,

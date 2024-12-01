@@ -109,7 +109,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                     fontSize:
                                         Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
                                     fontWeight: FontWeight.w700)),
-                        WidgetSpan(child: 4.pw),
+                        WidgetSpan(child: const SizedBox(width: 4)),
                         TextSpan(
                             text: 'ツ',
                             style: Theme.of(context)
@@ -122,7 +122,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ],
                     ),
                   ),
-                  10.ph,
+                  const SizedBox(height: 10),
                   Text(
                     tr('enter_data'),
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -162,7 +162,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     //   ],
                     // ).call,
                   ),
-                  12.ph,
+                  const SizedBox(height: 12),
                   InputFormField(
                     above: true,
                     isShowRequired: true,
@@ -186,7 +186,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ],
                     ).call,
                   ),
-                  12.ph,
+                  const SizedBox(height: 12),
                   InputFormField(
                     above: true,
                     readOnly: true,
@@ -216,7 +216,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ],
                     ).call,
                   ),
-                  12.ph,
+                  const SizedBox(height: 12),
                   BlocConsumer<GeneralCubit, GeneralStates>(
                     listener: (context, state) {
                       if (state is GetDataErrorState) {
@@ -277,7 +277,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                                   Dimensions.FONT_SIZE_LARGE,
                                               fontWeight: FontWeight.w600)
                                       : Theme.of(context).textTheme.bodyLarge),
-                              WidgetSpan(child: 4.pw),
+                              WidgetSpan(child: const SizedBox(width: 4)),
                               TextSpan(
                                   text: tr('terms_conditions'),
                                   style: Theme.of(context)
@@ -322,7 +322,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       );
                     },
                   ),
-                  8.ph,
+                  const SizedBox(height: 8),
                   Center(
                     child: TextButton(
                       onPressed: () => Navigator.pop(context),
@@ -337,7 +337,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                     ?.copyWith(
                                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                         fontWeight: FontWeight.w400)),
-                            WidgetSpan(child: 4.pw),
+                            WidgetSpan(child: const SizedBox(width: 4)),
                             TextSpan(
                                 text: tr('login_now'),
                                 style: Theme.of(context)
@@ -355,7 +355,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 ],
               ),
             ),
-            20.ph,
+            const SizedBox(height: 20),
             Center(
               child: SvgPicture.asset(
                 'logo'.toSvg,

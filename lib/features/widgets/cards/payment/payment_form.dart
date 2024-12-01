@@ -52,7 +52,7 @@ class _PaymentFormState extends State<PaymentForm> {
                 fontSize: Dimensions.FONT_SIZE_DEFAULT,
                 fontWeight: FontWeight.w700),
           ),
-          18.ph,
+          const SizedBox(height: 18),
           SizedBox(
             width: double.infinity,
             child: Wrap(
@@ -113,7 +113,7 @@ class _PaymentFormState extends State<PaymentForm> {
               ],
             ).call,
           ),
-          12.ph,
+          const SizedBox(height: 12),
           InputFormField(
             above: true,
             isShowRequired: true,
@@ -127,7 +127,7 @@ class _PaymentFormState extends State<PaymentForm> {
               ],
             ).call,
           ),
-          12.ph,
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
@@ -169,7 +169,7 @@ class _PaymentFormState extends State<PaymentForm> {
                   ).call,
                 ),
               ),
-              8.pw,
+              const SizedBox(width: 8),
               Expanded(
                 flex: 1,
                 child: InputFormField(
@@ -191,7 +191,7 @@ class _PaymentFormState extends State<PaymentForm> {
               ),
             ],
           ),
-          10.ph,
+          const SizedBox(height: 10),
           // if (widget.onSaveCard != null)
           //   CheckboxTitled(
           //     onTap: () {

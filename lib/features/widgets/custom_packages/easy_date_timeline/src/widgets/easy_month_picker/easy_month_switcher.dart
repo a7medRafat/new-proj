@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/custom_packages/easy_date_timeline/src/properties/easy_header_props.dart';
 
 import '../../models/models.dart';
@@ -63,7 +62,7 @@ class _EasyMonthSwitcherState extends State<EasyMonthSwitcher> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        12.pw,
+        const SizedBox(width: 12),
         IconButton(
           onPressed: () {
             if (_isFirstMonth && widget.selectedYear == DateTime.now().year) {
@@ -117,7 +116,7 @@ class _EasyMonthSwitcherState extends State<EasyMonthSwitcher> {
             // color: _isLastMonth ? Colors.grey : null,
           ),
         ),
-        12.pw,
+        const SizedBox(width: 12),
       ],
     );
   }
