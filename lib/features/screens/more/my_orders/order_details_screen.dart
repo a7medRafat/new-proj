@@ -480,7 +480,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 12),
+                            if(order.isRefundable == false)...{
+const SizedBox(height: 12),
                             Text(
                               tr('refund_not_available'),
                               style: Theme.of(context)
@@ -490,6 +491,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                       fontWeight: FontWeight.w400),
                             )
+                            }
+                            
                           ],
                         );
                       },
