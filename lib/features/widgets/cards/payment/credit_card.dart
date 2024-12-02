@@ -57,7 +57,7 @@ class CreditCard extends StatelessWidget {
                         'delete'.toSvg,
                         color: Theme.of(context).cardColor,
                       ),
-                      2.ph,
+                      const SizedBox(height: 2),
                       Text(
                         tr('delete'),
                         style: Theme.of(context)

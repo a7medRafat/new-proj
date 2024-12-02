@@ -75,9 +75,10 @@ class _NavScreenState extends State<NavScreen> {
                         fontSize: Dimensions.FONT_SIZE_SMALL,
                         fontWeight: FontWeight.w700)),
             CurvedNavigationBarItem(
-                child: BlocBuilder<CartCubit, CartStates>(
+                child: BlocBuilder<CartCubit, CartState>(
                     builder: (context, state) {
-                  final cartCubit = CartCubit.get(context);
+                  int count = state.cartCounts?.itemsCount ?? 0;
+
                   return Stack(
                     alignment: Alignment.topRight,
                     children: [
@@ -90,7 +91,7 @@ class _NavScreenState extends State<NavScreen> {
                               : Theme.of(context).textTheme.labelSmall!.color!,
                         ),
                       ),
-                      if ((cartCubit.cartCounts?.itemsCount ?? 0) != 0)
+                      if ((count) != 0)
                         Container(
                           height: 20,
                           width: 20,
@@ -100,7 +101,7 @@ class _NavScreenState extends State<NavScreen> {
                             color: Theme.of(context).colorScheme.secondary,
                           ),
                           child: Text(
-                            cartCubit.cartCounts?.itemsCount.toString() ?? '0',
+                            count.toString(),
                             textAlign: TextAlign.center,
                             style: Theme.of(context)
                                 .textTheme

@@ -133,7 +133,7 @@ class _LoginScreenState extends State<LoginScreen> {
           child: ListView(
             physics: const BouncingScrollPhysics(),
             reverse: true,
-            padding: EdgeInsets.zero,
+            padding: const EdgeInsets.only(),
             children: [
               Container(
                 width: double.infinity,
@@ -230,7 +230,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       //   ],
                       // ).call,
                     ),
-                    16.ph,
+                    const SizedBox(height: 16),
                     BlocConsumer<AuthCubit, AuthStates>(
                       listener: (context, state) {
                         if (state is LoginSuccessState) {
@@ -379,7 +379,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ],
                 ),
               ),
-              50.ph,
+              const SizedBox(height: 50),
               Center(
                 child: SvgPicture.asset(
                   'logo'.toSvg,

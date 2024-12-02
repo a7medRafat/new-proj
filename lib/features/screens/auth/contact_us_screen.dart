@@ -67,7 +67,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           reverse: true,
-          padding: EdgeInsets.zero,
+          padding: const EdgeInsets.only(),
           children: [
             Container(
               width: double.infinity,
@@ -111,7 +111,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                         fontWeight: FontWeight.w400),
                   ),
-                  22.ph,
+                  const SizedBox(height: 22),
                   InputFormField(
                     above: true,
                     isPhone: true,
@@ -223,7 +223,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                       ],
                     ).call,
                   ),
-                  16.ph,
+                  const SizedBox(height: 16),
                   BlocConsumer<AuthCubit, AuthStates>(
                     listener: (context, state) {
                       if (state is ContactUsSuccessState) {

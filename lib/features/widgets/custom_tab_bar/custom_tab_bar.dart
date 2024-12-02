@@ -45,11 +45,11 @@ class _CustomTabBarState extends State<CustomTabBar>
       child: TabBar(
         controller: _tabController,
         // isScrollable: true,
-        indicatorPadding: EdgeInsets.zero,
+        indicatorPadding: const EdgeInsets.only(),
         labelPadding: const EdgeInsets.symmetric(horizontal: 8),
         dividerColor: Colors.transparent,
         // dividerHeight: 0,
-        padding: EdgeInsets.zero,
+        padding: const EdgeInsets.only(),
         indicatorColor: Colors.transparent,
         // tabAlignment: TabAlignment.fill,
         indicatorSize: TabBarIndicatorSize.tab,

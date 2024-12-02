@@ -49,7 +49,6 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    CartCubit cartCubit = CartCubit.get(context);
     final BranchCubit branchCubit = BranchCubit.get(context);
 
     return DefaultTabController(
@@ -166,13 +165,13 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                   const EdgeInsets.symmetric(horizontal: 16),
                               child: Column(
                                 children: [
-                                  16.ph,
+                                  const SizedBox(height: 16),
                                   BlocProvider<BranchCubit>.value(
                                     value: branchCubit,
                                     child: RestaurantDetailsCard(
                                         branch: branchState.branch),
                                   ),
-                                  16.ph,
+                                  const SizedBox(height: 16),
                                   if (_tabs.length > 1)
                                     CustomTabBar(
                                         onTap: (value) {
@@ -193,17 +192,19 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                       branch: branchState.branch,
                                     ),
                                   ),
-                            80.ph,
+                            const SizedBox(height: 80),
                           ],
                         ),
                       ),
                     ],
                   ),
                   if (_selectedTab == 0)
-                    BlocConsumer<CartCubit, cart_states.CartStates>(
+                    BlocConsumer<CartCubit, cart_states.CartState>(
                       listener: (context, cartState) {
-                        if (cartState is cart_states.GetCartCountsErrorState) {
-                          showCustomSnackBar(cartState.message, context);
+                        if (cartState.isError) {
+                          showCustomSnackBar(
+                              cartState.errorMessage ?? tr('server_error'),
+                              context);
                           if (cartState.statusCode == 401) {
                             Navigator.pushAndRemoveUntil(
                                 context,
@@ -214,12 +215,11 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                         }
                       },
                       builder: (context, cartState) {
-                        if (cartState
-                            is cart_states.GetCartCountsLoadingState) {
+                        if (cartState.isLoading) {
                           return const AppProgressBar();
                         }
                         return InkWell(
-                          onTap: cartCubit.cartCounts?.amount != 0
+                          onTap: cartState.cartCounts?.amount != 0
                               ? () => Navigator.push(
                                   context,
                                   CupertinoPageRoute(
@@ -262,7 +262,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                     children: [
                                       Row(
                                         children: [
-                                          40.pw,
+                                          const SizedBox(width: 40),
                                           Text(
                                             tr('cart_orders'),
                                             style: Theme.of(context)
@@ -280,7 +280,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                       Row(
                                         children: [
                                           Text(
-                                            '${cartCubit.cartCounts?.amount} ${tr('rs')}',
+                                            '${cartState.cartCounts?.amount} ${tr('rs')}',
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .displaySmall
@@ -301,7 +301,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                   height: 50,
                                   width: 50,
                                   decoration: BoxDecoration(
-                                    color: (cartCubit.cartCounts?.amount != 0
+                                    color: (cartState.cartCounts?.amount != 0
                                             ? Theme.of(context)
                                                 .colorScheme
                                                 .secondary
@@ -316,9 +316,8 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                   ),
                                   alignment: Alignment.center,
                                   child: Text(
-                                    cartCubit.cartCounts?.itemsCount
-                                            ?.toString() ??
-                                        '0',
+                                    (cartState.cartCounts?.itemsCount ?? 0)
+                                        .toString(),
                                     style: Theme.of(context)
                                         .textTheme
                                         .displaySmall

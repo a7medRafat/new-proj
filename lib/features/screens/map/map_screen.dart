@@ -264,7 +264,7 @@ class _MapScreenState extends State<MapScreen> {
                                 child:
                                     SvgPicture.asset('active_location'.toSvg),
                               ),
-                              14.pw,
+                              const SizedBox(width: 14),
                               Expanded(
                                 child: _selectedLocation == null && !_isLoading
                                     ? Text(
@@ -294,7 +294,7 @@ class _MapScreenState extends State<MapScreen> {
                                                         FontWeight.w700),
                                             overflow: TextOverflow.ellipsis,
                                           ),
-                                          5.ph,
+                                          const SizedBox(height: 25),
                                           Text(
                                             _location ?? '',
                                             style: Theme.of(context)
@@ -313,7 +313,7 @@ class _MapScreenState extends State<MapScreen> {
                             ],
                           ),
                         ),
-                        16.ph,
+                        const SizedBox(height: 16),
                         CustomButton(
                           onTap: () =>
                               Navigator.pop(context, _selectedLocation),

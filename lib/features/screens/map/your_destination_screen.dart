@@ -469,7 +469,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                         )
                                       : const SizedBox.shrink();
                                 },
-                                seperatedBuilder: 2.ph,
+                                seperatedBuilder: const SizedBox(height: 2),
                                 isCrossBtnShown: false,
                               ),
                             ),
@@ -609,7 +609,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                         ],
                       ),
                     ),
-                    16.ph,
+                    const SizedBox(height: 16),
                     CustomButton(
                       onTap: () async {
                         if (isBlank(_fromController.text) ||

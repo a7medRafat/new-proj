@@ -4,7 +4,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
@@ -67,7 +66,9 @@ class ReorderCard extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  45.pw,
+                  const SizedBox(
+                    width: 45,
+                  ),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

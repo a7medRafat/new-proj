@@ -14,14 +14,14 @@ class ActionDonePopUp extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: Colors.transparent,
-      contentPadding: EdgeInsets.zero,
+      contentPadding: const EdgeInsets.only(),
       content: Stack(
         alignment: Alignment.topCenter,
         children: <Widget>[
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              23.ph,
+              const SizedBox(height: 25),
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
@@ -32,7 +32,7 @@ class ActionDonePopUp extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    40.ph,
+                    const SizedBox(height: 40),
                     Text(
                       title,
                       textAlign: TextAlign.center,

@@ -92,7 +92,7 @@ class _TimeWidgetState extends State<TimeWidget> {
                   fontSize: Dimensions.FONT_SIZE_DEFAULT,
                   fontWeight: FontWeight.w700),
             ),
-            2.pw,
+            const SizedBox(width: 2),
             Text(
               '*',
               style: Theme.of(context).textTheme.labelMedium?.copyWith(

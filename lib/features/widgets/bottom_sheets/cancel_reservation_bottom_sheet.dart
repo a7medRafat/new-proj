@@ -147,7 +147,7 @@ class _CancelReservationBottomSheetState
                         fontWeight: FontWeight.w700),
                   ),
                 },
-                34.ph,
+                const SizedBox(height: 34),
                 BlocConsumer<ReservationCubit, ReservationsStates>(
                   listener: (context, state) {
                     if (state is CancelReservationErrorState) {
@@ -196,7 +196,7 @@ class _CancelReservationBottomSheetState
                               }
                               reservationCubit.cancelReservation(
                                   _selectedOption!,
-                                  reservationCubit.reservation?.id);
+                                  reservationCubit.reservation.id);
                             },
                             hasVibration: true,
                             title: tr('confirm'),
@@ -220,7 +220,7 @@ class _CancelReservationBottomSheetState
                     );
                   },
                 ),
-                34.ph,
+                const SizedBox(height: 34),
               ],
             ),
           ),

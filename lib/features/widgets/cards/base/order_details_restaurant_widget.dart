@@ -68,7 +68,7 @@ class _OrderDetailRestaurantWidgetState
                   children: [
                     RestaurantName(branchName: widget.branch.name, maxLine: 2),
                     if (isNotBlank(widget.branch.description)) ...{
-                      2.ph,
+                      const SizedBox(height: 2),
                       Text(
                         widget.branch.description ?? '',
                         style: Theme.of(context)

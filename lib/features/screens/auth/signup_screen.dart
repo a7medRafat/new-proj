@@ -85,7 +85,7 @@ class _SignupScreenState extends State<SignupScreen> {
         child: ListView(
           physics: const BouncingScrollPhysics(),
           reverse: true,
-          padding: EdgeInsets.zero,
+          padding: const EdgeInsets.only(),
           children: [
             Container(
               width: double.infinity,
@@ -129,7 +129,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                         fontWeight: FontWeight.w400),
                   ),
-                  22.ph,
+                  const SizedBox(height: 22),
                   InputFormField(
                     above: true,
                     isPhone: true,
@@ -245,7 +245,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       );
                     },
                   ),
-                  16.ph,
+                  const SizedBox(height: 16),
                   Row(
                     children: [
                       Checkbox(

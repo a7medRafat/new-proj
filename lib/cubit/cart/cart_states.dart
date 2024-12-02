@@ -1,120 +1,246 @@
-abstract class CartStates {}
+import 'package:flutter/foundation.dart';
+import 'package:jai/models/cart_counts_model.dart';
+import 'package:jai/models/cart_model.dart';
+import 'package:jai/models/coupon_model.dart';
 
-class CartInitState extends CartStates {}
-
-class AddToCartSuccessState extends CartStates {
-  AddToCartSuccessState({required this.message});
-  String message;
+enum CartStatus {
+  initial,
+  loading,
+  loaded,
+  error,
 }
 
-class AddToCartErrorState extends CartStates {
-  AddToCartErrorState(this.message, {this.statusCode});
-  String message;
-  int? statusCode;
+enum CouponStatus {
+  initial,
+  loading,
+  loaded,
+  error,
 }
 
-class AddToCartLoadingState extends CartStates {}
-
-class UpdateCartItemSuccessState extends CartStates {
-  UpdateCartItemSuccessState({required this.message});
-  String message;
+enum DeleteCouponStatus {
+  initial,
+  loading,
+  loaded,
+  error,
 }
 
-class UpdateCartItemErrorState extends CartStates {
-  UpdateCartItemErrorState(this.message, {this.statusCode});
-  String message;
-  int? statusCode;
+extension CartStatusX on CartState {
+  bool get isInitial => status == CartStatus.initial;
+  bool get isLoading => status == CartStatus.loading;
+  bool get isLoaded => status == CartStatus.loaded;
+  bool get isError => status == CartStatus.error;
 }
 
-class UpdateCartItemLoadingState extends CartStates {}
-
-class DeleteCartItemSuccessState extends CartStates {
-  DeleteCartItemSuccessState({required this.message});
-  String message;
+extension CouponStatusX on CartState {
+  bool get isCouponInitial => couponStatus == CouponStatus.initial;
+  bool get isCouponLoading => couponStatus == CouponStatus.loading;
+  bool get isCouponLoaded => couponStatus == CouponStatus.loaded;
+  bool get isCouponError => couponStatus == CouponStatus.error;
 }
 
-class DeleteCartItemErrorState extends CartStates {
-  DeleteCartItemErrorState(this.message, {this.statusCode});
-  String message;
-  int? statusCode;
+extension DeleteCouponStatusX on CartState {
+  bool get isDeleteCouponInitial => couponStatus == DeleteCouponStatus.initial;
+  bool get isDeleteCouponLoading => couponStatus == DeleteCouponStatus.loading;
+  bool get isDeleteCouponLoaded => couponStatus == DeleteCouponStatus.loaded;
+  bool get isDeleteCouponError => couponStatus == DeleteCouponStatus.error;
 }
 
-class DeleteCartItemLoadingState extends CartStates {}
+@immutable
+class CartState {
+  final CartStatus status;
+  final CouponStatus? couponStatus;
+  final DeleteCouponStatus? deleteCouponStatus;
+  final CartModel? cart;
+  final String? couponValidation;
+  final String? errorMessage;
+  final CartCountsModel? cartCounts;
+  final CouponModel? appliedCoupon;
+  final int? statusCode;
 
-class ApplyCouponSuccessState extends CartStates {
-  ApplyCouponSuccessState({required this.message});
-  String message;
+  const CartState({
+    required this.status,
+    this.couponStatus,
+    this.cart,
+    this.deleteCouponStatus,
+    this.errorMessage,
+    this.couponValidation,
+    this.appliedCoupon,
+    this.cartCounts,
+    this.statusCode,
+  });
+
+  CartState copyWith({
+    CartStatus? status,
+    CartModel? cart,
+    CouponStatus? couponStatus,
+    DeleteCouponStatus? deleteCouponStatus,
+    String? errorMessage,
+    String? couponValidation,
+    CartCountsModel? cartCounts,
+    CouponModel? appliedCoupon,
+    int? statusCode,
+  }) {
+    return CartState(
+      status: status ?? this.status,
+      cart: cart ?? this.cart,
+      errorMessage: errorMessage ?? this.errorMessage,
+      couponStatus: couponStatus ?? this.couponStatus,
+      deleteCouponStatus: deleteCouponStatus ?? this.deleteCouponStatus,
+      statusCode: statusCode ?? this.statusCode,
+      appliedCoupon: appliedCoupon ?? this.appliedCoupon,
+      cartCounts: cartCounts ?? this.cartCounts,
+      couponValidation: couponValidation ?? this.couponValidation,
+    );
+  }
+
+  @override
+  String toString() =>
+      'cartState(status: $status,couponStatus: $couponStatus,deleteCouponStatus: $deleteCouponStatus, cart: $cart, errorMessage: $errorMessage, statusCode: $statusCode, couponValidation :$couponValidation, appliedCoupon :$appliedCoupon, cartCounts: $cartCounts)';
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+
+    return other is CartState &&
+        other.status == status &&
+        other.couponStatus == couponStatus &&
+        other.cart == cart &&
+        other.errorMessage == errorMessage &&
+        other.statusCode == statusCode &&
+        other.appliedCoupon == appliedCoupon &&
+        other.cartCounts == cartCounts &&
+        other.couponValidation == couponValidation;
+  }
+
+  @override
+  int get hashCode =>
+      status.hashCode ^
+      couponStatus.hashCode ^
+      cart.hashCode ^
+      errorMessage.hashCode ^
+      couponValidation.hashCode ^
+      appliedCoupon.hashCode ^
+      cartCounts.hashCode ^
+      statusCode.hashCode;
 }
 
-class ApplyCouponErrorState extends CartStates {
-  ApplyCouponErrorState(this.message, {this.statusCode});
-  String message;
-  int? statusCode;
-}
+// abstract class CartState {}
 
-class ApplyCouponLoadingState extends CartStates {}
+// class CartInitState extends CartState {}
 
-class DeleteCouponSuccessState extends CartStates {
-  DeleteCouponSuccessState({required this.message});
-  String message;
-}
+// class AddToCartSuccessState extends CartState {
+//   AddToCartSuccessState({required this.message});
+//   String message;
+// }
 
-class DeleteCouponErrorState extends CartStates {
-  DeleteCouponErrorState(this.message, {this.statusCode});
-  String message;
-  int? statusCode;
-}
+// class AddToCartErrorState extends CartState {
+//   AddToCartErrorState(this.message, {this.statusCode});
+//   String message;
+//   int? statusCode;
+// }
 
-class DeleteCouponLoadingState extends CartStates {}
+// class AddToCartLoadingState extends CartState {}
 
-class UpdateDeliveryTypeSuccessState extends CartStates {
-  UpdateDeliveryTypeSuccessState({required this.message});
-  String message;
-}
+// class UpdateCartItemSuccessState extends CartState {
+//   UpdateCartItemSuccessState({required this.message});
+//   String message;
+// }
 
-class UpdateDeliveryTypeErrorState extends CartStates {
-  UpdateDeliveryTypeErrorState(this.message, {this.statusCode});
-  String message;
-  int? statusCode;
-}
+// class UpdateCartItemErrorState extends CartState {
+//   UpdateCartItemErrorState(this.message, {this.statusCode});
+//   String message;
+//   int? statusCode;
+// }
 
-class UpdateDeliveryTypeLoadingState extends CartStates {}
+// class UpdateCartItemLoadingState extends CartState {}
 
-class CheckCouponSuccessState extends CartStates {
-  CheckCouponSuccessState({required this.message});
-  String message;
-}
+// class DeleteCartItemSuccessState extends CartState {
+//   DeleteCartItemSuccessState({required this.message});
+//   String message;
+// }
 
-class CheckCouponErrorState extends CartStates {
-  CheckCouponErrorState(this.message, {this.statusCode});
-  String message;
-  int? statusCode;
-}
+// class DeleteCartItemErrorState extends CartState {
+//   DeleteCartItemErrorState(this.message, {this.statusCode});
+//   String message;
+//   int? statusCode;
+// }
 
-class CheckCouponLoadingState extends CartStates {}
+// class DeleteCartItemLoadingState extends CartState {}
 
-class GetCartCountsSuccessState extends CartStates {
-  GetCartCountsSuccessState({required this.message});
-  String message;
-}
+// class ApplyCouponSuccessState extends CartState {
+//   ApplyCouponSuccessState({required this.message});
+//   String message;
+// }
 
-class GetCartCountsErrorState extends CartStates {
-  GetCartCountsErrorState(this.message, {this.statusCode});
-  String message;
-  int? statusCode;
-}
+// class ApplyCouponErrorState extends CartState {
+//   ApplyCouponErrorState(this.message, {this.statusCode});
+//   String message;
+//   int? statusCode;
+// }
 
-class GetCartCountsLoadingState extends CartStates {}
+// class ApplyCouponLoadingState extends CartState {}
 
-class GetCartSuccessState extends CartStates {
-  GetCartSuccessState({required this.message});
-  String message;
-}
+// class DeleteCouponSuccessState extends CartState {
+//   DeleteCouponSuccessState({required this.message});
+//   String message;
+// }
 
-class GetCartErrorState extends CartStates {
-  GetCartErrorState(this.message, {this.statusCode});
-  String message;
-  int? statusCode;
-}
+// class DeleteCouponErrorState extends CartState {
+//   DeleteCouponErrorState(this.message, {this.statusCode});
+//   String message;
+//   int? statusCode;
+// }
 
-class GetCartLoadingState extends CartStates {}
+// class DeleteCouponLoadingState extends CartState {}
+
+// class UpdateDeliveryTypeSuccessState extends CartState {
+//   UpdateDeliveryTypeSuccessState({required this.message});
+//   String message;
+// }
+
+// class UpdateDeliveryTypeErrorState extends CartState {
+//   UpdateDeliveryTypeErrorState(this.message, {this.statusCode});
+//   String message;
+//   int? statusCode;
+// }
+
+// class UpdateDeliveryTypeLoadingState extends CartState {}
+
+// class CheckCouponSuccessState extends CartState {
+//   CheckCouponSuccessState({required this.message});
+//   String message;
+// }
+
+// class CheckCouponErrorState extends CartState {
+//   CheckCouponErrorState(this.message, {this.statusCode});
+//   String message;
+//   int? statusCode;
+// }
+
+// class CheckCouponLoadingState extends CartState {}
+
+// class GetCartCountsSuccessState extends CartState {
+//   GetCartCountsSuccessState({required this.message});
+//   String message;
+// }
+
+// class GetCartCountsErrorState extends CartState {
+//   GetCartCountsErrorState(this.message, {this.statusCode});
+//   String message;
+//   int? statusCode;
+// }
+
+// class GetCartCountsLoadingState extends CartState {}
+
+// class GetCartSuccessState extends CartState {
+//   GetCartSuccessState({required this.message});
+//   String message;
+// }
+
+// class GetCartErrorState extends CartState {
+//   GetCartErrorState(this.message, {this.statusCode});
+//   String message;
+//   int? statusCode;
+// }
+
+// class GetCartLoadingState extends CartState {}

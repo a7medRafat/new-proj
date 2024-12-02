@@ -22,7 +22,7 @@ class OpenLocationWidget extends StatelessWidget {
               height: 250,
               cacheHeight: 250.cacheSize(context),
             ),
-            16.ph,
+            const SizedBox(height: 16),
             Text(
               tr('hey_there'),
               style: Theme.of(context).textTheme.labelLarge?.copyWith(

@@ -29,9 +29,8 @@ import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/models/car_model.dart';
-import 'package:jai/models/cart_details_model.dart';
+import 'package:jai/models/coupon_model.dart';
 import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
-// import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 import 'package:quiver/strings.dart';
 
 class CartScreen extends StatefulWidget {
@@ -53,7 +52,6 @@ class _CartScreenState extends State<CartScreen> {
   CarModel? _carSelected;
   // String? _coupon;
 
-  List<CartDetails>? _meals;
   late MFCardPaymentView mfCardView;
 
   @override
@@ -69,14 +67,12 @@ class _CartScreenState extends State<CartScreen> {
     CartCubit.get(context).getCart();
   }
 
-  _deleteCoupon() {
-    final CartCubit cubit = CartCubit.get(context);
-
-    cubit.deleteCoupon();
+  _deleteCoupon(int? couponId) {
+    CartCubit.get(context).deleteCoupon(couponId);
   }
 
-  _submitCoupon() {
-    if (!_formKey.currentState!.validate()) {
+  _submitCoupon(CouponModel? appliedCoupon) {
+    if (_formKey.currentState?.validate() == false) {
       if (!_autoValidate) setState(() => _autoValidate = true);
       return;
     }
@@ -86,7 +82,7 @@ class _CartScreenState extends State<CartScreen> {
 
     CartCubit cubit = CartCubit.get(context);
 
-    if (_couponController.text == cubit.appliedCoupon?.code) {
+    if (_couponController.text == appliedCoupon?.code) {
       showCustomSnackBar(tr('using_existing_coupon'), context);
       return;
     }
@@ -96,21 +92,8 @@ class _CartScreenState extends State<CartScreen> {
     // cubit.applyCoupon(coupon: _couponController.text);
   }
 
-  _calculateTaxAmount() {
-    final cart = CartCubit.get(context).cart;
-
-    return ((cart?.paymentSummary?.tax ?? 0) / 100) * (cart?.amount ?? 0);
-  }
-
-  _calculateTotalAmount() {
-    final cart = CartCubit.get(context).cart;
-
-    return cart?.invoiceShare;
-  }
-
   @override
   Widget build(BuildContext context) {
-    CartCubit cubit = CartCubit.get(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -166,7 +149,7 @@ class _CartScreenState extends State<CartScreen> {
       body: BlocListener<OrdersCubit, OrdersStates>(
         listener: (context, state) {
           if (state is ApplyOrderSuccessState) {
-            if (cubit.cart?.skipPayment == true) {
+            if (state.skipPayment == true) {
               Navigator.push(
                   context,
                   CupertinoPageRoute(
@@ -183,10 +166,13 @@ class _CartScreenState extends State<CartScreen> {
             }
           }
         },
-        child: BlocConsumer<CartCubit, CartStates>(
+        child: BlocConsumer<CartCubit, CartState>(
           listener: (context, state) async {
-            if (state is GetCartErrorState) {
-              showCustomSnackBar(state.message, context,
+            if (state.isError ||
+                state.isCouponError ||
+                state.isDeleteCouponError) {
+              showCustomSnackBar(
+                  state.errorMessage ?? tr('server_error'), context,
                   isError: true, isToast: true);
               if (state.statusCode == 401) {
                 Navigator.pushAndRemoveUntil(
@@ -194,38 +180,34 @@ class _CartScreenState extends State<CartScreen> {
                     CupertinoPageRoute(builder: (_) => const LoginScreen()),
                     (route) => false);
               }
-            } else if (state is GetCartSuccessState) {
-              _meals = List.of(cubit.cart?.details ?? []);
-              _selectedTab = cubit.cart?.deliveryTypeId == 1 ? 0 : 1;
+            } else if (state.isLoaded) {
+              setState(() {
+                _selectedTab = state.cart?.deliveryTypeId == 1 ? 0 : 1;
+              });
             }
-            if (state is ApplyCouponSuccessState) {
+            if (state.isCouponLoaded) {
               _couponController.text = '';
               _autoValidate = false;
-              // if (cubit.cart?.skipPayment == true) {
-              //   Navigator.push(
-              //       context,
-              //       CupertinoPageRoute(
-              //           builder: (_) => const SuccessfullyOrderedScreen()));
-              // }
-            } else if (state is ApplyCouponErrorState) {
-              showCustomSnackBar(state.message, context,
-                  isError: true, isToast: true);
-            } else if (state is DeleteCartItemSuccessState) {
-              final CartCubit cubit = CartCubit.get(context);
-              cubit.getCart(withoutReload: true);
-              cubit.getCartCounts(withoutReload: true);
             }
+          },
+          buildWhen: (previous, current) {
+            return current.isLoading ||
+                current.isLoaded ||
+                current.isCouponLoading ||
+                current.isCouponLoaded ||
+                current.isDeleteCouponLoaded ||
+                current.isDeleteCouponLoading;
           },
           builder: (context, state) {
             CartCubit cubit = CartCubit.get(context);
-            if (state is GetCartLoadingState ||
-                state is DeleteCartItemLoadingState) {
+            var meals = state.cart?.details ?? [];
+            if (state.isLoading) {
               return Center(
                 child: const AppProgressBar(),
               );
             }
 
-            return ((_meals?.isEmpty ?? true) || cubit.cart == null)
+            return ((meals.isEmpty) || state.cart == null)
                 ? Column(
                     children: [
                       Expanded(
@@ -234,7 +216,7 @@ class _CartScreenState extends State<CartScreen> {
                           assetPath: 'empty_cart'.toSvg,
                         ),
                       ),
-                      100.ph,
+                      const SizedBox(height: 100),
                     ],
                   )
                 : Form(
@@ -261,59 +243,53 @@ class _CartScreenState extends State<CartScreen> {
                           const SizedBox(height: 6),
                           SlidableAutoCloseBehavior(
                             child: Column(
-                              children: _meals
-                                      ?.map(
-                                        (meal) => CartMealCard(
-                                          key: ValueKey(meal.id),
-                                          onPressed: () {
-                                            showModalBottomSheet(
-                                              context: context,
-                                              backgroundColor:
-                                                  Colors.transparent,
-                                              isScrollControlled: true,
-                                              useSafeArea: true,
-                                              builder: (builder) => BlocProvider<
-                                                      MealCubit>(
-                                                  create: (_) => MealCubit(),
-                                                  child:
-                                                      AddMealToCartBottomSheet(
-                                                    fromCart: true,
-                                                    onUpdate: (quantity) {
-                                                      cubit.updateCartItem(
-                                                          itemId: meal.id!,
-                                                          quantity: quantity);
-                                                      _getData();
-                                                    },
-                                                    context: context,
-                                                    quantity:
-                                                        meal.quantity ?? 1,
-                                                    mealId: meal.meal?.id,
-                                                    branchId:
-                                                        meal.meal?.branchId,
-                                                    isFavorite:
-                                                        meal.meal?.favorite ??
-                                                            false,
-                                                    mealCategoryId: meal
-                                                        .meal?.mealCategoryId,
-                                                  )),
-                                            );
-                                          },
-                                          onDelete: (id) {
-                                            _meals?.removeWhere(
-                                                (meal) => meal.id == id);
-                                            setState(() {});
-                                            CartCubit.get(context)
-                                                .deleteCartItem(itemId: id);
-                                          },
-                                          cartDetails: meal,
-                                        ),
-                                      )
-                                      .toList() ??
-                                  [],
+                              children: meals
+                                  .map(
+                                    (meal) => CartMealCard(
+                                      key: ValueKey(meal.id),
+                                      onPressed: () {
+                                        showModalBottomSheet(
+                                          context: context,
+                                          backgroundColor: Colors.transparent,
+                                          isScrollControlled: true,
+                                          useSafeArea: true,
+                                          builder: (builder) => BlocProvider<
+                                                  MealCubit>(
+                                              create: (_) => MealCubit(),
+                                              child: AddMealToCartBottomSheet(
+                                                fromCart: true,
+                                                onUpdate: (quantity) {
+                                                  cubit.updateCartItem(
+                                                      itemId: meal.id!,
+                                                      quantity: quantity);
+                                                },
+                                                context: context,
+                                                quantity: meal.quantity ?? 1,
+                                                mealId: meal.meal?.id,
+                                                branchId: meal.meal?.branchId,
+                                                isFavorite:
+                                                    meal.meal?.favorite ??
+                                                        false,
+                                                mealCategoryId:
+                                                    meal.meal?.mealCategoryId,
+                                              )),
+                                        );
+                                      },
+                                      onDelete: (id) {
+                                        meals.removeWhere(
+                                            (meal) => meal.id == id);
+                                        setState(() {});
+                                        CartCubit.get(context)
+                                            .deleteCartItem(itemId: id);
+                                      },
+                                      cartDetails: meal,
+                                    ),
+                                  )
+                                  .toList(),
                             ),
                           ),
                           const SizedBox(height: 24),
-                          if (cubit.cart?.isBranchCarDelivering ?? false) ...{
+                          if (state.cart?.isBranchCarDelivering ?? false) ...{
                             Text(
                               tr('receive_way'),
                               style: Theme.of(context)
@@ -333,7 +309,9 @@ class _CartScreenState extends State<CartScreen> {
                                       _selectedTab = 0;
                                       _carSelected = null;
                                       setState(() {});
-                                      cubit.updateDeliveryType(deliveryType: 1);
+                                      cubit.updateDeliveryType(
+                                          deliveryType: 1,
+                                          cartId: state.cart?.id);
                                     },
                                     title: tr('from_store'),
                                     assetPath: 'type_receiving'.toSvg,
@@ -358,12 +336,13 @@ class _CartScreenState extends State<CartScreen> {
                                       }
                                       cubit.updateDeliveryType(
                                           deliveryType: 2,
-                                          carId: _carSelected!.id!);
+                                          carId: _carSelected?.id!,
+                                          cartId: state.cart?.id);
                                       setState(() {});
                                     },
                                     title: _carSelected != null ||
-                                            cubit.cart?.car != null
-                                        ? '(${_carSelected?.type ?? cubit.cart?.car?.type})'
+                                            state.cart?.car != null
+                                        ? '(${_carSelected?.type ?? state.cart?.car?.type})'
                                         : tr('to_car'),
                                     assetPath: 'type_car'.toSvg,
                                     selected: _selectedTab == 1,
@@ -385,15 +364,16 @@ class _CartScreenState extends State<CartScreen> {
                               return null;
                             },
                             prefixIcon: SvgPicture.asset('coupon'.toSvg),
-                            suffixIcon: state is ApplyCouponLoadingState ||
-                                    state is CheckCouponLoadingState
+                            suffixIcon: state.isCouponLoading
                                 ? SizedBox(
                                     height: 24,
                                     width: 24,
                                     child: const AppProgressBar(),
                                   )
                                 : InkWell(
-                                    onTap: _submitCoupon,
+                                    onTap: () {
+                                      _submitCoupon(state.appliedCoupon);
+                                    },
                                     child: Text(
                                       tr('add'),
                                       style: Theme.of(context)
@@ -413,7 +393,7 @@ class _CartScreenState extends State<CartScreen> {
                             ).call,
                           ),
                           const SizedBox(height: 8),
-                          if (cubit.appliedCoupon == null && _couponAdded) ...{
+                          if (state.appliedCoupon == null && _couponAdded) ...{
                             Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
@@ -425,8 +405,8 @@ class _CartScreenState extends State<CartScreen> {
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
-                                  isNotBlank(cubit.couponValidation)
-                                      ? cubit.couponValidation ?? ''
+                                  isNotBlank(state.couponValidation)
+                                      ? state.couponValidation ?? ''
                                       : tr('wrong_code'),
                                   style: Theme.of(context)
                                       .textTheme
@@ -438,7 +418,7 @@ class _CartScreenState extends State<CartScreen> {
                                 ),
                               ],
                             ),
-                          } else if (cubit.appliedCoupon?.id != null) ...{
+                          } else if (state.appliedCoupon?.id != null) ...{
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -455,7 +435,7 @@ class _CartScreenState extends State<CartScreen> {
                                     ),
                                     const SizedBox(width: 4),
                                     Text(
-                                      cubit.appliedCoupon?.code ?? '',
+                                      state.appliedCoupon?.code ?? '',
                                       style: Theme.of(context)
                                           .textTheme
                                           .headlineMedium
@@ -466,50 +446,53 @@ class _CartScreenState extends State<CartScreen> {
                                     ),
                                   ],
                                 ),
-                                state is DeleteCouponLoadingState
-                                    ? Center(
-                                        child: const AppProgressBar(),
-                                      )
-                                    : TextButton(
-                                        onPressed: _deleteCoupon,
-                                        style: ButtonStyle(
-                                            overlayColor:
-                                                WidgetStateProperty.all(
-                                                    Theme.of(context)
-                                                        .textTheme
-                                                        .labelMedium!
-                                                        .color!
-                                                        .withOpacity(0.1))),
-                                        child: Text(
-                                          tr('delete'),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .labelMedium
-                                              ?.copyWith(
-                                                  fontSize: Dimensions
-                                                      .FONT_SIZE_DEFAULT,
-                                                  fontWeight: FontWeight.w700),
-                                        ),
-                                      ),
+                                if (state.isDeleteCouponLoading) ...{
+                                  Center(
+                                    child: const AppProgressBar(),
+                                  )
+                                },
+                                if (state.isDeleteCouponLoaded) ...{
+                                  TextButton(
+                                    onPressed:
+                                        _deleteCoupon(state.appliedCoupon?.id),
+                                    style: ButtonStyle(
+                                        overlayColor: WidgetStateProperty.all(
+                                            Theme.of(context)
+                                                .textTheme
+                                                .labelMedium!
+                                                .color!
+                                                .withOpacity(0.1))),
+                                    child: Text(
+                                      tr('delete'),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium
+                                          ?.copyWith(
+                                              fontSize:
+                                                  Dimensions.FONT_SIZE_DEFAULT,
+                                              fontWeight: FontWeight.w700),
+                                    ),
+                                  ),
+                                }
                               ],
                             ),
                           },
                           const SizedBox(height: 12),
                           CartPriceDetailsWidget(
-                            cart: cubit.cart,
-                            coupon: cubit.appliedCoupon,
+                            cart: state.cart,
+                            coupon: state.appliedCoupon,
                           ),
                           const SizedBox(height: 24),
                           CustomButton(
                             onTap: () {
-                              cubit.cart?.skipPayment == false
+                              state.cart?.skipPayment == false
                                   ? Navigator.push(
                                       context,
                                       CupertinoPageRoute(
                                           builder: (_) => PaymentScreen(
-                                                total: _calculateTotalAmount(),
+                                                total: state.cart?.invoiceShare,
                                                 supplierDetails:
-                                                    cubit.cart?.supplierDetails,
+                                                    state.cart?.supplierDetails,
                                                 mfCardView: mfCardView,
                                               )))
                                   : OrdersCubit.get(context).applyOrder(
@@ -520,7 +503,7 @@ class _CartScreenState extends State<CartScreen> {
                             },
                             title: tr('pay'),
                           ),
-                          100.ph,
+                          const SizedBox(height: 100),
                         ],
                       ),
                     ),

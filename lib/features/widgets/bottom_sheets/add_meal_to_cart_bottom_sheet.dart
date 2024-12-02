@@ -165,10 +165,11 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
         }
       },
       builder: (context, mealState) {
-        return BlocConsumer<CartCubit, cart_state.CartStates>(
-          listener: (context, cartState) async {
-            if (cartState is cart_state.AddToCartErrorState) {
-              showCustomSnackBar(cartState.message, context,
+        return BlocConsumer<CartCubit, cart_state.CartState>(
+          listener: (context, cartState) {
+            if (cartState.isError) {
+              showCustomSnackBar(
+                  cartState.errorMessage ?? tr('server_error'), context,
                   isError: true, isToast: true);
               if (cartState.statusCode == 401) {
                 Navigator.pushAndRemoveUntil(
@@ -176,14 +177,13 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                     CupertinoPageRoute(builder: (_) => const LoginScreen()),
                     (route) => false);
               }
-            } else if (cartState is cart_state.AddToCartSuccessState) {
+            } else if (cartState.isLoaded) {
               CartCubit cubit = CartCubit.get(context);
               cubit.getCartCounts();
-            }
-            if (cartState is cart_state.GetCartCountsErrorState) {
-              showCustomSnackBar(cartState.message, context,
-                  isError: true, isToast: true);
-            } else if (cartState is cart_state.GetCartCountsSuccessState) {
+              if (widget.fromCart == true) {
+                widget.onUpdate(_quantity);
+              }
+            } else if (cartState.cartCounts != null) {
               if (widget.fromCart == true) {
                 widget.onUpdate(_quantity);
               }
@@ -263,34 +263,38 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                           const SizedBox(height: 6),
                                           Row(
                                             children: [
-                                              Text(
-                                                '${_selectedSize?.price ?? _meal?.price} ${tr('rs')}',
-                                                style: ((_meal?.offerPrice ?? 0) > 0 &&
-                                                            _selectedSize ==
-                                                                null) ||
-                                                        ((_selectedSize?.offerPrice ?? 0) > 0 &&
-                                                            _selectedSize !=
-                                                                null)
-                                                    ? Theme.of(context)
-                                                        .textTheme
-                                                        .displayMedium
-                                                        ?.copyWith(
-                                                            fontSize: Dimensions
-                                                                .FONT_SIZE_SMALL,
-                                                            fontWeight:
-                                                                FontWeight.w700,
-                                                            decoration:
-                                                                TextDecoration
-                                                                    .lineThrough)
-                                                    : Theme.of(context)
-                                                        .textTheme
-                                                        .displayMedium
-                                                        ?.copyWith(
-                                                            fontSize: Dimensions
-                                                                .FONT_SIZE_SMALL,
-                                                            fontWeight:
-                                                                FontWeight.w700),
-                                              ),
+                                              if (_selectedSize?.price !=
+                                                      null ||
+                                                  _meal?.price != null) ...{
+                                                Text(
+                                                  '${_selectedSize?.price ?? _meal?.price} ${tr('rs')}',
+                                                  style: ((_meal?.offerPrice ?? 0) > 0 &&
+                                                              _selectedSize ==
+                                                                  null) ||
+                                                          ((_selectedSize?.offerPrice ?? 0) > 0 &&
+                                                              _selectedSize !=
+                                                                  null)
+                                                      ? Theme.of(context)
+                                                          .textTheme
+                                                          .displayMedium
+                                                          ?.copyWith(
+                                                              fontSize: Dimensions
+                                                                  .FONT_SIZE_SMALL,
+                                                              fontWeight: FontWeight
+                                                                  .w700,
+                                                              decoration:
+                                                                  TextDecoration
+                                                                      .lineThrough)
+                                                      : Theme.of(context)
+                                                          .textTheme
+                                                          .displayMedium
+                                                          ?.copyWith(
+                                                              fontSize: Dimensions
+                                                                  .FONT_SIZE_SMALL,
+                                                              fontWeight:
+                                                                  FontWeight.w700),
+                                                ),
+                                              },
                                               if (((_meal?.offerPrice ?? 0) >
                                                           0 &&
                                                       _selectedSize == null) ||
@@ -427,7 +431,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                         fontWeight:
                                                             FontWeight.w400),
                                               ),
-                                              16.ph,
+                                              const SizedBox(height: 16),
                                             },
 
                                             Text(
@@ -456,7 +460,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                       fontWeight:
                                                           FontWeight.w400),
                                             ),
-                                            16.ph,
+                                            const SizedBox(height: 16),
 
                                             if (_meal?.sizes?.isNotEmpty ??
                                                 false) ...{
@@ -503,9 +507,10 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                               ),
                                               const SizedBox(height: 24),
                                             },
-                                            if (cubit.orderTogetherMeals
-                                                    ?.isNotEmpty ??
-                                                false) ...{
+                                            if ((cubit.orderTogetherMeals
+                                                        ?.isNotEmpty ??
+                                                    false) &&
+                                                widget.fromCart == false) ...{
                                               Text(
                                                 tr('order_together'),
                                                 style: Theme.of(context)
@@ -629,9 +634,8 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                 ),
                                               ],
                                             ),
-                                            40.ph,
-                                            cartState is cart_state
-                                                    .AddToCartLoadingState
+                                            const SizedBox(height: 38),
+                                            cartState.isLoading
                                                 ? AppProgressBar()
                                                 : CustomButton(
                                                     onTap: _submit,
@@ -639,10 +643,11 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                     assetPath:
                                                         'add_to_cart'.toSvg,
                                                   ),
-                                            38.ph,
-                                            MediaQuery.viewInsetsOf(context)
-                                                .bottom
-                                                .ph,
+                                            const SizedBox(height: 38),
+                                            SizedBox(
+                                                height: MediaQuery.viewInsetsOf(
+                                                        context)
+                                                    .bottom)
                                           ],
                                         ),
                                       ),

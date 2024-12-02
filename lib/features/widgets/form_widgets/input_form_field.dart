@@ -91,7 +91,7 @@ class InputFormField extends StatelessWidget {
               if (isShowRequired)
                 Row(
                   children: [
-                    2.pw,
+                    const SizedBox(width: 2),
                     Text(
                       '*',
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(

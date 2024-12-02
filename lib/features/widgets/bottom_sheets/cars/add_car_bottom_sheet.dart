@@ -295,7 +295,9 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                         fontWeight: FontWeight.w700),
                               ),
-                              2.pw,
+                              const SizedBox(
+                                width: 2,
+                              ),
                               Text(
                                 '*',
                                 style: Theme.of(context)
@@ -335,7 +337,9 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                   ).call,
                                 ),
                               ),
-                              2.pw,
+                              const SizedBox(
+                                width: 2,
+                              ),
                               Expanded(
                                 flex: 5,
                                 child: InputFormField(
@@ -380,7 +384,9 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                                 Dimensions.FONT_SIZE_DEFAULT,
                                             fontWeight: FontWeight.w700),
                                   ),
-                                  2.pw,
+                                  const SizedBox(
+                                    width: 2,
+                                  ),
                                   Text(
                                     '*',
                                     style: Theme.of(context)
@@ -524,8 +530,10 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                         ],
                       ),
                     ),
-                    38.ph,
-                    MediaQuery.viewInsetsOf(context).bottom.ph,
+                    const SizedBox(height: 38),
+                    SizedBox(
+                      height: MediaQuery.viewInsetsOf(context).bottom,
+                    )
                   ],
                 ),
               ),

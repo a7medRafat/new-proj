@@ -93,7 +93,7 @@ class _OTPScreenState extends State<OTPScreen> {
               height: 100,
               width: 65,
             ),
-            25.ph,
+            const SizedBox(height: 25),
             Text(
               tr('otp'),
               textAlign: TextAlign.center,
@@ -101,7 +101,7 @@ class _OTPScreenState extends State<OTPScreen> {
                   fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
                   fontWeight: FontWeight.w700),
             ),
-            11.ph,
+            const SizedBox(height: 11),
             Text(
               tr(
                 'otp_desc',
@@ -112,7 +112,7 @@ class _OTPScreenState extends State<OTPScreen> {
                   fontSize: Dimensions.FONT_SIZE_LARGE,
                   fontWeight: FontWeight.w400),
             ),
-            28.ph,
+            const SizedBox(height: 25),
             Center(
               child: PinCodeTextField(
                 autofocus: true,
@@ -155,7 +155,7 @@ class _OTPScreenState extends State<OTPScreen> {
                 keyboardType: TextInputType.number,
               ),
             ),
-            16.ph,
+            const SizedBox(height: 16),
             BlocConsumer<AuthCubit, AuthStates>(
               listener: (context, state) {
                 if (state is VerifyOtpSuccessState) {
@@ -203,7 +203,7 @@ class _OTPScreenState extends State<OTPScreen> {
                       },
                       title: tr('activate'),
                     ),
-                    16.ph,
+                    const SizedBox(height: 16),
                     BlocConsumer<AuthCubit, AuthStates>(
                       listener: (context, state) {
                         if (state is ResendOtpSuccessState) {
@@ -263,7 +263,7 @@ class _OTPScreenState extends State<OTPScreen> {
                                             fontWeight: FontWeight.w400),
                                   ),
                                 ),
-                                5.pw,
+                                const SizedBox(width: 5),
                                 Text(
                                   tr('resend_otp'),
                                   style: (_counter == 0

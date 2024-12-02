@@ -3,7 +3,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/models/cart_details_model.dart';
 import 'package:quiver/strings.dart';
@@ -74,7 +73,7 @@ class MealDesc extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        64.pw,
+        const SizedBox(width: 64),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,7 +117,7 @@ class MealDesc extends StatelessWidget {
               fontSize: Dimensions.FONT_SIZE_SMALL,
               fontWeight: FontWeight.w400),
         ),
-        14.pw,
+        const SizedBox(width: 14),
       ],
     );
   }
@@ -137,7 +136,9 @@ class MealDescScreenshot extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            64.pw,
+            const SizedBox(
+              width: 64,
+            ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -183,7 +184,7 @@ class MealDescScreenshot extends StatelessWidget {
                   fontSize: Dimensions.FONT_SIZE_SMALL,
                   fontWeight: FontWeight.w400),
             ),
-            14.pw,
+            const SizedBox(width: 14),
           ],
         ),
       ],

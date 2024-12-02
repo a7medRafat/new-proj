@@ -152,7 +152,7 @@ class _MenuViewState extends State<MenuView>
                     child: TabBar(
                       controller: _tabController,
                       isScrollable: true,
-                      // indicatorPadding: EdgeInsets.zero,
+                      // indicatorPadding: const EdgeInsets.only(),
                       indicatorSize: TabBarIndicatorSize.label,
                       labelPadding: const EdgeInsets.symmetric(horizontal: 8),
                       tabAlignment: TabAlignment.start,

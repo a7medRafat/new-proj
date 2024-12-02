@@ -103,7 +103,9 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
                         setState(() {});
                       },
                     ),
-                    26.ph,
+                    const SizedBox(
+                      height: 26,
+                    ),
                     InputFormField(
                       above: true,
                       // readOnly: _isLoading,
@@ -112,7 +114,7 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
                       hintText: tr('add_notes'),
                       onChanged: (notes) => _notes = notes,
                     ),
-                    34.ph,
+                    const SizedBox(height: 34),
                   ],
                 ),
               ),
@@ -150,8 +152,8 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
                         const SizedBox(width: 20),
                       ],
                     ),
-              38.ph,
-              MediaQuery.viewInsetsOf(context).bottom.ph,
+              const SizedBox(height: 38),
+              SizedBox(height: MediaQuery.viewInsetsOf(context).bottom),
             ],
           ),
         );

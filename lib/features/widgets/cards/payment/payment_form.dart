@@ -99,7 +99,7 @@ class _PaymentFormState extends State<PaymentForm> {
               ],
             ),
           ),
-          16.ph,
+          const SizedBox(height: 16),
           InputFormField(
             above: true,
             isShowRequired: true,

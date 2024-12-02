@@ -16,7 +16,7 @@ class TakePhotoPopUp extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      titlePadding: EdgeInsets.zero,
+      titlePadding: const EdgeInsets.only(),
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

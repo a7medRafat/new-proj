@@ -163,7 +163,7 @@ class _TableBookingViewState extends State<TableBookingView> {
               },
               disabledDates: getDaysFromStartOfMonth(),
             ),
-            16.ph,
+            const SizedBox(height: 16),
             TimeWidget(
               onChanged: (time) {
                 _selectedTime = time;
@@ -212,7 +212,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                             fontWeight: FontWeight.w400),
                       ),
                     ),
-                    2.ph,
+                    const SizedBox(height: 2),
                     Text(
                       tr('table_refund'),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -220,7 +220,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                           fontWeight: FontWeight.w400),
                     ),
                   },
-                  9.ph,
+                  const SizedBox(height: 9),
                   InputFormField(
                     above: true,
                     isShowRequired: true,
@@ -293,7 +293,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                         title: tr('inside'),
                         selected: _tablePosition == 1,
                       ),
-                      19.pw,
+                      const SizedBox(width: 19),
                       TablePositionCard(
                         onTap: () => setState(() => _tablePosition = 2),
                         title: tr('outside'),

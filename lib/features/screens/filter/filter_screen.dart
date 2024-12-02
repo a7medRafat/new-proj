@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
@@ -140,7 +139,7 @@ class _FilterScreenState extends State<FilterScreen> {
                                           ),
                                         ],
                                       ),
-                            26.ph,
+                            const SizedBox(height: 25)
                             // Text(
                             //   tr('rate'),
                             //   style: Theme.of(context)
@@ -201,6 +200,7 @@ class _FilterScreenState extends State<FilterScreen> {
                             //   ],
                             // ),
                             // 26.ph,
+                            ,
                             Text(
                               tr('distance'),
                               style: Theme.of(context)

@@ -158,8 +158,10 @@ class _AddfavoriteLocationBottomSheetState
                       ],
                     ),
                   ),
-                  38.ph,
-                  MediaQuery.viewInsetsOf(context).bottom.ph,
+                  const SizedBox(height: 38),
+                  SizedBox(
+                    height: MediaQuery.viewInsetsOf(context).bottom,
+                  )
                 ],
               ),
             ),

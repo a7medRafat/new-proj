@@ -112,7 +112,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
             builder: (context, constraints) {
               return SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.zero,
+                padding: const EdgeInsets.only(),
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
                       minWidth: constraints.maxWidth,

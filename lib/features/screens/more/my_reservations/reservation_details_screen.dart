@@ -311,7 +311,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                   ),
                   const SizedBox(height: 12),
                   if (reservation.statusId == 1 && !_canceled) ...{
-                    48.ph,
+                    const SizedBox(height: 48),
                     state is CancelReservationLoadingState
                         ? AppProgressBar()
                         : CustomButton(

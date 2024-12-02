@@ -41,7 +41,9 @@ class OrdersCubit extends Cubit<OrdersStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        emit(ApplyOrderSuccessState(message: data['message'] ?? ""));
+        emit(ApplyOrderSuccessState(
+            message: data['message'] ?? "",
+            skipPayment: skipPayment == skipPayment));
       } else if (value.statusCode == 401) {
         UserModel.deleteToken();
         emit(ApplyOrderErrorState(data['message'],
@@ -81,7 +83,8 @@ class OrdersCubit extends Cubit<OrdersStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        emit(ApplyOrderSuccessState(message: data['message'] ?? ""));
+        emit(ApplyOrderSuccessState(
+            message: data['message'] ?? "", skipPayment: false));
       } else if (value.statusCode == 401) {
         UserModel.deleteToken();
         emit(ApplyOrderErrorState(data['message'],

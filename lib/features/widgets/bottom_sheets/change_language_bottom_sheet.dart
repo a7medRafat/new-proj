@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/features/widgets/cards/language/language_card.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
@@ -88,7 +87,9 @@ class _ChangeLanguageBottomSheetState extends State<ChangeLanguageBottomSheet> {
               ],
             ),
           ),
-          40.ph,
+          const SizedBox(
+            height: 40,
+          )
         ],
       ),
     );

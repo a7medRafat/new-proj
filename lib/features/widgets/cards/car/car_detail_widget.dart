@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 
 class CarDetailWidget extends StatelessWidget {
   const CarDetailWidget({super.key, required this.title, required this.data});
@@ -19,7 +18,9 @@ class CarDetailWidget extends StatelessWidget {
               fontSize: Dimensions.FONT_SIZE_SMALL,
               fontWeight: FontWeight.w400),
         ),
-        5.ph,
+        const SizedBox(
+          height: 5,
+        ),
         Text(
           data,
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(

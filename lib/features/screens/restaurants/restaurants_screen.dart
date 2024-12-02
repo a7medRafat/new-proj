@@ -158,7 +158,9 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                 ? cubit.specialOfferBranches
                 : widget.fromFilter
                     ? cubit.filterBranches
-                    : cubit.allBranches;
+                    : widget.allTypesOfBranches
+                        ? cubit.allBranches
+                        : cubit.branches;
 
             filterList = branchesList?.where(_isBranchEligible).toList() ?? [];
 

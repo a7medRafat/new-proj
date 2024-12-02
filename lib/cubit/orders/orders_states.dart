@@ -3,8 +3,9 @@ abstract class OrdersStates {}
 class OrdersInitState extends OrdersStates {}
 
 class ApplyOrderSuccessState extends OrdersStates {
-  ApplyOrderSuccessState({required this.message});
+  ApplyOrderSuccessState({required this.message, required this.skipPayment});
   String message;
+  bool skipPayment;
 }
 
 class ApplyOrderErrorState extends OrdersStates {

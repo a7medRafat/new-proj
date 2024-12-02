@@ -329,7 +329,9 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                         fontWeight: FontWeight.w700),
                               ),
-                              2.pw,
+                              const SizedBox(
+                                width: 2,
+                              ),
                               Text(
                                 '*',
                                 style: Theme.of(context)
@@ -414,7 +416,9 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                                 Dimensions.FONT_SIZE_DEFAULT,
                                             fontWeight: FontWeight.w700),
                                   ),
-                                  2.pw,
+                                  const SizedBox(
+                                    width: 2,
+                                  ),
                                   Text(
                                     '*',
                                     style: Theme.of(context)
@@ -622,8 +626,8 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                         ],
                       ),
                     ),
-                    38.ph,
-                    MediaQuery.viewInsetsOf(context).bottom.ph,
+                    const SizedBox(height: 38),
+                    SizedBox(height: MediaQuery.viewInsetsOf(context).bottom),
                   ],
                 ),
               ),

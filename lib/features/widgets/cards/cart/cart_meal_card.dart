@@ -48,8 +48,6 @@ class _CartMealCardState extends State<CartMealCard> {
     _debounce = Timer(const Duration(milliseconds: 700), () async {
       await cubit.updateCartItem(
           itemId: widget.cartDetails.id!, quantity: _quantity);
-      cubit.getCart(withoutReload: true);
-      cubit.getCartCounts(withoutReload: true);
     });
   }
 
@@ -100,10 +98,11 @@ class _CartMealCardState extends State<CartMealCard> {
           ),
         ],
       ),
-      child: BlocConsumer<CartCubit, CartStates>(
+      child: BlocConsumer<CartCubit, CartState>(
         listener: (context, state) async {
-          if (state is UpdateCartItemErrorState) {
-            showCustomSnackBar(state.message, context,
+          if (state.isError) {
+            showCustomSnackBar(
+                state.errorMessage ?? tr('server_error'), context,
                 isError: true, isToast: true);
             if (state.statusCode == 401) {
               Navigator.pushAndRemoveUntil(
@@ -138,7 +137,9 @@ class _CartMealCardState extends State<CartMealCard> {
                     children: [
                       Row(
                         children: [
-                          64.pw,
+                          const SizedBox(
+                            width: 64,
+                          ),
                           Expanded(
                             child: Text(
                               '${widget.cartDetails.meal?.name ?? ' '} ${widget.cartDetails.sizeId != 0 && widget.cartDetails.size != null ? '(${widget.cartDetails.size ?? ''})' : ''} \n(${_getMealPrice()} ${tr('rs')})',

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 
 class EmptyWidget extends StatelessWidget {
   const EmptyWidget(
@@ -31,7 +30,7 @@ class EmptyWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           SvgPicture.asset(assetPath),
-          26.ph,
+          const SizedBox(height: 25),
           Text(
             title,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(

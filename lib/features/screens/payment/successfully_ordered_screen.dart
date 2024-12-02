@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
@@ -52,7 +51,7 @@ class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               mainAxisSize: MainAxisSize.min,
               children: [
-                100.h.ph,
+                const SizedBox(height: 100),
                 SvgPicture.asset('success'.toSvg),
                 Text(
                   tr(widget.isReservation
@@ -74,7 +73,7 @@ class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
                         fontWeight: FontWeight.w400),
                   ),
                 },
-                120.h.ph,
+                const SizedBox(height: 120),
                 CustomButton(
                   onTap: () {
                     Navigator.pushAndRemoveUntil(

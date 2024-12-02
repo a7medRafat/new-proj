@@ -155,7 +155,7 @@ class _MoreScreenState extends State<MoreScreen> {
                         //             .toSvg)),
                       ],
                     ),
-                    27.ph,
+                    const SizedBox(height: 25),
                     Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 22, vertical: 20),
@@ -206,7 +206,7 @@ class _MoreScreenState extends State<MoreScreen> {
                         ],
                       ),
                     ),
-                    16.ph,
+                    const SizedBox(height: 16),
                     MoreGroupWidget(
                       title: 'settings',
                       assetPath: 'settings',
@@ -247,7 +247,7 @@ class _MoreScreenState extends State<MoreScreen> {
                         ),
                       ],
                     ),
-                    16.ph,
+                    const SizedBox(height: 16),
                     state is DeleteAccountLoadingState
                         ? AppProgressBar()
                         : BlocBuilder<GeneralCubit, GeneralStates>(
@@ -315,7 +315,7 @@ class _MoreScreenState extends State<MoreScreen> {
                               );
                             },
                           ),
-                    16.ph,
+                    const SizedBox(height: 16),
                     if (state is! DeleteAccountLoadingState)
                       MoreGroupWidget(
                         cards: [
@@ -335,7 +335,7 @@ class _MoreScreenState extends State<MoreScreen> {
                           ),
                         ],
                       ),
-                    100.ph
+                    const SizedBox(height: 100),
                   ],
                 ),
               ),

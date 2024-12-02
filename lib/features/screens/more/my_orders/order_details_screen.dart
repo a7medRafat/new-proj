@@ -399,7 +399,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     // &&
                     //                       !_canceled &&
                     //                       !(order.arrived ?? false)
-                    48.ph,
+                    const SizedBox(height: 48),
                     BlocConsumer<OrderCubit, OrdersStates>(
                       listener: (context, state) {
                         if (state is ConfirmArrivalErrorState) {
@@ -480,19 +480,18 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                 ),
                               ],
                             ),
-                            if(order.isRefundable == false)...{
-const SizedBox(height: 12),
-                            Text(
-                              tr('refund_not_available'),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                      fontWeight: FontWeight.w400),
-                            )
+                            if (order.isRefundable == false) ...{
+                              const SizedBox(height: 12),
+                              Text(
+                                tr('refund_not_available'),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                        fontWeight: FontWeight.w400),
+                              )
                             }
-                            
                           ],
                         );
                       },

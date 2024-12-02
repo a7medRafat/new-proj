@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 
 class OrderTypeCard extends StatelessWidget {

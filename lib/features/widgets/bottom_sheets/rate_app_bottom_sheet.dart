@@ -72,7 +72,7 @@ class _RateAppBottomSheetState extends State<RateAppBottomSheet> {
                 fontSize: Dimensions.FONT_SIZE_LARGE,
                 fontWeight: FontWeight.w400),
           ),
-          48.ph,
+          const SizedBox(height: 48),
           Row(
             children: [
               const SizedBox(width: 20),
@@ -96,7 +96,7 @@ class _RateAppBottomSheetState extends State<RateAppBottomSheet> {
               const SizedBox(width: 20),
             ],
           ),
-          38.ph,
+          const SizedBox(height: 38),
         ],
       ),
     );

@@ -21,6 +21,7 @@ import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/filter/filter_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/nav/screens/search_screen.dart';
@@ -30,6 +31,7 @@ import 'package:jai/features/widgets/cards/base/title_widget.dart';
 import 'package:jai/features/widgets/cards/home/order_type_card.dart';
 import 'package:jai/features/widgets/cards/home/reorder_card.dart';
 import 'package:jai/features/widgets/cards/home/restaurant_home_card.dart';
+import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -141,7 +143,28 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<BranchesCubit, branches_state.BranchesStates>(
+    return BlocConsumer<BranchesCubit, branches_state.BranchesStates>(
+      listener: (context, state) {
+        if (state is branches_state.GetSpecialOfferBranchesErrorState) {
+          showCustomSnackBar(state.message, context,
+              isError: true, isToast: true);
+          if (state.statusCode == 401) {
+            Navigator.pushAndRemoveUntil(
+                context,
+                CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                (route) => false);
+          }
+        } else if (state is branches_state.GetBranchesErrorState) {
+          showCustomSnackBar(state.message, context,
+              isError: true, isToast: true);
+          if (state.statusCode == 401) {
+            Navigator.pushAndRemoveUntil(
+                context,
+                CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                (route) => false);
+          }
+        }
+      },
       builder: (context, branchState) {
         final BranchesCubit branchesCubit = BranchesCubit.get(context);
         return BlocBuilder<OrdersCubit, OrdersStates>(
@@ -168,7 +191,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     color:
                                         Theme.of(context).colorScheme.secondary,
                                   ),
-                                  32.pw,
+                                  const SizedBox(width: 32),
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment:

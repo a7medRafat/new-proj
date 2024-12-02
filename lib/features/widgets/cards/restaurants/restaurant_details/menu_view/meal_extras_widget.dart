@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/base/radio_selector_widget.dart';
 import 'package:jai/models/extra_model.dart';
 
@@ -40,7 +39,7 @@ class MealExtrasWidget extends StatelessWidget {
             ),
           ],
         ),
-        2.ph,
+        const SizedBox(height: 2),
         Text(
           tr('extra_condition'),
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
