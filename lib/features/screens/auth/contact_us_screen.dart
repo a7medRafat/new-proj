@@ -26,9 +26,9 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _autoValidate = false;
   final TextEditingController _phoneController = TextEditingController();
-  String? _name;
-  String? _subject;
-  String? _problem;
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _subjectController = TextEditingController();
+  final TextEditingController _problemController = TextEditingController();
 
   _submit() async {
     if (!_formKey.currentState!.validate()) {
@@ -43,9 +43,9 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
 
     cubit.contactUs(
         phone: _phoneController.text,
-        name: _name ?? '',
-        problem: _problem ?? '',
-        subject: _subject ?? '');
+        name: _nameController.text,
+        problem: _problemController.text,
+        subject: _subjectController.text);
   }
 
   @override
@@ -147,16 +147,12 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                   const SizedBox(height: 12),
                   InputFormField(
                     above: true,
+                    controller: _nameController,
                     isShowRequired: true,
                     // readOnly: _isLoading,
                     labelText: tr('full_name'),
                     hintText: tr('enter_full_name'),
                     suffixIcon: SvgPicture.asset('user'.toSvg),
-                    onChanged: (name) {
-                      _name = name;
-                      setState(() {});
-                      return null;
-                    },
                     validator: Validator(
                       rules: [
                         RequiredRule(
@@ -175,16 +171,12 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                   const SizedBox(height: 12),
                   InputFormField(
                     above: true,
+                    controller: _subjectController,
                     isShowRequired: true,
                     // readOnly: _isLoading,
                     labelText: tr('subject'),
                     hintText: tr('enter_subject'),
                     suffixIcon: const Icon(Icons.subject),
-                    onChanged: (subject) {
-                      _subject = subject;
-                      setState(() {});
-                      return null;
-                    },
                     validator: Validator(
                       rules: [
                         RequiredRule(
@@ -203,16 +195,12 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                   const SizedBox(height: 12),
                   InputFormField(
                     above: true,
+                    controller: _problemController,
                     isShowRequired: true,
                     // readOnly: _isLoading,
                     labelText: tr('problem'),
                     hintText: tr('enter_your_problem'),
                     maxLines: 3,
-                    onChanged: (problem) {
-                      _problem = problem;
-                      setState(() {});
-                      return null;
-                    },
                     validator: Validator(
                       rules: [
                         RequiredRule(

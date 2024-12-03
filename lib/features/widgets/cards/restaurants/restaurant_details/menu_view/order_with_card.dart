@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -32,13 +30,6 @@ class OrderTogetherCard extends StatefulWidget {
 class _OrderTogetherCardState extends State<OrderTogetherCard> {
   bool _added = false;
   int _quantity = 1;
-  Timer? timer;
-
-  @override
-  void dispose() {
-    super.dispose();
-    timer?.cancel();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +116,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                GestureDetector(
+                InkWell(
                   onTap: () {
                     _quantity++;
                     setState(() {});
@@ -135,22 +126,6 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                       price: widget.price,
                     ));
                   },
-                  // onLongPress: () {
-                  //   timer = Timer.periodic(const Duration(milliseconds: 50),
-                  //       (timer) {
-                  //     _quantity++;
-                  //     setState(() {});
-                  //     widget.onSelected(AddMealToCartParams(
-                  //       id: widget.id,
-                  //       quantity: _quantity,
-                  //     ));
-                  //   });
-                  //   setState(() {});
-                  // },
-                  // onLongPressEnd: (_) {
-                  //   timer?.cancel();
-                  //   setState(() {});
-                  // },
                   child: SvgPicture.asset(
                     'add'.toSvg,
                     height: 24,
@@ -165,7 +140,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                       fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(width: 10),
-                GestureDetector(
+                InkWell(
                   onTap: () {
                     if (_quantity == 1) {
                       _added = false;
@@ -185,24 +160,6 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                       price: widget.price,
                     ));
                   },
-                  // onLongPress: () {
-                  //   timer = Timer.periodic(const Duration(milliseconds: 50),
-                  //       (timer) {
-                  //     if (_quantity == 1) {
-                  //       _added = false;
-                  //       this.timer?.cancel();
-                  //       setState(() {});
-                  //       return;
-                  //     }
-                  //     _quantity--;
-                  //     setState(() {});
-                  //   });
-                  //   setState(() {});
-                  // },
-                  // onLongPressEnd: (_) {
-                  //   timer?.cancel();
-                  //   setState(() {});
-                  // },
                   child: SvgPicture.asset(
                     'minus'.toSvg,
                     color: _quantity == 1

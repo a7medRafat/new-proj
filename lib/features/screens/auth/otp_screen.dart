@@ -41,10 +41,11 @@ class _OTPScreenState extends State<OTPScreen> {
   _setTimer() {
     _timer?.cancel();
 
-    if (mounted)
+    if (mounted) {
       setState(() {
         _counter = 60;
       });
+    }
 
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (_counter > 0) _counter--;

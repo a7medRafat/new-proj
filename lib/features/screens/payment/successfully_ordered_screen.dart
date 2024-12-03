@@ -48,10 +48,8 @@ class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              mainAxisSize: MainAxisSize.min,
               children: [
-                const SizedBox(height: 100),
+                const Spacer(),
                 SvgPicture.asset('success'.toSvg),
                 Text(
                   tr(widget.isReservation
@@ -73,7 +71,7 @@ class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
                         fontWeight: FontWeight.w400),
                   ),
                 },
-                const SizedBox(height: 120),
+                const Spacer(),
                 CustomButton(
                   onTap: () {
                     Navigator.pushAndRemoveUntil(
@@ -83,6 +81,7 @@ class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
                   },
                   title: tr('back_to_main'),
                 ),
+                const SizedBox(height: 16),
               ],
             ),
           ),

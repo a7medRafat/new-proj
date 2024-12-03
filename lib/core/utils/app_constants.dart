@@ -9,10 +9,10 @@ abstract class Connection {
 
 class AppConstants {
   static const String APP_NAME = 'Jai';
-  static const String THEME = 'theme';
   static String? LANGUAGE;
   static const String onMyWayKey = "OnMyWay";
   static const String deleteUserBtnKey = "deleteUser";
+  static const String userLocationKey = "userLocation";
 }
 
 class ApiNames {

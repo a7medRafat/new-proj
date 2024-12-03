@@ -508,9 +508,8 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                               const SizedBox(height: 24),
                                             },
                                             if ((cubit.orderTogetherMeals
-                                                        ?.isNotEmpty ??
-                                                    false) &&
-                                                widget.fromCart == false) ...{
+                                                    ?.isNotEmpty ??
+                                                false)) ...{
                                               Text(
                                                 tr('order_together'),
                                                 style: Theme.of(context)
@@ -525,50 +524,45 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                               const SizedBox(height: 8),
                                               SizedBox(
                                                 height: 220,
-                                                child: ListView(
+                                                child: ListView.builder(
                                                   physics:
                                                       const BouncingScrollPhysics(),
                                                   scrollDirection:
                                                       Axis.horizontal,
-                                                  // padding: const EdgeInsets
-                                                  //     .symmetric(horizontal: 8),
-                                                  children: cubit
+                                                  itemCount: cubit
                                                           .orderTogetherMeals
-                                                          ?.map((meal) =>
-                                                              OrderTogetherCard(
-                                                                id: meal.id!,
-                                                                imagePath:
-                                                                    meal.imagePath ??
-                                                                        '',
-                                                                price:
-                                                                    meal.price ??
-                                                                        0,
-                                                                title:
-                                                                    meal.name ??
-                                                                        '',
-                                                                onSelected:
-                                                                    (togetherMeal) {
-                                                                  if (_selectedOrderTogetherMeals
-                                                                      .contains(
-                                                                          togetherMeal)) {
-                                                                    _selectedOrderTogetherMeals.removeWhere((e) =>
-                                                                        e.id ==
-                                                                        togetherMeal
-                                                                            .id);
-                                                                    _selectedOrderTogetherMeals
-                                                                        .add(
-                                                                            togetherMeal);
-                                                                  } else {
-                                                                    _selectedOrderTogetherMeals
-                                                                        .add(
-                                                                            togetherMeal);
-                                                                  }
-                                                                  setState(
-                                                                      () {});
-                                                                },
-                                                              ))
-                                                          .toList() ??
-                                                      [],
+                                                          ?.length ??
+                                                      0,
+                                                  itemBuilder:
+                                                      (context, index) {
+                                                    final meal = cubit
+                                                            .orderTogetherMeals![
+                                                        index];
+                                                    return OrderTogetherCard(
+                                                      id: meal.id!,
+                                                      imagePath:
+                                                          meal.imagePath ?? '',
+                                                      price: meal.price ?? 0,
+                                                      title: meal.name ?? '',
+                                                      onSelected:
+                                                          (togetherMeal) {
+                                                        if (_selectedOrderTogetherMeals
+                                                            .contains(
+                                                                togetherMeal)) {
+                                                          _selectedOrderTogetherMeals
+                                                              .removeWhere((e) =>
+                                                                  e.id ==
+                                                                  togetherMeal
+                                                                      .id);
+                                                        } else {
+                                                          _selectedOrderTogetherMeals
+                                                              .add(
+                                                                  togetherMeal);
+                                                        }
+                                                        setState(() {});
+                                                      },
+                                                    );
+                                                  },
                                                 ),
                                               ),
                                               const SizedBox(height: 24),

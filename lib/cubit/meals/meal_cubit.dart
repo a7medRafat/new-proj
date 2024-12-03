@@ -22,32 +22,39 @@ class MealCubit extends Cubit<MealsStates> {
 
   Future<void> getMealDetails({required int? mealId}) async {
     emit(GetMealDetailsLoadingState());
-    final token = await UserModel.getToken;
 
-    await _api
-        .getData(
-      '${ApiNames.getMeals}/$mealId',
-      token: token,
-    )
-        .then((value) async {
-      final data = value.data;
+    try {
+      final token = await UserModel.getToken;
 
-      if (value.statusCode == 200 && data['status']) {
-        MealModel meal = MealModel.fromJson(data['data']);
+      // Perform API call to get meal details
+      final response = await _api.getData(
+        '${ApiNames.getMeals}/$mealId',
+        token: token,
+      );
 
+      final data = response.data;
+
+      if (response.statusCode == 200 && data['status']) {
+        final MealModel meal = MealModel.fromJson(data['data']);
         emit(GetMealDetailsSuccessState(
-            message: data['message'] ?? "", meal: meal));
+          message: data['message'] ?? "",
+          meal: meal,
+        ));
       } else {
-        if (value.statusCode == 401) {
-          UserModel.deleteToken();
+        if (response.statusCode == 401) {
+          await UserModel.deleteToken();
         }
-        emit(GetMealDetailsErrorState(data['message'] ?? tr('server_error'),
-            statusCode: value.statusCode));
+        emit(GetMealDetailsErrorState(
+          data['message'] ?? tr('server_error'),
+          statusCode: response.statusCode,
+        ));
       }
-    }).catchError((e, s) {
-      logger.e('error:$e message :$s');
-      emit(GetMealDetailsErrorState(e.toString()));
-    });
+    } catch (e, s) {
+      logger.e('Error fetching meal details: $e\nStacktrace: $s');
+      emit(GetMealDetailsErrorState(
+        e.toString(),
+      ));
+    }
   }
 
   Future<void> addFavMeal({required int? mealId}) async {
@@ -88,50 +95,49 @@ class MealCubit extends Cubit<MealsStates> {
     });
   }
 
-  Future<void> getOrderTogetherMeals(
-      {required int? branchId, required int? mealCategoryId}) async {
+  Future<void> getOrderTogetherMeals({
+    required int? branchId,
+    required int? mealCategoryId,
+  }) async {
     emit(GetMealsLoadingState());
-    final token = await UserModel.getToken;
 
-    orderTogetherMeals = null;
-    await _api
-        .getData(
-      ApiNames.getMeals,
-      query: {
-        'branch_id': branchId,
-        'meal_category_id': mealCategoryId,
-        'order_together': 1,
-      },
-      token: token,
-    )
-        .then((value) async {
-      final data = value.data;
+    try {
+      final token = await UserModel.getToken;
 
-      if (value.statusCode == 200 && data['status']) {
-        orderTogetherMeals = [];
+      // Fetch data
+      final response = await _api.getData(
+        ApiNames.getMeals,
+        query: {
+          'branch_id': branchId,
+          'meal_category_id': mealCategoryId,
+          'order_together': 1,
+        },
+        token: token,
+      );
 
-        for (final faq in data['data']) {
-          orderTogetherMeals?.add(MealModel.fromJson(faq));
-        }
+      final data = response.data;
+
+      if (response.statusCode == 200 && data['status']) {
+        // Map response data to models more efficiently using List.generate
+        orderTogetherMeals = (data['data'] as List<dynamic>?)
+            ?.map((json) => MealModel.fromJson(json))
+            .toList();
 
         emit(GetMealsSuccessState(message: data['message'] ?? ""));
-      } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
-        emit(GetMealsErrorState(data['message'], statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(GetMealsErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(GetMealsErrorState(data['message']));
       } else {
-        if (data['message'] != null) {
-          emit(GetMealsErrorState('${data['message']}'));
-        } else {
-          emit(GetMealsErrorState(tr('server_error')));
+        if (response.statusCode == 401) {
+          UserModel.deleteToken();
         }
+
+        emit(GetMealsErrorState(
+          data['message'] ?? tr('server_error'),
+          statusCode: response.statusCode,
+        ));
       }
-    }).catchError((e, s) {
-      logger.e('error:$e message :$s');
+    } catch (e, s) {
+      // Centralized error logging
+      logger.e('Error: $e, Stacktrace: $s');
       emit(GetMealsErrorState(e.toString()));
-    });
+    }
   }
 }

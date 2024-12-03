@@ -36,7 +36,7 @@ class _MealCardState extends State<MealCard> {
               value: mealCubit,
               child: AddMealToCartBottomSheet(
                 context: context,
-                fromCart: true,
+                fromCart: false,
                 onUpdate: (_) {},
                 quantity: 1,
                 mealId: widget.meal.id!,

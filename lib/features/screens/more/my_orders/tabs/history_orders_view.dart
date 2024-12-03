@@ -23,33 +23,36 @@ class HistoryOrdersView extends StatelessWidget {
                   fontWeight: FontWeight.w700),
             ),
           )
-        : ListView(
+        : ListView.builder(
             physics: const BouncingScrollPhysics(),
             padding: const EdgeInsets.only(top: 20, bottom: 80),
-            children: orders?.map((order) {
-                  if (order.statusId != 4 && order.statusId != 5) {
-                    return const SizedBox();
-                  }
-                  return BlocProvider<OrderCubit>(
-                    create: (_) => OrderCubit(order),
-                    child: OrderCard(
-                      key: ValueKey(order.id),
-                      statusTextStyle: Theme.of(context)
-                          .textTheme
-                          .bodyLarge
-                          ?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_SMALL,
-                              fontWeight: FontWeight.w400),
-                      statusBackgroundColor: Theme.of(context)
-                          .textTheme
-                          .bodyLarge!
-                          .color!
-                          .withOpacity(0.2),
-                      order: order,
-                    ),
-                  );
-                }).toList() ??
-                [],
+            itemCount: orders?.length ?? 0,
+            itemBuilder: (context, index) {
+              final order = orders![index];
+
+              // Only render items with statusId 4 or 5
+              if (order.statusId != 4 && order.statusId != 5) {
+                return const SizedBox.shrink();
+              }
+
+              return BlocProvider<OrderCubit>(
+                create: (_) => OrderCubit(order),
+                child: OrderCard(
+                  key: ValueKey(order.id),
+                  statusTextStyle:
+                      Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            fontSize: Dimensions.FONT_SIZE_SMALL,
+                            fontWeight: FontWeight.w400,
+                          ),
+                  statusBackgroundColor: Theme.of(context)
+                      .textTheme
+                      .bodyLarge!
+                      .color!
+                      .withOpacity(0.2),
+                  order: order,
+                ),
+              );
+            },
           );
   }
 }

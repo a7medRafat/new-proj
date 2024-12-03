@@ -23,6 +23,7 @@ import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/filter/filter_screen.dart';
+import 'package:jai/features/screens/map/map_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/nav/screens/search_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
@@ -181,7 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Expanded(
+                            Flexible(
                               child: Row(
                                 children: [
                                   SvgPicture.asset(
@@ -191,44 +192,57 @@ class _HomeScreenState extends State<HomeScreen> {
                                     color:
                                         Theme.of(context).colorScheme.secondary,
                                   ),
-                                  const SizedBox(width: 32),
+                                  const SizedBox(width: 16),
                                   Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          tr('current_location'),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodyLarge
-                                              ?.copyWith(
-                                                  fontSize: Dimensions
-                                                      .FONT_SIZE_DEFAULT,
-                                                  fontWeight: FontWeight.w400),
-                                        ),
-                                        const SizedBox(height: 4),
-                                        _isLoading
-                                            ? SizedBox(
-                                                height: 20,
-                                                width: 20,
-                                                child: const AppProgressBar(),
-                                              )
-                                            : Text(
-                                                _selectedLocation == null
-                                                    ? tr('failed_get_location')
-                                                    : '$_subLocality - $_location',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .displayMedium
-                                                    ?.copyWith(
-                                                        fontSize: Dimensions
-                                                            .FONT_SIZE_SMALL,
-                                                        fontWeight:
-                                                            FontWeight.w400),
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                      ],
+                                    child: InkWell(
+                                      onTap: () {
+                                        Navigator.push(
+                                            context,
+                                            CupertinoPageRoute(
+                                                builder: (_) => const MapScreen(
+                                                      fromHome: true,
+                                                    )));
+                                      },
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            tr('current_location'),
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodyLarge
+                                                ?.copyWith(
+                                                    fontSize: Dimensions
+                                                        .FONT_SIZE_DEFAULT,
+                                                    fontWeight:
+                                                        FontWeight.w400),
+                                          ),
+                                          const SizedBox(height: 4),
+                                          _isLoading
+                                              ? SizedBox(
+                                                  height: 20,
+                                                  width: 20,
+                                                  child: const AppProgressBar(),
+                                                )
+                                              : Text(
+                                                  _selectedLocation == null
+                                                      ? tr(
+                                                          'failed_get_location')
+                                                      : '$_subLocality - $_location',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .displayMedium
+                                                      ?.copyWith(
+                                                          fontSize: Dimensions
+                                                              .FONT_SIZE_SMALL,
+                                                          fontWeight:
+                                                              FontWeight.w400),
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(width: 20),

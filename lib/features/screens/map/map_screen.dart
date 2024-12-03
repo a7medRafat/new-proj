@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
@@ -14,10 +15,12 @@ import 'package:jai/core/const.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
+import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 
 class MapScreen extends StatefulWidget {
-  const MapScreen({super.key});
+  const MapScreen({super.key, required this.fromHome});
+  final bool fromHome;
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -315,8 +318,17 @@ class _MapScreenState extends State<MapScreen> {
                         ),
                         const SizedBox(height: 16),
                         CustomButton(
-                          onTap: () =>
-                              Navigator.pop(context, _selectedLocation),
+                          onTap: () {
+                            if (widget.fromHome) {
+                              Navigator.pushAndRemoveUntil(
+                                  context,
+                                  CupertinoPageRoute(
+                                      builder: (_) => const NavScreen()),
+                                  (route) => false);
+                            } else {
+                              Navigator.pop(context, _selectedLocation);
+                            }
+                          },
                           title: tr('confirm'),
                         ),
                         const SizedBox(height: 32),
