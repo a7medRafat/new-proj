@@ -156,6 +156,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             onUpdate: () =>
                                 _updateReadStatus(context, notification.id),
                             notification: notification,
+                            isRead: notification.read ?? false,
                             openPopUp: () {
                               showModalBottomSheet(
                                 context: context,

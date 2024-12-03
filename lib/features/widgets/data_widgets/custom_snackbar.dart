@@ -6,6 +6,7 @@ void showCustomSnackBar(String message, BuildContext context,
   if (isToast) {
     Fluttertoast.showToast(
       msg: message,
+      gravity: ToastGravity.CENTER,
       backgroundColor: isError ? Colors.red : Colors.green,
     );
   } else {

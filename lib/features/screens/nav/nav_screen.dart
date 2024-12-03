@@ -47,6 +47,10 @@ class _NavScreenState extends State<NavScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final primaryColor = theme.primaryColor;
+    final labelLarge = theme.textTheme.labelLarge;
+    final labelSmall = theme.textTheme.labelSmall;
     return WillPopScope(
       onWillPop: onWillPop,
       child: Scaffold(
@@ -64,13 +68,11 @@ class _NavScreenState extends State<NavScreen> {
                 child: SvgPicture.asset(
                   'home'.toSvg,
                   color: _selectedIndex == 0
-                      ? Theme.of(context).primaryColor
+                      ? primaryColor
                       : Theme.of(context).textTheme.labelSmall!.color!,
                 ),
                 label: tr('home'),
-                labelStyle: (_selectedIndex == 0
-                        ? Theme.of(context).textTheme.labelLarge
-                        : Theme.of(context).textTheme.labelSmall)
+                labelStyle: (_selectedIndex == 0 ? labelLarge : labelSmall)
                     ?.copyWith(
                         fontSize: Dimensions.FONT_SIZE_SMALL,
                         fontWeight: FontWeight.w700)),
@@ -87,7 +89,7 @@ class _NavScreenState extends State<NavScreen> {
                         child: SvgPicture.asset(
                           'cart'.toSvg,
                           color: _selectedIndex == 1
-                              ? Theme.of(context).primaryColor
+                              ? primaryColor
                               : Theme.of(context).textTheme.labelSmall!.color!,
                         ),
                       ),
@@ -115,9 +117,7 @@ class _NavScreenState extends State<NavScreen> {
                   );
                 }),
                 label: tr('cart'),
-                labelStyle: (_selectedIndex == 1
-                        ? Theme.of(context).textTheme.labelLarge
-                        : Theme.of(context).textTheme.labelSmall)
+                labelStyle: (_selectedIndex == 1 ? labelLarge : labelSmall)
                     ?.copyWith(
                         fontSize: Dimensions.FONT_SIZE_SMALL,
                         fontWeight: FontWeight.w700)),
@@ -125,12 +125,12 @@ class _NavScreenState extends State<NavScreen> {
                 child: SvgPicture.asset(
                   'orders'.toSvg,
                   color: _selectedIndex == 3
-                      ? Theme.of(context).primaryColor
+                      ? primaryColor
                       : Theme.of(context).textTheme.labelSmall!.color!,
                 ),
                 label: tr('orders'),
                 labelStyle: (_selectedIndex == 3
-                        ? Theme.of(context).textTheme.labelLarge
+                        ? labelLarge
                         : Theme.of(context).textTheme.labelSmall)
                     ?.copyWith(
                         fontSize: Dimensions.FONT_SIZE_SMALL,
@@ -141,13 +141,11 @@ class _NavScreenState extends State<NavScreen> {
                   height: 24,
                   width: 24,
                   color: _selectedIndex == 2
-                      ? Theme.of(context).primaryColor
+                      ? primaryColor
                       : Theme.of(context).textTheme.labelSmall!.color!,
                 ),
                 label: tr('reservations'),
-                labelStyle: (_selectedIndex == 2
-                        ? Theme.of(context).textTheme.labelLarge
-                        : Theme.of(context).textTheme.labelSmall)
+                labelStyle: (_selectedIndex == 2 ? labelLarge : labelSmall)
                     ?.copyWith(
                         fontSize: Dimensions.FONT_SIZE_SMALL,
                         fontWeight: FontWeight.w700)),
@@ -157,13 +155,11 @@ class _NavScreenState extends State<NavScreen> {
                   height: 18,
                   width: 18,
                   color: _selectedIndex == 4
-                      ? Theme.of(context).primaryColor
+                      ? primaryColor
                       : Theme.of(context).textTheme.labelSmall!.color!,
                 ),
                 label: tr('more'),
-                labelStyle: (_selectedIndex == 4
-                        ? Theme.of(context).textTheme.labelLarge
-                        : Theme.of(context).textTheme.labelSmall)
+                labelStyle: (_selectedIndex == 4 ? labelLarge : labelSmall)
                     ?.copyWith(
                         fontSize: Dimensions.FONT_SIZE_SMALL,
                         fontWeight: FontWeight.w700)),

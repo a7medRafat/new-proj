@@ -19,7 +19,7 @@ class StatusCard extends StatelessWidget {
               tr('closed'),
               style: (Theme.of(context).textTheme.labelMedium)?.copyWith(
                   color: Colors.white,
-                  fontSize: Dimensions.FONT_SIZE_SMALL,
+                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
                   fontWeight: FontWeight.w400),
             ),
           )

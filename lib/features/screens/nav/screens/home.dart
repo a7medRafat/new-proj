@@ -396,6 +396,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                       const AppProgressBar());
                                             } else if (state
                                                 is GetSlidersSuccessState) {
+                                              final showSlider =
+                                                  state.sliderCount > 1;
                                               return state.sliderCount > 0
                                                   ? CarouselSlider.builder(
                                                       options: CarouselOptions(
@@ -406,11 +408,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                 ? 1
                                                                 : 5 / 6,
                                                         enableInfiniteScroll:
-                                                            state.sliderCount >
-                                                                1,
-                                                        autoPlay:
-                                                            state.sliderCount >
-                                                                1,
+                                                            showSlider,
+                                                        autoPlay: showSlider,
                                                         scrollDirection:
                                                             Axis.horizontal,
                                                       ),
@@ -420,37 +419,43 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           (BuildContext context,
                                                               int index,
                                                               int realIndex) {
-                                                        return Container(
-                                                          margin:
-                                                              const EdgeInsets
-                                                                  .symmetric(
-                                                                  horizontal:
-                                                                      4),
-                                                          child: ClipRRect(
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        20),
-                                                            child:
-                                                                CachedNetworkImage(
-                                                              imageUrl: state
-                                                                      .sliders[
-                                                                          index]
-                                                                      .image ??
-                                                                  '',
-                                                              width: double
-                                                                  .maxFinite,
-                                                              height: 84,
-                                                              fit: BoxFit.cover,
-                                                              progressIndicatorBuilder:
-                                                                  (context, url,
-                                                                          downloadProgress) =>
-                                                                      AppProgressBar(),
-                                                              errorWidget: (context,
-                                                                      url,
-                                                                      error) =>
-                                                                  const Icon(Icons
-                                                                      .error),
+                                                        return RepaintBoundary(
+                                                          child: Container(
+                                                            margin:
+                                                                const EdgeInsets
+                                                                    .symmetric(
+                                                                    horizontal:
+                                                                        4),
+                                                            child: ClipRRect(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          20),
+                                                              child:
+                                                                  CachedNetworkImage(
+                                                                imageUrl: state
+                                                                        .sliders[
+                                                                            index]
+                                                                        .image ??
+                                                                    '',
+                                                                width: double
+                                                                    .maxFinite,
+                                                                cacheKey:
+                                                                    'slider_$index',
+                                                                height: 84,
+                                                                fit: BoxFit
+                                                                    .cover,
+                                                                progressIndicatorBuilder:
+                                                                    (context,
+                                                                            url,
+                                                                            downloadProgress) =>
+                                                                        AppProgressBar(),
+                                                                errorWidget: (context,
+                                                                        url,
+                                                                        error) =>
+                                                                    const Icon(Icons
+                                                                        .error),
+                                                              ),
                                                             ),
                                                           ),
                                                         );

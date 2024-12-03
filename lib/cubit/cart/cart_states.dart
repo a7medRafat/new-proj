@@ -10,25 +10,32 @@ enum CartStatus {
   error,
 }
 
-enum CouponStatus {
-  initial,
-  loading,
-  loaded,
-  error,
-}
-
-enum DeleteCouponStatus {
-  initial,
-  loading,
-  loaded,
-  error,
-}
-
 extension CartStatusX on CartState {
   bool get isInitial => status == CartStatus.initial;
   bool get isLoading => status == CartStatus.loading;
   bool get isLoaded => status == CartStatus.loaded;
   bool get isError => status == CartStatus.error;
+}
+
+enum AddItemStatus {
+  initial,
+  loading,
+  loaded,
+  error,
+}
+
+extension AddItemStatusX on CartState {
+  bool get isAddItemInitial => addItemStatus == AddItemStatus.initial;
+  bool get isAddItemLoading => addItemStatus == AddItemStatus.loading;
+  bool get isAddItemLoaded => addItemStatus == AddItemStatus.loaded;
+  bool get isAddItemError => addItemStatus == AddItemStatus.error;
+}
+
+enum CouponStatus {
+  initial,
+  loading,
+  loaded,
+  error,
 }
 
 extension CouponStatusX on CartState {
@@ -38,11 +45,22 @@ extension CouponStatusX on CartState {
   bool get isCouponError => couponStatus == CouponStatus.error;
 }
 
+enum DeleteCouponStatus {
+  initial,
+  loading,
+  loaded,
+  error,
+}
+
 extension DeleteCouponStatusX on CartState {
-  bool get isDeleteCouponInitial => couponStatus == DeleteCouponStatus.initial;
-  bool get isDeleteCouponLoading => couponStatus == DeleteCouponStatus.loading;
-  bool get isDeleteCouponLoaded => couponStatus == DeleteCouponStatus.loaded;
-  bool get isDeleteCouponError => couponStatus == DeleteCouponStatus.error;
+  bool get isDeleteCouponInitial =>
+      deleteCouponStatus == DeleteCouponStatus.initial;
+  bool get isDeleteCouponLoading =>
+      deleteCouponStatus == DeleteCouponStatus.loading;
+  bool get isDeleteCouponLoaded =>
+      deleteCouponStatus == DeleteCouponStatus.loaded;
+  bool get isDeleteCouponError =>
+      deleteCouponStatus == DeleteCouponStatus.error;
 }
 
 @immutable
@@ -50,6 +68,7 @@ class CartState {
   final CartStatus status;
   final CouponStatus? couponStatus;
   final DeleteCouponStatus? deleteCouponStatus;
+  final AddItemStatus? addItemStatus;
   final CartModel? cart;
   final String? couponValidation;
   final String? errorMessage;
@@ -64,6 +83,7 @@ class CartState {
     this.deleteCouponStatus,
     this.errorMessage,
     this.couponValidation,
+    this.addItemStatus,
     this.appliedCoupon,
     this.cartCounts,
     this.statusCode,
@@ -74,6 +94,7 @@ class CartState {
     CartModel? cart,
     CouponStatus? couponStatus,
     DeleteCouponStatus? deleteCouponStatus,
+    AddItemStatus? addItemStatus,
     String? errorMessage,
     String? couponValidation,
     CartCountsModel? cartCounts,
@@ -85,6 +106,7 @@ class CartState {
       cart: cart ?? this.cart,
       errorMessage: errorMessage ?? this.errorMessage,
       couponStatus: couponStatus ?? this.couponStatus,
+      addItemStatus: addItemStatus ?? this.addItemStatus,
       deleteCouponStatus: deleteCouponStatus ?? this.deleteCouponStatus,
       statusCode: statusCode ?? this.statusCode,
       appliedCoupon: appliedCoupon ?? this.appliedCoupon,
@@ -106,6 +128,7 @@ class CartState {
         other.couponStatus == couponStatus &&
         other.cart == cart &&
         other.errorMessage == errorMessage &&
+        other.addItemStatus == addItemStatus &&
         other.statusCode == statusCode &&
         other.appliedCoupon == appliedCoupon &&
         other.cartCounts == cartCounts &&
@@ -116,6 +139,7 @@ class CartState {
   int get hashCode =>
       status.hashCode ^
       couponStatus.hashCode ^
+      addItemStatus.hashCode ^
       cart.hashCode ^
       errorMessage.hashCode ^
       couponValidation.hashCode ^

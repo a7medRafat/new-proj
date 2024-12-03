@@ -167,7 +167,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
       builder: (context, mealState) {
         return BlocConsumer<CartCubit, cart_state.CartState>(
           listener: (context, cartState) {
-            if (cartState.isError) {
+            if (cartState.isAddItemError) {
               showCustomSnackBar(
                   cartState.errorMessage ?? tr('server_error'), context,
                   isError: true, isToast: true);
@@ -177,7 +177,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                     CupertinoPageRoute(builder: (_) => const LoginScreen()),
                     (route) => false);
               }
-            } else if (cartState.isLoaded) {
+            } else if (cartState.isAddItemLoaded) {
               CartCubit cubit = CartCubit.get(context);
               cubit.getCartCounts();
               if (widget.fromCart == true) {

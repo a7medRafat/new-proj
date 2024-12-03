@@ -87,7 +87,8 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                             branchId: widget.branch.id!,
                           ))));
             } else {
-              showCustomSnackBar(tr('branch_not_available'), context);
+              showCustomSnackBar(tr('branch_not_available'), context,
+                  isToast: true);
             }
           },
           child: Container(

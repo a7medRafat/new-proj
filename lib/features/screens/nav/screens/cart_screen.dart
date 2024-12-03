@@ -169,7 +169,7 @@ class _CartScreenState extends State<CartScreen> {
         child: BlocConsumer<CartCubit, CartState>(
           listener: (context, state) async {
             if (state.isError ||
-                state.isCouponError ||
+                // state.isCouponError ||
                 state.isDeleteCouponError) {
               showCustomSnackBar(
                   state.errorMessage ?? tr('server_error'), context,
@@ -258,13 +258,12 @@ class _CartScreenState extends State<CartScreen> {
                                               create: (_) => MealCubit(),
                                               child: AddMealToCartBottomSheet(
                                                 fromCart: true,
-                                                onUpdate: (quantity) {
-                                                  cubit.updateCartItem(
-                                                      itemId: meal.id!,
-                                                      quantity: quantity);
+                                                onUpdate: (quantity) async {
+                                                  await cubit.getCart(
+                                                      withoutReload: true);
                                                 },
                                                 context: context,
-                                                quantity: meal.quantity ?? 1,
+                                                quantity: 1,
                                                 mealId: meal.meal?.id,
                                                 branchId: meal.meal?.branchId,
                                                 isFavorite:
@@ -393,7 +392,7 @@ class _CartScreenState extends State<CartScreen> {
                             ).call,
                           ),
                           const SizedBox(height: 8),
-                          if (state.appliedCoupon == null && _couponAdded) ...{
+                          if (state.isCouponError) ...{
                             Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
@@ -451,10 +450,11 @@ class _CartScreenState extends State<CartScreen> {
                                     child: const AppProgressBar(),
                                   )
                                 },
-                                if (state.isDeleteCouponLoaded) ...{
+                                if (state.appliedCoupon?.code != null) ...{
                                   TextButton(
-                                    onPressed:
-                                        _deleteCoupon(state.appliedCoupon?.id),
+                                    onPressed: () {
+                                      _deleteCoupon(state.appliedCoupon?.id);
+                                    },
                                     style: ButtonStyle(
                                         overlayColor: WidgetStateProperty.all(
                                             Theme.of(context)

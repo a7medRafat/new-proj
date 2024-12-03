@@ -120,7 +120,7 @@ class InputFormField extends StatelessWidget {
                   keyboardType: keyboardType,
                   maxLength: maxLength,
                   autofillHints: autofillHints,
-                  textAlign: isPhone ? TextAlign.end : TextAlign.start,
+                  textAlign: TextAlign.start,
                   inputFormatters: inputFormatters,
                   textInputAction: textInputAction,
                   validator: validator,
@@ -213,22 +213,20 @@ class InputFormField extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
-                  textDirection: Directionality.of(
-                      context), // Dynamically respects RTL/LTR
                   children: [
-                    SvgPicture.asset(
-                      'arabic'.toSvg,
-                      height: 13,
-                      width: 13,
-                      fit: BoxFit.scaleDown,
-                    ),
-                    const SizedBox(width: 4),
                     Text(
                       tr('saudi_code'),
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             fontWeight: FontWeight.w400,
                             fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE,
                           ),
+                    ),
+                    const SizedBox(width: 4),
+                    SvgPicture.asset(
+                      'arabic'.toSvg,
+                      height: 13,
+                      width: 13,
+                      fit: BoxFit.scaleDown,
                     ),
                   ],
                 ),
