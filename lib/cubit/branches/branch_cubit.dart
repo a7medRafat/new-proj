@@ -40,7 +40,7 @@ class BranchCubit extends Cubit<BranchesStates> {
             message: data['message'], isFav: isFavorite));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
         emit(AddFavBranchErrorState(
           data['message'] ?? tr('server_error'),
@@ -73,7 +73,7 @@ class BranchCubit extends Cubit<BranchesStates> {
             branch: BranchModel.fromJson(data['data'])));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
         emit(GetBranchDetailsErrorState(data['message'] ?? tr('server_error'),
             statusCode: value.statusCode));
@@ -105,7 +105,7 @@ class BranchCubit extends Cubit<BranchesStates> {
         emit(RateBranchSuccessState(message: data['message']));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
         emit(RateBranchErrorState(data['message'] ?? tr('server_error'),
             statusCode: value.statusCode));

@@ -6,17 +6,21 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:jai/core/const.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
+import 'package:jai/core/widgets/open_location_widget.dart';
 import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
+import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:logger/logger.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key, required this.fromHome});
@@ -30,12 +34,12 @@ class _MapScreenState extends State<MapScreen> {
   final Completer<GoogleMapController> _controller = Completer();
   Marker _myLocationMarker = const Marker(markerId: MarkerId('my_location'));
   final Set<Marker> _markers = {};
-  String? _subLocality;
   String? _location;
   bool _isLoading = false;
   bool _isLocationChangeLoading = false;
   LatLng? _selectedLocation;
   final TextEditingController _locationController = TextEditingController();
+  final Logger logger = Logger();
 
   @override
   void initState() {
@@ -45,10 +49,44 @@ class _MapScreenState extends State<MapScreen> {
     });
   }
 
+  Future<LatLng?> getSavedLatLng() async {
+    try {
+      final sharedPreferences = await SharedPreferences.getInstance();
+
+      final latitude =
+          sharedPreferences.getDouble(AppConstants.userLocationLatitudeKey);
+      final longitude =
+          sharedPreferences.getDouble(AppConstants.userLocationLongitudeKey);
+
+      if (latitude != null && longitude != null) {
+        return LatLng(latitude, longitude);
+      }
+    } catch (e) {
+      logger.d('Error retrieving saved LatLng: $e');
+    }
+    return null;
+  }
+
+  Future<void> saveLatLng(LatLng? latLng) async {
+    final SharedPreferences sharedPreferences =
+        await SharedPreferences.getInstance();
+
+    if (latLng != null) {
+      await sharedPreferences.setDouble(
+          AppConstants.userLocationLatitudeKey, latLng.latitude);
+      await sharedPreferences.setDouble(
+          AppConstants.userLocationLongitudeKey, latLng.longitude);
+    }
+
+    logger.d('Location saved: (${latLng?.latitude}, ${latLng?.longitude})');
+  }
+
   Future<void> _getLocation({LatLng? searchedLocation}) async {
     try {
+      final LatLng? savedLocation = await getSavedLatLng();
       _isLoading = true;
       setState(() {});
+
       if (searchedLocation != null) {
         await Future.delayed(const Duration(milliseconds: 300));
         _selectedLocation = searchedLocation;
@@ -68,11 +106,17 @@ class _MapScreenState extends State<MapScreen> {
             permission == LocationPermission.always) {
           Position position = await Geolocator.getCurrentPosition(
               desiredAccuracy: LocationAccuracy.high);
-          _selectedLocation = LatLng(position.latitude, position.longitude);
-
-          _handleTap(_selectedLocation!);
-          _isLoading = false;
-          if (mounted) setState(() {});
+          if (savedLocation != null) {
+            _isLoading = false;
+            _selectedLocation = savedLocation;
+            _handleTap(_selectedLocation!);
+            if (mounted) setState(() {});
+          } else {
+            _selectedLocation = LatLng(position.latitude, position.longitude);
+            _handleTap(_selectedLocation!);
+            _isLoading = false;
+            if (mounted) setState(() {});
+          }
         } else {
           _isLoading = false;
           if (mounted) setState(() {});
@@ -115,23 +159,23 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   void _onCameraIdle() async {
-    _isLocationChangeLoading = true;
-    setState(() {});
-    final position = _selectedLocation;
+    try {
+      _isLocationChangeLoading = true;
+      setState(() {});
+      final position = _selectedLocation;
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    final List<Placemark> placeMarks = await placemarkFromCoordinates(
-      position!.latitude,
-      position.longitude,
-    );
+      _location = await Utils.getLocationName(
+        position!.latitude,
+        position.longitude,
+      );
 
-    if (placeMarks.isNotEmpty) {
-      _subLocality = placeMarks.first.locality;
-      _location = '${placeMarks.first.subLocality}, ${placeMarks.first.street}';
+      _isLocationChangeLoading = false;
+      setState(() {});
+    } catch (e) {
+      logger.d('Location Camera Error:$e');
     }
-    _isLocationChangeLoading = false;
-    setState(() {});
   }
 
   @override
@@ -143,12 +187,23 @@ class _MapScreenState extends State<MapScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: Text(tr('get_location'),
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                fontWeight: FontWeight.w700)),
+        leading: const Back(),
+      ),
       body: Stack(
         children: [
           _isLoading
-              ? Center(
-                  child: const AppProgressBar(),
-                )
+              ? _selectedLocation == null
+                  ? OpenLocationWidget(
+                      onClick: _getLocation,
+                    )
+                  : Center(
+                      child: const AppProgressBar(),
+                    )
               : GoogleMap(
                   myLocationEnabled: true,
                   myLocationButtonEnabled: false,
@@ -173,27 +228,6 @@ class _MapScreenState extends State<MapScreen> {
               children: [
                 Column(
                   children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () => Navigator.pop(context),
-                          icon: SvgPicture.asset(
-                            'arrow_back'.toSvg,
-                            matchTextDirection: true,
-                          ),
-                        ),
-                        Text(
-                          tr('get_location'),
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(
-                                  fontSize:
-                                      Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
-                                  fontWeight: FontWeight.w700),
-                        ),
-                      ],
-                    ),
                     const SizedBox(height: 20),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -284,9 +318,11 @@ class _MapScreenState extends State<MapScreen> {
                                     : Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
                                         children: [
                                           Text(
-                                            _subLocality ?? '',
+                                            _location ?? '',
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .bodyLarge
@@ -295,20 +331,7 @@ class _MapScreenState extends State<MapScreen> {
                                                         .FONT_SIZE_DEFAULT,
                                                     fontWeight:
                                                         FontWeight.w700),
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                          const SizedBox(height: 25),
-                                          Text(
-                                            _location ?? '',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodyMedium
-                                                ?.copyWith(
-                                                    fontSize: Dimensions
-                                                        .FONT_SIZE_SMALL,
-                                                    fontWeight:
-                                                        FontWeight.w400),
-                                            overflow: TextOverflow.ellipsis,
+                                            softWrap: true,
                                           ),
                                         ],
                                       ),
@@ -320,6 +343,7 @@ class _MapScreenState extends State<MapScreen> {
                         CustomButton(
                           onTap: () {
                             if (widget.fromHome) {
+                              saveLatLng(_selectedLocation);
                               Navigator.pushAndRemoveUntil(
                                   context,
                                   CupertinoPageRoute(

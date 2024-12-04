@@ -431,15 +431,15 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                   ),
                                 ],
                               ),
-                              Text(
-                                '${tr('count')}: ${5 - _images.length - _uploadedImages.length}',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displayMedium
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                        fontWeight: FontWeight.w400),
-                              ),
+                              // Text(
+                              //   '${tr('count')}: ${5 - _images.length - _uploadedImages.length}',
+                              //   style: Theme.of(context)
+                              //       .textTheme
+                              //       .displayMedium
+                              //       ?.copyWith(
+                              //           fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                              //           fontWeight: FontWeight.w400),
+                              // ),
                             ],
                           ),
                           const SizedBox(height: 4),

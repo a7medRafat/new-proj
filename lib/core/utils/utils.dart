@@ -4,13 +4,16 @@ import 'dart:math';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
+import 'package:logger/logger.dart';
 import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 
 class Utils {
+  static Logger logger = Logger();
   static num getSpacing(BuildContext context, num cardWidth,
       {bool cardsNumber = false}) {
     final width = (MediaQuery.sizeOf(context).width - 32);
@@ -63,6 +66,48 @@ class Utils {
     } else {
       return null;
     }
+  }
+
+  static Future<String?> getLocationName(
+      double latitude, double longitude) async {
+    try {
+      // Fetch placemarks using coordinates
+      final placeMarks = await placemarkFromCoordinates(latitude, longitude);
+
+      if (placeMarks.isNotEmpty) {
+        final placeMark = placeMarks.first;
+
+        // Extract fields and construct the address
+        final subLocality = placeMark.subLocality?.trim() ?? '';
+        final locality = placeMark.locality?.trim() ?? '';
+        final street = placeMark.street?.trim() ?? '';
+        final country = placeMark.country?.trim() ?? '';
+
+        // Build a readable location string
+        String location = '';
+        if (subLocality.isNotEmpty) location += '$subLocality, ';
+        if (locality.isNotEmpty) location += '$locality, ';
+        if (street.isNotEmpty) location += '$street, ';
+        if (country.isNotEmpty) location += country;
+
+        // Remove the trailing comma and return the result
+        return location.isNotEmpty
+            ? location.trim().replaceAll(RegExp(r',\s*$'), '')
+            : "Unknown location";
+      }
+
+      return "Unknown location"; // Fallback if no placemark is found
+    } catch (e) {
+      logger.d('Error fetching location name: $e');
+      return null; // Handle errors gracefully
+    }
+  }
+
+  static bool isTimeExceeded(
+      {required DateTime? savedTime, required int? holdTime}) {
+    if (savedTime == null) return true;
+    final difference = DateTime.now().difference(savedTime);
+    return difference.inMinutes > (holdTime ?? 5);
   }
 }
 

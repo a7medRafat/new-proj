@@ -132,7 +132,8 @@ class AuthCubit extends Cubit<AuthStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        currentUser = UserModel.fromJson(data['client'], token: data['token']);
+        currentUser =
+            UserModel.fromJson(data['client'], token: data[AppConstants.TOKEN]);
         final String fcmToken = await getFCMToken() ?? '';
         updateFCM(fcmToken);
         emit(VerifyOtpSuccessState());
@@ -230,7 +231,7 @@ class AuthCubit extends Cubit<AuthStates> {
         updateFCM(fcmToken);
         emit(GetProfileSuccessState(userModel: currentUser));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(GetProfileErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -277,7 +278,7 @@ class AuthCubit extends Cubit<AuthStates> {
 
         emit(UpdateProfileSuccessState());
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(UpdateProfileErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -315,7 +316,7 @@ class AuthCubit extends Cubit<AuthStates> {
 
         emit(UpdateProfileSuccessState());
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(UpdateProfileErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -348,7 +349,7 @@ class AuthCubit extends Cubit<AuthStates> {
       if (value.statusCode == 200 && data['status']) {
         emit(UpdateFCMSuccessState());
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(
             UpdateFCMErrorState(data['message'], statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -373,7 +374,7 @@ class AuthCubit extends Cubit<AuthStates> {
     final token = await UserModel.getToken;
 
     currentUser = null;
-    UserModel.deleteToken();
+    UserModel.removeUserData();
 
     await _api.postData(
       ApiNames.logout,
@@ -420,7 +421,7 @@ class AuthCubit extends Cubit<AuthStates> {
       if (value.statusCode == 200 && data['status']) {
         emit(DeleteAccountSuccessState(data['message']));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(DeleteAccountErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {

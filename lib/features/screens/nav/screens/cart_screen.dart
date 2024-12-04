@@ -231,60 +231,65 @@ class _CartScreenState extends State<CartScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          // Title for the orders section
                           Text(
                             tr('orders'),
                             style: Theme.of(context)
                                 .textTheme
                                 .labelLarge
                                 ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                    fontWeight: FontWeight.w700),
+                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                  fontWeight: FontWeight.w700,
+                                ),
                           ),
                           const SizedBox(height: 6),
                           SlidableAutoCloseBehavior(
                             child: Column(
-                              children: meals
-                                  .map(
-                                    (meal) => CartMealCard(
-                                      key: ValueKey(meal.id),
-                                      onPressed: () {
-                                        showModalBottomSheet(
+                              children: meals.map((meal) {
+                                return CartMealCard(
+                                  onPressed: () {
+                                    // Show bottom sheet for adding a meal to the cart
+                                    showModalBottomSheet(
+                                      context: context,
+                                      backgroundColor: Colors.transparent,
+                                      isScrollControlled: true,
+                                      useSafeArea: true,
+                                      builder: (builder) =>
+                                          BlocProvider<MealCubit>(
+                                        create: (_) => MealCubit(),
+                                        child: AddMealToCartBottomSheet(
+                                          fromCart: true,
+                                          onUpdate: (quantity) async {
+                                            await cubit.getCart(
+                                                withoutReload: true);
+                                          },
                                           context: context,
-                                          backgroundColor: Colors.transparent,
-                                          isScrollControlled: true,
-                                          useSafeArea: true,
-                                          builder: (builder) => BlocProvider<
-                                                  MealCubit>(
-                                              create: (_) => MealCubit(),
-                                              child: AddMealToCartBottomSheet(
-                                                fromCart: true,
-                                                onUpdate: (quantity) async {
-                                                  await cubit.getCart(
-                                                      withoutReload: true);
-                                                },
-                                                context: context,
-                                                quantity: 1,
-                                                mealId: meal.meal?.id,
-                                                branchId: meal.meal?.branchId,
-                                                isFavorite:
-                                                    meal.meal?.favorite ??
-                                                        false,
-                                                mealCategoryId:
-                                                    meal.meal?.mealCategoryId,
-                                              )),
-                                        );
-                                      },
-                                      onDelete: (id) {
-                                        meals.removeWhere(
-                                            (meal) => meal.id == id);
-                                        setState(() {});
-                                        CartCubit.get(context)
-                                            .deleteCartItem(itemId: id);
-                                      },
-                                      cartDetails: meal,
-                                    ),
-                                  )
-                                  .toList(),
+                                          quantity:
+                                              1, // Default quantity or pass actual value
+                                          mealId: meal.meal?.id,
+                                          branchId: meal.meal?.branchId,
+                                          isFavorite:
+                                              meal.meal?.favorite ?? false,
+                                          mealCategoryId:
+                                              meal.meal?.mealCategoryId,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  onDelete: (id) {
+                                    // Remove the meal from the list and update state
+                                    setState(() {
+                                      meals
+                                          .removeWhere((meal) => meal.id == id);
+                                    });
+                                    // Delete from cart
+                                    CartCubit.get(context)
+                                        .deleteCartItem(itemId: id);
+                                  },
+                                  cartDetails:
+                                      meal, // Pass the meal details to the card
+                                );
+                              }).toList(),
                             ),
                           ),
                           const SizedBox(height: 24),

@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
@@ -91,12 +90,11 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
         }
       }
       if (!context.mounted) return;
-      final placeMarks = await placemarkFromCoordinates(
-        (isStart ? _startLocation : _endLocation)?.latitude ?? 29.9728896,
-        (isStart ? _startLocation : _endLocation)?.longitude ?? 31.2377344,
-      );
-      _location =
-          '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+
+      _location = await Utils.getLocationName(
+          (isStart ? _startLocation : _endLocation)?.latitude ?? 29.9728896,
+          (isStart ? _startLocation : _endLocation)?.longitude ?? 31.2377344);
+
       if (isStart) {
         _fromController.text = _location ?? '';
       } else {

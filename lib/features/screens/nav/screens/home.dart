@@ -5,7 +5,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/utils/app_constants.dart';
@@ -35,8 +34,8 @@ import 'package:jai/features/widgets/cards/home/restaurant_home_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
+import 'package:logger/logger.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:quiver/strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../cubit/general/general_states.dart';
@@ -52,11 +51,11 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final RefreshController _refreshController =
       RefreshController(initialRefresh: false);
-  String? _subLocality;
   String? _location;
   bool _isLoading = true;
   LatLng? _selectedLocation;
   bool? isOnMyWayActive = false;
+  final Logger logger = Logger();
 
   @override
   void initState() {
@@ -93,8 +92,28 @@ class _HomeScreenState extends State<HomeScreen> {
     _refreshController.refreshCompleted();
   }
 
+  Future<LatLng?> getSavedLatLng() async {
+    try {
+      final sharedPreferences = await SharedPreferences.getInstance();
+
+      final latitude =
+          sharedPreferences.getDouble(AppConstants.userLocationLatitudeKey);
+      final longitude =
+          sharedPreferences.getDouble(AppConstants.userLocationLongitudeKey);
+
+      if (latitude != null && longitude != null) {
+        return LatLng(latitude, longitude);
+      }
+    } catch (e) {
+      logger.d('Error retrieving saved LatLng: $e');
+    }
+    return null;
+  }
+
   Future<void> _getLocation({LatLng? searchedLocation}) async {
     try {
+      final LatLng? savedLocation = await getSavedLatLng();
+
       _isLoading = true;
       setState(() {});
       if (searchedLocation != null) {
@@ -107,20 +126,22 @@ class _HomeScreenState extends State<HomeScreen> {
             permission == LocationPermission.always) {
           Position position = await Geolocator.getCurrentPosition(
               desiredAccuracy: LocationAccuracy.high);
-          _selectedLocation = LatLng(position.latitude, position.longitude);
+
+          if (savedLocation != null) {
+            _selectedLocation = savedLocation;
+          } else {
+            _selectedLocation = LatLng(position.latitude, position.longitude);
+          }
         }
       }
       if (!mounted) return;
-      final placeMarks = await placemarkFromCoordinates(
-        _selectedLocation?.latitude ?? 29.9728896,
-        _selectedLocation?.longitude ?? 31.2377344,
-      );
 
       if (!mounted) return;
       context.read<LocationCubit>().selectedLocation = _selectedLocation;
-      _subLocality = placeMarks.first.locality;
-      _location =
-          '${isBlank(placeMarks.first.subLocality) ? '' : '${placeMarks.first.subLocality},'} ${placeMarks.first.street}';
+      _location = await Utils.getLocationName(
+        _selectedLocation?.latitude ?? 29.9728896,
+        _selectedLocation?.longitude ?? 31.2377344,
+      );
       _isLoading = false;
       if (mounted) {
         setState(() {});
@@ -229,7 +250,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   _selectedLocation == null
                                                       ? tr(
                                                           'failed_get_location')
-                                                      : '$_subLocality - $_location',
+                                                      : '$_location',
                                                   style: Theme.of(context)
                                                       .textTheme
                                                       .displayMedium

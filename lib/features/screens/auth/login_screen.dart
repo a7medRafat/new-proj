@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -34,8 +35,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   final TextEditingController _phoneController = TextEditingController();
 
-  SharedPreferences? _prefs;
-
+  SharedPreferences? _preferences;
+  DateTime? savedTime;
   @override
   void initState() {
     super.initState();
@@ -97,18 +98,19 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  Future<void> _initialSharedPrefs() async {
-    _prefs = await SharedPreferences.getInstance();
+  Future<void> _initialSharedpreferences() async {
+    _preferences = await SharedPreferences.getInstance();
     setState(() {});
   }
 
   _checkData() async {
     await Future.wait({
       _checkFingerprint(),
-      _initialSharedPrefs(),
+      _initialSharedpreferences(),
     });
 
-    if (_hasBiometricLogin && isNotBlank(_prefs?.getString('token'))) {
+    if (_hasBiometricLogin &&
+        isNotBlank(_preferences?.getString(AppConstants.TOKEN))) {
       _loginFingerPrint();
     }
   }
@@ -273,7 +275,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             ),
                             if (_hasBiometricLogin &&
-                                isNotBlank(_prefs?.getString('token'))) ...{
+                                isNotBlank(_preferences
+                                    ?.getString(AppConstants.TOKEN))) ...{
                               const SizedBox(width: 10),
                               Expanded(
                                 flex: 1,

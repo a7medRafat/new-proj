@@ -53,7 +53,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             notifications: notifications));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
 
         emit(NotificationsState(
@@ -91,7 +91,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             notifications: newNotifications));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
 
         emit(NotificationsState(
@@ -127,7 +127,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             notifications: []));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
 
         emit(NotificationsState(
@@ -169,7 +169,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             notifications: newNotifications));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
 
         emit(state.copyWith(

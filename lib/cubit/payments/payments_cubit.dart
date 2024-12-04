@@ -151,7 +151,7 @@
 //             mode: LaunchMode.inAppWebView);
 //         emit(ApplyPaymentSuccessState(message: data['message'] ?? ""));
 //       } else if (value.statusCode == 401) {
-//         UserModel.deleteToken();
+//         UserModel.removeUserData();
 //         emit(ApplyPaymentErrorState(data['message'],
 //             statusCode: value.statusCode));
 //       } else if (value.statusCode == 404) {
@@ -186,7 +186,7 @@
 //       } else if (value.statusCode == 200 && data['status'] == 'initiated') {
 //         emit(ApplyPaymentPendingState());
 //       } else if (value.statusCode == 401) {
-//         UserModel.deleteToken();
+//         UserModel.removeUserData();
 //         emit(GetPaymentErrorState(data['message'],
 //             statusCode: value.statusCode));
 //       } else if (value.statusCode == 404) {

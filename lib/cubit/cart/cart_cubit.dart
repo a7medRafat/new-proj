@@ -62,7 +62,7 @@ class CartCubit extends Cubit<CartState> {
         getCart(withoutReload: true);
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
         emit(state.copyWith(
             addItemStatus: AddItemStatus.error,
@@ -94,7 +94,7 @@ class CartCubit extends Cubit<CartState> {
         getCartCounts(withoutReload: true);
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
         emit(state.copyWith(
             status: CartStatus.error,
@@ -125,7 +125,7 @@ class CartCubit extends Cubit<CartState> {
         getCartCounts(withoutReload: true);
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
         emit(state.copyWith(
             status: CartStatus.error,
@@ -165,7 +165,7 @@ class CartCubit extends Cubit<CartState> {
         ));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
         emit(state.copyWith(
             status: CartStatus.error,
@@ -203,7 +203,7 @@ class CartCubit extends Cubit<CartState> {
             cart: CartModel.fromJson(data['data'])));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
         emit(state.copyWith(
             couponStatus: CouponStatus.error,
@@ -243,7 +243,7 @@ class CartCubit extends Cubit<CartState> {
             appliedCoupon: CouponModel()));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
 
         emit(state.copyWith(
@@ -283,7 +283,7 @@ class CartCubit extends Cubit<CartState> {
         applyCoupon(coupon: CouponModel.fromJson(data['data']));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
 
         emit(state.copyWith(
@@ -326,7 +326,7 @@ class CartCubit extends Cubit<CartState> {
             state.copyWith(cartCounts: CartCountsModel.fromJson(data['data'])));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
         emit(state.copyWith(
             errorMessage: data['message'] ?? tr('server_error'),
@@ -365,7 +365,7 @@ class CartCubit extends Cubit<CartState> {
             errorMessage: null));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
         emit(state.copyWith(
             status: CartStatus.error,

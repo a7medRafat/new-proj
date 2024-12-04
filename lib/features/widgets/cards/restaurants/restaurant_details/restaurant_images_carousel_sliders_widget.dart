@@ -6,9 +6,10 @@ import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/models/image_model.dart';
 
 class RestaurantImagesCarouselSlidersWidget extends StatefulWidget {
-  const RestaurantImagesCarouselSlidersWidget({super.key, required this.data});
+  const RestaurantImagesCarouselSlidersWidget(
+      {super.key, required this.images});
 
-  final List<ImageModel> data;
+  final List<ImageModel> images;
 
   @override
   State<RestaurantImagesCarouselSlidersWidget> createState() =>
@@ -39,42 +40,44 @@ class _RestaurantImagesCarouselSlidersWidgetState
               setState(() {});
             },
           ),
-          itemCount: widget.data.length,
+          itemCount: widget.images.length,
           itemBuilder: (BuildContext context, int index, int i) =>
-              CachedNetworkImage(
-            imageUrl: (widget.data.isNotEmpty &&
-                    widget.data[index].imagePath != null &&
-                    widget.data[index].imagePath!.isNotEmpty)
-                ? widget.data[index].imagePath!
-                : '',
-            width: double.maxFinite,
-            height: double.maxFinite,
-            fit: BoxFit.cover,
-            imageBuilder: (context, imageProvider) => Container(
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: imageProvider,
-                  fit: BoxFit.cover,
+              RepaintBoundary(
+            child: CachedNetworkImage(
+              imageUrl: (widget.images.isNotEmpty &&
+                      widget.images[index].imagePath != null &&
+                      widget.images[index].imagePath!.isNotEmpty)
+                  ? widget.images[index].imagePath!
+                  : '',
+              width: double.maxFinite,
+              height: double.maxFinite,
+              fit: BoxFit.cover,
+              imageBuilder: (context, imageProvider) => Container(
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: imageProvider,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
+              progressIndicatorBuilder: (context, url, downloadProgress) {
+                return Center(
+                  child: SizedBox(
+                    height: 40.0,
+                    width: 40.0,
+                    child: const AppProgressBar(),
+                  ),
+                );
+              },
+              errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
-            progressIndicatorBuilder: (context, url, downloadProgress) {
-              return Center(
-                child: SizedBox(
-                  height: 40.0,
-                  width: 40.0,
-                  child: const AppProgressBar(),
-                ),
-              );
-            },
-            errorWidget: (context, url, error) => const Icon(Icons.error),
           ),
         ),
-        if (widget.data.isNotEmpty)
+        if (widget.images.isNotEmpty)
           Padding(
             padding: const EdgeInsets.all(24),
             child: DotsIndicator(
-              dotsCount: widget.data.length,
+              dotsCount: widget.images.length,
               position: _currentIndex,
               decorator: DotsDecorator(
                 spacing: const EdgeInsets.symmetric(horizontal: 2),

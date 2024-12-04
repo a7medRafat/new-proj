@@ -58,6 +58,7 @@ class _NavScreenState extends State<NavScreen> {
         extendBody: true,
         bottomNavigationBar: CurvedNavigationBar(
           backgroundColor: Colors.transparent,
+          animationDuration: const Duration(milliseconds: 500),
           color: Theme.of(context).cardColor,
           onTap: (index) {
             _selectedIndex = index;
@@ -65,11 +66,13 @@ class _NavScreenState extends State<NavScreen> {
           },
           items: [
             CurvedNavigationBarItem(
-                child: SvgPicture.asset(
-                  'home'.toSvg,
-                  color: _selectedIndex == 0
-                      ? primaryColor
-                      : Theme.of(context).textTheme.labelSmall!.color!,
+                child: RepaintBoundary(
+                  child: SvgPicture.asset(
+                    'home'.toSvg,
+                    color: _selectedIndex == 0
+                        ? primaryColor
+                        : Theme.of(context).textTheme.labelSmall!.color!,
+                  ),
                 ),
                 label: tr('home'),
                 labelStyle: (_selectedIndex == 0 ? labelLarge : labelSmall)
@@ -77,56 +80,63 @@ class _NavScreenState extends State<NavScreen> {
                         fontSize: Dimensions.FONT_SIZE_SMALL,
                         fontWeight: FontWeight.w700)),
             CurvedNavigationBarItem(
-                child: BlocBuilder<CartCubit, CartState>(
-                    builder: (context, state) {
-                  int count = state.cartCounts?.itemsCount ?? 0;
+                child: RepaintBoundary(
+                  child: BlocBuilder<CartCubit, CartState>(
+                      builder: (context, state) {
+                    int count = state.cartCounts?.itemsCount ?? 0;
 
-                  return Stack(
-                    alignment: Alignment.topRight,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: SvgPicture.asset(
-                          'cart'.toSvg,
-                          color: _selectedIndex == 1
-                              ? primaryColor
-                              : Theme.of(context).textTheme.labelSmall!.color!,
-                        ),
-                      ),
-                      if ((count) != 0)
-                        Container(
-                          height: 20,
-                          width: 20,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Theme.of(context).colorScheme.secondary,
-                          ),
-                          child: Text(
-                            count.toString(),
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context)
-                                .textTheme
-                                .displaySmall
-                                ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_SMALL,
-                                    fontWeight: FontWeight.w400),
+                    return Stack(
+                      alignment: Alignment.topRight,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: SvgPicture.asset(
+                            'cart'.toSvg,
+                            color: _selectedIndex == 1
+                                ? primaryColor
+                                : Theme.of(context)
+                                    .textTheme
+                                    .labelSmall!
+                                    .color!,
                           ),
                         ),
-                    ],
-                  );
-                }),
+                        if ((count) != 0)
+                          Container(
+                            height: 20,
+                            width: 20,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Theme.of(context).colorScheme.secondary,
+                            ),
+                            child: Text(
+                              count.toString(),
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displaySmall
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                                      fontWeight: FontWeight.w400),
+                            ),
+                          ),
+                      ],
+                    );
+                  }),
+                ),
                 label: tr('cart'),
                 labelStyle: (_selectedIndex == 1 ? labelLarge : labelSmall)
                     ?.copyWith(
                         fontSize: Dimensions.FONT_SIZE_SMALL,
                         fontWeight: FontWeight.w700)),
             CurvedNavigationBarItem(
-                child: SvgPicture.asset(
-                  'orders'.toSvg,
-                  color: _selectedIndex == 3
-                      ? primaryColor
-                      : Theme.of(context).textTheme.labelSmall!.color!,
+                child: RepaintBoundary(
+                  child: SvgPicture.asset(
+                    'orders'.toSvg,
+                    color: _selectedIndex == 3
+                        ? primaryColor
+                        : Theme.of(context).textTheme.labelSmall!.color!,
+                  ),
                 ),
                 label: tr('orders'),
                 labelStyle: (_selectedIndex == 3
@@ -136,13 +146,15 @@ class _NavScreenState extends State<NavScreen> {
                         fontSize: Dimensions.FONT_SIZE_SMALL,
                         fontWeight: FontWeight.w700)),
             CurvedNavigationBarItem(
-                child: SvgPicture.asset(
-                  'reservations'.toSvg,
-                  height: 24,
-                  width: 24,
-                  color: _selectedIndex == 2
-                      ? primaryColor
-                      : Theme.of(context).textTheme.labelSmall!.color!,
+                child: RepaintBoundary(
+                  child: SvgPicture.asset(
+                    'reservations'.toSvg,
+                    height: 24,
+                    width: 24,
+                    color: _selectedIndex == 2
+                        ? primaryColor
+                        : Theme.of(context).textTheme.labelSmall!.color!,
+                  ),
                 ),
                 label: tr('reservations'),
                 labelStyle: (_selectedIndex == 2 ? labelLarge : labelSmall)
@@ -150,13 +162,15 @@ class _NavScreenState extends State<NavScreen> {
                         fontSize: Dimensions.FONT_SIZE_SMALL,
                         fontWeight: FontWeight.w700)),
             CurvedNavigationBarItem(
-                child: SvgPicture.asset(
-                  'logo'.toSvg,
-                  height: 18,
-                  width: 18,
-                  color: _selectedIndex == 4
-                      ? primaryColor
-                      : Theme.of(context).textTheme.labelSmall!.color!,
+                child: RepaintBoundary(
+                  child: SvgPicture.asset(
+                    'logo'.toSvg,
+                    height: 18,
+                    width: 18,
+                    color: _selectedIndex == 4
+                        ? primaryColor
+                        : Theme.of(context).textTheme.labelSmall!.color!,
+                  ),
                 ),
                 label: tr('more'),
                 labelStyle: (_selectedIndex == 4 ? labelLarge : labelSmall)

@@ -19,7 +19,7 @@ import 'package:vibration/vibration.dart';
 
 class CartMealCard extends StatefulWidget {
   const CartMealCard(
-      {required super.key,
+      {super.key,
       required this.cartDetails,
       required this.onDelete,
       required this.onPressed});

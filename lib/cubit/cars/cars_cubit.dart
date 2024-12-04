@@ -61,7 +61,7 @@ class CarsCubit extends Cubit<CarsStates> {
         emit(AddCarSuccessState(message: data['message']));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
         emit(AddCarErrorState(data['message'] ?? tr('server_error'),
             statusCode: value.statusCode));
@@ -115,7 +115,7 @@ class CarsCubit extends Cubit<CarsStates> {
 
         emit(EditCarSuccessState(message: data['message']));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(EditCarErrorState(data['message'], statusCode: value.statusCode));
       } else {
         emit(EditCarErrorState(data['message'] ?? tr('server_error')));
@@ -147,7 +147,7 @@ class CarsCubit extends Cubit<CarsStates> {
       } else {
         // Handle unauthorized status
         if (value.statusCode == 401) {
-          await UserModel.deleteToken();
+          await UserModel.removeUserData();
         }
         final errorMessage = data['message'] ?? tr('server_error');
         emit(GetColorsErrorState(errorMessage, statusCode: value.statusCode));
@@ -179,7 +179,7 @@ class CarsCubit extends Cubit<CarsStates> {
 
         emit(GetCarsSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(GetCarsErrorState(data['message'], statusCode: value.statusCode));
       } else {
         emit(GetCarsErrorState(data['message'] ?? tr('server_error')));
@@ -206,7 +206,7 @@ class CarsCubit extends Cubit<CarsStates> {
         cars?.removeWhere((image) => image.id == carId);
         emit(DeleteCarSuccessState(message: data['message']));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(
             DeleteCarErrorState(data['message'], statusCode: value.statusCode));
       } else if (value.statusCode == 404) {

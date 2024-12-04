@@ -2,10 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/core/widgets/favorite_button.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
@@ -21,6 +19,7 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restau
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restaurant_images_carousel_sliders_widget.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
+import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 
 class RestaurantDetailsScreen extends StatefulWidget {
   const RestaurantDetailsScreen({super.key, required this.branchId});
@@ -104,28 +103,20 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                         snap: false,
                         floating: false,
                         backgroundColor: Theme.of(context).cardColor,
-                        expandedHeight: 275.h,
+                        expandedHeight: 250.h,
                         leading: Container(
                           margin: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
                             shape: BoxShape.circle,
                           ),
-                          child: IconButton(
-                            onPressed: () => Navigator.pop(context),
-                            icon: SvgPicture.asset(
-                              'arrow_back'.toSvg,
-                              matchTextDirection: true,
-                              height: 24,
-                              width: 24,
-                            ),
-                          ),
+                          child: const Back(),
                         ),
                         flexibleSpace: Stack(
                           children: [
                             FlexibleSpaceBar(
                               background: RestaurantImagesCarouselSlidersWidget(
-                                  data: branchState.branch.coverImages ?? []),
+                                  images: branchState.branch.coverImages ?? []),
                             ),
                             PositionedDirectional(
                               end: 16,
@@ -136,7 +127,8 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                 height: 36,
                                 margin: const EdgeInsets.all(4),
                                 decoration: BoxDecoration(
-                                  color: Colors.white,
+                                  color:
+                                      Theme.of(context).scaffoldBackgroundColor,
                                   shape: BoxShape.circle,
                                 ),
                                 child: FavoriteButton(
@@ -165,7 +157,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                   const EdgeInsets.symmetric(horizontal: 16),
                               child: Column(
                                 children: [
-                                  const SizedBox(height: 16),
+                                  const SizedBox(height: 8),
                                   BlocProvider<BranchCubit>.value(
                                     value: branchCubit,
                                     child: RestaurantDetailsCard(

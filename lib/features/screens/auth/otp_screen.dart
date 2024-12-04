@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -14,6 +15,7 @@ import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class OTPScreen extends StatefulWidget {
   final String phone;
@@ -31,25 +33,74 @@ class _OTPScreenState extends State<OTPScreen> {
   int _counter = 60;
   // final int _tries = 1;
   Timer? _timer;
+  bool isWidgetsEnable = true;
+
+  Future<int?> _getHoldTime() async {
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    int? holdTime = preferences.getInt(AppConstants.Hold_TIME_KEY);
+    return holdTime;
+  }
+
+  DateTime? savedTime;
+  Future<DateTime?> _loadSavedTime() async {
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    int? savedTimestamp = preferences.getInt(AppConstants.OTP_SAVED_TIMER_KEY);
+    if (savedTimestamp != null) {
+      savedTime = DateTime.fromMillisecondsSinceEpoch(savedTimestamp);
+      return savedTime;
+    }
+    return null;
+  }
 
   @override
   void initState() {
     super.initState();
+    _loadSavedTime();
     _setTimer();
   }
 
-  _setTimer() {
+  String get formattedTime {
+    int minutes = (_counter ~/ 60);
+    int seconds = (_counter % 60);
+    return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+  }
+
+  Future<void> _saveCurrentTime() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(AppConstants.OTP_SAVED_TIMER_KEY,
+        DateTime.now().millisecondsSinceEpoch);
+    _setTimer();
+  }
+
+  _setTimer() async {
     _timer?.cancel();
+
+    int? holdTime = await _getHoldTime();
+
+    bool isTimeExceeded =
+        Utils.isTimeExceeded(savedTime: savedTime, holdTime: holdTime);
 
     if (mounted) {
       setState(() {
-        _counter = 60;
+        if (isTimeExceeded) {
+          _counter = 60;
+        } else {
+          var remainingTime = DateTime.now().difference(savedTime!).inSeconds;
+          _counter = remainingTime > 0 ? remainingTime : (holdTime! * 60);
+          isWidgetsEnable = false;
+        }
       });
     }
 
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (_counter > 0) _counter--;
-      if (mounted) setState(() {});
+      if (_counter > 0) {
+        setState(() {
+          _counter--;
+          isWidgetsEnable = true;
+        });
+      } else {
+        _timer?.cancel();
+      }
     });
   }
 
@@ -127,13 +178,12 @@ class _OTPScreenState extends State<OTPScreen> {
                 pinBoxColor: Theme.of(context).scaffoldBackgroundColor,
                 pinBoxRadius: 8,
                 pinBoxBorderWidth: 1,
-                // onTextChanged: (text) {
-                //   setState(() {
-                //     hasError = false;
-                //   });
-                //   _smsCode = text;
-                // },
                 onDone: (text) {
+                  if (isWidgetsEnable == false) {
+                    showCustomSnackBar(tr('otp_hold_time'), context,
+                        isError: true);
+                    return;
+                  }
                   // if (_tries == 4) {
                   //   Navigator.pop(context);
                   //   return;
@@ -167,11 +217,12 @@ class _OTPScreenState extends State<OTPScreen> {
                       ),
                       (route) => false);
                 } else if (state is VerifyOtpErrorState) {
-                  // if (state.statusCode == 429) {
-                  //   showCustomSnackBar(state.message, context, isError: true);
-                  //   // Navigator.pop(context);
-                  //   return;
-                  // }
+                  if (state.statusCode == 429) {
+                    _saveCurrentTime();
+                    showCustomSnackBar(tr('otp_hold_time'), context,
+                        isError: true);
+                    return;
+                  }
                   showCustomSnackBar(state.message, context, isError: true);
                 }
               },
@@ -186,19 +237,16 @@ class _OTPScreenState extends State<OTPScreen> {
                   children: [
                     CustomButton(
                       onTap: () {
+                        if (isWidgetsEnable == false) {
+                          showCustomSnackBar(tr('otp_hold_time'), context,
+                              isError: true);
+                          return;
+                        }
                         if (_controller.text.isEmpty) {
                           showCustomSnackBar(tr('otp_validation'), context,
                               isError: true);
                           return;
                         }
-                        // if (_tries == 4) {
-                        //   showCustomSnackBar(
-                        //       tr('otp_max_attempts_message'), context,
-                        //       isError: true);
-                        //   Navigator.pop(context);
-                        //   return;
-                        // }
-                        // _tries++;
                         setState(() {});
                         cubit.verifyOtp(otp: _controller.text);
                       },
@@ -240,8 +288,8 @@ class _OTPScreenState extends State<OTPScreen> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Container(
-                                  width: 32,
-                                  height: 32,
+                                  width: 48,
+                                  height: 48,
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
                                     color: _counter == 0
@@ -250,7 +298,7 @@ class _OTPScreenState extends State<OTPScreen> {
                                     shape: BoxShape.circle,
                                   ),
                                   child: Text(
-                                    _counter.toString(),
+                                    formattedTime.toString(),
                                     style: (_counter == 0
                                             ? Theme.of(context)
                                                 .textTheme

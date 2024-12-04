@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/utils.dart';
 
 class Back extends StatelessWidget {
   const Back({super.key});
@@ -7,9 +9,9 @@ class Back extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: () => Navigator.pop(context),
-      icon: Icon(
-        Icons.arrow_back_ios,
-        color: Theme.of(context).primaryColor,
+      icon: SvgPicture.asset(
+        'arrow_back'.toSvg,
+        matchTextDirection: true,
       ),
     );
   }

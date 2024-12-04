@@ -36,7 +36,7 @@ class OrderCubit extends Cubit<OrdersStates> {
 
         emit(GetOrderDetailsSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(GetOrderDetailsErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -74,7 +74,7 @@ class OrderCubit extends Cubit<OrdersStates> {
       if (value.statusCode == 200 && data['status']) {
         emit(CancelOrderSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(CancelOrderErrorState(data['errors'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {
@@ -112,7 +112,7 @@ class OrderCubit extends Cubit<OrdersStates> {
       if (value.statusCode == 200 && data['status']) {
         emit(ConfirmArrivalSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(ConfirmArrivalErrorState(data['errors'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {

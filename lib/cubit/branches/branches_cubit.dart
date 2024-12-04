@@ -56,7 +56,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
 
         return searchedBranches;
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(SearchBranchesErrorState(data['message'],
             statusCode: value.statusCode));
         return [];
@@ -129,7 +129,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         ));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
 
         emit(GetBranchesErrorState(data['message'] ?? tr('server_error'),
@@ -184,7 +184,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(GetBranchesErrorState(data['message'],
             statusCode: value.statusCode));
       } else {
@@ -224,7 +224,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(GetSpecialOfferBranchesErrorState(data['message'],
             statusCode: value.statusCode));
       } else {
@@ -263,7 +263,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
             .map((branch) => BranchModel.fromJson(branch))
             .toList();
       } else if (branchResponse.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(GetHomeBranchesDataErrorState(
           branchResponse.data['message'] ?? tr('server_error'),
           statusCode: branchResponse.statusCode,
@@ -293,7 +293,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         specialOffersBranches =
             data.map((branch) => BranchModel.fromJson(branch)).toList();
       } else if (specialOfferResponse.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(GetHomeBranchesDataErrorState(
           specialOfferResponse.data['message'],
           statusCode: specialOfferResponse.statusCode,
@@ -342,7 +342,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
           message: data['message'] ?? "",
         ));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(GetFavBranchesErrorState(data['message'],
             statusCode: value.statusCode));
       } else {

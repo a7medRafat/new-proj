@@ -1,3 +1,4 @@
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:quiver/strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -50,19 +51,21 @@ class UserModel {
   }
 
   static Future<String?> get getToken async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    return prefs.getString('token');
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    return preferences.getString(AppConstants.TOKEN);
   }
 
   static Future<bool> get isLoggedIn async => await getToken != null;
 
   static Future<void> saveToken(String token) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    prefs.setString('token', token);
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    preferences.setString(AppConstants.TOKEN, token);
   }
 
-  static Future<void> deleteToken() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    prefs.remove('token');
+  static Future<void> removeUserData() async {
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    preferences.remove(AppConstants.TOKEN);
+    preferences.remove(AppConstants.userLocationLatitudeKey);
+    preferences.remove(AppConstants.userLocationLongitudeKey);
   }
 }

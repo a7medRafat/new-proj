@@ -176,13 +176,13 @@ class GeneralCubit extends Cubit<GeneralStates> {
         }
         emit(GetCancelReasonsSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(GetCancelReasonsErrorState(
           data['message'],
         ));
       } else {
         if (value.statusCode == 401) {
-          UserModel.deleteToken();
+          UserModel.removeUserData();
         }
         emit(GetCancelReasonsErrorState(data['message'] ?? tr('server_error'),
             statusCode: value.statusCode));
@@ -214,7 +214,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
 
         emit(GetCategoriesSuccessState(message: data['message'] ?? ""));
       } else if (value.statusCode == 401) {
-        UserModel.deleteToken();
+        UserModel.removeUserData();
         emit(GetCategoriesErrorState(data['message'],
             statusCode: value.statusCode));
       } else if (value.statusCode == 404) {

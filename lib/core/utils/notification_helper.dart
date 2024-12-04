@@ -82,9 +82,7 @@ class NotificationHelper {
       // Init Local Notifications Settings.
       var initializationSettingsAndroid =
           const AndroidInitializationSettings('app_icon');
-      var initializationSettingsIOS = DarwinInitializationSettings(
-        onDidReceiveLocalNotification: onDidReceiveLocalNotification,
-      );
+      var initializationSettingsIOS = DarwinInitializationSettings();
       var initializationSettings = InitializationSettings(
         android: initializationSettingsAndroid,
         iOS: initializationSettingsIOS,

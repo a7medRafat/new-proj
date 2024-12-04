@@ -123,6 +123,7 @@
   "gender": "Gender",
   "gender_validation": "Please select gender",
   "get_location": "Get location",
+  "otp_hold_time" : "Please wait before resending the OTP.",
   "gifts": "Gifts",
   "go_to_store": "Go to the store",
   "have_account": "You have an account",

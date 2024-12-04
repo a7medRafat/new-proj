@@ -26,6 +26,7 @@ class SettingsModel {
   String? addressLong;
   bool? showDeleteAccount;
   bool? isOnMyWayVisible;
+  int? holdMinutes;
 
   SettingsModel(
       {this.id,
@@ -78,11 +79,13 @@ class SettingsModel {
     addressLong = json['address_long'];
     showDeleteAccount = json['show_delete_account'];
     isOnMyWayVisible = json["on_my_way"];
-    saveData(isOnMyWayVisible == true);
+    holdMinutes = json["hold_minutes"];
+    saveData(isOnMyWayVisible == true, holdMinutes);
   }
 
-  static Future<void> saveData(bool isOnMyWayVisible) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    prefs.setBool(AppConstants.onMyWayKey, isOnMyWayVisible);
+  static Future<void> saveData(bool isOnMyWayVisible, int? holdMinutes) async {
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    preferences.setBool(AppConstants.onMyWayKey, isOnMyWayVisible);
+    preferences.setInt(AppConstants.Hold_TIME_KEY, holdMinutes ?? 5);
   }
 }
