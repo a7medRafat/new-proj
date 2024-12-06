@@ -56,7 +56,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   bool _isLoading = true;
   // late MFCardPaymentView mfCardView;
   late String sessionId;
-  String environment = MFEnvironment.TEST;
+  String environment = MFEnvironment.LIVE;
   @override
   void initState() {
     super.initState();
