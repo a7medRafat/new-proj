@@ -101,7 +101,7 @@ class CarCard extends StatelessWidget {
                   height: 108,
                   width: 108,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(8),
                     image: DecorationImage(
                       image: imageProvider,
                       fit: BoxFit.cover,

@@ -299,7 +299,7 @@ class _MoreScreenState extends State<MoreScreen> {
                                         context: context,
                                         builder: (_) => ConfirmPopUp(
                                           title: tr('sure_delete'),
-                                          onConfirm: () {
+                                          onConfirm: () async {
                                             Navigator.pop(context);
                                             cubit.deleteAccount();
                                           },

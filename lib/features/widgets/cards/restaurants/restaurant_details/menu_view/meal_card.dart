@@ -11,17 +11,12 @@ import 'package:jai/features/widgets/bottom_sheets/add_meal_to_cart_bottom_sheet
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 import 'package:jai/models/meal_model.dart';
 
-class MealCard extends StatefulWidget {
+class MealCard extends StatelessWidget {
   const MealCard({super.key, this.onTap, required this.meal});
 
   final MealModel meal;
   final VoidCallback? onTap;
 
-  @override
-  State<MealCard> createState() => _MealCardState();
-}
-
-class _MealCardState extends State<MealCard> {
   @override
   Widget build(BuildContext context) {
     final MealCubit mealCubit = MealCubit.get(context);
@@ -35,14 +30,12 @@ class _MealCardState extends State<MealCard> {
           builder: (builder) => BlocProvider<MealCubit>.value(
               value: mealCubit,
               child: AddMealToCartBottomSheet(
-                context: context,
                 fromCart: false,
                 onUpdate: (_) {},
-                quantity: 1,
-                mealId: widget.meal.id!,
-                branchId: widget.meal.branchId!,
-                isFavorite: widget.meal.favorite ?? false,
-                mealCategoryId: widget.meal.mealCategoryId!,
+                mealId: meal.id!,
+                branchId: meal.branchId!,
+                isFavorite: meal.favorite ?? false,
+                mealCategoryId: meal.mealCategoryId!,
               )),
         );
       },
@@ -53,7 +46,7 @@ class _MealCardState extends State<MealCard> {
             margin: EdgeInsetsDirectional.fromSTEB(32, 0, 0, 0),
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(8),
               color: Theme.of(context).cardColor,
               boxShadow: [
                 BoxShadow(
@@ -71,7 +64,7 @@ class _MealCardState extends State<MealCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        widget.meal.name ?? '',
+                        meal.name ?? '',
                         style: Theme.of(context).textTheme.labelLarge?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_SMALL,
                             fontWeight: FontWeight.w400),
@@ -84,7 +77,7 @@ class _MealCardState extends State<MealCard> {
                           SvgPicture.asset('clock'.toSvg),
                           const SizedBox(width: 4),
                           Text(
-                            '${widget.meal.processingTime} ${tr('minute')}',
+                            '${meal.processingTime} ${tr('minute')}',
                             style: Theme.of(context)
                                 .textTheme
                                 .displayMedium
@@ -98,8 +91,8 @@ class _MealCardState extends State<MealCard> {
                       Row(
                         children: [
                           Text(
-                            '${widget.meal.price} ${tr('rs')}',
-                            style: (widget.meal.offerPrice ?? 0) > 0
+                            '${meal.price} ${tr('rs')}',
+                            style: (meal.offerPrice ?? 0) > 0
                                 ? Theme.of(context)
                                     .textTheme
                                     .displayMedium
@@ -114,10 +107,10 @@ class _MealCardState extends State<MealCard> {
                                         fontSize: Dimensions.FONT_SIZE_SMALL,
                                         fontWeight: FontWeight.w700),
                           ),
-                          if ((widget.meal.offerPrice ?? 0) > 0) ...{
+                          if ((meal.offerPrice ?? 0) > 0) ...{
                             const SizedBox(width: 4),
                             Text(
-                              '${widget.meal.offerPrice} ${tr('rs')}',
+                              '${meal.offerPrice} ${tr('rs')}',
                               style: Theme.of(context)
                                   .textTheme
                                   .labelMedium
@@ -142,9 +135,9 @@ class _MealCardState extends State<MealCard> {
             ),
           ),
           CachedNetworkImage(
-            imageUrl: widget.meal.imagePath ?? '',
-            width: 88.w,
-            height: 88.h,
+            imageUrl: meal.imagePath ?? '',
+            width: 90.w,
+            height: 90.h,
             fit: BoxFit.cover,
             imageBuilder: (context, imageProvider) => CircleAvatar(
               radius: 56,

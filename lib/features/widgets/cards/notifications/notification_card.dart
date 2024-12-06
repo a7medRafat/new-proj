@@ -21,19 +21,16 @@ class NotificationCard extends StatelessWidget {
       required this.onDelete,
       required this.openPopUp,
       required this.notification,
-      required this.isRead,
       required this.onUpdate});
 
   final Function(int?) onDelete;
   final Function() onUpdate;
   final VoidCallback openPopUp;
   final NotificationModel? notification;
-  final bool isRead;
 
   @override
   Widget build(BuildContext context) {
     return Slidable(
-      key: ValueKey(notification?.id),
       endActionPane: ActionPane(
         motion: const BehindMotion(),
         children: [
@@ -171,7 +168,7 @@ class NotificationCard extends StatelessWidget {
                   ],
                 ),
               ),
-              if (!isRead) ...{
+              if (!(notification?.read == true)) ...{
                 const SizedBox(width: 8),
                 SvgPicture.asset('new_notification'.toSvg),
               },

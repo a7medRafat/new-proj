@@ -217,7 +217,7 @@ class _FilterScreenState extends State<FilterScreen> {
                                 _distanceValue = value;
                                 setState(() {});
                               },
-                              min: 0,
+                              min: 1,
                               max: 10,
                               divisions: 10,
                               label: '$_distanceValue ${tr('km')}',

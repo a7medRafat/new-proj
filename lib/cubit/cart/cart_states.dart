@@ -78,12 +78,12 @@ class CartState {
 
   const CartState({
     required this.status,
-    this.couponStatus,
+    this.addItemStatus = AddItemStatus.initial,
+    this.couponStatus = CouponStatus.initial,
+    this.deleteCouponStatus = DeleteCouponStatus.initial,
     this.cart,
-    this.deleteCouponStatus,
     this.errorMessage,
     this.couponValidation,
-    this.addItemStatus,
     this.appliedCoupon,
     this.cartCounts,
     this.statusCode,

@@ -96,7 +96,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
             height: 180.h,
             margin: const EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(8),
               color: Theme.of(context).cardColor,
               boxShadow: [
                 BoxShadow(
@@ -113,7 +113,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                   children: [
                     ClipRRect(
                       borderRadius:
-                          const BorderRadius.vertical(top: Radius.circular(10)),
+                          const BorderRadius.vertical(top: Radius.circular(8)),
                       child: CachedNetworkImage(
                         imageUrl: widget.branch.logo ?? '',
                         width: 200.w,
@@ -161,7 +161,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                     widget.branch.receiving == false
                         ? ClipRRect(
                             borderRadius: const BorderRadius.vertical(
-                                top: Radius.circular(10)),
+                                top: Radius.circular(8)),
                             child: Container(
                               color: Colors.black.withOpacity(0.4),
                               width: 200.w,

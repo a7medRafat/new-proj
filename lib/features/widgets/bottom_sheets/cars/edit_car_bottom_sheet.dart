@@ -179,18 +179,58 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   @override
   void initState() {
     super.initState();
-
+    _plateCharactersController.addListener(_formatInput);
     CarsCubit.get(context).getCarColors();
 
-    _plateCharactersController.text =
-        widget.car.plate?.split(' ').first.replaceAll(' ', '') ?? '';
-    _carTypeController.text = widget.car.type ?? '';
-    _plateNumberController.text =
-        widget.car.plate?.split(' ').last.trim() ?? '';
+    _updateControllers(widget.car.plate ?? '');
 
+    _carTypeController.text = widget.car.type ?? '';
     if (_uploadedImages.isEmpty) {
       _uploadedImages.addAll(widget.car.images ?? []);
     }
+  }
+
+  void _updateControllers(String input) {
+    // Split the input by spaces
+    List<String> parts = input.split(' ');
+
+    String characters = '';
+    String numbers = '';
+
+    if (parts.length >= 3) {
+      characters =
+          parts.sublist(0, 3).join(' '); // Join first three parts with space
+      numbers = parts.length > 3
+          ? parts.sublist(3).join('')
+          : ''; // Join remaining parts without space
+    } else {
+      // If there are fewer than three parts, treat all as characters
+      characters = parts.join(' ');
+    }
+    // Update controllers without triggering listeners again
+    _plateCharactersController.value = TextEditingValue(
+      text: characters,
+      selection: TextSelection.collapsed(offset: characters.length),
+    );
+
+    _plateNumberController.value = TextEditingValue(
+      text: numbers,
+      selection: TextSelection.collapsed(offset: numbers.length),
+    );
+  }
+
+  void _formatInput() {
+    String text = _plateCharactersController.text.replaceAll(' ', '');
+    if (text.length > 6) {
+      text = text.substring(0, 6);
+    }
+
+    String formattedText = text.split('').join(' ');
+
+    _plateCharactersController.value = TextEditingValue(
+      text: formattedText,
+      selection: TextSelection.collapsed(offset: formattedText.length),
+    );
   }
 
   @override
@@ -354,7 +394,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                   keyboardType: TextInputType.name,
                                   hintText: tr('enter_car_plate_characters'),
                                   controller: _plateCharactersController,
-                                  maxLength: 3,
+                                  maxLength: 5,
                                   inputFormatters: [
                                     FilteringTextInputFormatter.allow(
                                         RegExp(r"^[a-zA-Z ا-ي]+$"))
@@ -364,7 +404,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                       RequiredRule(
                                           validationMessage: tr(
                                               'car_plate_characters_validation')),
-                                      MaxLengthRule(3,
+                                      MaxLengthRule(5,
                                           validationMessage:
                                               tr('car_plate_validation')),
                                     ],

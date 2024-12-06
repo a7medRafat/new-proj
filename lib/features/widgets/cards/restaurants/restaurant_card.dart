@@ -95,7 +95,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
             padding: const EdgeInsets.all(8),
             margin: const EdgeInsets.only(bottom: 8),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(8),
               color: Theme.of(context).cardColor,
             ),
             child: Row(

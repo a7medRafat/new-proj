@@ -487,9 +487,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                                   context,
                                                   CupertinoPageRoute(
                                                       builder: (_) =>
-                                                          const MapScreen(
-                                                              fromHome:
-                                                                  false)));
+                                                          const MapScreen()));
 
                                           await _getLocation(
                                               searchedLocation:
@@ -609,7 +607,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const Spacer(),
                     CustomButton(
                       onTap: () async {
                         if (isBlank(_fromController.text) ||

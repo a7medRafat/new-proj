@@ -29,7 +29,7 @@ class OpenLocationWidget extends StatelessWidget {
                   fontSize: Dimensions.FONT_SIZE_LARGE,
                   fontWeight: FontWeight.w800),
               textAlign: TextAlign.center,
-            ),
+            ).tr(),
             const SizedBox(height: 8),
             Text(
               tr('location_validation'),

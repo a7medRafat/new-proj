@@ -133,7 +133,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
                             borderRadius: const BorderRadius.vertical(
-                                top: Radius.circular(10)),
+                                top: Radius.circular(8)),
                           ),
                           child: Column(
                             children: [

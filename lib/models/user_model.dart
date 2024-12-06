@@ -65,7 +65,7 @@ class UserModel {
   static Future<void> removeUserData() async {
     SharedPreferences preferences = await SharedPreferences.getInstance();
     preferences.remove(AppConstants.TOKEN);
-    preferences.remove(AppConstants.userLocationLatitudeKey);
-    preferences.remove(AppConstants.userLocationLongitudeKey);
+    // preferences.remove(AppConstants.userLocationLatitudeKey);
+    // preferences.remove(AppConstants.userLocationLongitudeKey);
   }
 }

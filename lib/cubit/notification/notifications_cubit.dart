@@ -163,10 +163,12 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         if (index != null) {
           newNotifications[index].read = true;
         }
-
+        bool unreadMessages = newNotifications
+            .any((notification) => !(notification.read == true));
         emit(state.copyWith(
             status: NotificationsStatus.loaded,
-            notifications: newNotifications));
+            notifications: newNotifications,
+            unreadMessages: unreadMessages));
       } else {
         if (value.statusCode == 401) {
           UserModel.removeUserData();

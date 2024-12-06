@@ -36,19 +36,13 @@ class _CartMealCardState extends State<CartMealCard> {
   num _quantity = 1;
   Timer? _debounce;
 
-  @override
-  void initState() {
-    super.initState();
-    _quantity = widget.cartDetails.quantity ?? 1;
-  }
-
-  _updateItem() {
-    CartCubit cubit = CartCubit.get(context);
-    if (_debounce?.isActive ?? false) _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 700), () async {
-      await cubit.updateCartItem(
-          itemId: widget.cartDetails.id!, quantity: _quantity);
-    });
+  _updateItem() async {
+    CartCubit cubit = context.read<CartCubit>();
+    // if (_debounce?.isActive ?? false) _debounce?.cancel();
+    // _debounce = Timer(const Duration(milliseconds: 700), () async {
+    await cubit.updateCartItem(
+        itemId: widget.cartDetails.id!, quantity: _quantity);
+    // });
   }
 
   num _getMealPrice() {
@@ -57,6 +51,7 @@ class _CartMealCardState extends State<CartMealCard> {
 
   @override
   Widget build(BuildContext context) {
+    _quantity = widget.cartDetails.quantity ?? 1;
     return Slidable(
       key: ValueKey(widget.cartDetails.id.toString()),
       endActionPane: ActionPane(
@@ -74,7 +69,7 @@ class _CartMealCardState extends State<CartMealCard> {
                 margin: const EdgeInsets.only(bottom: 8),
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.secondary,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 alignment: Alignment.center,
                 child: Column(
@@ -122,7 +117,7 @@ class _CartMealCardState extends State<CartMealCard> {
                   margin: EdgeInsetsDirectional.fromSTEB(32, 0, 0, 8),
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(8),
                     color: Theme.of(context).cardColor,
                     boxShadow: [
                       BoxShadow(

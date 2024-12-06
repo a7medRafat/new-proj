@@ -196,13 +196,18 @@ class _MenuViewState extends State<MenuView>
                 child: state is GetMealsLoadingState
                     ? const AppProgressBar()
                     : cubit.meals?.isNotEmpty == true
-                        ? Column(
-                            children: cubit.meals!
-                                .map((meal) => BlocProvider<MealCubit>(
-                                      create: (_) => MealCubit(),
-                                      child: MealCard(meal: meal),
-                                    ))
-                                .toList(),
+                        ? ListView.builder(
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            padding: const EdgeInsets.all(0),
+                            itemCount: cubit.meals?.length ?? 0,
+                            itemBuilder: (context, index) {
+                              final meal = cubit.meals![index];
+                              return BlocProvider<MealCubit>(
+                                create: (_) => MealCubit(),
+                                child: MealCard(meal: meal),
+                              );
+                            },
                           )
                         : Center(
                             child: Padding(

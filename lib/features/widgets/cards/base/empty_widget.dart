@@ -23,7 +23,7 @@ class EmptyWidget extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
       ),
       alignment: Alignment.center,
       child: Column(

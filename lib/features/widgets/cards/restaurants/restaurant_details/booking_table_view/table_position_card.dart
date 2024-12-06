@@ -21,7 +21,7 @@ class TablePositionCard extends StatelessWidget {
             color: selected
                 ? Theme.of(context).colorScheme.secondary.withOpacity(0.1)
                 : Theme.of(context).colorScheme.surface.withOpacity(0.4),
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(8),
             border: selected
                 ? Border.all(
                     color: Theme.of(context).colorScheme.secondary,

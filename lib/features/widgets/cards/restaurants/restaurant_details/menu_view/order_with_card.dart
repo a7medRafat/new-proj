@@ -1,7 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
@@ -10,7 +9,7 @@ import 'package:jai/models/add_meal_to_cart_params.dart';
 
 class OrderTogetherCard extends StatefulWidget {
   const OrderTogetherCard(
-      {super.key,
+      {required super.key,
       required this.id,
       required this.title,
       required this.price,
@@ -37,13 +36,13 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
       width: 140,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             height: 120,
-            width: 140,
             margin: const EdgeInsetsDirectional.only(end: 8),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(8),
               color: Theme.of(context).primaryColor.withOpacity(0.04),
               border: Border.all(
                 color: Theme.of(context).primaryColor.withOpacity(0.02),
@@ -51,22 +50,21 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
               // shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
-            child: CachedNetworkImage(
-              imageUrl: widget.imagePath,
-              width: 60.w,
-              height: 95.h,
-              fit: BoxFit.cover,
-              progressIndicatorBuilder: (context, url, downloadProgress) =>
-                  Center(
-                      child: const SizedBox(
-                          height: 20.0, width: 40, child: AppProgressBar())),
-              errorWidget: (context, url, error) => const Icon(Icons.error),
+            child: Expanded(
+              child: CachedNetworkImage(
+                imageUrl: widget.imagePath,
+                fit: BoxFit.cover,
+                progressIndicatorBuilder: (context, url, downloadProgress) =>
+                    Center(
+                        child: const SizedBox(
+                            height: 20.0, width: 40, child: AppProgressBar())),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
+              ),
             ),
           ),
-          // const SizedBox(height: 8),
+          const SizedBox(height: 12),
           Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisSize: MainAxisSize.max,
             children: [
               Text(
                 widget.title,
@@ -85,7 +83,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const Spacer(),
           if (!_added)
             InkWell(
               onTap: () {
@@ -100,15 +98,19 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(vertical: 2, horizontal: 24),
+                margin: EdgeInsets.symmetric(horizontal: 24),
+                width: double.infinity,
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.secondary,
                   borderRadius: BorderRadius.circular(30),
                 ),
-                child: Text(
-                  tr('add'),
-                  style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      fontWeight: FontWeight.w700),
+                child: Center(
+                  child: Text(
+                    tr('add'),
+                    style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                        fontWeight: FontWeight.w700),
+                  ),
                 ),
               ),
             )

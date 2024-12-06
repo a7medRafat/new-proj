@@ -54,15 +54,15 @@ class LightAppTheme {
     return TimePickerThemeData(
       backgroundColor: Colors.white,
       hourMinuteShape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(10)),
+        borderRadius: BorderRadius.all(Radius.circular(8)),
       ),
       dayPeriodColor: _timePickerDayPeriodColor(),
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(10)),
+        borderRadius: BorderRadius.all(Radius.circular(8)),
       ),
       dayPeriodTextColor: _timePickerDayPeriodTextColor(),
       dayPeriodShape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(10)),
+        borderRadius: BorderRadius.all(Radius.circular(8)),
       ),
       hourMinuteColor: const Color(0xFFF6F6F6),
       hourMinuteTextColor: const Color(0xFF754C24),
@@ -104,7 +104,7 @@ class LightAppTheme {
       backgroundColor: WidgetStatePropertyAll<Color>(Color(0xFF754C24)),
       shape: WidgetStatePropertyAll<RoundedRectangleBorder>(
         RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(10))),
+            borderRadius: BorderRadius.all(Radius.circular(8))),
       ),
       textStyle: WidgetStatePropertyAll<TextStyle>(
         TextStyle(
@@ -120,23 +120,23 @@ class LightAppTheme {
       isDense: true,
       disabledBorder: OutlineInputBorder(
         borderSide: BorderSide.none,
-        borderRadius: BorderRadius.all(Radius.circular(10)),
+        borderRadius: BorderRadius.all(Radius.circular(8)),
       ),
       enabledBorder: OutlineInputBorder(
         borderSide: BorderSide.none,
-        borderRadius: BorderRadius.all(Radius.circular(10)),
+        borderRadius: BorderRadius.all(Radius.circular(8)),
       ),
       focusedBorder: OutlineInputBorder(
         borderSide: BorderSide.none,
-        borderRadius: BorderRadius.all(Radius.circular(10)),
+        borderRadius: BorderRadius.all(Radius.circular(8)),
       ),
       errorBorder: OutlineInputBorder(
         borderSide: BorderSide(color: Color(0xFFD90505)),
-        borderRadius: BorderRadius.all(Radius.circular(10)),
+        borderRadius: BorderRadius.all(Radius.circular(8)),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderSide: BorderSide(color: Color(0xFFD90505)),
-        borderRadius: BorderRadius.all(Radius.circular(10)),
+        borderRadius: BorderRadius.all(Radius.circular(8)),
       ),
       contentPadding: EdgeInsets.only(right: 16, left: 10, top: 10, bottom: 10),
       errorStyle:

@@ -25,7 +25,7 @@ class DateWidget extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(8),
           ),
           child: EasyDateTimeLine(
             headerProps: EasyHeaderProps(
@@ -41,7 +41,7 @@ class DateWidget extends StatelessWidget {
               height: 80,
               activeDayStyle: DayStyle(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(8),
                   color: Theme.of(context).colorScheme.secondary,
                 ),
                 dayNumStyle: Theme.of(context).textTheme.displaySmall?.copyWith(
@@ -59,7 +59,7 @@ class DateWidget extends StatelessWidget {
               ),
               inactiveDayStyle: DayStyle(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(8),
                   color: Theme.of(context).colorScheme.surface,
                 ),
                 dayNumStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -74,7 +74,7 @@ class DateWidget extends StatelessWidget {
               ),
               disabledDayStyle: DayStyle(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(8),
                   color: Theme.of(context).colorScheme.surface.withOpacity(0.2),
                 ),
                 dayNumStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -89,7 +89,7 @@ class DateWidget extends StatelessWidget {
               ),
               todayStyle: DayStyle(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(8),
                   color: Theme.of(context).colorScheme.surface,
                   border: Border.all(
                       color: Theme.of(context).colorScheme.secondary),

@@ -149,14 +149,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         padding: const EdgeInsets.symmetric(
                             vertical: 20, horizontal: 16),
                         itemBuilder: (context, index) {
-                          final notification =
-                              (state.notifications ?? [])[index];
+                          final notification = state.notifications?[index];
                           return NotificationCard(
-                            key: ValueKey(notification.id),
-                            onUpdate: () =>
-                                _updateReadStatus(context, notification.id),
+                            key: ValueKey(notification?.id),
+                            onUpdate: () {
+                              _updateReadStatus(context, notification?.id);
+                            },
                             notification: notification,
-                            isRead: notification.read ?? false,
                             openPopUp: () {
                               showModalBottomSheet(
                                 context: context,

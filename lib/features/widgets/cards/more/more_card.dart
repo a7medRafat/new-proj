@@ -21,6 +21,15 @@ class MoreCard extends StatelessWidget {
   final VoidCallback? onTap;
   final bool isLast;
 
+  TextStyle _getTextStyle(BuildContext context, bool isRed) {
+    return (isRed
+            ? Theme.of(context).textTheme.bodySmall
+            : Theme.of(context).textTheme.bodyLarge)!
+        .copyWith(
+            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+            fontWeight: FontWeight.w400);
+  }
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -35,12 +44,7 @@ class MoreCard extends StatelessWidget {
               children: [
                 Text(
                   tr(title),
-                  style: (isRed
-                          ? Theme.of(context).textTheme.bodySmall
-                          : Theme.of(context).textTheme.bodyLarge)
-                      ?.copyWith(
-                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                          fontWeight: FontWeight.w400),
+                  style: _getTextStyle(context, isRed),
                 ),
                 if (!withoutIcon)
                   SvgPicture.asset((assetPath ?? 'arrow_profile').toSvg,
@@ -48,11 +52,10 @@ class MoreCard extends StatelessWidget {
               ],
             ),
           ),
-          if (!isLast)
-            Divider(
-              height: 0,
-              color: Theme.of(context).dividerTheme.color?.withOpacity(0.5),
-            ),
+          Divider(
+            height: isLast ? 0 : 1, // Adjust height for non-last items.
+            color: Theme.of(context).dividerTheme.color?.withOpacity(0.5),
+          ),
         ],
       ),
     );

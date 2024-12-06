@@ -5,7 +5,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -15,7 +14,6 @@ import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class OTPScreen extends StatefulWidget {
   final String phone;
@@ -33,29 +31,29 @@ class _OTPScreenState extends State<OTPScreen> {
   int _counter = 60;
   // final int _tries = 1;
   Timer? _timer;
-  bool isWidgetsEnable = true;
+  // bool isWidgetsEnable = true;
 
-  Future<int?> _getHoldTime() async {
-    SharedPreferences preferences = await SharedPreferences.getInstance();
-    int? holdTime = preferences.getInt(AppConstants.Hold_TIME_KEY);
-    return holdTime;
-  }
+  // Future<int?> _getHoldTime() async {
+  //   SharedPreferences preferences = await SharedPreferences.getInstance();
+  //   int? holdTime = preferences.getInt(AppConstants.Hold_TIME_KEY);
+  //   return holdTime;
+  // }
 
-  DateTime? savedTime;
-  Future<DateTime?> _loadSavedTime() async {
-    SharedPreferences preferences = await SharedPreferences.getInstance();
-    int? savedTimestamp = preferences.getInt(AppConstants.OTP_SAVED_TIMER_KEY);
-    if (savedTimestamp != null) {
-      savedTime = DateTime.fromMillisecondsSinceEpoch(savedTimestamp);
-      return savedTime;
-    }
-    return null;
-  }
+  // DateTime? savedTime;
+  // Future<DateTime?> _loadSavedTime() async {
+  //   SharedPreferences preferences = await SharedPreferences.getInstance();
+  //   int? savedTimestamp = preferences.getInt(AppConstants.OTP_SAVED_TIMER_KEY);
+  //   if (savedTimestamp != null) {
+  //     savedTime = DateTime.fromMillisecondsSinceEpoch(savedTimestamp);
+  //     return savedTime;
+  //   }
+  //   return null;
+  // }
 
   @override
   void initState() {
     super.initState();
-    _loadSavedTime();
+    // _loadSavedTime();
     _setTimer();
   }
 
@@ -65,30 +63,30 @@ class _OTPScreenState extends State<OTPScreen> {
     return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
   }
 
-  Future<void> _saveCurrentTime() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(AppConstants.OTP_SAVED_TIMER_KEY,
-        DateTime.now().millisecondsSinceEpoch);
-    _setTimer();
-  }
+  // Future<void> _saveCurrentTime() async {
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   await prefs.setInt(AppConstants.OTP_SAVED_TIMER_KEY,
+  //       DateTime.now().millisecondsSinceEpoch);
+  //   _setTimer();
+  // }
 
   _setTimer() async {
     _timer?.cancel();
 
-    int? holdTime = await _getHoldTime();
+    // int? holdTime = await _getHoldTime();
 
-    bool isTimeExceeded =
-        Utils.isTimeExceeded(savedTime: savedTime, holdTime: holdTime);
+    // bool isTimeExceeded =
+    //     Utils.isTimeExceeded(savedTime: savedTime, holdTime: holdTime);
 
     if (mounted) {
       setState(() {
-        if (isTimeExceeded) {
-          _counter = 60;
-        } else {
-          var remainingTime = DateTime.now().difference(savedTime!).inSeconds;
-          _counter = remainingTime > 0 ? remainingTime : (holdTime! * 60);
-          isWidgetsEnable = false;
-        }
+        // if (isTimeExceeded) {
+        _counter = 60;
+        // } else {
+        //   var remainingTime = DateTime.now().difference(savedTime!).inSeconds;
+        //   _counter = remainingTime > 0 ? remainingTime : (holdTime! * 60);
+        //   isWidgetsEnable = false;
+        // }
       });
     }
 
@@ -96,7 +94,7 @@ class _OTPScreenState extends State<OTPScreen> {
       if (_counter > 0) {
         setState(() {
           _counter--;
-          isWidgetsEnable = true;
+          // isWidgetsEnable = true;
         });
       } else {
         _timer?.cancel();
@@ -179,11 +177,11 @@ class _OTPScreenState extends State<OTPScreen> {
                 pinBoxRadius: 8,
                 pinBoxBorderWidth: 1,
                 onDone: (text) {
-                  if (isWidgetsEnable == false) {
-                    showCustomSnackBar(tr('otp_hold_time'), context,
-                        isError: true);
-                    return;
-                  }
+                  // if (isWidgetsEnable == false) {
+                  // showCustomSnackBar(tr('otp_hold_time'), context,
+                  // isError: true);
+                  // return;
+                  // }
                   // if (_tries == 4) {
                   //   Navigator.pop(context);
                   //   return;
@@ -217,13 +215,12 @@ class _OTPScreenState extends State<OTPScreen> {
                       ),
                       (route) => false);
                 } else if (state is VerifyOtpErrorState) {
+                  showCustomSnackBar(state.message, context, isError: true);
                   if (state.statusCode == 429) {
-                    _saveCurrentTime();
-                    showCustomSnackBar(tr('otp_hold_time'), context,
-                        isError: true);
+                    showCustomSnackBar(state.message, context, isError: true);
+                    Navigator.pop(context);
                     return;
                   }
-                  showCustomSnackBar(state.message, context, isError: true);
                 }
               },
               builder: (context, state) {
@@ -237,11 +234,11 @@ class _OTPScreenState extends State<OTPScreen> {
                   children: [
                     CustomButton(
                       onTap: () {
-                        if (isWidgetsEnable == false) {
-                          showCustomSnackBar(tr('otp_hold_time'), context,
-                              isError: true);
-                          return;
-                        }
+                        // if (isWidgetsEnable == false) {
+                        //   showCustomSnackBar(tr('otp_hold_time'), context,
+                        //       isError: true);
+                        //   return;
+                        // }
                         if (_controller.text.isEmpty) {
                           showCustomSnackBar(tr('otp_validation'), context,
                               isError: true);

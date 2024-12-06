@@ -51,6 +51,24 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   void initState() {
     super.initState();
     CarsCubit.get(context).getCarColors();
+    _plateCharactersController.addListener(_formatInput);
+  }
+
+  void _formatInput() {
+    String text = _plateCharactersController.text
+        .replaceAll(' ', ''); // Remove existing spaces
+    if (text.length > 3) {
+      text = text.substring(0, 3); // Limit to 3 characters
+    }
+
+    // Add spaces between characters
+    String formattedText = text.split('').join(' ');
+
+    // Update the controller's text without triggering the listener again
+    _plateCharactersController.value = TextEditingValue(
+      text: formattedText,
+      selection: TextSelection.collapsed(offset: formattedText.length),
+    );
   }
 
   _submit() async {
@@ -320,7 +338,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                   keyboardType: TextInputType.name,
                                   hintText: tr('enter_car_plate_characters'),
                                   controller: _plateCharactersController,
-                                  maxLength: 3,
+                                  maxLength: 5,
                                   inputFormatters: [
                                     FilteringTextInputFormatter.allow(
                                         RegExp(r"^[a-zA-Z ا-ي]+$"))
@@ -330,7 +348,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                       RequiredRule(
                                           validationMessage: tr(
                                               'car_plate_characters_validation')),
-                                      MaxLengthRule(3,
+                                      MaxLengthRule(5,
                                           validationMessage:
                                               tr('car_plate_validation')),
                                     ],

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 
@@ -25,7 +26,11 @@ class _SuccessfullyOrderedScreenState extends State<SuccessfullyOrderedScreen> {
       onWillPop: () async {
         Navigator.pushAndRemoveUntil(
             context,
-            CupertinoPageRoute(builder: (_) => const NavScreen()),
+            CupertinoPageRoute(
+                builder: (_) => BlocProvider(
+                      create: (context) => CartCubit(),
+                      child: const NavScreen(),
+                    )),
             (route) => false);
         // showModalBottomSheet(
         //   context: context,

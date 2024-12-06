@@ -30,7 +30,7 @@
   "camera": "Camera",
   "cancel": "Cancel",
   "cancel_order": "Cancel order",
-  "refund_not_available": "that Refunds not available for orders under 10 SAR.",
+  "refund_not_available": "Refunds not available for orders under 10 SAR.",
   "cancel_reason": "Specify the reason for cancellation",
   "cancel_reservation": "Cancel reservation",
   "canceled": "Canceled",

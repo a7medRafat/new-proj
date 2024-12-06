@@ -119,7 +119,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
               branchData.map((branch) => BranchModel.fromJson(branch)).toList();
         } else {
           branches = branchData
-              .where((branch) => !branch['has_special_offer'])
+              // .where((branch) => !branch['has_special_offer'])
               .map((branch) => BranchModel.fromJson(branch))
               .toList();
         }
@@ -162,7 +162,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         'address_lat': location?.latitude,
         'address_long': location?.longitude,
         if (rates != null && rates != 0) 'rate': rates,
-        if (radius != null && rates != 0) 'radius': radius,
+        'radius': radius,
         if (categories?.isNotEmpty ?? false) 'categories[]': categories,
       },
       token: token,

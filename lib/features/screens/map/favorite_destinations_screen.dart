@@ -323,9 +323,7 @@ class _favoriteDestinationsScreenState
                                                   context,
                                                   CupertinoPageRoute(
                                                       builder: (_) =>
-                                                          const MapScreen(
-                                                            fromHome: false,
-                                                          )));
+                                                          const MapScreen()));
 
                                           await _getLocation(
                                               searchedLocation:

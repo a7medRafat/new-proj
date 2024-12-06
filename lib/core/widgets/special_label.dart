@@ -14,7 +14,7 @@ class SpecialLabel extends StatelessWidget {
       decoration: BoxDecoration(
         color: ColorsManager.primaryTeal,
         borderRadius: BorderRadiusDirectional.only(
-            bottomEnd: Radius.circular(10), topStart: Radius.circular(10)),
+            bottomEnd: Radius.circular(8), topStart: Radius.circular(8)),
       ),
       child: Text(
         tr('special_offer'),

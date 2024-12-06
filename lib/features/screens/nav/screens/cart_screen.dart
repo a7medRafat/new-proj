@@ -29,6 +29,7 @@ import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/models/car_model.dart';
+import 'package:jai/models/cart_details_model.dart';
 import 'package:jai/models/coupon_model.dart';
 import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
 import 'package:quiver/strings.dart';
@@ -46,13 +47,13 @@ class _CartScreenState extends State<CartScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _couponController = TextEditingController();
   bool _autoValidate = false;
-  bool _couponAdded = false;
 
   int _selectedTab = 0;
   CarModel? _carSelected;
   // String? _coupon;
 
   late MFCardPaymentView mfCardView;
+  late CartCubit cubit;
 
   @override
   void initState() {
@@ -64,11 +65,12 @@ class _CartScreenState extends State<CartScreen> {
   }
 
   _getData() {
-    CartCubit.get(context).getCart();
+    cubit = CartCubit.get(context);
+    cubit.getCart();
   }
 
   _deleteCoupon(int? couponId) {
-    CartCubit.get(context).deleteCoupon(couponId);
+    cubit.deleteCoupon(couponId);
   }
 
   _submitCoupon(CouponModel? appliedCoupon) {
@@ -80,14 +82,11 @@ class _CartScreenState extends State<CartScreen> {
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
 
-    CartCubit cubit = CartCubit.get(context);
-
     if (_couponController.text == appliedCoupon?.code) {
       showCustomSnackBar(tr('using_existing_coupon'), context);
       return;
     }
     cubit.checkCoupon(coupon: _couponController.text);
-    _couponAdded = true;
     setState(() {});
     // cubit.applyCoupon(coupon: _couponController.text);
   }
@@ -191,22 +190,19 @@ class _CartScreenState extends State<CartScreen> {
             }
           },
           buildWhen: (previous, current) {
-            return current.isLoading ||
-                current.isLoaded ||
-                current.isCouponLoading ||
-                current.isCouponLoaded ||
-                current.isDeleteCouponLoaded ||
-                current.isDeleteCouponLoading;
+            return previous.status != current.status ||
+                previous.couponStatus != current.couponStatus ||
+                previous.addItemStatus != current.addItemStatus ||
+                previous.deleteCouponStatus != current.deleteCouponStatus ||
+                previous.cart != current.cart;
           },
           builder: (context, state) {
-            CartCubit cubit = CartCubit.get(context);
-            var meals = state.cart?.details ?? [];
             if (state.isLoading) {
               return Center(
                 child: const AppProgressBar(),
               );
             }
-
+            List<CartDetails> meals = state.cart?.details ?? [];
             return ((meals.isEmpty) || state.cart == null)
                 ? Column(
                     children: [
@@ -244,37 +240,43 @@ class _CartScreenState extends State<CartScreen> {
                           ),
                           const SizedBox(height: 6),
                           SlidableAutoCloseBehavior(
-                            child: Column(
-                              children: meals.map((meal) {
+                            child: ListView.builder(
+                              padding: const EdgeInsets.all(0),
+                              physics: NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              itemCount: meals.length,
+                              itemBuilder: (context, index) {
+                                CartDetails meal = meals[index];
+                                int? quantity = meal.quantity;
+                                print('quantity: $quantity');
                                 return CartMealCard(
+                                  key: ValueKey(meal.id),
                                   onPressed: () {
-                                    // Show bottom sheet for adding a meal to the cart
-                                    showModalBottomSheet(
-                                      context: context,
-                                      backgroundColor: Colors.transparent,
-                                      isScrollControlled: true,
-                                      useSafeArea: true,
-                                      builder: (builder) =>
-                                          BlocProvider<MealCubit>(
-                                        create: (_) => MealCubit(),
-                                        child: AddMealToCartBottomSheet(
-                                          fromCart: true,
-                                          onUpdate: (quantity) async {
-                                            await cubit.getCart(
-                                                withoutReload: true);
-                                          },
-                                          context: context,
-                                          quantity:
-                                              1, // Default quantity or pass actual value
-                                          mealId: meal.meal?.id,
-                                          branchId: meal.meal?.branchId,
-                                          isFavorite:
-                                              meal.meal?.favorite ?? false,
-                                          mealCategoryId:
-                                              meal.meal?.mealCategoryId,
+                                    if (meal.meal?.orderTogether == false) {
+                                      showModalBottomSheet(
+                                        context: context,
+                                        backgroundColor: Colors.transparent,
+                                        isScrollControlled: true,
+                                        useSafeArea: true,
+                                        builder: (builder) =>
+                                            BlocProvider<MealCubit>(
+                                          create: (_) => MealCubit(),
+                                          child: AddMealToCartBottomSheet(
+                                            fromCart: true,
+                                            onUpdate: (quantity) async {
+                                              await cubit.getCart(
+                                                  withoutReload: true);
+                                            },
+                                            mealId: meal.meal?.id,
+                                            branchId: meal.meal?.branchId,
+                                            isFavorite:
+                                                meal.meal?.favorite ?? false,
+                                            mealCategoryId:
+                                                meal.meal?.mealCategoryId,
+                                          ),
                                         ),
-                                      ),
-                                    );
+                                      );
+                                    }
                                   },
                                   onDelete: (id) {
                                     // Remove the meal from the list and update state
@@ -283,16 +285,15 @@ class _CartScreenState extends State<CartScreen> {
                                           .removeWhere((meal) => meal.id == id);
                                     });
                                     // Delete from cart
-                                    CartCubit.get(context)
-                                        .deleteCartItem(itemId: id);
+                                    cubit.deleteCartItem(itemId: id);
                                   },
                                   cartDetails:
                                       meal, // Pass the meal details to the card
                                 );
-                              }).toList(),
+                              },
                             ),
                           ),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 8),
                           if (state.cart?.isBranchCarDelivering ?? false) ...{
                             Text(
                               tr('receive_way'),
@@ -362,11 +363,6 @@ class _CartScreenState extends State<CartScreen> {
                             labelText: tr('coupon'),
                             hintText: tr('enter_coupon_code'),
                             fillColor: Theme.of(context).cardColor,
-                            onChanged: (v) {
-                              _couponAdded = false;
-                              setState(() {});
-                              return null;
-                            },
                             prefixIcon: SvgPicture.asset('coupon'.toSvg),
                             suffixIcon: state.isCouponLoading
                                 ? SizedBox(

@@ -23,33 +23,35 @@ class CurrentReservationsView extends StatelessWidget {
                   fontWeight: FontWeight.w700),
             ),
           )
-        : ListView(
+        : ListView.builder(
             physics: const BouncingScrollPhysics(),
             padding: const EdgeInsets.only(top: 20, bottom: 80),
-            children: reservations?.map((reservation) {
-                  if (reservation.statusId != 1) {
-                    return const SizedBox();
-                  }
-                  return BlocProvider<ReservationCubit>(
-                    create: (_) => ReservationCubit(reservation),
-                    child: ReservationCard(
-                      key: ValueKey(reservation.id),
-                      reservation: reservation,
-                      statusTextStyle: Theme.of(context)
-                          .textTheme
-                          .bodyLarge
-                          ?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_SMALL,
-                              fontWeight: FontWeight.w700),
-                      statusBackgroundColor: Theme.of(context)
-                          .textTheme
-                          .bodyLarge!
-                          .color!
-                          .withOpacity(0.2),
-                    ),
-                  );
-                }).toList() ??
-                [],
-          );
+            itemCount: reservations?.length ?? 0,
+            itemBuilder: (context, index) {
+              final reservation = reservations![index];
+
+              if (reservation.statusId != 1) {
+                return const SizedBox();
+              }
+
+              return BlocProvider<ReservationCubit>(
+                create: (_) => ReservationCubit(reservation),
+                child: ReservationCard(
+                  key: ValueKey(reservation.id),
+                  reservation: reservation,
+                  statusTextStyle: Theme.of(context)
+                      .textTheme
+                      .bodyLarge
+                      ?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_SMALL,
+                          fontWeight: FontWeight.w700),
+                  statusBackgroundColor: Theme.of(context)
+                      .textTheme
+                      .bodyLarge!
+                      .color!
+                      .withOpacity(0.2),
+                ),
+              );
+            });
   }
 }

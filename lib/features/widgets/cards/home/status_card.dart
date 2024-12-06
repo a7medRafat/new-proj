@@ -13,7 +13,7 @@ class StatusCard extends StatelessWidget {
         ? Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(8),
                 color: Theme.of(context).colorScheme.secondary),
             child: Text(
               tr('closed'),

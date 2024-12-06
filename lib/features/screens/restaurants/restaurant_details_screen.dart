@@ -48,7 +48,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final BranchCubit branchCubit = BranchCubit.get(context);
+    final BranchCubit branchCubit = context.read<BranchCubit>();
 
     return DefaultTabController(
       length: _tabs.length,
@@ -233,8 +233,8 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                     borderRadius: BorderRadiusDirectional.only(
                                         topEnd: Radius.circular(50),
                                         bottomEnd: Radius.circular(50),
-                                        topStart: Radius.circular(10),
-                                        bottomStart: Radius.circular(10)),
+                                        topStart: Radius.circular(8),
+                                        bottomStart: Radius.circular(8)),
                                     color: Theme.of(context)
                                         .primaryColor
                                         .withOpacity(1),

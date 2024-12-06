@@ -30,8 +30,6 @@ import 'package:quiver/strings.dart';
 class AddMealToCartBottomSheet extends StatefulWidget {
   const AddMealToCartBottomSheet(
       {super.key,
-      required this.context,
-      required this.quantity,
       required this.mealId,
       required this.branchId,
       required this.isFavorite,
@@ -42,8 +40,6 @@ class AddMealToCartBottomSheet extends StatefulWidget {
   final int? branchId;
   final bool isFavorite;
   final int? mealCategoryId;
-  final BuildContext context;
-  final int quantity;
   final Function(num) onUpdate;
   final bool fromCart;
 
@@ -84,7 +80,6 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   @override
   void initState() {
     super.initState();
-    _quantity = widget.quantity;
     _favorite = widget.isFavorite;
     _getData();
   }
@@ -178,12 +173,6 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                     (route) => false);
               }
             } else if (cartState.isAddItemLoaded) {
-              CartCubit cubit = CartCubit.get(context);
-              cubit.getCartCounts();
-              if (widget.fromCart == true) {
-                widget.onUpdate(_quantity);
-              }
-            } else if (cartState.cartCounts != null) {
               if (widget.fromCart == true) {
                 widget.onUpdate(_quantity);
               }
@@ -539,6 +528,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                             .orderTogetherMeals![
                                                         index];
                                                     return OrderTogetherCard(
+                                                      key: ValueKey(meal.id),
                                                       id: meal.id!,
                                                       imagePath:
                                                           meal.imagePath ?? '',

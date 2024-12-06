@@ -35,45 +35,49 @@ class CartCubit extends Cubit<CartState> {
     String? notes,
   }) async {
     emit(state.copyWith(addItemStatus: AddItemStatus.loading));
+
     final token = await UserModel.getToken;
 
-    await _api
-        .postData(
-      ApiNames.addToCart,
-      body: {
-        'branch_id': branchId,
-        'meal_id': mealId,
-        'quantity': quantity,
-        'size_id': sizeId,
-        'note': notes,
-        'extras': extras?.map((extra) => extra.toJson()).toList(),
-        'order_together': orderTogethers
-            ?.map((orderTogether) => orderTogether.toJson())
-            .toList(),
-      },
-      token: token,
-    )
-        .then((value) async {
+    try {
+      final value = await _api.postData(
+        ApiNames.addToCart,
+        body: {
+          'branch_id': branchId,
+          'meal_id': mealId,
+          'quantity': quantity,
+          'size_id': sizeId,
+          'note': notes,
+          'extras': extras?.map((extra) => extra.toJson()).toList(),
+          'order_together': orderTogethers
+              ?.map((orderTogether) => orderTogether.toJson())
+              .toList(),
+        },
+        token: token,
+      );
+
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
         emit(state.copyWith(addItemStatus: AddItemStatus.loaded));
         getCartCounts();
-        getCart(withoutReload: true);
+        // getCart(withoutReload: true);
       } else {
         if (value.statusCode == 401) {
           UserModel.removeUserData();
         }
         emit(state.copyWith(
-            addItemStatus: AddItemStatus.error,
-            errorMessage: data['message'] ?? tr('server_error'),
-            statusCode: value.statusCode));
+          addItemStatus: AddItemStatus.error,
+          errorMessage: data['message'] ?? tr('server_error'),
+          statusCode: value.statusCode,
+        ));
       }
-    }).catchError((e, s) {
-      logger.e('error:$e message :$s');
+    } catch (e) {
+      logger.e('Error adding to cart: $e');
       emit(state.copyWith(
-          addItemStatus: AddItemStatus.error, errorMessage: e.toString()));
-    });
+        addItemStatus: AddItemStatus.error,
+        errorMessage: e.toString(),
+      ));
+    }
   }
 
   Future<void> updateCartItem(
@@ -340,42 +344,40 @@ class CartCubit extends Cubit<CartState> {
   }
 
   Future<void> getCart({bool withoutReload = false}) async {
-    if (!withoutReload) emit(state.copyWith(status: CartStatus.loading));
+    if (!withoutReload) {
+      emit(CartState(status: CartStatus.loading));
+    }
     final token = await UserModel.getToken;
     // if (!withoutReload) cart = null;
 
-    await _api
-        .getData(
-      ApiNames.getCart,
-      token: token,
-    )
-        .then((value) async {
+    try {
+      final value = await _api.getData(ApiNames.getCart, token: token);
       final data = value.data;
-      CartModel? cart;
+
       if (value.statusCode == 200 && data['status']) {
-        if (data['data'] != null) {
-          cart = CartModel.fromJson(data['data']);
-        } else {
-          cart = null;
-        }
+        final cart =
+            data['data'] != null ? CartModel.fromJson(data['data']) : null;
         emit(state.copyWith(
-            status: CartStatus.loaded,
-            cart: cart,
-            appliedCoupon: cart?.coupon ?? CouponModel(),
-            errorMessage: null));
+          status: CartStatus.loaded,
+          cart: cart,
+          appliedCoupon: cart?.coupon ?? CouponModel(),
+          errorMessage: null,
+          couponValidation: null,
+        ));
       } else {
         if (value.statusCode == 401) {
           UserModel.removeUserData();
         }
+
         emit(state.copyWith(
             status: CartStatus.error,
             errorMessage: data['message'] ?? tr('server_error'),
             statusCode: value.statusCode));
       }
-    }).catchError((e, s) {
-      logger.e('error:$e message :$s');
+    } catch (e) {
+      logger.e('error:$e.t');
       emit(
           state.copyWith(status: CartStatus.error, errorMessage: e.toString()));
-    });
+    }
   }
 }

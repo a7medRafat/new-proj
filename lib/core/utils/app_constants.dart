@@ -1,7 +1,7 @@
 abstract class Connection {
   Connection._();
-  // static const base = 'backend.jai.sa';
-  static const base = 'api-prod.jai.sa';
+  static const base = 'backend.jai.sa';
+  //static const base = 'api-prod.jai.sa';
   static const baseURL = 'https://$base/';
   static const storage = '${baseURL}uploads/labs/';
   static const apiURL = '${baseURL}api/v1/';
@@ -13,8 +13,8 @@ class AppConstants {
   static String? LANGUAGE;
   static const String onMyWayKey = "OnMyWay";
   static const String deleteUserBtnKey = "deleteUser";
-  static const String userLocationLatitudeKey = "userLocationLatitude";
-  static const String userLocationLongitudeKey = "userLocationLongitude";
+  // static const String userLocationLatitudeKey = "userLocationLatitude";
+  // static const String userLocationLongitudeKey = "userLocationLongitude";
   static const String TOKEN = 'token';
   static const String OTP_SAVED_TIMER_KEY = 'saved_time';
   static const String Hold_TIME_KEY = 'hold_time';
