@@ -3,9 +3,6 @@ import 'package:jai/core/utils/colors.dart';
 
 class LightAppTheme {
   static ThemeData get() {
-    final secondaryColor = const Color(0xFFEB1700);
-    final errorColor = const Color(0xFFDB1D1D);
-
     return ThemeData(
       brightness: Brightness.light,
       fontFamily: 'STC',
@@ -18,8 +15,8 @@ class LightAppTheme {
       primaryColor: ColorsManager.primaryColor,
       colorScheme: ColorScheme.light(
         primary: ColorsManager.primaryColor,
-        secondary: secondaryColor,
-        error: errorColor,
+        secondary: ColorsManager.secondaryColor,
+        error: ColorsManager.errorColor,
         surface: const Color(0xFFE8EBEC),
       ),
       dividerTheme: const DividerThemeData(
@@ -27,7 +24,7 @@ class LightAppTheme {
         thickness: 0.2,
       ),
       textTheme: TextTheme(
-        bodySmall: TextStyle(color: secondaryColor),
+        bodySmall: TextStyle(color: ColorsManager.secondaryColor),
         bodyMedium: TextStyle(color: const Color(0xFFB4B4B4)),
         bodyLarge: TextStyle(color: const Color(0xFF474749)),
         displaySmall: TextStyle(color: Colors.white),
@@ -35,7 +32,7 @@ class LightAppTheme {
         displayLarge: TextStyle(color: const Color(0xFFF9B9B3)),
         headlineSmall: TextStyle(color: const Color(0xFFF25822)),
         labelSmall: TextStyle(color: const Color(0xFF97AABD)),
-        labelMedium: TextStyle(color: secondaryColor),
+        labelMedium: TextStyle(color: ColorsManager.secondaryColor),
         headlineMedium: TextStyle(color: const Color(0xFF00ADAB)),
         headlineLarge: TextStyle(color: const Color(0xFFFFC10E)),
         labelLarge: TextStyle(color: ColorsManager.primaryColor),

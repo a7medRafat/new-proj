@@ -5,22 +5,21 @@ import 'package:quiver/strings.dart';
 import 'package:vibration/vibration.dart';
 
 class CustomButton extends StatelessWidget {
-  const CustomButton(
-      {super.key,
-      required this.title,
-      this.assetPath,
-      this.textStyle,
-      this.onTap,
-      this.color,
-      this.assetColor,
-      this.onlyBorder = false,
-      this.isDynamic = false,
-      this.hasVibration = false,
-      this.withShadow = false});
+  const CustomButton({
+    super.key,
+    required this.title,
+    this.assetPath,
+    this.textStyle,
+    this.onTap,
+    this.color,
+    this.assetColor,
+    this.onlyBorder = false,
+    this.isDynamic = false,
+    this.hasVibration = false,
+  });
   final String title;
   final String? assetPath;
   final Function()? onTap;
-  final bool withShadow;
   final bool onlyBorder;
   final bool isDynamic;
   final bool hasVibration;

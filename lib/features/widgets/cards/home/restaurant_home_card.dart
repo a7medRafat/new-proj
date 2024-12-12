@@ -10,6 +10,7 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/core/widgets/favorite_button.dart';
 import 'package:jai/core/widgets/restaurant_name.dart';
+import 'package:jai/core/widgets/restaurants_icons.dart';
 import 'package:jai/core/widgets/special_label.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
@@ -218,32 +219,9 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                                 ),
                               ],
                             ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                if (widget.branch.carDelivering ?? false) ...{
-                                  SvgPicture.asset(
-                                    'car'.toSvg,
-                                    width: 14,
-                                    height: 14,
-                                  ),
-                                  const SizedBox(width: 6),
-                                },
-                                if (widget.branch.tableBooking ?? false) ...{
-                                  SvgPicture.asset(
-                                    'booking'.toSvg,
-                                    width: 14,
-                                    height: 14,
-                                  ),
-                                  const SizedBox(width: 6),
-                                },
-                                SvgPicture.asset(
-                                  'restaurant'.toSvg,
-                                  width: 14,
-                                  height: 14,
-                                ),
-                              ],
-                            ),
+                            const RestaurantsIcons(
+                                carDelivering: widget.branch.carDelivering,
+                                tableBooking: widget.branch.tableBooking),
                           ],
                         ),
                       ],

@@ -36,13 +36,12 @@ class PriceDetailsWidget extends StatelessWidget {
             languageCode: languageCode,
             isSecondaryColor: true,
           ),
-        if (order?.paymentSummary?.tax != 0)
-          DetailsRow(
-            title: tr('tax'),
-            data:
-                '${_calculateTaxAmount(context).toStringAsFixed(2)} ${tr('rs')}',
-            languageCode: languageCode,
-          ),
+        DetailsRow(
+          title: tr('tax'),
+          data:
+              '${_calculateTaxAmount(context).toStringAsFixed(2)} ${tr('rs')}',
+          languageCode: languageCode,
+        ),
         const Divider(),
         DetailsRow(
           title: tr('total'),

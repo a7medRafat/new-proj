@@ -145,7 +145,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
       {bool isFilter = false,
       LatLng? location,
       double? rates,
-      double? radius,
+      int? radius,
       List<int>? categories}) async {
     emit(GetBranchesLoadingState());
     final token = await UserModel.getToken;

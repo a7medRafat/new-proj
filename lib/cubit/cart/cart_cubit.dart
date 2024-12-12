@@ -345,7 +345,7 @@ class CartCubit extends Cubit<CartState> {
 
   Future<void> getCart({bool withoutReload = false}) async {
     if (!withoutReload) {
-      emit(CartState(status: CartStatus.loading));
+      emit(CartState(status: CartStatus.loading, cartCounts: state.cartCounts));
     }
     final token = await UserModel.getToken;
     // if (!withoutReload) cart = null;

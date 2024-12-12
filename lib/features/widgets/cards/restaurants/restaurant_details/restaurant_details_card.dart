@@ -2,10 +2,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/restaurant_name.dart';
+import 'package:jai/core/widgets/restaurants_icons.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/models/branch_model.dart';
@@ -111,31 +110,9 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                             //           fontWeight: FontWeight.w400),
                             // ),
                             // const SizedBox(width: 12),
-                            Row(
-                              children: [
-                                if (widget.branch.carDelivering ?? false)
-                                  SvgPicture.asset(
-                                    'car'.toSvg,
-                                    width: 14,
-                                    height: 14,
-                                  ),
-                                const SizedBox(width: 6),
-                                if (widget.branch.tableBooking ?? false) ...{
-                                  SvgPicture.asset(
-                                    'booking'.toSvg,
-                                    width: 14,
-                                    height: 14,
-                                  ),
-                                  const SizedBox(width: 6),
-                                },
-                                SvgPicture.asset(
-                                  'restaurant'.toSvg,
-                                  width: 14,
-                                  height: 14,
-                                ),
-                                const SizedBox(width: 6),
-                              ],
-                            ),
+                            RestaurantsIcons(
+                                carDelivering: widget.branch.carDelivering,
+                                tableBooking: widget.branch.tableBooking),
                           ],
                         ),
                       ],
