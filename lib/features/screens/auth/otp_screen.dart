@@ -277,7 +277,7 @@ class _OTPScreenState extends State<OTPScreen> {
                               color: _counter == 0
                                   ? Theme.of(context)
                                       .primaryColor
-                                      .withOpacity(0.5)
+                                      .withValues(alpha: 0.5)
                                   : Theme.of(context).scaffoldBackgroundColor,
                               borderRadius: BorderRadius.circular(30),
                             ),

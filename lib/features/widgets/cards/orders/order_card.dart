@@ -42,7 +42,7 @@ class OrderCard extends StatelessWidget {
               color: Theme.of(context).cardColor,
               boxShadow: [
                 BoxShadow(
-                  color: Theme.of(context).shadowColor.withOpacity(0.02),
+                  color: Theme.of(context).shadowColor.withValues(alpha: 0.02),
                   offset: const Offset(0, 0),
                   blurRadius: 5,
                 ),

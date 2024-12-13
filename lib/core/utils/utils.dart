@@ -112,7 +112,7 @@ class Utils {
 }
 
 extension ImagePath on String {
-  String get toPng => 'assets/images/$this.png';
+  String get toPng => 'assets/images/$this.webp';
   String get toJpg => 'assets/images/$this.jpg';
   String get toSvg => 'assets/svg/$this.svg';
 }
@@ -123,23 +123,9 @@ extension ImageExtension on num {
   }
 }
 
-class EmailChecker {
-  static bool isNotValid(String email) {
-    return !RegExp(
-            r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
-        .hasMatch(email);
-  }
-}
-
 class PhoneChecker {
   static bool isNotValid(String phone) {
     return !RegExp(r"^0?5[0-9]{8}$").hasMatch(phone);
-  }
-}
-
-class NameChecker {
-  static bool isNotValid(String phone) {
-    return !RegExp(r"^[a-zA-Z]$").hasMatch(phone);
   }
 }
 

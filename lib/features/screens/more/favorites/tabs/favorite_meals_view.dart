@@ -42,14 +42,17 @@ class favoriteMealsView extends StatelessWidget {
           ),
         );
       }
-      return ListView(
+      return ListView.builder(
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.symmetric(vertical: 20),
-        children: cubit.favMeals
-                ?.map((meal) => BlocProvider<MealCubit>(
-                    create: (_) => MealCubit(), child: MealCard(meal: meal)))
-                .toList() ??
-            [],
+        itemCount: cubit.favMeals?.length ?? 0,
+        itemBuilder: (context, index) {
+          final meal = cubit.favMeals![index];
+          return BlocProvider<MealCubit>(
+            create: (_) => MealCubit(),
+            child: MealCard(key: ValueKey(meal.id), meal: meal),
+          );
+        },
       );
     });
   }

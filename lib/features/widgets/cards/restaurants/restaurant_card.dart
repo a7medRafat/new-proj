@@ -9,6 +9,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/core/widgets/favorite_button.dart';
+import 'package:jai/core/widgets/location_label.dart';
 import 'package:jai/core/widgets/restaurant_name.dart';
 import 'package:jai/core/widgets/restaurants_icons.dart';
 import 'package:jai/core/widgets/special_label.dart';
@@ -100,163 +101,91 @@ class _RestaurantCardState extends State<RestaurantCard> {
               color: Theme.of(context).cardColor,
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              spacing: 10,
               children: [
-                Expanded(
-                  child: Row(
-                    children: [
-                      Stack(children: [
-                        CachedNetworkImage(
-                          imageUrl: branch.logo ?? '',
-                          width: 80.w,
-                          height: 80.h,
+                Stack(children: [
+                  CachedNetworkImage(
+                    imageUrl: branch.logo ?? '',
+                    width: 80.w,
+                    height: 80.h,
+                    fit: BoxFit.cover,
+                    imageBuilder: (context, imageProvider) => Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        image: DecorationImage(
+                          image: imageProvider,
                           fit: BoxFit.cover,
-                          imageBuilder: (context, imageProvider) => Container(
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              image: DecorationImage(
-                                image: imageProvider,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
-                          progressIndicatorBuilder:
-                              (context, url, downloadProgress) => Center(
-                                  child: SizedBox(
-                                      height: 20.0,
-                                      width: 20.0,
-                                      child: const AppProgressBar())),
-                          errorWidget: (context, url, error) =>
-                              const Icon(Icons.error),
-                        ),
-                        widget.branch.receiving == false
-                            ? ClipRRect(
-                                borderRadius: BorderRadius.circular(50),
-                                child: Container(
-                                  color: Colors.black.withOpacity(0.4),
-                                  width: 80.w,
-                                  height: 80.h,
-                                  child: Center(
-                                    child: StatusCard(
-                                      isReceiving:
-                                          widget.branch.receiving ?? true,
-                                    ),
-                                  ),
-                                ))
-                            : PositionedDirectional(
-                                bottom: 0,
-                                child: widget.branch.hasSpecialOffer ?? false
-                                    ? SpecialLabel()
-                                    : const SizedBox.shrink()),
-                      ]),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Expanded(
-                                  child: RestaurantName(
-                                    branchName: widget.branch.name,
-                                    maxLine: 1,
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                if (!widget.fromMap)
-                                  Container(
-                                    width: 30,
-                                    height: 30,
-                                    margin: const EdgeInsets.all(4),
-                                    decoration: BoxDecoration(
-                                      color: ColorsManager.lightGrayColor,
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: FavoriteButton(
-                                      key: ValueKey(widget.branch.id),
-                                      isFavorite: _isFavorite,
-                                      onPressed: () {
-                                        BranchCubit.get(context).addFavBranch(
-                                            widget.branch.id!, _isFavorite);
-                                      },
-                                      unSelectedColor:
-                                          ColorsManager.primaryColor,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                            const SizedBox(height: 8),
-                            Row(
-                              children: [
-                                // SvgPicture.asset('clock'.toSvg),
-                                // const SizedBox(width: 4),
-                                // Text(
-                                //   '${widget.branch.processingTime} ${tr('minute')}',
-                                //   style: Theme.of(context)
-                                //       .textTheme
-                                //       .displayMedium
-                                //       ?.copyWith(
-                                //           fontSize:
-                                //               Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                //           fontWeight: FontWeight.w400),
-                                // ),
-                                // 14.pw,
-                                SvgPicture.asset('location'.toSvg),
-                                const SizedBox(width: 4),
-                                Text(
-                                  '${_distance.toStringAsFixed(2)} ${tr('km')}',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displayMedium
-                                      ?.copyWith(
-                                          fontSize:
-                                              Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                          fontWeight: FontWeight.w400),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 8),
-                            Row(
-                              children: [
-                                // RatingBar(
-                                //   initialRating:
-                                //       branchCubit.branch.rates?.toDouble() ?? 0,
-                                //   direction: Axis.horizontal,
-                                //   allowHalfRating: true,
-                                //   itemSize: 10,
-                                //   itemCount: 5,
-                                //   ratingWidget: RatingWidget(
-                                //     full: SvgPicture.asset('star_filled'.toSvg),
-                                //     half: SvgPicture.asset('star_half'.toSvg),
-                                //     empty: SvgPicture.asset('star'.toSvg),
-                                //   ),
-                                //   ignoreGestures: true,
-                                //   itemPadding:
-                                //       const EdgeInsets.symmetric(horizontal: 1),
-                                //   onRatingUpdate: (rating) {},
-                                // ),
-                                // const SizedBox(width: 4),
-                                // Text(
-                                //   '(${branchCubit.branch.ratesCount ?? 0})',
-                                //   style: Theme.of(context)
-                                //       .textTheme
-                                //       .displayMedium
-                                //       ?.copyWith(
-                                //           fontSize:
-                                //               Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                //           fontWeight: FontWeight.w400),
-                                // ),
-                                // const SizedBox(width: 12),
-                                RestaurantsIcons(
-                                    carDelivering: branch.carDelivering,
-                                    tableBooking: branch.tableBooking),
-                              ],
-                            ),
-                          ],
                         ),
                       ),
+                    ),
+                    progressIndicatorBuilder:
+                        (context, url, downloadProgress) => Center(
+                            child: SizedBox(
+                                height: 20.0,
+                                width: 20.0,
+                                child: const AppProgressBar())),
+                    errorWidget: (context, url, error) =>
+                        const Icon(Icons.error),
+                  ),
+                  widget.branch.receiving == false
+                      ? ClipRRect(
+                          borderRadius: BorderRadius.circular(50),
+                          child: Container(
+                            color: Colors.black.withValues(alpha: 0.4),
+                            width: 80.w,
+                            height: 80.h,
+                            child: Center(
+                              child: StatusCard(
+                                isReceiving: widget.branch.receiving ?? true,
+                              ),
+                            ),
+                          ))
+                      : PositionedDirectional(
+                          bottom: 0,
+                          child: widget.branch.hasSpecialOffer ?? false
+                              ? SpecialLabel()
+                              : const SizedBox.shrink()),
+                ]),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 8,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        spacing: 8,
+                        children: [
+                          Flexible(
+                            child: RestaurantName(
+                              branchName: widget.branch.name,
+                              maxLine: 1,
+                            ),
+                          ),
+                          if (!widget.fromMap)
+                            Container(
+                              width: 30,
+                              height: 30,
+                              decoration: BoxDecoration(
+                                color: ColorsManager.lightGrayColor,
+                                shape: BoxShape.circle,
+                              ),
+                              child: FavoriteButton(
+                                key: ValueKey(widget.branch.id),
+                                isFavorite: _isFavorite,
+                                onPressed: () {
+                                  BranchCubit.get(context).addFavBranch(
+                                      widget.branch.id!, _isFavorite);
+                                },
+                                unSelectedColor: ColorsManager.primaryColor,
+                              ),
+                            ),
+                        ],
+                      ),
+                      LocationLabel(distance: _distance),
+                      RestaurantsIcons(
+                          carDelivering: branch.carDelivering,
+                          tableBooking: branch.tableBooking),
                     ],
                   ),
                 ),

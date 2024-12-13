@@ -586,7 +586,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                         color: Theme.of(context)
                                             .colorScheme
                                             .surface
-                                            .withOpacity(0.3),
+                                            .withValues(alpha: 0.3),
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 20),
                                         child: Column(

@@ -44,17 +44,20 @@ class favoriteRestaurantsView extends StatelessWidget {
             ),
           );
         }
-        return BlocProvider(
-          create: (context) => BranchCubit(),
-          child: ListView(
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.symmetric(vertical: 20),
-            children: cubit.favBranches
-                    ?.map((branch) => RestaurantCard(
-                        key: ValueKey(branch.id), branch: branch))
-                    .toList() ??
-                [],
-          ),
+        return ListView.builder(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          itemCount: cubit.favBranches?.length ?? 0,
+          itemBuilder: (context, index) {
+            final branch = cubit.favBranches![index];
+            return BlocProvider(
+              create: (context) => BranchCubit(),
+              child: RestaurantCard(
+                key: ValueKey(branch.id),
+                branch: branch,
+              ),
+            );
+          },
         );
       },
     );

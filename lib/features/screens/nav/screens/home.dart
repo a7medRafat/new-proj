@@ -193,11 +193,13 @@ class _HomeScreenState extends State<HomeScreen> {
             final ordersCubit = OrdersCubit.get(context);
             return SafeArea(
               child: Column(
+                spacing: 8,
                 children: [
                   const SizedBox(height: 16),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Column(
+                      spacing: 8,
                       children: [
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -303,7 +305,6 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 12),
                         isOnMyWayActive == true
                             ? InkWell(
                                 onTap: () => _selectedLocation != null
@@ -320,7 +321,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                   width: double.infinity,
                                 ))
                             : const SizedBox.shrink(),
-                        const SizedBox(height: 12),
                         Row(
                           children: [
                             Expanded(
@@ -356,7 +356,6 @@ class _HomeScreenState extends State<HomeScreen> {
                             )
                           ],
                         ),
-                        const SizedBox(height: 12),
                       ],
                     ),
                   ),
@@ -405,6 +404,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 16),
                                     child: Column(
+                                      spacing: 8,
                                       children: [
                                         BlocBuilder<GeneralCubit,
                                             GeneralStates>(
@@ -488,7 +488,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                             }
                                           },
                                         ),
-                                        const SizedBox(height: 12),
                                         Row(
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceBetween,
@@ -593,7 +592,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                           title: tr('special_offers'),
                                         ),
                                       ),
-                                      const SizedBox(height: 6),
                                       SizedBox(
                                         height: 200.h,
                                         child: ListView(
@@ -622,7 +620,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                     },
                                     if (branchesCubit.branches?.isNotEmpty ??
                                         false) ...{
-                                      const SizedBox(height: 6),
                                       Padding(
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 16),
@@ -663,14 +660,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 (order) => order.statusId == 4)
                                             .isNotEmpty ??
                                         false) ...{
-                                      const SizedBox(height: 8),
                                       Padding(
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 16),
                                         child:
                                             TitleWidget(title: tr('reorder')),
                                       ),
-                                      const SizedBox(height: 8),
                                       SizedBox(
                                         height: 74.h,
                                         child: ListView(

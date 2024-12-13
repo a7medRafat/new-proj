@@ -28,7 +28,10 @@ class ReceiveTypeSelector extends StatelessWidget {
           gradient: selected
               ? LinearGradient(
                   colors: [
-                    Theme.of(context).colorScheme.secondary.withOpacity(0.75),
+                    Theme.of(context)
+                        .colorScheme
+                        .secondary
+                        .withValues(alpha: 0.75),
                     Theme.of(context).colorScheme.secondary,
                   ],
                   begin: Alignment.topCenter,

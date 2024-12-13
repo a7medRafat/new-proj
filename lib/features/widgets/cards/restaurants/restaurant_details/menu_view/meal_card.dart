@@ -12,7 +12,7 @@ import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 import 'package:jai/models/meal_model.dart';
 
 class MealCard extends StatelessWidget {
-  const MealCard({super.key, this.onTap, required this.meal});
+  const MealCard({required super.key, this.onTap, required this.meal});
 
   final MealModel meal;
   final VoidCallback? onTap;
@@ -50,7 +50,7 @@ class MealCard extends StatelessWidget {
               color: Theme.of(context).cardColor,
               boxShadow: [
                 BoxShadow(
-                  color: Theme.of(context).shadowColor.withOpacity(0.02),
+                  color: Theme.of(context).shadowColor.withValues(alpha: 0.02),
                   offset: const Offset(0, 0),
                   blurRadius: 5,
                 ),

@@ -19,8 +19,8 @@ class TablePositionCard extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: selected
-                ? Theme.of(context).colorScheme.secondary.withOpacity(0.1)
-                : Theme.of(context).colorScheme.surface.withOpacity(0.4),
+                ? Theme.of(context).colorScheme.secondary.withValues(alpha: 0.1)
+                : Theme.of(context).colorScheme.surface.withValues(alpha: 0.4),
             borderRadius: BorderRadius.circular(8),
             border: selected
                 ? Border.all(

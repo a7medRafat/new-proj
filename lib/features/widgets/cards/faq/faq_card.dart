@@ -97,8 +97,10 @@ class _FaqCardState extends State<FaqCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Divider(
-                    color:
-                        Theme.of(context).dividerTheme.color?.withOpacity(0.5),
+                    color: Theme.of(context)
+                        .dividerTheme
+                        .color
+                        ?.withValues(alpha: 0.5),
                   ),
                   Padding(
                     padding:

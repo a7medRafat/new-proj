@@ -75,7 +75,10 @@ class DateWidget extends StatelessWidget {
               disabledDayStyle: DayStyle(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  color: Theme.of(context).colorScheme.surface.withOpacity(0.2),
+                  color: Theme.of(context)
+                      .colorScheme
+                      .surface
+                      .withValues(alpha: 0.2),
                 ),
                 dayNumStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,

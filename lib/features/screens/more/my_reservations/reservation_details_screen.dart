@@ -74,7 +74,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                       .textTheme
                       .bodyLarge!
                       .color!
-                      .withOpacity(0.2),
+                      .withValues(alpha: 0.2),
                 ),
                 const SizedBox(width: 12),
                 SvgPicture.asset(
@@ -270,7 +270,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                             .textTheme
                             .bodyLarge!
                             .color!
-                            .withOpacity(0.2),
+                            .withValues(alpha: 0.2),
                       ),
                       const SizedBox(width: 12),
                       SvgPicture.asset(

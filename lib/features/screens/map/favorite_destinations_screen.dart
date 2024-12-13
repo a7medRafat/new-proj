@@ -245,28 +245,28 @@ class _favoriteDestinationsScreenState
                                       borderSide: BorderSide(
                                           color: Theme.of(context)
                                               .primaryColor
-                                              .withOpacity(0.4)),
+                                              .withValues(alpha: 0.4)),
                                       borderRadius: BorderRadius.circular(40),
                                     ),
                                     enabledBorder: OutlineInputBorder(
                                       borderSide: BorderSide(
                                           color: Theme.of(context)
                                               .primaryColor
-                                              .withOpacity(0.4)),
+                                              .withValues(alpha: 0.4)),
                                       borderRadius: BorderRadius.circular(40),
                                     ),
                                     focusedBorder: OutlineInputBorder(
                                       borderSide: BorderSide(
                                           color: Theme.of(context)
                                               .primaryColor
-                                              .withOpacity(0.4)),
+                                              .withValues(alpha: 0.4)),
                                       borderRadius: BorderRadius.circular(40),
                                     ),
                                     border: OutlineInputBorder(
                                       borderSide: BorderSide(
                                           color: Theme.of(context)
                                               .primaryColor
-                                              .withOpacity(0.4)),
+                                              .withValues(alpha: 0.4)),
                                       borderRadius: BorderRadius.circular(40),
                                     ),
                                   ),

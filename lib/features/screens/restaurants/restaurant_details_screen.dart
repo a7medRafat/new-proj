@@ -237,12 +237,12 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                         bottomStart: Radius.circular(8)),
                                     color: Theme.of(context)
                                         .primaryColor
-                                        .withOpacity(1),
+                                        .withValues(alpha: 1),
                                     boxShadow: [
                                       BoxShadow(
                                         color: Theme.of(context)
                                             .shadowColor
-                                            .withOpacity(0.02),
+                                            .withValues(alpha: 0.02),
                                         offset: const Offset(0, 0),
                                         blurRadius: 5,
                                       ),
@@ -298,7 +298,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                                                 .colorScheme
                                                 .secondary
                                             : ColorsManager.grayColor)
-                                        .withOpacity(1),
+                                        .withValues(alpha: 1),
                                     shape: BoxShape.circle,
                                     border: Border.all(
                                       color: Theme.of(context)

@@ -199,7 +199,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                         color: Theme.of(context)
                             .colorScheme
                             .secondary
-                            .withOpacity(0.2),
+                            .withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(100),
                       ),
                       child: Text(

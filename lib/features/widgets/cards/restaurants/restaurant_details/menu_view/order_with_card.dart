@@ -43,9 +43,9 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
             margin: const EdgeInsetsDirectional.only(end: 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
-              color: Theme.of(context).primaryColor.withOpacity(0.04),
+              color: Theme.of(context).primaryColor.withValues(alpha: 0.04),
               border: Border.all(
-                color: Theme.of(context).primaryColor.withOpacity(0.02),
+                color: Theme.of(context).primaryColor.withValues(alpha: 0.02),
               ),
               // shape: BoxShape.circle,
             ),

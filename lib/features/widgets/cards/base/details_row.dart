@@ -45,7 +45,7 @@ class DetailsRow extends StatelessWidget {
         decoration: withBackground
             ? BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: Theme.of(context).primaryColor.withOpacity(0.05),
+                color: Theme.of(context).primaryColor.withValues(alpha: 0.05),
               )
             : null,
         child: Row(

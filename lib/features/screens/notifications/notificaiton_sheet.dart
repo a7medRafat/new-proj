@@ -33,7 +33,7 @@ class NotificationSheet extends StatelessWidget {
                     width: 29,
                     height: 29,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF9B9B3).withOpacity(0.5),
+                      color: const Color(0xFFF9B9B3).withValues(alpha: 0.5),
                       shape: BoxShape.circle,
                     ),
                     child: Padding(

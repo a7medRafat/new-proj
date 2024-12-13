@@ -12,6 +12,7 @@ class RestaurantsIcons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      spacing: 6,
       children: [
         if (carDelivering ?? false) ...{
           SvgPicture.asset(
@@ -19,7 +20,6 @@ class RestaurantsIcons extends StatelessWidget {
             width: 14,
             height: 14,
           ),
-          const SizedBox(width: 6),
         },
         if (tableBooking ?? false) ...{
           SvgPicture.asset(
@@ -27,14 +27,12 @@ class RestaurantsIcons extends StatelessWidget {
             width: 14,
             height: 14,
           ),
-          const SizedBox(width: 6),
         },
         SvgPicture.asset(
           'restaurant'.toSvg,
           width: 14,
           height: 14,
         ),
-        const SizedBox(width: 6),
       ],
     );
   }

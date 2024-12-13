@@ -23,7 +23,7 @@ class FilterTypeSelector extends StatelessWidget {
           border: Border.all(
               color: selected
                   ? Colors.transparent
-                  : Theme.of(context).disabledColor.withOpacity(0.5)),
+                  : Theme.of(context).disabledColor.withValues(alpha: 0.5)),
         ),
         child: Text(
           title,

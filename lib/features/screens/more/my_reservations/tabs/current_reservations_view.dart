@@ -49,7 +49,7 @@ class CurrentReservationsView extends StatelessWidget {
                       .textTheme
                       .bodyLarge!
                       .color!
-                      .withOpacity(0.2),
+                      .withValues(alpha: 0.2),
                 ),
               );
             });

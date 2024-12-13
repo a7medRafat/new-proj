@@ -28,7 +28,7 @@ class LanguageCard extends StatelessWidget {
           color: Theme.of(context)
               .colorScheme
               .surface
-              .withOpacity(selected ? 1 : 0.3),
+              .withValues(alpha: selected ? 1 : 0.3),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

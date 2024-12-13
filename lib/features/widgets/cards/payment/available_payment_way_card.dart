@@ -21,7 +21,7 @@ class AvailablePaymentWayCard extends StatelessWidget {
               width: 1,
               color: selected
                   ? Theme.of(context).primaryColor
-                  : Theme.of(context).primaryColor.withOpacity(0.4)),
+                  : Theme.of(context).primaryColor.withValues(alpha: 0.4)),
         ),
         child: Image.asset(
           assetPath,

@@ -462,7 +462,7 @@ class _CartScreenState extends State<CartScreen> {
                                                 .textTheme
                                                 .labelMedium!
                                                 .color!
-                                                .withOpacity(0.1))),
+                                                .withValues(alpha: 0.1))),
                                     child: Text(
                                       tr('delete'),
                                       style: Theme.of(context)

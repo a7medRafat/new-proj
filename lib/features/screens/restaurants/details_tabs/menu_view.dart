@@ -106,7 +106,7 @@ class _MenuViewState extends State<MenuView>
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 24, 0, 0),
+                    padding: const EdgeInsetsDirectional.fromSTEB(16, 24, 0, 0),
                     child: PopupMenuButton<int>(
                       onSelected: (index) {
                         setState(() {
@@ -135,15 +135,10 @@ class _MenuViewState extends State<MenuView>
                           );
                         });
                       },
-                      child: Container(
-                        padding: const EdgeInsets.all(8.0),
-                        width: 45,
-                        height: 45,
-                        child: SvgPicture.asset(
-                          'menu_circle'.toSvg,
-                          width: 30,
-                          height: 30,
-                        ),
+                      child: SvgPicture.asset(
+                        'menu_circle'.toSvg,
+                        width: 30,
+                        height: 30,
                       ),
                     ),
                   ),
@@ -202,10 +197,11 @@ class _MenuViewState extends State<MenuView>
                             padding: const EdgeInsets.all(0),
                             itemCount: cubit.meals?.length ?? 0,
                             itemBuilder: (context, index) {
-                              final meal = cubit.meals![index];
+                              final meal = cubit.meals?[index];
                               return BlocProvider<MealCubit>(
                                 create: (_) => MealCubit(),
-                                child: MealCard(meal: meal),
+                                child: MealCard(
+                                    key: ValueKey(meal?.id), meal: meal!),
                               );
                             },
                           )

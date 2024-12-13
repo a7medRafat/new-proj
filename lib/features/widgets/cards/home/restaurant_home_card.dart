@@ -3,12 +3,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/colors.dart';
-import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/core/widgets/favorite_button.dart';
+import 'package:jai/core/widgets/location_label.dart';
 import 'package:jai/core/widgets/restaurant_name.dart';
 import 'package:jai/core/widgets/restaurants_icons.dart';
 import 'package:jai/core/widgets/special_label.dart';
@@ -101,7 +100,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
               color: Theme.of(context).cardColor,
               boxShadow: [
                 BoxShadow(
-                  color: Theme.of(context).shadowColor.withOpacity(0.05),
+                  color: Theme.of(context).shadowColor.withValues(alpha: 0.05),
                   offset: const Offset(0, 0),
                   blurRadius: 5,
                 ),
@@ -164,7 +163,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                             borderRadius: const BorderRadius.vertical(
                                 top: Radius.circular(8)),
                             child: Container(
-                              color: Colors.black.withOpacity(0.4),
+                              color: Colors.black.withValues(alpha: 0.4),
                               width: 200.w,
                               height: 100.h,
                               child: Center(
@@ -198,28 +197,8 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                SvgPicture.asset(
-                                  'location'.toSvg,
-                                  height: 16,
-                                  width: 16,
-                                ),
-                                const SizedBox(width: 6),
-                                Text(
-                                  '${_distance.toStringAsFixed(2)} ${tr('km')}',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .displayMedium
-                                      ?.copyWith(
-                                          fontSize: Dimensions.FONT_SIZE_SMALL,
-                                          fontWeight: FontWeight.w400),
-                                ),
-                              ],
-                            ),
-                            const RestaurantsIcons(
+                            LocationLabel(distance: _distance),
+                            RestaurantsIcons(
                                 carDelivering: widget.branch.carDelivering,
                                 tableBooking: widget.branch.tableBooking),
                           ],

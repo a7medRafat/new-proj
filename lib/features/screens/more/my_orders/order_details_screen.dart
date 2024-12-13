@@ -112,7 +112,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   .textTheme
                   .headlineMedium!
                   .color!
-                  .withOpacity(0.1),
+                  .withValues(alpha: 0.1),
               textStyle: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
                   fontWeight: FontWeight.w400),
@@ -131,7 +131,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               color: (order.deliveryTypeId == 2
                       ? Theme.of(context).textTheme.bodyLarge!.color!
                       : Theme.of(context).colorScheme.secondary)
-                  .withOpacity(0.2),
+                  .withValues(alpha: 0.2),
             ),
             isLast: true,
           ),
@@ -337,7 +337,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         .textTheme
                         .headlineMedium!
                         .color!
-                        .withOpacity(0.1),
+                        .withValues(alpha: 0.1),
                     textStyle: Theme.of(context)
                         .textTheme
                         .headlineMedium
@@ -359,7 +359,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     color: (order.deliveryTypeId == 2
                             ? Theme.of(context).textTheme.bodyLarge!.color!
                             : Theme.of(context).colorScheme.secondary)
-                        .withOpacity(0.2),
+                        .withValues(alpha: 0.2),
                   ),
                   isLast: true,
                 ),

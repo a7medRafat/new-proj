@@ -21,14 +21,16 @@ class OrderTypeCard extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Column(
+        spacing: 6,
         children: [
           IconContainer(
+            onTap: onTap,
             height: 64,
             width: 64,
             iconPath: assetPath,
             isGradient: true,
             gradientColors: [
-              textStyle.color!.withOpacity(0.75),
+              textStyle.color!.withValues(alpha: 0.75),
               textStyle.color!,
             ],
           ),
