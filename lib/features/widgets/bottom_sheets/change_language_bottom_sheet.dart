@@ -7,7 +7,8 @@ import 'package:jai/features/widgets/cards/language/language_card.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 
 class ChangeLanguageBottomSheet extends StatefulWidget {
-  const ChangeLanguageBottomSheet({super.key});
+  const ChangeLanguageBottomSheet({super.key, required this.languageCode});
+  final String languageCode;
 
   @override
   State<ChangeLanguageBottomSheet> createState() =>
@@ -15,6 +16,14 @@ class ChangeLanguageBottomSheet extends StatefulWidget {
 }
 
 class _ChangeLanguageBottomSheetState extends State<ChangeLanguageBottomSheet> {
+  late AuthCubit cubit;
+
+  @override
+  void initState() {
+    cubit = AuthCubit.get(context);
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -40,7 +49,7 @@ class _ChangeLanguageBottomSheetState extends State<ChangeLanguageBottomSheet> {
                 tr('app_language'),
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                    fontSize: Dimensions.FONT_SIZE_LARGE,
                     fontWeight: FontWeight.w700),
               ),
             ],
@@ -52,35 +61,33 @@ class _ChangeLanguageBottomSheetState extends State<ChangeLanguageBottomSheet> {
               children: [
                 LanguageCard(
                   onTap: () async {
-                    if (context.locale.languageCode == 'ar') {
+                    if (widget.languageCode == 'ar') {
                       Navigator.pop(context);
                       return;
                     }
                     AppConstants.LANGUAGE = 'ar';
                     await context.setLocale(const Locale('ar'));
                     if (!mounted) return;
-                    final AuthCubit cubit = AuthCubit.get(context);
-                    cubit.updateLang(lang: context.locale.languageCode);
+                    cubit.updateLang(lang: "ar");
                     Navigator.pop(context);
                   },
-                  selected: context.locale.languageCode == 'ar',
+                  selected: widget.languageCode == 'ar',
                   title: 'العربية',
                   assetPath: 'arabic',
                 ),
                 LanguageCard(
                   onTap: () async {
-                    if (context.locale.languageCode == 'en') {
+                    if (widget.languageCode == 'en') {
                       Navigator.pop(context);
                       return;
                     }
                     AppConstants.LANGUAGE = 'en';
                     await context.setLocale(const Locale('en'));
                     if (!mounted) return;
-                    AuthCubit.get(context)
-                        .updateLang(lang: context.locale.languageCode);
+                    cubit.updateLang(lang: 'en');
                     Navigator.pop(context);
                   },
-                  selected: context.locale.languageCode == 'en',
+                  selected: widget.languageCode == 'en',
                   title: 'English',
                   assetPath: 'english',
                 ),

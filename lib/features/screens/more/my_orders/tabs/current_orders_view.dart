@@ -25,7 +25,7 @@ class CurrentOrdersView extends StatelessWidget {
           )
         : ListView.builder(
             physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.only(top: 20, bottom: 80),
+            padding: const EdgeInsets.only(top: 16, bottom: 80),
             itemCount: orders?.length ?? 0,
             itemBuilder: (context, index) {
               final order = orders![index];

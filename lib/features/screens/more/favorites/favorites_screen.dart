@@ -120,8 +120,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               CustomTabBar(
                 onTap: (value) {
                   if (_selectedTab == value) return;
-                  _selectedTab = value;
-                  setState(() {});
+                  setState(() {
+                    _selectedTab = value;
+                  });
                 },
                 tabs: tabs,
               ),

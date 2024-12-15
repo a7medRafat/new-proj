@@ -225,7 +225,7 @@ class _MoreScreenState extends State<MoreScreen> {
                                 context,
                                 CupertinoPageRoute(
                                     builder: (_) =>
-                                        const favoriteDestinationsScreen()));
+                                        const FavoriteDestinationsScreen()));
 
                             if (!mounted) return;
 
@@ -239,8 +239,8 @@ class _MoreScreenState extends State<MoreScreen> {
                             context: context,
                             backgroundColor: Colors.transparent,
                             isScrollControlled: true,
-                            builder: (builder) =>
-                                const ChangeLanguageBottomSheet(),
+                            builder: (builder) => ChangeLanguageBottomSheet(
+                                languageCode: context.locale.languageCode),
                           ),
                           title: 'change_language',
                           isLast: true,

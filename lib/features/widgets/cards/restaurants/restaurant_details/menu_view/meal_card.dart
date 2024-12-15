@@ -32,10 +32,7 @@ class MealCard extends StatelessWidget {
               child: AddMealToCartBottomSheet(
                 fromCart: false,
                 onUpdate: (_) {},
-                mealId: meal.id!,
-                branchId: meal.branchId!,
-                isFavorite: meal.favorite ?? false,
-                mealCategoryId: meal.mealCategoryId!,
+                meal: meal,
               )),
         );
       },

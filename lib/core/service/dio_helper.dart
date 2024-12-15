@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:jai/core/const.dart';
+import 'package:jai/core/utils/api_error_handler.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
@@ -62,14 +63,13 @@ class DioHelper {
           },
         ),
       );
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.unknown ||
-          e.type == DioExceptionType.connectionTimeout) {
-        return Response(data: {
-          'message': tr('check_internet'),
-        }, requestOptions: RequestOptions(path: ''));
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.badResponse) {
+        return error.response!;
       }
-      return e.response!;
+      return Response(data: {
+        'message': ApiErrorHandler.handle(error),
+      }, requestOptions: RequestOptions(path: ''));
     }
   }
 
@@ -92,14 +92,13 @@ class DioHelper {
           },
         ),
       );
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.unknown ||
-          e.type == DioExceptionType.connectionTimeout) {
-        return Response(data: {
-          'message': tr('check_internet'),
-        }, requestOptions: RequestOptions(path: ''));
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.badResponse) {
+        return error.response!;
       }
-      return e.response!;
+      return Response(data: {
+        'message': ApiErrorHandler.handle(error),
+      }, requestOptions: RequestOptions(path: ''));
     }
   }
 
@@ -114,14 +113,13 @@ class DioHelper {
         queryParameters: query,
         data: data,
       );
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.unknown ||
-          e.type == DioExceptionType.connectionTimeout) {
-        return Response(data: {
-          'message': tr('check_internet'),
-        }, requestOptions: RequestOptions(path: ''));
+    } on DioException catch (error) {
+      if (error.type == DioExceptionType.badResponse) {
+        return error.response!;
       }
-      return e.response!;
+      return Response(data: {
+        'message': ApiErrorHandler.handle(error),
+      }, requestOptions: RequestOptions(path: ''));
     }
   }
 }

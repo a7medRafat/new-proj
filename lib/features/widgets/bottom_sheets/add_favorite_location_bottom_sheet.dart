@@ -49,7 +49,7 @@ class _AddfavoriteLocationBottomSheetState
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<favoriteLocationsCubit, favoriteLocationsStates>(
+    return BlocConsumer<favoriteLocationsCubit, FavoriteLocationsStates>(
       listener: (context, state) {
         if (state is AddFavLocationErrorState) {
           if (state.statusCode == 200) {

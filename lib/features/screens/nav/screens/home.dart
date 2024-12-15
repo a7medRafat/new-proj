@@ -86,8 +86,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
     await branchesCubit.getBranches(location: locationCubit.selectedLocation);
     await ordersCubit.getOrders(isLastOrders: true);
-    await branchesCubit.getSpecialOfferBranches(
-        location: locationCubit.selectedLocation);
+    // await branchesCubit.getSpecialOfferBranches(
+    //     location: locationCubit.selectedLocation);
     _refreshController.refreshCompleted();
   }
 
@@ -442,41 +442,40 @@ class _HomeScreenState extends State<HomeScreen> {
                                                               int realIndex) {
                                                         return RepaintBoundary(
                                                           child: Container(
+                                                            height: 84,
+                                                            clipBehavior:
+                                                                Clip.antiAlias,
                                                             margin:
                                                                 const EdgeInsets
                                                                     .symmetric(
                                                                     horizontal:
                                                                         4),
-                                                            child: ClipRRect(
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          20),
-                                                              child:
-                                                                  CachedNetworkImage(
-                                                                imageUrl: state
-                                                                        .sliders[
-                                                                            index]
-                                                                        .image ??
-                                                                    '',
-                                                                width: double
-                                                                    .maxFinite,
-                                                                cacheKey:
-                                                                    'slider_$index',
-                                                                height: 84,
-                                                                fit: BoxFit
-                                                                    .cover,
-                                                                progressIndicatorBuilder:
-                                                                    (context,
-                                                                            url,
-                                                                            downloadProgress) =>
-                                                                        AppProgressBar(),
-                                                                errorWidget: (context,
-                                                                        url,
-                                                                        error) =>
-                                                                    const Icon(Icons
-                                                                        .error),
-                                                              ),
+                                                            decoration: BoxDecoration(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            20.0)),
+                                                            child:
+                                                                CachedNetworkImage(
+                                                              imageUrl: state
+                                                                      .sliders[
+                                                                          index]
+                                                                      .image ??
+                                                                  '',
+                                                              width: double
+                                                                  .maxFinite,
+                                                              cacheKey:
+                                                                  'slider_$index',
+                                                              fit: BoxFit.cover,
+                                                              progressIndicatorBuilder:
+                                                                  (context, url,
+                                                                          downloadProgress) =>
+                                                                      AppProgressBar(),
+                                                              errorWidget: (context,
+                                                                      url,
+                                                                      error) =>
+                                                                  const Icon(Icons
+                                                                      .error),
                                                             ),
                                                           ),
                                                         );

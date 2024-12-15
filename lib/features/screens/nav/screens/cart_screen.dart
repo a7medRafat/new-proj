@@ -48,7 +48,6 @@ class _CartScreenState extends State<CartScreen> {
   final TextEditingController _couponController = TextEditingController();
   bool _autoValidate = false;
 
-  int _selectedTab = 0;
   CarModel? _carSelected;
   // String? _coupon;
 
@@ -87,7 +86,7 @@ class _CartScreenState extends State<CartScreen> {
       return;
     }
     cubit.checkCoupon(coupon: _couponController.text);
-    setState(() {});
+    // setState(() {});
     // cubit.applyCoupon(coupon: _couponController.text);
   }
 
@@ -179,10 +178,6 @@ class _CartScreenState extends State<CartScreen> {
                     CupertinoPageRoute(builder: (_) => const LoginScreen()),
                     (route) => false);
               }
-            } else if (state.isLoaded) {
-              setState(() {
-                _selectedTab = state.cart?.deliveryTypeId == 1 ? 0 : 1;
-              });
             }
             if (state.isCouponLoaded) {
               _couponController.text = '';
@@ -226,6 +221,7 @@ class _CartScreenState extends State<CartScreen> {
                           horizontal: 14, vertical: 10),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 8,
                         children: [
                           // Title for the orders section
                           Text(
@@ -238,7 +234,6 @@ class _CartScreenState extends State<CartScreen> {
                                   fontWeight: FontWeight.w700,
                                 ),
                           ),
-                          const SizedBox(height: 6),
                           SlidableAutoCloseBehavior(
                             child: ListView.builder(
                               padding: const EdgeInsets.all(0),
@@ -267,12 +262,7 @@ class _CartScreenState extends State<CartScreen> {
                                               await cubit.getCart(
                                                   withoutReload: true);
                                             },
-                                            mealId: meal.meal?.id,
-                                            branchId: meal.meal?.branchId,
-                                            isFavorite:
-                                                meal.meal?.favorite ?? false,
-                                            mealCategoryId:
-                                                meal.meal?.mealCategoryId,
+                                            meal: meal.meal,
                                           ),
                                         ),
                                       );
@@ -293,7 +283,6 @@ class _CartScreenState extends State<CartScreen> {
                               },
                             ),
                           ),
-                          const SizedBox(height: 8),
                           if (state.cart?.isBranchCarDelivering ?? false) ...{
                             Text(
                               tr('receive_way'),
@@ -304,31 +293,35 @@ class _CartScreenState extends State<CartScreen> {
                                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                       fontWeight: FontWeight.w700),
                             ),
-                            const SizedBox(height: 6),
                             Row(
+                              spacing: 8,
                               children: [
                                 Expanded(
                                   child: ReceiveTypeSelector(
                                     onTap: () {
-                                      if (_selectedTab == 0) return;
-                                      _selectedTab = 0;
-                                      _carSelected = null;
-                                      setState(() {});
+                                      if (state.cart?.deliveryTypeId == 1) {
+                                        return;
+                                      }
+
+                                      setState(() {
+                                        _carSelected = null;
+                                      });
                                       cubit.updateDeliveryType(
                                           deliveryType: 1,
                                           cartId: state.cart?.id);
                                     },
                                     title: tr('from_store'),
                                     assetPath: 'type_receiving'.toSvg,
-                                    selected: _selectedTab == 0,
+                                    selected: state.cart?.deliveryTypeId == 1,
                                   ),
                                 ),
-                                const SizedBox(width: 10),
                                 Expanded(
                                   child: ReceiveTypeSelector(
                                     onTap: () async {
-                                      if (_selectedTab == 1) return;
-                                      _selectedTab = 1;
+                                      if (state.cart?.deliveryTypeId == 2) {
+                                        return;
+                                      }
+
                                       _carSelected = await Navigator.push(
                                           context,
                                           CupertinoPageRoute(
@@ -336,7 +329,7 @@ class _CartScreenState extends State<CartScreen> {
                                                   const MyCarsScreen(
                                                       selector: true)));
                                       if (_carSelected == null) {
-                                        _selectedTab = 0;
+                                        state.cart?.deliveryTypeId = 0;
                                         return;
                                       }
                                       cubit.updateDeliveryType(
@@ -350,12 +343,12 @@ class _CartScreenState extends State<CartScreen> {
                                         ? '(${_carSelected?.type ?? state.cart?.car?.type})'
                                         : tr('to_car'),
                                     assetPath: 'type_car'.toSvg,
-                                    selected: _selectedTab == 1,
+                                    selected: state.cart?.deliveryTypeId == 2,
                                   ),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 24),
+                            const SizedBox(height: 8),
                           },
                           InputFormField(
                             controller: _couponController,
@@ -392,7 +385,6 @@ class _CartScreenState extends State<CartScreen> {
                               ],
                             ).call,
                           ),
-                          const SizedBox(height: 8),
                           if (state.isCouponError) ...{
                             Row(
                               mainAxisAlignment: MainAxisAlignment.start,
@@ -421,6 +413,7 @@ class _CartScreenState extends State<CartScreen> {
                           } else if (state.appliedCoupon?.id != null) ...{
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.start,
@@ -478,7 +471,6 @@ class _CartScreenState extends State<CartScreen> {
                               ],
                             ),
                           },
-                          const SizedBox(height: 12),
                           CartPriceDetailsWidget(
                             cart: state.cart,
                             coupon: state.appliedCoupon,

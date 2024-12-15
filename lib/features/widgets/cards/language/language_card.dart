@@ -22,7 +22,7 @@ class LanguageCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
           color: Theme.of(context)
@@ -34,9 +34,9 @@ class LanguageCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
+              spacing: 8,
               children: [
                 SvgPicture.asset(assetPath.toSvg),
-                const SizedBox(width: 6),
                 Text(
                   title,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(

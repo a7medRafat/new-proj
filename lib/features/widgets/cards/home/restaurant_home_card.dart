@@ -84,7 +84,7 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                       builder: (_) => BlocProvider.value(
                           value: branchCubit,
                           child: RestaurantDetailsScreen(
-                            branchId: widget.branch.id!,
+                            branch: widget.branch,
                           ))));
             } else {
               showCustomSnackBar(tr('branch_not_available'), context,
@@ -111,9 +111,10 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                 Stack(
                   alignment: Alignment.topCenter,
                   children: [
-                    ClipRRect(
-                      borderRadius:
-                          const BorderRadius.vertical(top: Radius.circular(8)),
+                    Container(
+                      decoration: BoxDecoration(
+                          borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(8))),
                       child: CachedNetworkImage(
                         imageUrl: widget.branch.logo ?? '',
                         width: 200.w,
@@ -159,19 +160,20 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                     ),
 
                     widget.branch.receiving == false
-                        ? ClipRRect(
-                            borderRadius: const BorderRadius.vertical(
-                                top: Radius.circular(8)),
-                            child: Container(
+                        ? Container(
+                            decoration: BoxDecoration(
                               color: Colors.black.withValues(alpha: 0.4),
-                              width: 200.w,
-                              height: 100.h,
-                              child: Center(
-                                child: StatusCard(
-                                  isReceiving: widget.branch.receiving ?? true,
-                                ),
+                              borderRadius: const BorderRadius.vertical(
+                                  top: Radius.circular(8)),
+                            ),
+                            width: 200.w,
+                            height: 100.h,
+                            child: Center(
+                              child: StatusCard(
+                                isReceiving: widget.branch.receiving ?? true,
                               ),
-                            ))
+                            ),
+                          )
                         : PositionedDirectional(
                             start: 0,
                             child: widget.branch.hasSpecialOffer ?? false
@@ -187,12 +189,12 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 8,
                       children: [
                         RestaurantName(
                           branchName: widget.branch.name,
                           maxLine: 2,
                         ),
-                        const SizedBox(height: 8),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.end,

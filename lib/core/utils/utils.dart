@@ -111,6 +111,18 @@ class Utils {
   }
 }
 
+extension ListExtension<T> on List<T>? {
+  bool isNullOrEmpty() => this == null || this!.isEmpty;
+}
+
+extension StringExtension on String? {
+  bool isNullOrEmpty() => this == null || this == "";
+}
+
+extension MapExtension<K, V> on Map<K, V>? {
+  bool isNullOrEmpty() => this == null || this!.isEmpty;
+}
+
 extension ImagePath on String {
   String get toPng => 'assets/images/$this.webp';
   String get toJpg => 'assets/images/$this.jpg';

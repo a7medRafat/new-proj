@@ -1,29 +1,29 @@
-abstract class favoriteLocationsStates {}
+abstract class FavoriteLocationsStates {}
 
-class favoriteLocationsInitState extends favoriteLocationsStates {}
+class favoriteLocationsInitState extends FavoriteLocationsStates {}
 
-class AddFavLocationSuccessState extends favoriteLocationsStates {
+class AddFavLocationSuccessState extends FavoriteLocationsStates {
   AddFavLocationSuccessState({required this.message});
   String message;
 }
 
-class AddFavLocationErrorState extends favoriteLocationsStates {
+class AddFavLocationErrorState extends FavoriteLocationsStates {
   AddFavLocationErrorState(this.message, {this.statusCode});
   String message;
   int? statusCode;
 }
 
-class AddFavLocationLoadingState extends favoriteLocationsStates {}
+class AddFavLocationLoadingState extends FavoriteLocationsStates {}
 
-class GetFavLocationSuccessState extends favoriteLocationsStates {
+class GetFavLocationSuccessState extends FavoriteLocationsStates {
   GetFavLocationSuccessState({required this.message});
   String message;
 }
 
-class GetFavLocationErrorState extends favoriteLocationsStates {
+class GetFavLocationErrorState extends FavoriteLocationsStates {
   GetFavLocationErrorState(this.message, {this.statusCode});
   String message;
   int? statusCode;
 }
 
-class GetFavLocationLoadingState extends favoriteLocationsStates {}
+class GetFavLocationLoadingState extends FavoriteLocationsStates {}

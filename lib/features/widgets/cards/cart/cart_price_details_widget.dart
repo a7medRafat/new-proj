@@ -10,25 +10,12 @@ class CartPriceDetailsWidget extends StatelessWidget {
   final CouponModel? coupon;
   final CartModel? cart;
 
-  // _calculateTaxAmount(BuildContext context) {
-  //   var calculation =
-  //       ((cart?.paymentSummary?.tax ?? 0) / 100) * (cart?.amount ?? 0);
-  //   return calculation;
-  // }
-
   _calculateAmount(BuildContext context) {
     return ((cart?.amount ?? 0) - (cart?.discountAmount ?? 0));
   }
 
   _calculateTotalAmount(BuildContext context) {
     return _calculateAmount(context) + cart?.paymentSummary?.tax;
-  }
-
-  _calculateCouponAmount(BuildContext context) {
-    if (coupon?.couponType?.id == 1) {
-      return (cart?.amount ?? 0) * ((coupon?.value ?? 0) / 100);
-    }
-    return coupon?.value ?? 0;
   }
 
   @override

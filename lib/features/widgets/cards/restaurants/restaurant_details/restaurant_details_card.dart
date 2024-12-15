@@ -30,94 +30,48 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
     return BlocBuilder<BranchCubit, BranchesStates>(
       builder: (context, state) {
         return Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          spacing: 8,
           children: [
-            Expanded(
-              child: Row(
-                children: [
-                  CachedNetworkImage(
-                    imageUrl: widget.branch.logo ?? '',
-                    width: 80.w,
-                    height: 80.h,
+            CachedNetworkImage(
+              imageUrl: widget.branch.logo ?? '',
+              width: 80.w,
+              height: 80.h,
+              fit: BoxFit.cover,
+              imageBuilder: (context, imageProvider) => Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  image: DecorationImage(
+                    image: imageProvider,
                     fit: BoxFit.cover,
-                    imageBuilder: (context, imageProvider) => Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        image: DecorationImage(
-                          image: imageProvider,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
-                    progressIndicatorBuilder:
-                        (context, url, downloadProgress) =>
-                            const CupertinoActivityIndicator(),
-                    errorWidget: (context, url, error) =>
-                        const Icon(Icons.error),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        RestaurantName(
-                          branchName: widget.branch.name,
-                          maxLine: 2,
-                        ),
-                        const SizedBox(height: 4),
-                        widget.branch.description?.isNotEmpty == true
-                            ? Text(
-                                widget.branch.description ?? '',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displayMedium
-                                    ?.copyWith(
-                                      fontSize:
-                                          Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                              )
-                            : const SizedBox.shrink(),
-                        const SizedBox(height: 4),
-                        Row(
-                          children: [
-                            // RatingBar(
-                            //   initialRating:
-                            //       branchCubit.branch.rates?.toDouble() ?? 0,
-                            //   direction: Axis.horizontal,
-                            //   allowHalfRating: true,
-                            //   itemSize: 10,
-                            //   itemCount: 5,
-                            //   ratingWidget: RatingWidget(
-                            //     full: SvgPicture.asset('star_filled'.toSvg),
-                            //     half: SvgPicture.asset('star_half'.toSvg),
-                            //     empty: SvgPicture.asset('star'.toSvg),
-                            //   ),
-                            //   ignoreGestures: true,
-                            //   itemPadding:
-                            //       const EdgeInsets.symmetric(horizontal: 1),
-                            //   onRatingUpdate: (rating) {},
-                            // ),
-                            // const SizedBox(width: 4),
-                            // Text(
-                            //   '(${branchCubit.branch.ratesCount ?? 0})',
-                            //   style: Theme.of(context)
-                            //       .textTheme
-                            //       .displayMedium
-                            //       ?.copyWith(
-                            //           fontSize:
-                            //               Dimensions.FONT_SIZE_EXTRA_SMALL,
-                            //           fontWeight: FontWeight.w400),
-                            // ),
-                            // const SizedBox(width: 12),
-                            RestaurantsIcons(
-                                carDelivering: widget.branch.carDelivering,
-                                tableBooking: widget.branch.tableBooking),
-                          ],
-                        ),
-                      ],
-                    ),
+                ),
+              ),
+              progressIndicatorBuilder: (context, url, downloadProgress) =>
+                  const CupertinoActivityIndicator(),
+              errorWidget: (context, url, error) => const Icon(Icons.error),
+            ),
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 8,
+                children: [
+                  RestaurantName(
+                    branchName: widget.branch.name,
+                    maxLine: 2,
                   ),
+                  if (widget.branch.description?.isNotEmpty == true) ...{
+                    Text(
+                      widget.branch.description ?? '',
+                      style:
+                          Theme.of(context).textTheme.displayMedium?.copyWith(
+                                fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                fontWeight: FontWeight.w400,
+                              ),
+                    )
+                  },
+                  RestaurantsIcons(
+                      carDelivering: widget.branch.carDelivering,
+                      tableBooking: widget.branch.tableBooking),
                 ],
               ),
             ),

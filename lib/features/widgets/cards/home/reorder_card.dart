@@ -39,7 +39,7 @@ class ReorderCard extends StatelessWidget {
                   builder: (_) => BlocProvider.value(
                       value: BranchCubit.get(context),
                       child: RestaurantDetailsScreen(
-                        branchId: order.branch?.id ?? 0,
+                        branch: order.branch!,
                       ))));
         } else {
           showCustomSnackBar(tr('branch_not_available'), context);

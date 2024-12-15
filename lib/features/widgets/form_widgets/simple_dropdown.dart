@@ -9,25 +9,17 @@ class SimpleDropDown<T> extends StatefulWidget {
   final String? hintText;
   final String? labelText;
   final String? text;
-  final bool small;
   final List<T>? list;
   final FormFieldValidator<T>? validator;
-  final FormFieldSetter<T>? onSaved;
-  final Widget? prefixIcon;
-  final bool above;
   const SimpleDropDown({
     super.key,
     this.value,
     @required this.onChanged,
     this.hintText,
-    this.small = false,
-    this.above = false,
     this.labelText,
     this.text,
     @required this.list,
     @required this.validator,
-    @required this.onSaved,
-    this.prefixIcon,
   });
 
   @override
@@ -35,105 +27,60 @@ class SimpleDropDown<T> extends StatefulWidget {
 }
 
 class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
-  final FocusNode _focus = FocusNode();
-
-  @override
-  void initState() {
-    super.initState();
-    _focus.addListener(_onFocusChange);
-  }
-
-  void _onFocusChange() {
-    if (mounted) setState(() {});
-  }
-
-  @override
-  void dispose() {
-    _focus.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (widget.labelText != null && widget.above) ...{
+        if (widget.labelText != null) ...{
           Text(
             widget.labelText!,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 fontSize: Dimensions.FONT_SIZE_DEFAULT,
                 fontWeight: FontWeight.w700),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
         },
-        DropdownButtonFormField<T>(
-          dropdownColor: Theme.of(context).cardColor,
-          value: widget.value,
-          onChanged: widget.onChanged,
-          focusNode: _focus,
-          validator: widget.validator,
-          onSaved: widget.onSaved,
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              fontWeight: FontWeight.w400,
-              fontSize: Dimensions.FONT_SIZE_LARGE),
-          icon: (widget.list?.isNotEmpty ?? false)
-              ? SvgPicture.asset(
-                  'arrow_down'.toSvg,
-                  color: Theme.of(context).primaryColor,
-                )
-              : SvgPicture.asset(
-                  'arrow_down'.toSvg,
-                  color: Colors.grey,
-                ),
-          selectedItemBuilder: (context) =>
-              widget.list
+        DropdownMenu<T>(
+          dropdownMenuEntries: widget.list
                   ?.map(
-                    (e) => widget.small
-                        ? SizedBox(
-                            width: MediaQuery.sizeOf(context).width * 0.22,
-                            child: Text(
-                              '$e',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyLarge
-                                  ?.copyWith(
-                                      fontWeight: FontWeight.w400,
-                                      fontSize: Dimensions.FONT_SIZE_LARGE),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          )
-                        : Text(
-                            '$e',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyLarge
-                                ?.copyWith(
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: Dimensions.FONT_SIZE_LARGE),
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                    (item) => DropdownMenuEntry<T>(
+                      value: item,
+                      label: item.toString(),
+                    ),
                   )
                   .toList() ??
               [],
-          items: widget.list
-              ?.map((T e) => DropdownMenuItem<T>(
-                  value: e,
-                  child: Text(
-                    '$e',
-                    overflow: TextOverflow.ellipsis,
-                  )))
-              .toList(),
-          decoration: InputDecoration(
+          enableSearch: false,
+          width: double.infinity,
+          initialSelection: widget.value,
+
+          onSelected: widget.onChanged,
+          keyboardType: TextInputType.none,
+          hintText: widget.hintText,
+          // labelText: widget.labelText,
+          textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              fontWeight: FontWeight.w400,
+              fontSize: Dimensions.FONT_SIZE_LARGE),
+          inputDecorationTheme: InputDecorationTheme(
             filled: true,
             fillColor: Theme.of(context).scaffoldBackgroundColor,
-            hintText: widget.hintText,
-            labelText: widget.above ? null : widget.labelText,
-            prefixIcon: widget.prefixIcon,
-            prefixIconConstraints:
-                const BoxConstraints(maxHeight: 24, maxWidth: 24),
-            contentPadding:
-                const EdgeInsets.only(right: 16, left: 10, top: 12, bottom: 12),
+            hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                ),
+            labelStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.w400,
+                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                ),
+            contentPadding: const EdgeInsets.all(8),
+          ),
+          trailingIcon: SvgPicture.asset(
+            'arrow_down'.toSvg,
+            colorFilter: ColorFilter.mode(
+                (widget.list?.isNotEmpty ?? false)
+                    ? Theme.of(context).primaryColor
+                    : Colors.grey,
+                BlendMode.srcIn),
           ),
         ),
       ],

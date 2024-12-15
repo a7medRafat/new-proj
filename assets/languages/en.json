@@ -298,5 +298,11 @@
   "problem_successfully_sent": "Your problem successfully sent",
   "payment_failed": "Your payment failed please order again to proceed",
   "otp_validation": "OTP field cannot be empty.",
-  "table_refund": "Table reservation fee is non-refundable."
+  "table_refund": "Table reservation fee is non-refundable.",
+  "connectionError": "Failed to connect to the server",
+  "cancel_request": "The request to the server was cancelled",
+  "connectionTimeout": "The connection to the server timed out",
+  "unknown": "Failed to connect to the server due to an internet issue",
+  "receiveTimeout": "The server took too long to respond",
+  "sendTimeout": "The connection to the server timed out while sending data"
 }

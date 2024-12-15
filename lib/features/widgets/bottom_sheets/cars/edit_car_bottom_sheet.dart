@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -118,7 +119,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
     final pFile = await ImagePicker().pickMultiImage(imageQuality: 10);
     if (pFile.isNotEmpty) {
       for (int i = 0; i < pFile.length; i++) {
-        if (_images.length < 5) {
+        if (_images.length < AppConstants.MAX_IMAGES) {
           if (_isImageSizeValid(File(pFile[i].path))) {
             _images.add(XFile(pFile[i].path));
 
@@ -342,11 +343,9 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                           ),
                           SimpleDropDown<CarColorModel>(
                             list: state.colors,
-                            above: true,
                             labelText: tr('car_color'),
                             hintText: tr('enter_car_color'),
-                            onChanged: (v) {},
-                            onSaved: (color) => _carColor = color,
+                            onChanged: (color) => _carColor = color,
                             value: _carColor,
                             validator: null,
                             // Validator(
@@ -467,7 +466,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                 ],
                               ),
                               Text(
-                                '${tr('count')}: ${5 - _images.length - _uploadedImages.length}',
+                                '${tr('count')}: ${AppConstants.MAX_IMAGES - _images.length - _uploadedImages.length}',
                                 style: Theme.of(context)
                                     .textTheme
                                     .displayMedium
@@ -484,6 +483,8 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                 physics: const BouncingScrollPhysics(),
                                 scrollDirection: Axis.horizontal,
                                 itemCount: _uploadedImages.length,
+                                padding:
+                                    const EdgeInsetsDirectional.only(end: 8),
                                 itemBuilder: (BuildContext context, int i) {
                                   return InkWell(
                                     onTap: () => _removeUploadedImage(
@@ -530,6 +531,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                             )
                                           ],
                                         ),
+                                        const SizedBox(width: 6),
                                       ],
                                     ),
                                   );
@@ -537,7 +539,10 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                               ),
                             ),
                           },
-                          _images.isEmpty && _uploadedImages.isEmpty
+                          (_images.isEmpty &&
+                                  _uploadedImages.isEmpty &&
+                                  (_uploadedImages.length + _images.length) <=
+                                      AppConstants.MAX_IMAGES)
                               ? InkWell(
                                   onTap: _putMultiImage,
                                   child: SvgPicture.asset(
@@ -548,7 +553,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                 )
                               : Row(
                                   children: [
-                                    if ((5 -
+                                    if ((AppConstants.MAX_IMAGES -
                                             _images.length -
                                             _uploadedImages.length) >
                                         0) ...{
@@ -577,7 +582,6 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                                   _removeSelectedImage(i),
                                               child: Row(
                                                 children: [
-                                                  const SizedBox(width: 7),
                                                   Stack(
                                                     children: [
                                                       ClipRRect(
@@ -603,7 +607,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                                       )
                                                     ],
                                                   ),
-                                                  const SizedBox(width: 7),
+                                                  const SizedBox(width: 6),
                                                 ],
                                               ),
                                             );

@@ -10,7 +10,6 @@ class OrderModel {
   int? deliveryTypeId;
   String? deliveryType;
   int? processingTime;
-  num? amount;
   int? statusId;
   String? status;
   String? date;
@@ -18,8 +17,6 @@ class OrderModel {
   bool? arrived;
   CarModel? car;
   PaymentSummaryModel? paymentSummary;
-  String? paid;
-  DateTime? createdAt;
   bool? isRefundable;
   List<CartDetails>? details;
 
@@ -30,12 +27,10 @@ class OrderModel {
       this.deliveryType,
       this.processingTime,
       this.date,
-      this.amount,
       this.statusId,
       this.status,
       this.cancelReason,
       this.arrived,
-      this.createdAt,
       this.car,
       this.isRefundable,
       this.paymentSummary});
@@ -48,11 +43,9 @@ class OrderModel {
     deliveryType = json['delivery_type'];
     processingTime = json['processing_time'];
     date = json['date'];
-    amount = json['amount'];
     statusId = json['status_id'];
     status = json['status'];
     arrived = json['arrived'];
-    paid = json['paid'];
     isRefundable = json['isRefundable'];
     car = json['car'] != null ? CarModel.fromJson(json['car']) : null;
     cancelReason = json['cancel_reason'] != null
@@ -66,7 +59,6 @@ class OrderModel {
       json['details'].forEach((detail) {
         details!.add(CartDetails.fromJson(detail));
       });
-      createdAt = DateTime.parse(json['created_at']);
     }
   }
 }

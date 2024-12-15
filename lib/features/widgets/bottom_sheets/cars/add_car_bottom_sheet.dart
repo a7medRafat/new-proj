@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -116,7 +117,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
     final pFile = await ImagePicker().pickMultiImage(imageQuality: 10);
     if (pFile.isNotEmpty) {
       for (int i = 0; i < pFile.length; i++) {
-        if (_images.length < 5) {
+        if (_images.length < AppConstants.MAX_IMAGES) {
           if (_isImageSizeValid(File(pFile[i].path))) {
             _images.add(XFile(pFile[i].path));
 
@@ -286,11 +287,12 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
 
                           SimpleDropDown<CarColorModel>(
                             list: state.colors,
-                            above: true,
                             labelText: tr('car_color'),
                             hintText: tr('enter_car_color'),
-                            onChanged: (v) {},
-                            onSaved: (color) => _carColor = color,
+                            onChanged: (color) {
+                              _carColor = color;
+                            },
+
                             //  validator: null,
                             validator: Validator(
                               rules: [
@@ -418,7 +420,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                 ],
                               ),
                               Text(
-                                '${tr('count')}: ${5 - _images.length}',
+                                '${tr('count')}: ${AppConstants.MAX_IMAGES - _images.length}',
                                 style: Theme.of(context)
                                     .textTheme
                                     .displayMedium
@@ -441,7 +443,8 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                               : Row(
                                   children: [
                                     if (_images.isNotEmpty &&
-                                        _images.length < 5) ...{
+                                        _images.length <=
+                                            AppConstants.MAX_IMAGES) ...{
                                       InkWell(
                                         onTap: _putMultiImage,
                                         child: SvgPicture.asset(

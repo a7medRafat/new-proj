@@ -143,10 +143,6 @@ class _SignupScreenState extends State<SignupScreen> {
                       FilteringTextInputFormatter.digitsOnly,
                       LengthLimitingTextInputFormatter(9)
                     ],
-                    onChanged: (phone) {
-                      setState(() {});
-                      return null;
-                    },
                     validator: (phone) {
                       if (isBlank(phone)) {
                         return tr('phone_validation');
@@ -230,11 +226,9 @@ class _SignupScreenState extends State<SignupScreen> {
                       }
                       return SimpleDropDown<GeneralModel>(
                         list: context.read<GeneralCubit>().generalsData,
-                        above: true,
                         labelText: tr('gender'),
                         hintText: tr('select_gender'),
-                        onChanged: (v) {},
-                        onSaved: (gender) => _gender = gender,
+                        onChanged: (gender) => _gender = gender,
                         //  validator: null,
                         validator: Validator(
                           rules: [

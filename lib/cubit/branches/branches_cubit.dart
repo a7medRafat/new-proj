@@ -118,6 +118,11 @@ class BranchesCubit extends Cubit<BranchesStates> {
           mapBranches =
               branchData.map((branch) => BranchModel.fromJson(branch)).toList();
         } else {
+          specialOfferBranches = branchData
+              .where((branch) => branch['has_special_offer'])
+              .map((branch) => BranchModel.fromJson(branch))
+              .toList();
+
           branches = branchData
               // .where((branch) => !branch['has_special_offer'])
               .map((branch) => BranchModel.fromJson(branch))

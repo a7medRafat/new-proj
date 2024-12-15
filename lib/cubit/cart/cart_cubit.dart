@@ -145,9 +145,9 @@ class CartCubit extends Cubit<CartState> {
 
   Future<void> updateDeliveryType(
       {required int deliveryType, int? carId, required int? cartId}) async {
-    emit(state.copyWith(
-      status: CartStatus.loading,
-    ));
+    // emit(state.copyWith(
+    //   status: CartStatus.loading,
+    // ));
     final token = await UserModel.getToken;
 
     await _api
@@ -164,9 +164,10 @@ class CartCubit extends Cubit<CartState> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
+        var deliveryType = (data['cart']['delivery_type'] as num?)?.toInt();
         emit(state.copyWith(
-          status: CartStatus.loaded,
-        ));
+            status: CartStatus.loaded,
+            cart: state.cart?.copyWith(deliveryTypeId: deliveryType)));
       } else {
         if (value.statusCode == 401) {
           UserModel.removeUserData();

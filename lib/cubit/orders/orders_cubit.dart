@@ -108,6 +108,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
 
   Future<void> getOrders({bool isLastOrders = false}) async {
     emit(GetOrdersLoadingState());
+
     final token = await UserModel.getToken;
 
     if (isLastOrders) {
@@ -116,53 +117,37 @@ class OrdersCubit extends Cubit<OrdersStates> {
       orders = null;
     }
 
-    await _api
-        .getData(
-      ApiNames.getOrders,
-      query: {
-        if (isLastOrders) 'last_orders': isLastOrders,
-      },
-      token: token,
-    )
-        .then((value) async {
+    try {
+      final value = await _api.getData(
+        ApiNames.getOrders,
+        query: {
+          if (isLastOrders) 'last_orders': isLastOrders,
+        },
+        token: token,
+      );
+
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
         if (isLastOrders) {
-          lastOrders = [];
-
-          for (final order in data['data']) {
-            lastOrders?.add(OrderModel.fromJson(order));
-          }
+          lastOrders = List<OrderModel>.from(
+              data['data'].map((order) => OrderModel.fromJson(order)));
         } else {
-          orders = [];
-
-          for (final order in data['data']) {
-            orders?.add(OrderModel.fromJson(order));
-          }
+          orders = List<OrderModel>.from(
+              data['data'].map((order) => OrderModel.fromJson(order)));
         }
 
         emit(GetOrdersSuccessState(message: data['message'] ?? ""));
-      } else if (value.statusCode == 401) {
-        UserModel.removeUserData();
-        emit(
-            GetOrdersErrorState(data['message'], statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(GetOrdersErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(GetOrdersErrorState(data['message']));
-      } else if (value.statusCode == 402) {
-        emit(GetOrdersErrorState(data['message']));
       } else {
-        if (data['message'] != null) {
-          emit(GetOrdersErrorState('${data['message']}'));
-        } else {
-          emit(GetOrdersErrorState(tr('server_error')));
+        if (value.statusCode == 401) {
+          UserModel.removeUserData();
         }
+        emit(GetOrdersErrorState(data['message'] ?? tr('server_error'),
+            statusCode: value.statusCode));
       }
-    }).catchError((e, s) {
+    } catch (e, s) {
       logger.e('error:$e message :$s');
       emit(GetOrdersErrorState(e.toString()));
-    });
+    }
   }
 }

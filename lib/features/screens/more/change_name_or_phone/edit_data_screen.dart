@@ -247,11 +247,9 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                 return SimpleDropDown<GeneralModel>(
                                   list:
                                       context.read<GeneralCubit>().generalsData,
-                                  above: true,
                                   labelText: tr('gender'),
                                   hintText: tr('select_gender'),
-                                  onChanged: (v) {},
-                                  onSaved: (gender) => _gender = gender,
+                                  onChanged: (gender) => _gender = gender,
                                   value: _gender,
                                   validator: null,
                                   // validator: Validator(

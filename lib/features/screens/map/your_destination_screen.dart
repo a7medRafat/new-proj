@@ -140,7 +140,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
         leading: const Back(),
         elevation: 0,
       ),
-      body: BlocConsumer<favoriteLocationsCubit, favoriteLocationsStates>(
+      body: BlocConsumer<favoriteLocationsCubit, FavoriteLocationsStates>(
         listener: (context, state) {
           if (state is GetFavLocationErrorState) {
             showCustomSnackBar(state.message, context, isError: true);

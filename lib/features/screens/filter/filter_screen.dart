@@ -214,8 +214,9 @@ class _FilterScreenState extends State<FilterScreen> {
                             Slider(
                               value: _distanceValue.toDouble(),
                               onChanged: (double value) {
-                                _distanceValue = value.toInt();
-                                setState(() {});
+                                setState(() {
+                                  _distanceValue = value.toInt();
+                                });
                               },
                               min: 1,
                               max: 10,

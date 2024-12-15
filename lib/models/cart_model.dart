@@ -1,3 +1,4 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:jai/models/car_model.dart';
 import 'package:jai/models/cart_details_model.dart';
 import 'package:jai/models/coupon_model.dart';
@@ -71,5 +72,44 @@ class CartModel {
     if (json['coupon'] != null) {
       coupon = CouponModel.fromJson(json['coupon']);
     }
+  }
+
+  CartModel copyWith({
+    int? id,
+    List<SupplierModel>? supplierDetails,
+    int? branchId,
+    int? deliveryTypeId,
+    bool? isBranchCarDelivering,
+    String? deliveryType,
+    int? carId,
+    int? processingTime,
+    num? amount,
+    num? invoiceShare,
+    num? discountAmount,
+    List<CartDetails>? details,
+    CouponModel? coupon,
+    CarModel? car,
+    PaymentSummaryModel? paymentSummary,
+    bool? skipPayment,
+  }) {
+    return CartModel(
+      id: id ?? this.id,
+      supplierDetails: supplierDetails ?? this.supplierDetails,
+      branchId: branchId ?? this.branchId,
+      deliveryTypeId: deliveryTypeId ?? this.deliveryTypeId,
+      isBranchCarDelivering:
+          isBranchCarDelivering ?? this.isBranchCarDelivering,
+      deliveryType: deliveryType ?? this.deliveryType,
+      carId: carId ?? this.carId,
+      processingTime: processingTime ?? this.processingTime,
+      amount: amount ?? this.amount,
+      invoiceShare: invoiceShare ?? this.invoiceShare,
+      discountAmount: discountAmount ?? this.discountAmount,
+      details: details ?? this.details,
+      coupon: coupon ?? this.coupon,
+      car: car ?? this.car,
+      paymentSummary: paymentSummary ?? this.paymentSummary,
+      skipPayment: skipPayment ?? this.skipPayment,
+    );
   }
 }

@@ -30,16 +30,10 @@ import 'package:quiver/strings.dart';
 class AddMealToCartBottomSheet extends StatefulWidget {
   const AddMealToCartBottomSheet(
       {super.key,
-      required this.mealId,
-      required this.branchId,
-      required this.isFavorite,
-      required this.mealCategoryId,
+      required this.meal,
       required this.onUpdate,
       required this.fromCart});
-  final int? mealId;
-  final int? branchId;
-  final bool isFavorite;
-  final int? mealCategoryId;
+  final MealModel? meal;
   final Function(num) onUpdate;
   final bool fromCart;
 
@@ -67,8 +61,8 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
     }
 
     cubit.addToCart(
-      branchId: widget.branchId!,
-      mealId: widget.mealId!,
+      branchId: widget.meal?.branchId ?? 0,
+      mealId: widget.meal?.id ?? 0,
       quantity: _quantity,
       notes: _notes,
       sizeId: _selectedSize?.id,
@@ -80,20 +74,23 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   @override
   void initState() {
     super.initState();
-    _favorite = widget.isFavorite;
+    _favorite = widget.meal?.favorite ?? false;
     _getData();
   }
 
   _getData() async {
     MealCubit cubit = MealCubit.get(context);
+    _meal = widget.meal;
+    _favorite = widget.meal?.favorite ?? false;
+    _selectedSize = widget.meal?.sizes?.firstOrNull;
+    cubit.getOrderTogetherMeals(
+      branchId: widget.meal?.branchId ?? 0,
+      mealCategoryId: widget.meal?.mealCategoryId ?? 0,
+    );
+    // Future.wait({
 
-    Future.wait({
-      cubit.getOrderTogetherMeals(
-        branchId: widget.branchId,
-        mealCategoryId: widget.mealCategoryId,
-      ),
-      cubit.getMealDetails(mealId: widget.mealId),
-    });
+    //   cubit.getMealDetails(mealId: widget.mealId),
+    // });
   }
 
   _calculatePrice(MealModel? meal) {
@@ -122,31 +119,6 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   Widget build(BuildContext context) {
     return BlocConsumer<MealCubit, meal_state.MealsStates>(
       listener: (context, mealState) {
-        if (mealState is meal_state.GetMealDetailsErrorState) {
-          showCustomSnackBar(mealState.message, context,
-              isError: true, isToast: true);
-          Navigator.pop(context);
-          if (mealState.statusCode == 401) {
-            Navigator.pushAndRemoveUntil(
-                context,
-                CupertinoPageRoute(builder: (_) => const LoginScreen()),
-                (route) => false);
-          }
-        } else if (mealState is meal_state.GetMealDetailsSuccessState) {
-          _meal = mealState.meal;
-          _favorite = mealState.meal.favorite ?? false;
-          _selectedSize = mealState.meal.sizes?.firstOrNull;
-        }
-        if (mealState is meal_state.GetMealsErrorState) {
-          showCustomSnackBar(mealState.message, context,
-              isError: true, isToast: true);
-          if (mealState.statusCode == 401) {
-            Navigator.pushAndRemoveUntil(
-                context,
-                CupertinoPageRoute(builder: (_) => const LoginScreen()),
-                (route) => false);
-          }
-        }
         if (mealState is meal_state.AddFavMealErrorState) {
           showCustomSnackBar(mealState.message, context);
           _favorite = !_favorite;
@@ -467,7 +439,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                 sizes: _meal?.sizes ?? [],
                                                 selectedSize: _selectedSize,
                                               ),
-                                              const SizedBox(height: 24),
+                                              const SizedBox(height: 8),
                                             },
                                             if (_meal?.extras?.isNotEmpty ??
                                                 false) ...{
@@ -494,7 +466,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                 selectedExtras: _selectedExtras,
                                                 extras: _meal?.extras ?? [],
                                               ),
-                                              const SizedBox(height: 24),
+                                              const SizedBox(height: 16),
                                             },
                                             if ((cubit.orderTogetherMeals
                                                     ?.isNotEmpty ??
@@ -544,6 +516,9 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                                   e.id ==
                                                                   togetherMeal
                                                                       .id);
+                                                          _selectedOrderTogetherMeals
+                                                              .add(
+                                                                  togetherMeal);
                                                         } else {
                                                           _selectedOrderTogetherMeals
                                                               .add(
@@ -578,20 +553,16 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                               onChanged: (notes) =>
                                                   _notes = notes,
                                             ),
-                                            const SizedBox(height: 24),
+                                            const SizedBox(height: 16),
                                           ],
                                         ),
                                       ),
-                                      Container(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .surface
-                                            .withValues(alpha: 0.3),
+                                      Padding(
                                         padding: const EdgeInsets.symmetric(
-                                            horizontal: 20),
+                                            horizontal: 16),
                                         child: Column(
+                                          spacing: 24,
                                           children: [
-                                            const SizedBox(height: 24),
                                             Row(
                                               children: [
                                                 Text(
@@ -618,7 +589,6 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                 ),
                                               ],
                                             ),
-                                            const SizedBox(height: 38),
                                             cartState.isLoading
                                                 ? AppProgressBar()
                                                 : CustomButton(
@@ -627,7 +597,6 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                     assetPath:
                                                         'add_to_cart'.toSvg,
                                                   ),
-                                            const SizedBox(height: 38),
                                             SizedBox(
                                                 height: MediaQuery.viewInsetsOf(
                                                         context)

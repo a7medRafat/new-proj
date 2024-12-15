@@ -44,9 +44,7 @@ class _MenuViewState extends State<MenuView>
   }
 
   _getData() async {
-    final MealsCubit cubit = MealsCubit.get(context);
-
-    cubit.getBranchMealCategories(widget.branchId);
+    MealsCubit.get(context).getBranchMealCategories(widget.branchId);
   }
 
   @override
@@ -106,7 +104,7 @@ class _MenuViewState extends State<MenuView>
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(16, 24, 0, 0),
+                    padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 0, 0),
                     child: PopupMenuButton<int>(
                       onSelected: (index) {
                         setState(() {
@@ -143,7 +141,7 @@ class _MenuViewState extends State<MenuView>
                     ),
                   ),
                   const SizedBox(width: 16),
-                  Expanded(
+                  Flexible(
                     child: TabBar(
                       controller: _tabController,
                       isScrollable: true,

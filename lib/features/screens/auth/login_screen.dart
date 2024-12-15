@@ -212,10 +212,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         FilteringTextInputFormatter.digitsOnly,
                         LengthLimitingTextInputFormatter(9)
                       ],
-                      onChanged: (phone) {
-                        setState(() {});
-                        return null;
-                      },
                       validator: (phone) {
                         if (isBlank(phone)) {
                           return tr('phone_validation');

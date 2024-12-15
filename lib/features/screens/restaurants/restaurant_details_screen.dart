@@ -20,10 +20,11 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_details/restau
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:jai/models/branch_model.dart';
 
 class RestaurantDetailsScreen extends StatefulWidget {
-  const RestaurantDetailsScreen({super.key, required this.branchId});
-  final int branchId;
+  const RestaurantDetailsScreen({super.key, required this.branch});
+  final BranchModel branch;
 
   @override
   State<RestaurantDetailsScreen> createState() =>
@@ -42,7 +43,12 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
   }
 
   _getData() {
-    BranchCubit.get(context).getBranchDetails(widget.branchId);
+    _favorite = widget.branch.favorite ?? false;
+    _tabs = [
+      tr('menu'),
+      if (widget.branch.tableBooking ?? false) tr('table_booking'),
+    ];
+    // BranchCubit.get(context).getBranchDetails(widget.branchId);
     CartCubit.get(context).getCartCounts();
   }
 
@@ -55,24 +61,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
       child: Scaffold(
         body: BlocConsumer<BranchCubit, branches_states.BranchesStates>(
           listener: (context, branchState) {
-            if (branchState is branches_states.GetBranchDetailsErrorState) {
-              showCustomSnackBar(branchState.message, context);
-              if (branchState.statusCode == 401) {
-                Navigator.pushAndRemoveUntil(
-                    context,
-                    CupertinoPageRoute(builder: (_) => const LoginScreen()),
-                    (route) => false);
-              }
-            } else if (branchState
-                is branches_states.GetBranchDetailsSuccessState) {
-              _favorite = branchState.branch.favorite ?? false;
-
-              _tabs = [
-                tr('menu'),
-                if (branchState.branch.tableBooking ?? false)
-                  tr('table_booking'),
-              ];
-            } else if (branchState is branches_states.AddFavBranchErrorState) {
+            if (branchState is branches_states.AddFavBranchErrorState) {
               showCustomSnackBar(branchState.message, context);
 
               setState(() {});
@@ -89,257 +78,238 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                 current is GetBranchDetailsLoadingState;
           },
           builder: (context, branchState) {
-            if (branchState is branches_states.GetBranchDetailsLoadingState) {
-              return const AppProgressBar();
-            } else if (branchState is GetBranchDetailsSuccessState) {
-              return Stack(
-                alignment: Alignment.bottomCenter,
-                children: [
-                  CustomScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    slivers: <Widget>[
-                      SliverAppBar(
-                        pinned: true,
-                        snap: false,
-                        floating: false,
-                        backgroundColor: Theme.of(context).cardColor,
-                        expandedHeight: 250.h,
-                        leading: Container(
-                          margin: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            shape: BoxShape.circle,
+            return Stack(
+              alignment: Alignment.bottomCenter,
+              children: [
+                CustomScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  slivers: <Widget>[
+                    SliverAppBar(
+                      pinned: true,
+                      snap: false,
+                      floating: false,
+                      backgroundColor: Theme.of(context).cardColor,
+                      expandedHeight: 250.h,
+                      leading: Container(
+                        margin: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Back(),
+                      ),
+                      flexibleSpace: Stack(
+                        children: [
+                          FlexibleSpaceBar(
+                            background: RestaurantImagesCarouselSlidersWidget(
+                                images: widget.branch.coverImages ?? []),
                           ),
-                          child: const Back(),
-                        ),
-                        flexibleSpace: Stack(
-                          children: [
-                            FlexibleSpaceBar(
-                              background: RestaurantImagesCarouselSlidersWidget(
-                                  images: branchState.branch.coverImages ?? []),
-                            ),
-                            PositionedDirectional(
-                              end: 16,
-                              top: 35,
-                              // bottom: 16,
-                              child: Container(
-                                width: 36,
-                                height: 36,
-                                margin: const EdgeInsets.all(4),
-                                decoration: BoxDecoration(
-                                  color:
-                                      Theme.of(context).scaffoldBackgroundColor,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: FavoriteButton(
-                                  key: ValueKey(branchState.branch.id),
-                                  isFavorite: _favorite,
-                                  onPressed: () {
-                                    branchCubit.addFavBranch(
-                                        branchState.branch.id!,
-                                        branchState.branch.favorite ?? false);
-                                    setState(() {
-                                      _favorite = !_favorite;
-                                    });
-                                  },
-                                  unSelectedColor: ColorsManager.primaryColor,
-                                ),
+                          PositionedDirectional(
+                            end: 16,
+                            top: 35,
+                            // bottom: 16,
+                            child: Container(
+                              width: 36,
+                              height: 36,
+                              margin: const EdgeInsets.all(4),
+                              decoration: BoxDecoration(
+                                color:
+                                    Theme.of(context).scaffoldBackgroundColor,
+                                shape: BoxShape.circle,
+                              ),
+                              child: FavoriteButton(
+                                key: ValueKey(widget.branch.id),
+                                isFavorite: _favorite,
+                                onPressed: () {
+                                  branchCubit.addFavBranch(widget.branch.id!,
+                                      widget.branch.favorite ?? false);
+                                  setState(() {
+                                    _favorite = !_favorite;
+                                  });
+                                },
+                                unSelectedColor: ColorsManager.primaryColor,
                               ),
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                      SliverToBoxAdapter(
-                        child: Column(
-                          children: [
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 16),
-                              child: Column(
-                                children: [
-                                  const SizedBox(height: 8),
-                                  BlocProvider<BranchCubit>.value(
-                                    value: branchCubit,
-                                    child: RestaurantDetailsCard(
-                                        branch: branchState.branch),
-                                  ),
-                                  const SizedBox(height: 16),
-                                  if (_tabs.length > 1)
-                                    CustomTabBar(
-                                        onTap: (value) {
-                                          _selectedTab = value;
-                                          setState(() {});
-                                        },
-                                        tabs: _tabs),
-                                ],
-                              ),
-                            ),
-                            _selectedTab == 0
-                                ? MenuView(
-                                    branchId: widget.branchId,
-                                  )
-                                : BlocProvider<BranchCubit>.value(
-                                    value: branchCubit,
-                                    child: TableBookingView(
-                                      branch: branchState.branch,
-                                    ),
-                                  ),
-                            const SizedBox(height: 80),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (_selectedTab == 0)
-                    BlocConsumer<CartCubit, cart_states.CartState>(
-                      listener: (context, cartState) {
-                        if (cartState.isError) {
-                          showCustomSnackBar(
-                              cartState.errorMessage ?? tr('server_error'),
-                              context);
-                          if (cartState.statusCode == 401) {
-                            Navigator.pushAndRemoveUntil(
-                                context,
-                                CupertinoPageRoute(
-                                    builder: (_) => const LoginScreen()),
-                                (route) => false);
-                          }
-                        }
-                      },
-                      builder: (context, cartState) {
-                        if (cartState.isLoading) {
-                          return const AppProgressBar();
-                        }
-                        return InkWell(
-                          onTap: cartState.cartCounts?.amount != 0
-                              ? () => Navigator.push(
-                                  context,
-                                  CupertinoPageRoute(
-                                      builder: (_) => const CartScreen()))
-                              : null,
-                          child: Container(
+                    ),
+                    SliverToBoxAdapter(
+                      child: Column(
+                        children: [
+                          Padding(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 16),
-                            color: Colors.white,
-                            child: Stack(
+                                horizontal: 16, vertical: 8),
+                            child: Column(
                               children: [
-                                Container(
-                                  margin: EdgeInsetsDirectional.fromSTEB(
-                                      32, 0, 0, 0),
-                                  height: 50,
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 8),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadiusDirectional.only(
-                                        topEnd: Radius.circular(50),
-                                        bottomEnd: Radius.circular(50),
-                                        topStart: Radius.circular(8),
-                                        bottomStart: Radius.circular(8)),
-                                    color: Theme.of(context)
-                                        .primaryColor
-                                        .withValues(alpha: 1),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Theme.of(context)
-                                            .shadowColor
-                                            .withValues(alpha: 0.02),
-                                        offset: const Offset(0, 0),
-                                        blurRadius: 5,
-                                      ),
-                                    ],
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          const SizedBox(width: 40),
-                                          Text(
-                                            tr('cart_orders'),
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall
-                                                ?.copyWith(
-                                                    fontSize: Dimensions
-                                                        .FONT_SIZE_DEFAULT,
-                                                    fontWeight:
-                                                        FontWeight.w700),
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ],
-                                      ),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            '${cartState.cartCounts?.amount} ${tr('rs')}',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .displaySmall
-                                                ?.copyWith(
-                                                    fontSize: Dimensions
-                                                        .FONT_SIZE_DEFAULT,
-                                                    fontWeight:
-                                                        FontWeight.w700),
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                          const SizedBox(width: 12),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
+                                const SizedBox(height: 8),
+                                BlocProvider<BranchCubit>.value(
+                                  value: branchCubit,
+                                  child: RestaurantDetailsCard(
+                                      branch: widget.branch),
                                 ),
-                                Container(
-                                  height: 50,
-                                  width: 50,
-                                  decoration: BoxDecoration(
-                                    color: (cartState.cartCounts?.amount != 0
-                                            ? Theme.of(context)
-                                                .colorScheme
-                                                .secondary
-                                            : ColorsManager.grayColor)
-                                        .withValues(alpha: 1),
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: Theme.of(context)
-                                          .scaffoldBackgroundColor,
-                                      width: 6,
-                                    ),
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: Text(
-                                    (cartState.cartCounts?.itemsCount ?? 0)
-                                        .toString(),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displaySmall
-                                        ?.copyWith(
-                                            fontSize:
-                                                Dimensions.FONT_SIZE_DEFAULT,
-                                            fontWeight: FontWeight.w700),
-                                  ),
-                                ),
+                                const SizedBox(height: 16),
+                                if (_tabs.length > 1)
+                                  CustomTabBar(
+                                      onTap: (value) {
+                                        _selectedTab = value;
+                                        setState(() {});
+                                      },
+                                      tabs: _tabs),
                               ],
                             ),
                           ),
-                        );
-                      },
+                          _selectedTab == 0
+                              ? MenuView(
+                                  branchId: widget.branch.id!,
+                                )
+                              : BlocProvider<BranchCubit>.value(
+                                  value: branchCubit,
+                                  child: TableBookingView(
+                                    branch: widget.branch,
+                                  ),
+                                ),
+                          const SizedBox(height: 80),
+                        ],
+                      ),
                     ),
-                ],
-              );
-            } else if (branchState is GetBranchDetailsErrorState) {
-              return Center(
-                  child: Text(
-                branchState.message,
-                softWrap: true,
-                style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_LARGE,
-                      fontWeight: FontWeight.w600,
-                    ),
-              ));
-            } else {
-              return const SizedBox.shrink();
-            }
+                  ],
+                ),
+                if (_selectedTab == 0)
+                  BlocConsumer<CartCubit, cart_states.CartState>(
+                    listener: (context, cartState) {
+                      if (cartState.isError) {
+                        showCustomSnackBar(
+                            cartState.errorMessage ?? tr('server_error'),
+                            context);
+                        if (cartState.statusCode == 401) {
+                          Navigator.pushAndRemoveUntil(
+                              context,
+                              CupertinoPageRoute(
+                                  builder: (_) => const LoginScreen()),
+                              (route) => false);
+                        }
+                      }
+                    },
+                    builder: (context, cartState) {
+                      if (cartState.isLoading) {
+                        return const AppProgressBar();
+                      }
+                      return InkWell(
+                        onTap: cartState.cartCounts?.amount != 0
+                            ? () => Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) => const CartScreen()))
+                            : null,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 16),
+                          color: Colors.white,
+                          child: Stack(
+                            children: [
+                              Container(
+                                margin:
+                                    EdgeInsetsDirectional.fromSTEB(32, 0, 0, 0),
+                                height: 50,
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 8),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadiusDirectional.only(
+                                      topEnd: Radius.circular(50),
+                                      bottomEnd: Radius.circular(50),
+                                      topStart: Radius.circular(8),
+                                      bottomStart: Radius.circular(8)),
+                                  color: Theme.of(context)
+                                      .primaryColor
+                                      .withValues(alpha: 1),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Theme.of(context)
+                                          .shadowColor
+                                          .withValues(alpha: 0.02),
+                                      offset: const Offset(0, 0),
+                                      blurRadius: 5,
+                                    ),
+                                  ],
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        const SizedBox(width: 40),
+                                        Text(
+                                          tr('cart_orders'),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(
+                                                  fontSize: Dimensions
+                                                      .FONT_SIZE_DEFAULT,
+                                                  fontWeight: FontWeight.w700),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ],
+                                    ),
+                                    Row(
+                                      children: [
+                                        Text(
+                                          '${cartState.cartCounts?.amount} ${tr('rs')}',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displaySmall
+                                              ?.copyWith(
+                                                  fontSize: Dimensions
+                                                      .FONT_SIZE_DEFAULT,
+                                                  fontWeight: FontWeight.w700),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        const SizedBox(width: 12),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Container(
+                                height: 50,
+                                width: 50,
+                                decoration: BoxDecoration(
+                                  color: (cartState.cartCounts?.amount != 0
+                                          ? Theme.of(context)
+                                              .colorScheme
+                                              .secondary
+                                          : ColorsManager.grayColor)
+                                      .withValues(alpha: 1),
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: Theme.of(context)
+                                        .scaffoldBackgroundColor,
+                                    width: 6,
+                                  ),
+                                ),
+                                alignment: Alignment.center,
+                                child: Text(
+                                  (cartState.cartCounts?.itemsCount ?? 0)
+                                      .toString(),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w700),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+              ],
+            );
           },
         ),
       ),

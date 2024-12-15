@@ -40,7 +40,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
         children: [
           Container(
             height: 120,
-            margin: const EdgeInsetsDirectional.only(end: 8),
+            margin: const EdgeInsetsDirectional.only(end: 10),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
               color: Theme.of(context).primaryColor.withValues(alpha: 0.04),
@@ -49,17 +49,14 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
               ),
               // shape: BoxShape.circle,
             ),
-            alignment: Alignment.center,
-            child: Expanded(
-              child: CachedNetworkImage(
-                imageUrl: widget.imagePath,
-                fit: BoxFit.cover,
-                progressIndicatorBuilder: (context, url, downloadProgress) =>
-                    Center(
-                        child: const SizedBox(
-                            height: 20.0, width: 40, child: AppProgressBar())),
-                errorWidget: (context, url, error) => const Icon(Icons.error),
-              ),
+            child: CachedNetworkImage(
+              imageUrl: widget.imagePath,
+              fit: BoxFit.cover,
+              progressIndicatorBuilder: (context, url, downloadProgress) =>
+                  Center(
+                      child: const SizedBox(
+                          height: 20.0, width: 40, child: AppProgressBar())),
+              errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
           ),
           const SizedBox(height: 12),

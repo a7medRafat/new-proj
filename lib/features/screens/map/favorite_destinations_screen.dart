@@ -25,16 +25,16 @@ import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:quiver/strings.dart';
 
-class favoriteDestinationsScreen extends StatefulWidget {
-  const favoriteDestinationsScreen({super.key});
+class FavoriteDestinationsScreen extends StatefulWidget {
+  const FavoriteDestinationsScreen({super.key});
 
   @override
-  State<favoriteDestinationsScreen> createState() =>
-      _favoriteDestinationsScreenState();
+  State<FavoriteDestinationsScreen> createState() =>
+      _FavoriteDestinationsScreenState();
 }
 
-class _favoriteDestinationsScreenState
-    extends State<favoriteDestinationsScreen> {
+class _FavoriteDestinationsScreenState
+    extends State<FavoriteDestinationsScreen> {
   final TextEditingController _fromController = TextEditingController();
   bool _fromFocus = false;
   bool _fromFav = false;
@@ -130,7 +130,7 @@ class _favoriteDestinationsScreenState
         leading: const Back(),
         elevation: 0,
       ),
-      body: BlocConsumer<favoriteLocationsCubit, favoriteLocationsStates>(
+      body: BlocConsumer<favoriteLocationsCubit, FavoriteLocationsStates>(
         listener: (context, state) {
           if (state is GetFavLocationErrorState) {
             showCustomSnackBar(state.message, context, isError: true);

@@ -3,9 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/colors.dart';
-import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/core/widgets/favorite_button.dart';
@@ -87,7 +85,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                       builder: (_) => BlocProvider.value(
                           value: BranchCubit.get(context),
                           child: RestaurantDetailsScreen(
-                            branchId: widget.branch.id!,
+                            branch: widget.branch,
                           ))));
             } else {
               showCustomSnackBar(tr('branch_not_available'), context);
@@ -128,18 +126,18 @@ class _RestaurantCardState extends State<RestaurantCard> {
                         const Icon(Icons.error),
                   ),
                   widget.branch.receiving == false
-                      ? ClipRRect(
-                          borderRadius: BorderRadius.circular(50),
-                          child: Container(
-                            color: Colors.black.withValues(alpha: 0.4),
-                            width: 80.w,
-                            height: 80.h,
-                            child: Center(
-                              child: StatusCard(
-                                isReceiving: widget.branch.receiving ?? true,
-                              ),
+                      ? Container(
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(50)),
+                          color: Colors.black.withValues(alpha: 0.4),
+                          width: 80.w,
+                          height: 80.h,
+                          child: Center(
+                            child: StatusCard(
+                              isReceiving: widget.branch.receiving ?? true,
                             ),
-                          ))
+                          ),
+                        )
                       : PositionedDirectional(
                           bottom: 0,
                           child: widget.branch.hasSpecialOffer ?? false
