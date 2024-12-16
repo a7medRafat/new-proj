@@ -128,8 +128,8 @@ class _RestaurantCardState extends State<RestaurantCard> {
                   widget.branch.receiving == false
                       ? Container(
                           decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(50)),
-                          color: Colors.black.withValues(alpha: 0.4),
+                              borderRadius: BorderRadius.circular(50),
+                              color: Colors.black.withValues(alpha: 0.4)),
                           width: 80.w,
                           height: 80.h,
                           child: Center(

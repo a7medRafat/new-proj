@@ -26,7 +26,7 @@ class _MenuViewState extends State<MenuView>
     with SingleTickerProviderStateMixin {
   int _selectedTab = 0;
 
-  late List<BranchMealCategoryModel> tabs;
+  List<BranchMealCategoryModel> tabs = [];
   TabController? _tabController;
   @override
   void initState() {

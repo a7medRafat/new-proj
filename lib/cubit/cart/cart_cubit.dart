@@ -167,6 +167,7 @@ class CartCubit extends Cubit<CartState> {
         var deliveryType = (data['cart']['delivery_type'] as num?)?.toInt();
         emit(state.copyWith(
             status: CartStatus.loaded,
+            errorMessage: null,
             cart: state.cart?.copyWith(deliveryTypeId: deliveryType)));
       } else {
         if (value.statusCode == 401) {
@@ -186,7 +187,9 @@ class CartCubit extends Cubit<CartState> {
 
   Future<void> applyCoupon({required CouponModel coupon}) async {
     emit(state.copyWith(
-        status: CartStatus.loaded, couponStatus: CouponStatus.loading));
+      status: CartStatus.loaded,
+      couponStatus: CouponStatus.loading,
+    ));
     final token = await UserModel.getToken;
 
     await _api
@@ -327,20 +330,24 @@ class CartCubit extends Cubit<CartState> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        emit(
-            state.copyWith(cartCounts: CartCountsModel.fromJson(data['data'])));
+        emit(state.copyWith(
+            cartCounts: CartCountsModel.fromJson(data['data']),
+            addItemStatus: AddItemStatus.initial,
+            errorMessage: null));
       } else {
         if (value.statusCode == 401) {
           UserModel.removeUserData();
         }
         emit(state.copyWith(
             errorMessage: data['message'] ?? tr('server_error'),
+            addItemStatus: AddItemStatus.initial,
             statusCode: value.statusCode));
       }
     }).catchError((e, s) {
       logger.e('error:$e message :$s');
 
-      emit(state.copyWith(errorMessage: e.toString()));
+      emit(state.copyWith(
+          errorMessage: e.toString(), addItemStatus: AddItemStatus.initial));
     });
   }
 
@@ -361,6 +368,7 @@ class CartCubit extends Cubit<CartState> {
         emit(state.copyWith(
           status: CartStatus.loaded,
           cart: cart,
+          addItemStatus: AddItemStatus.initial,
           appliedCoupon: cart?.coupon ?? CouponModel(),
           errorMessage: null,
           couponValidation: null,
@@ -373,12 +381,15 @@ class CartCubit extends Cubit<CartState> {
         emit(state.copyWith(
             status: CartStatus.error,
             errorMessage: data['message'] ?? tr('server_error'),
+            addItemStatus: AddItemStatus.initial,
             statusCode: value.statusCode));
       }
     } catch (e) {
       logger.e('error:$e.t');
-      emit(
-          state.copyWith(status: CartStatus.error, errorMessage: e.toString()));
+      emit(state.copyWith(
+          status: CartStatus.error,
+          errorMessage: e.toString(),
+          addItemStatus: AddItemStatus.initial));
     }
   }
 }

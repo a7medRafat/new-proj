@@ -195,7 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
                 spacing: 8,
                 children: [
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 8),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Column(

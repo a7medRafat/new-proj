@@ -47,7 +47,6 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
               border: Border.all(
                 color: Theme.of(context).primaryColor.withValues(alpha: 0.02),
               ),
-              // shape: BoxShape.circle,
             ),
             child: CachedNetworkImage(
               imageUrl: widget.imagePath,
