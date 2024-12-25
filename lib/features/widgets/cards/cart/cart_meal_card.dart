@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
@@ -229,7 +230,7 @@ class _CartMealCardState extends State<CartMealCard> {
                 fit: BoxFit.cover,
                 imageBuilder: (context, imageProvider) => CircleAvatar(
                   radius: 56,
-                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                  backgroundColor: ColorsManager.scaffoldBackgroundColor,
                   child: Container(
                     margin: const EdgeInsets.all(8),
                     decoration: BoxDecoration(

@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -64,7 +65,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       builder: (context, state) {
         return Scaffold(
           appBar: AppBar(
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            backgroundColor: ColorsManager.scaffoldBackgroundColor,
             title: Text(
               tr('notifications'),
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(

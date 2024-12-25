@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 
@@ -137,7 +138,7 @@ class InputFormField extends StatelessWidget {
                   decoration: InputDecoration(
                     filled: true,
                     fillColor:
-                        fillColor ?? Theme.of(context).scaffoldBackgroundColor,
+                        fillColor ?? ColorsManager.scaffoldBackgroundColor,
                     hintText: hintText,
                     labelText: above ? null : labelText,
                     hintStyle: isSearch
@@ -206,7 +207,7 @@ class InputFormField extends StatelessWidget {
                 height: height,
                 padding: const EdgeInsets.all(10.0),
                 decoration: BoxDecoration(
-                  color: fillColor ?? Theme.of(context).scaffoldBackgroundColor,
+                  color: fillColor ?? ColorsManager.scaffoldBackgroundColor,
                   borderRadius: BorderRadius.circular(
                       8), // Optional: Adjust for your design
                 ),

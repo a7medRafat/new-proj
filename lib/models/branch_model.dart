@@ -31,9 +31,6 @@ class BranchModel {
   bool? favorite;
   @JsonKey(name: 'has_special_offer')
   bool? hasSpecialOffer;
-  num? rates;
-  @JsonKey(name: 'rates_count')
-  int? ratesCount;
   @JsonKey(name: 'processing_time')
   int? processingTime;
   @JsonKey(name: 'supplier_details')
@@ -59,8 +56,6 @@ class BranchModel {
       this.hasSpecialOffer,
       this.ratedByMe,
       this.favorite,
-      this.rates,
-      this.ratesCount,
       this.processingTime,
       this.coverImages});
 

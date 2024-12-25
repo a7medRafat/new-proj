@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/const.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
@@ -49,7 +50,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   String? _savedCardCvv;
   int? _selectedCard;
   late List<CreditCard> _creditCards;
-  var logger = Logger();
+  final logger = Logger();
   int _counter = 5;
   Timer? _timer;
 
@@ -415,7 +416,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     ];
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: ColorsManager.scaffoldBackgroundColor,
         title: Text(
           '${tr('payment_ways')} ${environment == MFEnvironment.TEST ? '(test)' : ''}',
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(

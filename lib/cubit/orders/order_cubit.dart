@@ -14,7 +14,7 @@ class OrderCubit extends Cubit<OrdersStates> {
   OrderCubit(this.order) : super(OrdersInitState());
 
   final _api = DioHelper.instance;
-  var logger = Logger();
+  final logger = Logger();
   static OrderCubit get(context) => BlocProvider.of(context);
 
   OrderModel order;

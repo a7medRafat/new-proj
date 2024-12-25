@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -73,7 +74,7 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
       length: tabs.length,
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: ColorsManager.scaffoldBackgroundColor,
           title: Text(
             tr('my_reservations'),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -172,29 +173,51 @@ class _MyReservationsScreenState extends State<MyReservationsScreen> {
                     tabs: tabs,
                   ),
                   Expanded(
-                    child: state is GetReservationsLoadingState
-                        ? AppProgressBar()
-                        : cubit.reservations?.isEmpty ?? true
-                            ? Center(
-                                child: Text(
-                                  tr('no_data'),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyLarge
-                                      ?.copyWith(
+                    child: Builder(
+                      builder: (context) {
+                        if (state is GetReservationsLoadingState) {
+                          return AppProgressBar();
+                        } else if (state is GetReservationsSuccessState) {
+                          return (cubit.reservations?.isEmpty ?? true)
+                              ? Center(
+                                  child: Text(
+                                    tr('no_data'),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyLarge
+                                        ?.copyWith(
                                           fontSize: Dimensions.FONT_SIZE_LARGE,
-                                          fontWeight: FontWeight.w700),
-                                ),
-                              )
-                            : _selectedTab == 0
-                                ? TweenAnimation(
-                                    key: UniqueKey(),
-                                    child: const CurrentReservationsView(),
-                                  )
-                                : TweenAnimation(
-                                    key: UniqueKey(),
-                                    child: const HistoryReservationsView(),
+                                          fontWeight: FontWeight.w700,
+                                        ),
                                   ),
+                                )
+                              : _selectedTab == 0
+                                  ? TweenAnimation(
+                                      key: UniqueKey(),
+                                      child: const CurrentReservationsView(),
+                                    )
+                                  : TweenAnimation(
+                                      key: UniqueKey(),
+                                      child: const HistoryReservationsView(),
+                                    );
+                        } else if (state is GetReservationsErrorState) {
+                          return Center(
+                            child: Text(
+                              state.message,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge
+                                  ?.copyWith(
+                                    fontSize: Dimensions.FONT_SIZE_LARGE,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                            ),
+                          );
+                        } else {
+                          return const SizedBox.shrink();
+                        }
+                      },
+                    ),
                   ),
                 ],
               ),

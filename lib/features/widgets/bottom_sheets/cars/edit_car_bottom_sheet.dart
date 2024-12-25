@@ -343,11 +343,12 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                           ),
                           SimpleDropDown<CarColorModel>(
                             list: state.colors,
+                            isShowRequired: true,
                             labelText: tr('car_color'),
                             hintText: tr('enter_car_color'),
                             onChanged: (color) => _carColor = color,
                             value: _carColor,
-                            validator: null,
+
                             // Validator(
                             //   rules: [
                             //     RequiredRule(
@@ -539,84 +540,69 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                               ),
                             ),
                           },
-                          (_images.isEmpty &&
-                                  _uploadedImages.isEmpty &&
-                                  (_uploadedImages.length + _images.length) <=
-                                      AppConstants.MAX_IMAGES)
-                              ? InkWell(
+                          Row(
+                            children: [
+                              if ((AppConstants.MAX_IMAGES -
+                                      _images.length -
+                                      _uploadedImages.length) >
+                                  0) ...{
+                                InkWell(
                                   onTap: _putMultiImage,
                                   child: SvgPicture.asset(
                                     'add_image'.toSvg,
                                     width: 60.w,
                                     height: 48.h,
                                   ),
-                                )
-                              : Row(
-                                  children: [
-                                    if ((AppConstants.MAX_IMAGES -
-                                            _images.length -
-                                            _uploadedImages.length) >
-                                        0) ...{
-                                      InkWell(
-                                        onTap: _putMultiImage,
-                                        child: SvgPicture.asset(
-                                          'add_image'.toSvg,
-                                          width: 60.w,
-                                          height: 48.h,
-                                        ),
-                                      ),
-                                    },
-                                    const SizedBox(width: 10),
-                                    Expanded(
-                                      child: SizedBox(
-                                        height: 48.h,
-                                        child: ListView.builder(
-                                          physics:
-                                              const BouncingScrollPhysics(),
-                                          scrollDirection: Axis.horizontal,
-                                          itemCount: _images.length,
-                                          itemBuilder:
-                                              (BuildContext context, int i) {
-                                            return InkWell(
-                                              onTap: () =>
-                                                  _removeSelectedImage(i),
-                                              child: Row(
-                                                children: [
-                                                  Stack(
-                                                    children: [
-                                                      ClipRRect(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(14),
-                                                        child: Image.file(
-                                                          File(_images[i].path),
-                                                          width: 60.w,
-                                                          height: 48.h,
-                                                          fit: BoxFit.cover,
-                                                        ),
-                                                      ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .all(4),
-                                                        child: Icon(Icons.close,
-                                                            color: Theme.of(
-                                                                    context)
-                                                                .colorScheme
-                                                                .secondary),
-                                                      )
-                                                    ],
-                                                  ),
-                                                  const SizedBox(width: 6),
-                                                ],
-                                              ),
-                                            );
-                                          },
-                                        ),
-                                      ),
-                                    ),
-                                  ],
                                 ),
+                              },
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: SizedBox(
+                                  height: 48.h,
+                                  child: ListView(
+                                    physics: const BouncingScrollPhysics(),
+                                    scrollDirection: Axis.horizontal,
+                                    children: _images.map((image) {
+                                      int index = _images.indexOf(image);
+                                      return InkWell(
+                                        onTap: () =>
+                                            _removeSelectedImage(index),
+                                        child: Row(
+                                          children: [
+                                            Stack(
+                                              children: [
+                                                ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(14),
+                                                  child: Image.file(
+                                                    File(image.path),
+                                                    width: 60.w,
+                                                    height: 48.h,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                                Padding(
+                                                  padding:
+                                                      const EdgeInsets.all(4),
+                                                  child: Icon(
+                                                    Icons.close,
+                                                    color: Theme.of(context)
+                                                        .colorScheme
+                                                        .secondary,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                            const SizedBox(width: 6),
+                                          ],
+                                        ),
+                                      );
+                                    }).toList(),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                           if (_imagesNotSet && _uploadedImages.isEmpty) ...{
                             const SizedBox(height: 8),
                             Text(
@@ -626,7 +612,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                   .bodySmall
                                   ?.copyWith(
                                       fontSize: Dimensions.FONT_SIZE_SMALL,
-                                      fontWeight: FontWeight.w400),
+                                      fontWeight: FontWeight.w700),
                             ),
                           },
                           state is EditCarLoadingState

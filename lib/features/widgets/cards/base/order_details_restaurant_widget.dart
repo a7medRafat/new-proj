@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/restaurant_name.dart';
@@ -54,7 +55,7 @@ class _OrderDetailRestaurantWidgetState
                 fit: BoxFit.cover,
                 imageBuilder: (context, imageProvider) => CircleAvatar(
                   radius: 44,
-                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                  backgroundColor: ColorsManager.scaffoldBackgroundColor,
                   backgroundImage: imageProvider,
                 ),
                 progressIndicatorBuilder: (context, url, downloadProgress) =>

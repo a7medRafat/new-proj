@@ -14,7 +14,7 @@ class BranchCubit extends Cubit<BranchesStates> {
   BranchCubit() : super(BranchesInitState());
 
   final _api = DioHelper.instance;
-  var logger = Logger();
+  final logger = Logger();
   static BranchCubit get(context) => BlocProvider.of(context);
 
   Future<bool> addFavBranch(int branchId, bool isBranchfavorite) async {

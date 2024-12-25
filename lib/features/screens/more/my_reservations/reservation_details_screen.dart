@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -86,7 +87,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                 const SizedBox(width: 4),
                 Text(
                   // '06/11/2023 9.00 ${tr('am')}',
-                  DateFormat('dd/MM/y h:m a')
+                  DateFormat('dd/MM/y', 'en')
                       .format(reservation.createdAt ?? DateTime.now()),
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_DEFAULT,
@@ -151,7 +152,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
       controller: _screenshotController,
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: ColorsManager.scaffoldBackgroundColor,
           title: Text(
             tr('reservation_details'),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(

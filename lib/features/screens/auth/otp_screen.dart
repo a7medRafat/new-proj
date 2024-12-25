@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -173,7 +174,7 @@ class _OTPScreenState extends State<OTPScreen> {
                 hasTextBorderColor: Theme.of(context).colorScheme.secondary,
                 maxLength: pinLength,
                 hasError: hasError,
-                pinBoxColor: Theme.of(context).scaffoldBackgroundColor,
+                pinBoxColor: ColorsManager.scaffoldBackgroundColor,
                 pinBoxRadius: 8,
                 pinBoxBorderWidth: 1,
                 onDone: (text) {
@@ -278,7 +279,7 @@ class _OTPScreenState extends State<OTPScreen> {
                                   ? Theme.of(context)
                                       .primaryColor
                                       .withValues(alpha: 0.5)
-                                  : Theme.of(context).scaffoldBackgroundColor,
+                                  : ColorsManager.scaffoldBackgroundColor,
                               borderRadius: BorderRadius.circular(30),
                             ),
                             child: Row(

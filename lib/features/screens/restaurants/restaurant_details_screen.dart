@@ -113,8 +113,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                               height: 36,
                               margin: const EdgeInsets.all(4),
                               decoration: BoxDecoration(
-                                color:
-                                    Theme.of(context).scaffoldBackgroundColor,
+                                color: ColorsManager.scaffoldBackgroundColor,
                                 shape: BoxShape.circle,
                               ),
                               child: FavoriteButton(

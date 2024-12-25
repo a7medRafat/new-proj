@@ -39,6 +39,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
       TextEditingController();
   bool _plateCharactersNotSet = false;
   bool _imagesNotSet = false;
+  bool _carColorNotSet = false;
   int pinLength = 3;
   bool hasError = false;
   String? _carType;
@@ -86,6 +87,9 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
         if (!_imagesNotSet) {
           setState(() => _imagesNotSet = true);
         }
+      }
+      if (_carColor == null) {
+        setState(() => _carColorNotSet = true);
       }
       return;
     }
@@ -287,21 +291,27 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
 
                           SimpleDropDown<CarColorModel>(
                             list: state.colors,
+                            isShowRequired: true,
                             labelText: tr('car_color'),
                             hintText: tr('enter_car_color'),
                             onChanged: (color) {
+                              setState(() => _carColorNotSet = false);
                               _carColor = color;
                             },
-
-                            //  validator: null,
-                            validator: Validator(
-                              rules: [
-                                RequiredRule(
-                                    validationMessage:
-                                        tr('car_color_validation')),
-                              ],
-                            ).call,
                           ),
+
+                          if (_carColorNotSet) ...{
+                            const SizedBox(height: 8),
+                            Text(
+                              tr('car_color_validation'),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_SMALL,
+                                      fontWeight: FontWeight.w700),
+                            ),
+                          },
 
                           const SizedBox(height: 12),
                           Row(
@@ -442,9 +452,8 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                 )
                               : Row(
                                   children: [
-                                    if (_images.isNotEmpty &&
-                                        _images.length <=
-                                            AppConstants.MAX_IMAGES) ...{
+                                    if (_images.length <
+                                        AppConstants.MAX_IMAGES) ...{
                                       InkWell(
                                         onTap: _putMultiImage,
                                         child: SvgPicture.asset(
@@ -458,16 +467,15 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                     Expanded(
                                       child: SizedBox(
                                         height: 48.h,
-                                        child: ListView.builder(
+                                        child: ListView(
                                           physics:
                                               const BouncingScrollPhysics(),
                                           scrollDirection: Axis.horizontal,
-                                          itemCount: _images.length,
-                                          itemBuilder:
-                                              (BuildContext context, int i) {
+                                          children: _images.map((image) {
+                                            int index = _images.indexOf(image);
                                             return InkWell(
                                               onTap: () =>
-                                                  _removeSelectedImage(i),
+                                                  _removeSelectedImage(index),
                                               child: Row(
                                                 children: [
                                                   const SizedBox(width: 7),
@@ -478,7 +486,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                                             BorderRadius
                                                                 .circular(14),
                                                         child: Image.file(
-                                                          File(_images[i].path),
+                                                          File(image.path),
                                                           width: 60.w,
                                                           height: 48.h,
                                                           fit: BoxFit.cover,
@@ -488,19 +496,21 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                                         padding:
                                                             const EdgeInsets
                                                                 .all(4),
-                                                        child: Icon(Icons.close,
-                                                            color: Theme.of(
-                                                                    context)
-                                                                .colorScheme
-                                                                .secondary),
-                                                      )
+                                                        child: Icon(
+                                                          Icons.close,
+                                                          color:
+                                                              Theme.of(context)
+                                                                  .colorScheme
+                                                                  .secondary,
+                                                        ),
+                                                      ),
                                                     ],
                                                   ),
                                                   const SizedBox(width: 7),
                                                 ],
                                               ),
                                             );
-                                          },
+                                          }).toList(),
                                         ),
                                       ),
                                     ),
@@ -516,7 +526,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                   .bodySmall
                                   ?.copyWith(
                                       fontSize: Dimensions.FONT_SIZE_SMALL,
-                                      fontWeight: FontWeight.w400),
+                                      fontWeight: FontWeight.w700),
                             ),
                           },
                           const SizedBox(height: 20),

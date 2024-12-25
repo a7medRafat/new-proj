@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
@@ -31,7 +32,7 @@ class _FaqsScreenState extends State<FaqsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: ColorsManager.scaffoldBackgroundColor,
         title: Text(
           tr('faqs'),
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(

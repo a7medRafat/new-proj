@@ -17,7 +17,7 @@ class CartCubit extends Cubit<CartState> {
   CartCubit() : super(CartState(status: CartStatus.initial));
 
   final _api = DioHelper.instance;
-  var logger = Logger();
+  final logger = Logger();
   static CartCubit get(context) => BlocProvider.of(context);
 
   // CartCountsModel? cartCounts;

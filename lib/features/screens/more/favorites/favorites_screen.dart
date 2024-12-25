@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
@@ -66,7 +67,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       length: tabs.length,
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: ColorsManager.scaffoldBackgroundColor,
           title: Text(
             tr('favorites'),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(

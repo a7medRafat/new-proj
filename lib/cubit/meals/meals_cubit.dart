@@ -15,7 +15,7 @@ class MealsCubit extends Cubit<MealsStates> {
   MealsCubit() : super(MealsInitState());
 
   final _api = DioHelper.instance;
-  var logger = Logger();
+  final logger = Logger();
   static MealsCubit get(context) => BlocProvider.of(context);
 
   // List<BranchMealCategoryModel>? mealCategories;

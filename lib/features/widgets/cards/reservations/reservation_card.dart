@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/cubit/reservations/reservation_cubit.dart';
 import 'package:jai/features/screens/more/my_reservations/reservation_details_screen.dart';
@@ -60,8 +61,7 @@ class ReservationCard extends StatelessWidget {
                     fit: BoxFit.cover,
                     imageBuilder: (context, imageProvider) => CircleAvatar(
                       radius: 56,
-                      backgroundColor:
-                          Theme.of(context).scaffoldBackgroundColor,
+                      backgroundColor: ColorsManager.scaffoldBackgroundColor,
                       child: Container(
                         margin: const EdgeInsets.all(8),
                         decoration: BoxDecoration(

@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -94,7 +95,7 @@ class _CartScreenState extends State<CartScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: ColorsManager.scaffoldBackgroundColor,
         title: Text(
           tr('shopping_cart'),
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -184,17 +185,20 @@ class _CartScreenState extends State<CartScreen> {
               _autoValidate = false;
             }
           },
-          buildWhen: (previous, current) {
-            return previous.status != current.status ||
-                previous.couponStatus != current.couponStatus ||
-                previous.addItemStatus != current.addItemStatus ||
-                previous.deleteCouponStatus != current.deleteCouponStatus ||
-                previous.cart != current.cart;
-          },
           builder: (context, state) {
             if (state.isLoading) {
               return Center(
                 child: const AppProgressBar(),
+              );
+            } else if (state.isError) {
+              return Center(
+                child: Text(
+                  state.errorMessage.toString(),
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
               );
             }
             List<CartDetails> meals = state.cart?.details ?? [];
@@ -269,12 +273,11 @@ class _CartScreenState extends State<CartScreen> {
                                     }
                                   },
                                   onDelete: (id) {
-                                    // Remove the meal from the list and update state
                                     setState(() {
                                       meals
                                           .removeWhere((meal) => meal.id == id);
                                     });
-                                    // Delete from cart
+
                                     cubit.deleteCartItem(itemId: id);
                                   },
                                   cartDetails:

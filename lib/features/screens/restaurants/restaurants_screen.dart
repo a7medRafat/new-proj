@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -19,6 +20,7 @@ import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/features/widgets/icon_buttons/floating_button.dart';
 import 'package:jai/models/branch_model.dart';
+import 'package:jai/models/filter_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class RestaurantsScreen extends StatefulWidget {
@@ -27,12 +29,14 @@ class RestaurantsScreen extends StatefulWidget {
       this.specialOffers = false,
       this.allTypesOfBranches = false,
       this.fromFilter = false,
-      this.selectedTab});
+      this.selectedTab,
+      required this.filterModel});
 
   final bool specialOffers;
   final bool allTypesOfBranches;
   final int? selectedTab;
   final bool fromFilter;
+  final FilterModel? filterModel;
 
   @override
   State<RestaurantsScreen> createState() => _RestaurantsScreenState();
@@ -76,8 +80,11 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
 
     if (widget.specialOffers) {
       branchesCubit.getSpecialOfferBranches(location: location);
-    } else if (widget.allTypesOfBranches) {
-      branchesCubit.getAllBranches(location: location);
+    } else if (widget.allTypesOfBranches || widget.fromFilter) {
+      branchesCubit.getAllBranches(
+          isFilter: widget.fromFilter,
+          filterModel: widget.filterModel,
+          location: location);
     } else {
       branchesCubit.getBranches(location: location);
     }
@@ -102,7 +109,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
       length: _tabs.length,
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: ColorsManager.scaffoldBackgroundColor,
           title: Text(
             widget.specialOffers ? tr('special_offers') : tr('stores'),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(

@@ -86,8 +86,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
     await branchesCubit.getBranches(location: locationCubit.selectedLocation);
     await ordersCubit.getOrders(isLastOrders: true);
-    // await branchesCubit.getSpecialOfferBranches(
-    //     location: locationCubit.selectedLocation);
     _refreshController.refreshCompleted();
   }
 
@@ -504,6 +502,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
                                                             const RestaurantsScreen(
+                                                                filterModel:
+                                                                    null,
                                                                 allTypesOfBranches:
                                                                     true,
                                                                 selectedTab:
@@ -519,7 +519,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     context,
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
-                                                            const RestaurantsScreen(
+                                                            RestaurantsScreen(
+                                                                filterModel:
+                                                                    null,
                                                                 allTypesOfBranches:
                                                                     true,
                                                                 selectedTab:
@@ -537,6 +539,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
                                                             const RestaurantsScreen(
+                                                                filterModel:
+                                                                    null,
                                                                 allTypesOfBranches:
                                                                     true,
                                                                 selectedTab:
@@ -553,6 +557,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
                                                             const RestaurantsScreen(
+                                                                filterModel:
+                                                                    null,
                                                                 allTypesOfBranches:
                                                                     true,
                                                                 selectedTab:
@@ -586,6 +592,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                               CupertinoPageRoute(
                                                   builder: (_) =>
                                                       const RestaurantsScreen(
+                                                          filterModel: null,
                                                           specialOffers:
                                                               true))),
                                           title: tr('special_offers'),
@@ -627,7 +634,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                               context,
                                               CupertinoPageRoute(
                                                   builder: (_) =>
-                                                      const RestaurantsScreen())),
+                                                      const RestaurantsScreen(
+                                                        filterModel: null,
+                                                      ))),
                                           title: tr('stores'),
                                         ),
                                       ),

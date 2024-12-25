@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -74,7 +75,7 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
       length: tabs.length,
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: ColorsManager.scaffoldBackgroundColor,
           title: Text(
             tr('my_orders'),
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -176,22 +177,26 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                       tabs: tabs,
                     ),
                     Expanded(
-                      child: state is GetOrdersLoadingState
-                          ? AppProgressBar()
-                          : cubit.orders?.isEmpty ?? true
-                              ? Center(
-                                  child: Text(
-                                    tr('no_data'),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodyLarge
-                                        ?.copyWith(
-                                            fontSize:
-                                                Dimensions.FONT_SIZE_LARGE,
-                                            fontWeight: FontWeight.w700),
-                                  ),
-                                )
-                              : _selectedTab == 0
+                      child: Builder(
+                        builder: (context) {
+                          if (state is GetOrdersLoadingState) {
+                            return AppProgressBar();
+                          } else if (state is GetOrdersSuccessState) {
+                            if (cubit.orders?.isEmpty ?? true) {
+                              return Center(
+                                child: Text(
+                                  tr('no_data'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_LARGE,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                ),
+                              );
+                            } else {
+                              return _selectedTab == 0
                                   ? TweenAnimation(
                                       key: ValueKey(_selectedTab),
                                       child: const CurrentOrdersView(),
@@ -199,8 +204,27 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                                   : TweenAnimation(
                                       key: ValueKey(_selectedTab),
                                       child: const HistoryOrdersView(),
+                                    );
+                            }
+                          } else if (state is GetOrdersErrorState) {
+                            return Center(
+                              child: Text(
+                                state.message,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge
+                                    ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                                      fontWeight: FontWeight.w700,
                                     ),
-                    ),
+                              ),
+                            );
+                          } else {
+                            return SizedBox.shrink();
+                          }
+                        },
+                      ),
+                    )
                   ],
                 ),
               );

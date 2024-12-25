@@ -4,6 +4,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/branch_model.dart';
+import 'package:jai/models/filter_model.dart';
 import 'package:jai/models/user_model.dart';
 import 'package:logger/logger.dart';
 
@@ -17,7 +18,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
   final _api = DioHelper.instance;
 
   static BranchesCubit get(context) => BlocProvider.of(context);
-  var logger = Logger();
+  final logger = Logger();
 
   List<BranchModel>? branches;
   List<BranchModel>? specialOfferBranches;
@@ -119,7 +120,8 @@ class BranchesCubit extends Cubit<BranchesStates> {
               branchData.map((branch) => BranchModel.fromJson(branch)).toList();
         } else {
           specialOfferBranches = branchData
-              .where((branch) => branch['has_special_offer'])
+              .where((branch) =>
+                  branch['has_special_offer'] && branch['receiving'])
               .map((branch) => BranchModel.fromJson(branch))
               .toList();
 
@@ -149,9 +151,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
   Future<void> getAllBranches(
       {bool isFilter = false,
       LatLng? location,
-      double? rates,
-      int? radius,
-      List<int>? categories}) async {
+      FilterModel? filterModel}) async {
     emit(GetBranchesLoadingState());
     final token = await UserModel.getToken;
     if (isFilter) {
@@ -166,9 +166,11 @@ class BranchesCubit extends Cubit<BranchesStates> {
       query: {
         'address_lat': location?.latitude,
         'address_long': location?.longitude,
-        if (rates != null && rates != 0) 'rate': rates,
-        'radius': radius,
-        if (categories?.isNotEmpty ?? false) 'categories[]': categories,
+        if (filterModel?.rates != null && filterModel?.rates != 0)
+          'rate': filterModel?.rates,
+        'radius': filterModel?.radius,
+        if (filterModel?.categories.isNotEmpty ?? false)
+          'categories[]': filterModel?.categories,
       },
       token: token,
     )

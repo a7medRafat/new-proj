@@ -8,6 +8,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:jai/core/const.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -36,7 +37,6 @@ class FavoriteDestinationsScreen extends StatefulWidget {
 class _FavoriteDestinationsScreenState
     extends State<FavoriteDestinationsScreen> {
   final TextEditingController _fromController = TextEditingController();
-  bool _fromFocus = false;
   bool _fromFav = false;
   String? _location;
   bool _isLoading = true;
@@ -120,7 +120,7 @@ class _FavoriteDestinationsScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: ColorsManager.scaffoldBackgroundColor,
         title: Text(
           tr('your_location'),
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -165,149 +165,135 @@ class _FavoriteDestinationsScreenState
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            FocusScope(
-                              child: Focus(
-                                onFocusChange: (focus) =>
-                                    setState(() => _fromFocus = focus),
-                                child: GooglePlaceAutoCompleteTextField(
-                                  textEditingController: _fromController,
-                                  boxDecoration:
-                                      const BoxDecoration(border: null),
-                                  googleAPIKey: mapKey,
-                                  inputDecoration: InputDecoration(
-                                    filled: true,
-                                    fillColor: Theme.of(context)
-                                        .scaffoldBackgroundColor,
-                                    hintText: tr('starting_point'),
-                                    prefixIcon: Padding(
-                                      padding: const EdgeInsets.all(24),
-                                      child: SvgPicture.asset(
-                                        'green_dot'.toSvg,
-                                        height: 6,
-                                        width: 6,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                    suffixIcon: InkWell(
-                                      onTap: isBlank(_fromController.text)
-                                          ? null
-                                          : () async {
-                                              bool fav = _fromFav;
-                                              if (!fav) {
-                                                fav =
-                                                    await showModalBottomSheet(
-                                                          context: context,
-                                                          backgroundColor:
-                                                              Colors
-                                                                  .transparent,
-                                                          isScrollControlled:
-                                                              true,
-                                                          useSafeArea: true,
-                                                          builder: (builder) =>
-                                                              AddfavoriteLocationBottomSheet(
-                                                            name:
-                                                                _fromController
-                                                                    .text,
-                                                            lat: _startLocation
-                                                                    ?.latitude
-                                                                    .toString() ??
-                                                                '0',
-                                                            long: _startLocation
-                                                                    ?.longitude
-                                                                    .toString() ??
-                                                                '0',
-                                                          ),
-                                                        ) ??
-                                                        false;
-                                              }
-                                              _fromFav = fav;
-                                              setState(() {});
-                                            },
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(16),
-                                        child: CustomAnimatedSwitcher(
-                                          asset: _fromFav
-                                              ? SvgPicture.asset(
-                                                  'fav_location_filled'.toSvg,
-                                                  height: 16,
-                                                  width: 16,
-                                                  key: const ValueKey('icon1'),
-                                                  fit: BoxFit.cover,
-                                                )
-                                              : SvgPicture.asset(
-                                                  'fav_location'.toSvg,
-                                                  key: const ValueKey('icon2'),
-                                                ),
-                                        ),
-                                      ),
-                                    ),
-                                    disabledBorder: OutlineInputBorder(
-                                      borderSide: BorderSide(
-                                          color: Theme.of(context)
-                                              .primaryColor
-                                              .withValues(alpha: 0.4)),
-                                      borderRadius: BorderRadius.circular(40),
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderSide: BorderSide(
-                                          color: Theme.of(context)
-                                              .primaryColor
-                                              .withValues(alpha: 0.4)),
-                                      borderRadius: BorderRadius.circular(40),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderSide: BorderSide(
-                                          color: Theme.of(context)
-                                              .primaryColor
-                                              .withValues(alpha: 0.4)),
-                                      borderRadius: BorderRadius.circular(40),
-                                    ),
-                                    border: OutlineInputBorder(
-                                      borderSide: BorderSide(
-                                          color: Theme.of(context)
-                                              .primaryColor
-                                              .withValues(alpha: 0.4)),
-                                      borderRadius: BorderRadius.circular(40),
+                            GooglePlaceAutoCompleteTextField(
+                              textEditingController: _fromController,
+                              boxDecoration: const BoxDecoration(border: null),
+                              googleAPIKey: mapKey,
+                              inputDecoration: InputDecoration(
+                                filled: true,
+                                fillColor:
+                                    ColorsManager.scaffoldBackgroundColor,
+                                hintText: tr('starting_point'),
+                                prefixIcon: Padding(
+                                  padding: const EdgeInsets.all(24),
+                                  child: SvgPicture.asset(
+                                    'green_dot'.toSvg,
+                                    height: 6,
+                                    width: 6,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                                suffixIcon: InkWell(
+                                  onTap: isBlank(_fromController.text)
+                                      ? null
+                                      : () async {
+                                          bool fav = _fromFav;
+                                          if (!fav) {
+                                            fav = await showModalBottomSheet(
+                                                  context: context,
+                                                  backgroundColor:
+                                                      Colors.transparent,
+                                                  isScrollControlled: true,
+                                                  useSafeArea: true,
+                                                  builder: (builder) =>
+                                                      AddfavoriteLocationBottomSheet(
+                                                    name: _fromController.text,
+                                                    lat: _startLocation
+                                                            ?.latitude
+                                                            .toString() ??
+                                                        '0',
+                                                    long: _startLocation
+                                                            ?.longitude
+                                                            .toString() ??
+                                                        '0',
+                                                  ),
+                                                ) ??
+                                                false;
+                                          }
+                                          _fromFav = fav;
+                                          setState(() {});
+                                        },
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(16),
+                                    child: CustomAnimatedSwitcher(
+                                      asset: _fromFav
+                                          ? SvgPicture.asset(
+                                              'fav_location_filled'.toSvg,
+                                              height: 16,
+                                              width: 16,
+                                              key: const ValueKey('icon1'),
+                                              fit: BoxFit.cover,
+                                            )
+                                          : SvgPicture.asset(
+                                              'fav_location'.toSvg,
+                                              key: const ValueKey('icon2'),
+                                            ),
                                     ),
                                   ),
-                                  debounceTime: 800,
-                                  countries: const ['sa', 'eg'],
-                                  isLatLngRequired: true,
-                                  getPlaceDetailWithLatLng:
-                                      (Prediction prediction) {
-                                    _getLocation(
-                                        searchedLocation: LatLng(
-                                            double.parse(prediction.lat!),
-                                            double.parse(prediction.lng!)));
-                                  },
-                                  itemClick: (Prediction prediction) {
-                                    _fromController.text =
-                                        prediction.description!;
-                                    _fromController.selection =
-                                        TextSelection.fromPosition(TextPosition(
-                                            offset: prediction
-                                                .description!.length));
-                                  },
-                                  itemBuilder:
-                                      (context, index, Prediction prediction) {
-                                    return Container(
-                                      padding: const EdgeInsets.all(10),
-                                      child: Row(
-                                        children: [
-                                          SvgPicture.asset(
-                                              'location_icon'.toSvg),
-                                          const SizedBox(width: 7),
-                                          Expanded(
-                                              child: Text(
-                                                  prediction.description ?? ""))
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                  seperatedBuilder: const Divider(),
-                                  isCrossBtnShown: false,
+                                ),
+                                disabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context)
+                                          .primaryColor
+                                          .withValues(alpha: 0.4)),
+                                  borderRadius: BorderRadius.circular(40),
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context)
+                                          .primaryColor
+                                          .withValues(alpha: 0.4)),
+                                  borderRadius: BorderRadius.circular(40),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context)
+                                          .primaryColor
+                                          .withValues(alpha: 0.4)),
+                                  borderRadius: BorderRadius.circular(40),
+                                ),
+                                border: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context)
+                                          .primaryColor
+                                          .withValues(alpha: 0.4)),
+                                  borderRadius: BorderRadius.circular(40),
                                 ),
                               ),
+                              debounceTime: 800,
+                              countries: const ['sa', 'eg'],
+                              isLatLngRequired: true,
+                              getPlaceDetailWithLatLng:
+                                  (Prediction prediction) {
+                                _getLocation(
+                                    searchedLocation: LatLng(
+                                        double.parse(prediction.lat!),
+                                        double.parse(prediction.lng!)));
+                              },
+                              itemClick: (Prediction prediction) {
+                                _fromController.text = prediction.description!;
+                                _fromController.selection =
+                                    TextSelection.fromPosition(TextPosition(
+                                        offset:
+                                            prediction.description!.length));
+                              },
+                              itemBuilder:
+                                  (context, index, Prediction prediction) {
+                                return Container(
+                                  padding: const EdgeInsets.all(10),
+                                  child: Row(
+                                    children: [
+                                      SvgPicture.asset('location_icon'.toSvg),
+                                      const SizedBox(width: 7),
+                                      Expanded(
+                                          child: Text(
+                                              prediction.description ?? ""))
+                                    ],
+                                  ),
+                                );
+                              },
+                              seperatedBuilder: const Divider(),
+                              isCrossBtnShown: false,
                             ),
                             TweenAnimation(
                               child: Column(

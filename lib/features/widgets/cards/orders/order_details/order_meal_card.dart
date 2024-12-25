@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/models/cart_details_model.dart';
@@ -49,13 +50,13 @@ class OrderMealCard extends StatelessWidget {
           height: 70.h,
           imageBuilder: (context, imageProvider) => CircleAvatar(
             radius: 35,
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            backgroundColor: ColorsManager.scaffoldBackgroundColor,
             backgroundImage: imageProvider,
           ),
           placeholder: (context, url) => AppProgressBar(),
           errorWidget: (context, url, error) => CircleAvatar(
             radius: 35,
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            backgroundColor: ColorsManager.scaffoldBackgroundColor,
             child: const Icon(Icons.error, size: 24),
           ),
         ),

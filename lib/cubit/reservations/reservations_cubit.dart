@@ -15,7 +15,7 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
   ReservationsCubit() : super(ReservationsInitState());
 
   final _api = DioHelper.instance;
-  var logger = Logger();
+  final logger = Logger();
   static ReservationsCubit get(context) => BlocProvider.of(context);
 
   List<ReservationModel>? reservations;

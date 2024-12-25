@@ -21,7 +21,7 @@ class GeneralCubit extends Cubit<GeneralStates> {
   final _api = DioHelper.instance;
 
   static GeneralCubit get(context) => BlocProvider.of(context);
-  var logger = Logger();
+  final logger = Logger();
   List<GeneralModel>? generalsData;
   List<FaqModel>? faqs;
 

@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
@@ -133,7 +134,7 @@ class ReorderCard extends StatelessWidget {
               fit: BoxFit.cover,
               imageBuilder: (context, imageProvider) => CircleAvatar(
                 radius: 42,
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                backgroundColor: ColorsManager.scaffoldBackgroundColor,
                 child: Container(
                   margin: const EdgeInsets.all(6),
                   decoration: BoxDecoration(

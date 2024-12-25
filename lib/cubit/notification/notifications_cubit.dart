@@ -20,7 +20,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
   // List<NotificationModel>? notifications;
 
-  var logger = Logger();
+  final logger = Logger();
 
   Future<void> getNotifications() async {
     emit(state.copyWith(status: NotificationsStatus.loading));

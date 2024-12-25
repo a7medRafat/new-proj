@@ -38,10 +38,14 @@ class _SignupScreenState extends State<SignupScreen> {
   bool _isTermsChecked = false; // Terms And Condition Checkbox state
   bool _checkboxError = false; // Terms And Condition Checkbox validation error
   GeneralModel? _gender;
+  bool _genderNotSet = false;
 
   _submit() async {
     if (!_formKey.currentState!.validate()) {
       if (!_autoValidate) setState(() => _autoValidate = true);
+      if (_gender == null) {
+        setState(() => _genderNotSet = true);
+      }
       return;
     }
     if (!_isTermsChecked) {
@@ -225,20 +229,26 @@ class _SignupScreenState extends State<SignupScreen> {
                         return const AppProgressBar();
                       }
                       return SimpleDropDown<GeneralModel>(
-                        list: context.read<GeneralCubit>().generalsData,
-                        labelText: tr('gender'),
-                        hintText: tr('select_gender'),
-                        onChanged: (gender) => _gender = gender,
-                        //  validator: null,
-                        validator: Validator(
-                          rules: [
-                            RequiredRule(
-                                validationMessage: tr('gender_validation')),
-                          ],
-                        ).call,
-                      );
+                          list: context.read<GeneralCubit>().generalsData,
+                          labelText: tr('gender'),
+                          hintText: tr('select_gender'),
+                          onChanged: (gender) {
+                            setState(() => _genderNotSet = false);
+                            _gender = gender;
+                          }
+                          //  validator: null,
+                          );
                     },
                   ),
+                  if (_genderNotSet) ...{
+                    const SizedBox(height: 8),
+                    Text(
+                      tr('gender_validation'),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_SMALL,
+                          fontWeight: FontWeight.w700),
+                    ),
+                  },
                   const SizedBox(height: 16),
                   Row(
                     children: [

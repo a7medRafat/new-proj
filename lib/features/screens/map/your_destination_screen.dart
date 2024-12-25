@@ -7,6 +7,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:jai/core/const.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -119,7 +120,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: ColorsManager.scaffoldBackgroundColor,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -183,7 +184,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                 inputDecoration: InputDecoration(
                                   filled: true,
                                   fillColor:
-                                      Theme.of(context).scaffoldBackgroundColor,
+                                      ColorsManager.scaffoldBackgroundColor,
                                   hintText: tr('starting_point'),
                                   prefixIcon: Padding(
                                     padding: const EdgeInsets.all(24),
@@ -329,7 +330,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                 inputDecoration: InputDecoration(
                                   filled: true,
                                   fillColor:
-                                      Theme.of(context).scaffoldBackgroundColor,
+                                      ColorsManager.scaffoldBackgroundColor,
                                   hintText: tr('arrival_point'),
                                   prefixIcon: Padding(
                                     padding: const EdgeInsets.all(24),

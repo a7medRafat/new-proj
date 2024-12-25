@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/meals/meal_cubit.dart';
@@ -138,7 +139,7 @@ class MealCard extends StatelessWidget {
             fit: BoxFit.cover,
             imageBuilder: (context, imageProvider) => CircleAvatar(
               radius: 56,
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+              backgroundColor: ColorsManager.scaffoldBackgroundColor,
               child: Container(
                 margin: const EdgeInsets.all(8),
                 decoration: BoxDecoration(

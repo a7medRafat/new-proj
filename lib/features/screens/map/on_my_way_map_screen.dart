@@ -41,7 +41,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   late Uint8List _startLocationMarkerIcon;
   late Uint8List _endLocationMarkerIcon;
 
-  var logger = Logger();
+  final logger = Logger();
   bool _isLoading = false;
   bool _navigationMode = false;
   LatLng? _currentLocation;

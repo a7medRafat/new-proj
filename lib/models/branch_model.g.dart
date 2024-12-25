@@ -25,8 +25,6 @@ BranchModel _$BranchModelFromJson(Map<String, dynamic> json) => BranchModel(
       hasSpecialOffer: json['has_special_offer'] as bool?,
       ratedByMe: json['rated_by_me'] as bool?,
       favorite: json['favourite'] as bool?,
-      rates: json['rates'] as num?,
-      ratesCount: (json['rates_count'] as num?)?.toInt(),
       processingTime: (json['processing_time'] as num?)?.toInt(),
       coverImages: (json['cover_images'] as List<dynamic>?)
           ?.map((e) => ImageModel.fromJson(e as Map<String, dynamic>))
@@ -56,8 +54,6 @@ Map<String, dynamic> _$BranchModelToJson(BranchModel instance) =>
       'proposedShare': instance.proposedShare,
       'favourite': instance.favorite,
       'has_special_offer': instance.hasSpecialOffer,
-      'rates': instance.rates,
-      'rates_count': instance.ratesCount,
       'processing_time': instance.processingTime,
       'supplier_details': instance.supplierDetails,
       'cover_images': instance.coverImages,

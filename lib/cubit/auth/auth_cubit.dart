@@ -17,7 +17,7 @@ class AuthCubit extends Cubit<AuthStates> {
   final _api = DioHelper.instance;
 
   static AuthCubit get(context) => BlocProvider.of(context);
-  var logger = Logger();
+  final logger = Logger();
   UserModel? currentUser;
 
   Future<String?> getFCMToken() async {

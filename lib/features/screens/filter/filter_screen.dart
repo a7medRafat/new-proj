@@ -1,18 +1,18 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
-import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/general/general_states.dart';
-import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurants_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/filter/filter_type_selector.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:jai/models/filter_model.dart';
 
 class FilterScreen extends StatefulWidget {
   const FilterScreen({super.key, this.fromBranches = false});
@@ -44,7 +44,7 @@ class _FilterScreenState extends State<FilterScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: ColorsManager.scaffoldBackgroundColor,
         title: Text(
           tr('filter'),
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -265,35 +265,27 @@ class _FilterScreenState extends State<FilterScreen> {
                             Expanded(
                               child: CustomButton(
                                 onTap: () {
-                                  final branchCubit =
-                                      BranchesCubit.get(context);
-                                  final locationCubit =
-                                      LocationCubit.get(context);
-
-                                  branchCubit.getAllBranches(
-                                      isFilter: true,
-                                      location: locationCubit.selectedLocation,
-                                      radius: _distanceValue,
-                                      rates: _rating,
-                                      categories: _types);
-
-                                  Navigator.pop(context);
-
-                                  if (!widget.fromBranches) {
-                                    Navigator.push(
-                                        context,
-                                        CupertinoPageRoute(
-                                            builder: (_) =>
-                                                const RestaurantsScreen(
-                                                    fromFilter: true)));
-                                  } else {
-                                    Navigator.pushReplacement(
-                                        context,
-                                        CupertinoPageRoute(
-                                            builder: (_) =>
-                                                const RestaurantsScreen(
-                                                    fromFilter: true)));
-                                  }
+                                  // if (!widget.fromBranches) {
+                                  //   Navigator.push(
+                                  //       context,
+                                  //       CupertinoPageRoute(
+                                  //           builder: (_) => RestaurantsScreen(
+                                  //               filterModel: FilterModel(
+                                  //                   rates: _rating,
+                                  //                   radius: _rating,
+                                  //                   categories: _types),
+                                  //               fromFilter: true)));
+                                  // } else {
+                                  Navigator.pushReplacement(
+                                      context,
+                                      CupertinoPageRoute(
+                                          builder: (_) => RestaurantsScreen(
+                                              filterModel: FilterModel(
+                                                  rates: _rating,
+                                                  radius: _rating,
+                                                  categories: _types),
+                                              fromFilter: true)));
+                                  // }
                                 },
                                 title: tr('apply'),
                               ),

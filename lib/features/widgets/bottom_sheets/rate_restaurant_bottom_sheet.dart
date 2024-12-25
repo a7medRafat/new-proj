@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -140,7 +141,7 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
                           child: CustomButton(
                             onTap: () => Navigator.pop(context),
                             title: tr('not_now'),
-                            color: Theme.of(context).scaffoldBackgroundColor,
+                            color: ColorsManager.scaffoldBackgroundColor,
                             textStyle: Theme.of(context)
                                 .textTheme
                                 .bodyLarge

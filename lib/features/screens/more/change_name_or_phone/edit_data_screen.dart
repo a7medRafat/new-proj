@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -76,13 +77,11 @@ class _EditDataScreenState extends State<EditDataScreen> {
     }
   }
 
-  _initData() {}
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: ColorsManager.scaffoldBackgroundColor,
         title: Text(
           tr('edit_profile'),
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -251,7 +250,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                   hintText: tr('select_gender'),
                                   onChanged: (gender) => _gender = gender,
                                   value: _gender,
-                                  validator: null,
+                                  // validator: null,
                                   // validator: Validator(
                                   //   rules: [
                                   //     RequiredRule(

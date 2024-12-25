@@ -14,7 +14,7 @@ class favoriteLocationsCubit extends Cubit<FavoriteLocationsStates> {
   favoriteLocationsCubit() : super(favoriteLocationsInitState());
 
   final _api = DioHelper.instance;
-  var logger = Logger();
+  final logger = Logger();
   static favoriteLocationsCubit get(context) => BlocProvider.of(context);
 
   List<FavoriteLocationModel>? favoriteLocations;
