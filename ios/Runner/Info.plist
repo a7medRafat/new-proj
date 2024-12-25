@@ -48,6 +48,8 @@
 	<string>This app needs access to location to show near restaurants and to locate your position on map when adding address</string>
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>This app needs access to location when in the background.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>This app needs access to microphone to record in search.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>This app needs access to location when open.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
