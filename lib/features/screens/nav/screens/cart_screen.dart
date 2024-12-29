@@ -321,10 +321,6 @@ class _CartScreenState extends State<CartScreen> {
                                 Expanded(
                                   child: ReceiveTypeSelector(
                                     onTap: () async {
-                                      if (state.cart?.deliveryTypeId == 2) {
-                                        return;
-                                      }
-
                                       _carSelected = await Navigator.push(
                                           context,
                                           CupertinoPageRoute(
@@ -332,14 +328,14 @@ class _CartScreenState extends State<CartScreen> {
                                                   const MyCarsScreen(
                                                       selector: true)));
                                       if (_carSelected == null) {
-                                        state.cart?.deliveryTypeId = 0;
+                                        state.cart?.deliveryTypeId = 1;
                                         return;
                                       }
                                       cubit.updateDeliveryType(
                                           deliveryType: 2,
                                           carId: _carSelected?.id!,
                                           cartId: state.cart?.id);
-                                      setState(() {});
+                                      // setState(() {});
                                     },
                                     title: _carSelected != null ||
                                             state.cart?.car != null
