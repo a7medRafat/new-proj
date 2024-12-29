@@ -30,8 +30,8 @@ class AddfavoriteLocationBottomSheet extends StatefulWidget {
 class _AddfavoriteLocationBottomSheetState
     extends State<AddfavoriteLocationBottomSheet> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController _locationNameController = TextEditingController();
   bool _autoValidate = false;
-  String? _locationName;
 
   _submit() async {
     if (!_formKey.currentState!.validate()) {
@@ -44,7 +44,7 @@ class _AddfavoriteLocationBottomSheetState
 
     final favoriteLocationsCubit cubit = favoriteLocationsCubit.get(context);
 
-    cubit.addFavLocation(_locationName ?? '', widget.lat, widget.long);
+    cubit.addFavLocation(_locationNameController.text, widget.lat, widget.long);
   }
 
   @override
@@ -125,13 +125,12 @@ class _AddfavoriteLocationBottomSheetState
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         InputFormField(
+                          controller: _locationNameController,
                           above: true,
                           isShowRequired: true,
                           // readOnly: _isLoading,
                           labelText: tr('name'),
                           hintText: tr('enter_location_name'),
-                          onSaved: (locationName) =>
-                              _locationName = locationName,
                           validator: Validator(
                             rules: [
                               RequiredRule(

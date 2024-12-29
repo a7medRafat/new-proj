@@ -157,12 +157,12 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        var index = state.notifications
-            ?.indexWhere((notification) => notification.id == notificationId);
-        var newNotifications = [...state.notifications!];
-        if (index != null) {
-          newNotifications[index].read = true;
-        }
+        final newNotifications = state.notifications!.map((notification) {
+          if (notification.id == notificationId) {
+            return notification.copyWith(read: true);
+          }
+          return notification;
+        }).toList();
         bool unreadMessages = newNotifications
             .any((notification) => !(notification.read == true));
         emit(state.copyWith(

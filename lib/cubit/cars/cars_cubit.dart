@@ -18,7 +18,7 @@ class CarsCubit extends Cubit<CarsStates> {
 
   final _api = DioHelper.instance;
   final logger = Logger();
-  static CarsCubit get(context) => BlocProvider.of(context);
+  // static CarsCubit get(context) => BlocProvider.of(context);
 
   List<CarModel>? cars;
   List<CarColorModel>? colorList = [];

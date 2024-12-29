@@ -72,6 +72,9 @@ class NotificationCard extends StatelessWidget {
       ),
       child: InkWell(
         onTap: () async {
+          if (notification?.read == false) {
+            onUpdate();
+          }
           switch (notification?.type) {
             case 1:
               Navigator.push(
@@ -112,9 +115,6 @@ class NotificationCard extends StatelessWidget {
                 isError: false,
               );
               break;
-          }
-          if (notification?.read == false) {
-            onUpdate();
           }
         },
         child: Container(

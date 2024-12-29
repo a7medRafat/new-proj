@@ -24,6 +24,26 @@ class NotificationModel {
     this.date,
   });
 
+  NotificationModel copyWith({
+    int? id,
+    String? title,
+    String? body,
+    bool? read,
+    int? orderId,
+    int? type,
+    String? date,
+  }) {
+    return NotificationModel(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      body: body ?? this.body,
+      read: read ?? this.read,
+      orderId: orderId ?? this.orderId,
+      type: type ?? this.type,
+      date: date ?? this.date,
+    );
+  }
+
   factory NotificationModel.fromJson(Map<String, dynamic> json) =>
       _$NotificationModelFromJson(json);
 

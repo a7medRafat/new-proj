@@ -44,9 +44,10 @@ class AddMealToCartBottomSheet extends StatefulWidget {
 
 class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   final ScrollController _scrollController = ScrollController();
+
   bool _favorite = false;
   MealSizeModel? _selectedSize;
-  String? _notes;
+  final TextEditingController _notesController = TextEditingController();
   num _quantity = 1;
   final List<ExtraModel> _selectedExtras = [];
   final List<AddMealToCartParams> _selectedOrderTogetherMeals = [];
@@ -64,7 +65,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
       branchId: widget.meal?.branchId ?? 0,
       mealId: widget.meal?.id ?? 0,
       quantity: _quantity,
-      notes: _notes,
+      notes: _notesController.text,
       sizeId: _selectedSize?.id,
       extras: extrasData,
       orderTogethers: _selectedOrderTogetherMeals,
@@ -534,6 +535,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                             },
                                             InputFormField(
                                               above: true,
+                                              controller: _notesController,
                                               maxLines: 3,
                                               labelText: tr('notes'),
                                               hintText: tr('add_notes'),
@@ -550,8 +552,6 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                       .easeInOut, // Smooth easing curve
                                                 );
                                               },
-                                              onChanged: (notes) =>
-                                                  _notes = notes,
                                             ),
                                             const SizedBox(height: 16),
                                           ],

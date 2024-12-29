@@ -9,7 +9,6 @@ import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/notification_helper.dart';
 import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
-import 'package:jai/cubit/cars/cars_cubit.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/favorite_locations/favorite_locations_cubit.dart';
 import 'package:jai/cubit/general/general_cubit.dart';
@@ -49,9 +48,6 @@ void main() async {
         BlocProvider<favoriteLocationsCubit>(
             create: (BuildContext context) => favoriteLocationsCubit()),
         BlocProvider<CartCubit>(create: (BuildContext context) => CartCubit()),
-        BlocProvider(
-          create: (context) => CarsCubit(),
-        ),
         BlocProvider<OrdersCubit>(
             create: (BuildContext context) => OrdersCubit()),
         BlocProvider<ReservationsCubit>(

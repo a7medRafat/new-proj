@@ -147,7 +147,7 @@ class CarCard extends StatelessWidget {
                               useSafeArea: true,
                               builder: (builder) =>
                                   BlocProvider<CarsCubit>.value(
-                                      value: CarsCubit.get(context),
+                                      value: context.read<CarsCubit>(),
                                       child: EditCarBottomSheet(car: car)),
                             ),
                             child: Text(

@@ -334,9 +334,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                     'search'.toSvg,
                                     matchTextDirection: true,
                                   ),
-                                  onChanged: (search) {
-                                    return null;
-                                  },
                                   borderRadius: BorderRadius.circular(40),
                                 ),
                               ),

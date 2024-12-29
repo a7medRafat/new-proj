@@ -21,7 +21,6 @@ import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 import 'package:jai/features/widgets/pop_ups/take_photo_pop_up.dart';
 import 'package:jai/models/car_color_model.dart';
-import 'package:quiver/strings.dart';
 
 import '../../form_widgets/simple_dropdown.dart';
 
@@ -37,12 +36,13 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   bool _autoValidate = false;
   final TextEditingController _plateCharactersController =
       TextEditingController();
-  bool _plateCharactersNotSet = false;
+  final bool _plateCharactersNotSet = false;
   bool _imagesNotSet = false;
   bool _carColorNotSet = false;
   int pinLength = 3;
   bool hasError = false;
-  String? _carType;
+
+  final TextEditingController _carTypeController = TextEditingController();
   CarColorModel? _carColor;
   final TextEditingController _plateNumberController = TextEditingController();
   late CarsCubit cubit;
@@ -52,7 +52,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   @override
   void initState() {
     super.initState();
-    CarsCubit.get(context).getCarColors();
+    context.read<CarsCubit>().getCarColors();
     _plateCharactersController.addListener(_formatInput);
   }
 
@@ -74,15 +74,13 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   }
 
   _submit() async {
-    if (!_formKey.currentState!.validate() ||
-        _images.isEmpty ||
-        isBlank(_plateCharactersController.text)) {
+    if (!_formKey.currentState!.validate() || _images.isEmpty) {
       if (!_autoValidate) setState(() => _autoValidate = true);
-      if (isBlank(_plateCharactersController.text)) {
-        if (!_plateCharactersNotSet) {
-          setState(() => _plateCharactersNotSet = true);
-        }
-      }
+      // if (isBlank(_plateCharactersController.text)) {
+      //   if (!_plateCharactersNotSet) {
+      //     setState(() => _plateCharactersNotSet = true);
+      //   }
+      // }
       if (_images.isEmpty) {
         if (!_imagesNotSet) {
           setState(() => _imagesNotSet = true);
@@ -104,8 +102,8 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
       return;
     }
 
-    CarsCubit.get(context).addCar(
-        type: _carType ?? '',
+    context.read<CarsCubit>().addCar(
+        type: _carTypeController.text,
         color: _carColor?.id ?? 0,
         plate:
             '${_plateCharactersController.text} ${_plateNumberController.text}',
@@ -256,10 +254,10 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                           InputFormField(
                             above: true,
                             isShowRequired: true,
+                            controller: _carTypeController,
                             readOnly: state is AddCarLoadingState,
                             labelText: tr('car_type'),
                             hintText: tr('enter_car_type'),
-                            onSaved: (carType) => _carType = carType,
                             validator: Validator(
                               rules: [
                                 RequiredRule(
@@ -272,23 +270,6 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                             ).call,
                           ),
                           const SizedBox(height: 12),
-                          // SimpleDropDown<int>(
-                          //   list: [1, 2, 3, 4, 5, 6],
-                          //   above: true,
-                          //   labelText: tr('car_color'),
-                          //   hintText: tr('enter_car_color'),
-                          //   onChanged: (v) {},
-                          //   onSaved: (gender) => _gender = gender,
-                          //   //  validator: null,
-                          //   validator: Validator(
-                          //     rules: [
-                          //       RequiredRule(
-                          //           validationMessage:
-                          //               tr('car_color_validation')),
-                          //     ],
-                          //   ).call,
-                          // ),
-
                           SimpleDropDown<CarColorModel>(
                             list: state.colors,
                             isShowRequired: true,
@@ -299,7 +280,6 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                               _carColor = color;
                             },
                           ),
-
                           if (_carColorNotSet) ...{
                             const SizedBox(height: 8),
                             Text(
@@ -312,7 +292,6 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                       fontWeight: FontWeight.w700),
                             ),
                           },
-
                           const SizedBox(height: 12),
                           Row(
                             children: [
@@ -342,8 +321,9 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                           const SizedBox(height: 4),
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: 8,
                             children: [
-                              Expanded(
+                              Flexible(
                                 flex: 5,
                                 child: InputFormField(
                                   readOnly: state is AddCarLoadingState,
@@ -367,10 +347,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                   ).call,
                                 ),
                               ),
-                              const SizedBox(
-                                width: 2,
-                              ),
-                              Expanded(
+                              Flexible(
                                 flex: 5,
                                 child: InputFormField(
                                   readOnly: state is AddCarLoadingState,

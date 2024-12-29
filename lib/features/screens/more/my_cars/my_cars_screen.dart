@@ -36,141 +36,151 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
   }
 
   _getData() async {
-    var cubit = CarsCubit.get(context);
+    // var cubit = CarsCubit.get(context);
 
-    cubit.getCars();
+    // cubit.getCars();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: ColorsManager.scaffoldBackgroundColor,
-        title: Text(
-          tr('my_cars'),
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
-              fontWeight: FontWeight.w700),
+    return BlocProvider(
+      create: (context) => CarsCubit()..getCars(),
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: ColorsManager.scaffoldBackgroundColor,
+          title: Text(
+            tr('my_cars'),
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                fontWeight: FontWeight.w700),
+          ),
+          leading: const Back(),
+          elevation: 0,
         ),
-        leading: const Back(),
-        elevation: 0,
-      ),
-      body: LayoutBuilder(builder: (context, constraints) {
-        return SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-                minWidth: constraints.maxWidth,
-                minHeight: constraints.maxHeight),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-              child: BlocConsumer<CarsCubit, CarsStates>(
-                listener: (context, state) {
-                  if (state is GetCarsErrorState) {
-                    showCustomSnackBar(state.message, context, isError: true);
-                    if (state.statusCode == 401) {
-                      Navigator.pushAndRemoveUntil(
-                          context,
-                          CupertinoPageRoute(
-                              builder: (_) => const LoginScreen()),
-                          (route) => false);
+        body: LayoutBuilder(builder: (context, constraints) {
+          return SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                  minWidth: constraints.maxWidth,
+                  minHeight: constraints.maxHeight),
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+                child: BlocConsumer<CarsCubit, CarsStates>(
+                  listener: (context, state) {
+                    if (state is GetCarsErrorState) {
+                      showCustomSnackBar(state.message, context, isError: true);
+                      if (state.statusCode == 401) {
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            CupertinoPageRoute(
+                                builder: (_) => const LoginScreen()),
+                            (route) => false);
+                      }
+                    } else if (state is DeleteCarErrorState) {
+                      showCustomSnackBar(state.message, context, isError: true);
+                      if (state.statusCode == 401) {
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            CupertinoPageRoute(
+                                builder: (_) => const LoginScreen()),
+                            (route) => false);
+                      }
+                    } else if (state is DeleteCarSuccessState) {
+                      showCustomSnackBar(state.message, context,
+                          isError: false);
                     }
-                  } else if (state is DeleteCarErrorState) {
-                    showCustomSnackBar(state.message, context, isError: true);
-                    if (state.statusCode == 401) {
-                      Navigator.pushAndRemoveUntil(
-                          context,
-                          CupertinoPageRoute(
-                              builder: (_) => const LoginScreen()),
-                          (route) => false);
-                    }
-                  } else if (state is DeleteCarSuccessState) {
-                    showCustomSnackBar(state.message, context, isError: false);
-                  }
-                },
-                builder: (context, state) {
-                  final CarsCubit cubit = CarsCubit.get(context);
-                  if (state is GetCarsLoadingState ||
-                      state is DeleteCarLoadingState) {
-                    return const AppProgressBar();
-                  } else {
-                    return Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        cubit.cars?.isEmpty ?? true
-                            ? EmptyWidget(
-                                height: 400,
-                                width: double.infinity,
-                                title: tr('empty_cars'),
-                                assetPath: 'empty_cars'.toSvg,
-                              )
-                            : SlidableAutoCloseBehavior(
-                                child: Column(
-                                  children: cubit.cars!
-                                      .map(
-                                        (car) => CarCard(
-                                          key: ValueKey(car.id),
-                                          car: car,
-                                          onTap: () {
-                                            _selectedCar = car;
-                                            setState(() {});
-                                          },
-                                          onDelete: cubit.deleteCar,
-                                          selector: widget.selector,
-                                          selected: _selectedCar?.id == car.id,
-                                        ),
-                                      )
-                                      .toList(),
+                  },
+                  builder: (context, state) {
+                    final CarsCubit cubit = context.read<CarsCubit>();
+                    if (state is GetCarsLoadingState ||
+                        state is DeleteCarLoadingState) {
+                      return const AppProgressBar();
+                    } else {
+                      return Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          cubit.cars?.isEmpty ?? true
+                              ? EmptyWidget(
+                                  height: 400,
+                                  width: double.infinity,
+                                  title: tr('empty_cars'),
+                                  assetPath: 'empty_cars'.toSvg,
+                                )
+                              : SlidableAutoCloseBehavior(
+                                  child: Column(
+                                    children: cubit.cars!
+                                        .map(
+                                          (car) => CarCard(
+                                            key: ValueKey(car.id),
+                                            car: car,
+                                            onTap: () {
+                                              _selectedCar = car;
+                                              setState(() {});
+                                            },
+                                            onDelete: cubit.deleteCar,
+                                            selector: widget.selector,
+                                            selected:
+                                                _selectedCar?.id == car.id,
+                                          ),
+                                        )
+                                        .toList(),
+                                  ),
                                 ),
-                              ),
-                        Column(
-                          children: [
-                            CustomButton(
-                              onTap: () => showModalBottomSheet(
-                                context: context,
-                                backgroundColor: Colors.transparent,
-                                isScrollControlled: true,
-                                useSafeArea: true,
-                                builder: (builder) => const AddCarBottomSheet(),
-                              ),
-                              title: tr('add_new_car'),
-                              color: widget.selector
-                                  ? Theme.of(context).colorScheme.surface
-                                  : null,
-                              textStyle: widget.selector
-                                  ? Theme.of(context)
-                                      .textTheme
-                                      .labelLarge
-                                      ?.copyWith(
-                                          fontSize: Dimensions.FONT_SIZE_LARGE,
-                                          fontWeight: FontWeight.w700)
-                                  : null,
-                            ),
-                            if (widget.selector) ...{
-                              const SizedBox(height: 8),
+                          Column(
+                            children: [
                               CustomButton(
-                                onTap: () {
-                                  if (_selectedCar == null) {
-                                    showCustomSnackBar(
-                                        tr('select_car'), context);
-                                    return;
-                                  }
-                                  Navigator.pop(context, _selectedCar);
-                                },
-                                title: tr('continue'),
+                                onTap: () => showModalBottomSheet(
+                                  context: context,
+                                  backgroundColor: Colors.transparent,
+                                  isScrollControlled: true,
+                                  useSafeArea: true,
+                                  builder: (builder) => BlocProvider.value(
+                                    value: context.read<CarsCubit>(),
+                                    child: const AddCarBottomSheet(),
+                                  ),
+                                ),
+                                title: tr('add_new_car'),
+                                color: widget.selector
+                                    ? Theme.of(context).colorScheme.surface
+                                    : null,
+                                textStyle: widget.selector
+                                    ? Theme.of(context)
+                                        .textTheme
+                                        .labelLarge
+                                        ?.copyWith(
+                                            fontSize:
+                                                Dimensions.FONT_SIZE_LARGE,
+                                            fontWeight: FontWeight.w700)
+                                    : null,
                               ),
-                            },
-                          ],
-                        ),
-                      ],
-                    );
-                  }
-                },
+                              if (widget.selector) ...{
+                                const SizedBox(height: 8),
+                                CustomButton(
+                                  onTap: () {
+                                    if (_selectedCar == null) {
+                                      showCustomSnackBar(
+                                          tr('select_car'), context);
+                                      return;
+                                    }
+                                    Navigator.pop(context, _selectedCar);
+                                  },
+                                  title: tr('continue'),
+                                ),
+                              },
+                            ],
+                          ),
+                        ],
+                      );
+                    }
+                  },
+                ),
               ),
             ),
-          ),
-        );
-      }),
+          );
+        }),
+      ),
     );
   }
 }

@@ -39,9 +39,9 @@ class _TableBookingViewState extends State<TableBookingView> {
   final bool _isLoading = false;
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _notesController = TextEditingController();
+  final TextEditingController _membersCountController = TextEditingController();
 
-  String? _membersCount;
-  String? _notes;
   DateTime _selectedDate = DateTime.now();
   String? _selectedTime;
   int? _selectedShift;
@@ -70,7 +70,7 @@ class _TableBookingViewState extends State<TableBookingView> {
         CupertinoPageRoute(
             builder: (_) => PaymentScreen(
                   isReservation: true,
-                  members: _membersCount,
+                  members: _membersCountController.text,
                   mfCardView: mfCardView,
                   supplierDetails: widget.branch.supplierDetails,
                   total: widget.branch.invoiceShare,
@@ -79,8 +79,8 @@ class _TableBookingViewState extends State<TableBookingView> {
                       name: _nameController.text,
                       branchId: widget.branch.id,
                       date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
-                      membersCount: _membersCount,
-                      note: _notes,
+                      membersCount: _membersCountController.text,
+                      note: _notesController.text,
                       phone: _phoneController.text.startsWith('966')
                           ? _phoneController.text.replaceRange(0, 3, '')
                           : _phoneController.text,
@@ -306,12 +306,12 @@ class _TableBookingViewState extends State<TableBookingView> {
                     above: true,
                     isShowRequired: true,
                     readOnly: _isLoading,
+                    controller: _membersCountController,
                     labelText: tr('members_count'),
                     hintText: '1',
                     suffixIcon: SvgPicture.asset('members'.toSvg),
                     keyboardType: TextInputType.number,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    onChanged: (membersCount) => _membersCount = membersCount,
                     validator: (v) {
                       if (isBlank(v)) {
                         return tr('members_count_validation');
@@ -324,12 +324,12 @@ class _TableBookingViewState extends State<TableBookingView> {
                   ),
                   const SizedBox(height: 12),
                   InputFormField(
+                    controller: _notesController,
                     above: true,
                     readOnly: _isLoading,
                     maxLines: 3,
                     labelText: tr('notes'),
                     hintText: tr('add_notes'),
-                    onChanged: (notes) => _notes = notes,
                   ),
                 ],
               ),
@@ -342,8 +342,10 @@ class _TableBookingViewState extends State<TableBookingView> {
                   showDialog(
                       context: context,
                       builder: (_) => ActionDonePopUp(
-                          title: tr('table_reserved_successfully',
-                              namedArgs: {'members': _membersCount ?? ''})));
+                              title: tr('table_reserved_successfully',
+                                  namedArgs: {
+                                'members': _membersCountController.text
+                              })));
                 } else if (state is AddReservationErrorState) {
                   showCustomSnackBar(state.message, context, isError: true);
                   if (state.statusCode == 401) {

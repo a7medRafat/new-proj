@@ -57,8 +57,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
 
   _submit() async {
     if (!_formKey.currentState!.validate() ||
-        (_images.isEmpty && _uploadedImages.isEmpty) ||
-        isBlank(_plateCharactersController.text)) {
+        (_images.isEmpty && _uploadedImages.isEmpty)) {
       if (!_autoValidate) setState(() => _autoValidate = true);
       if (isBlank(_plateCharactersController.text)) {
         if (!_plateCharactersNotSet) {
@@ -82,15 +81,15 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
       return;
     }
 
-    CarsCubit.get(context).editCar(
-      carId: widget.car.id,
-      type: _carTypeController.text,
-      color: _carColor?.id ?? 0,
-      removedImages: removedImages,
-      plate:
-          '${_plateCharactersController.text} ${_plateNumberController.text}',
-      images: _images,
-    );
+    context.read<CarsCubit>().editCar(
+          carId: widget.car.id,
+          type: _carTypeController.text,
+          color: _carColor?.id ?? 0,
+          removedImages: removedImages,
+          plate:
+              '${_plateCharactersController.text} ${_plateNumberController.text}',
+          images: _images,
+        );
   }
 
   void _removeSelectedImage(index) {
@@ -181,7 +180,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   void initState() {
     super.initState();
     _plateCharactersController.addListener(_formatInput);
-    CarsCubit.get(context).getCarColors();
+    context.read<CarsCubit>().getCarColors();
 
     _updateControllers(widget.car.plate ?? '');
 
