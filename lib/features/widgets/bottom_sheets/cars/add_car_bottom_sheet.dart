@@ -323,8 +323,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             spacing: 8,
                             children: [
-                              Flexible(
-                                flex: 5,
+                              Expanded(
                                 child: InputFormField(
                                   readOnly: state is AddCarLoadingState,
                                   keyboardType: TextInputType.name,
@@ -347,8 +346,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                   ).call,
                                 ),
                               ),
-                              Flexible(
-                                flex: 5,
+                              Expanded(
                                 child: InputFormField(
                                   readOnly: state is AddCarLoadingState,
                                   controller: _plateNumberController,

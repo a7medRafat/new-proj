@@ -335,7 +335,7 @@ class _CartScreenState extends State<CartScreen> {
                                           deliveryType: 2,
                                           carId: _carSelected?.id!,
                                           cartId: state.cart?.id);
-                                      // setState(() {});
+                                      setState(() {});
                                     },
                                     title: _carSelected != null ||
                                             state.cart?.car != null

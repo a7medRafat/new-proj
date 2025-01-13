@@ -57,7 +57,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
   void initState() {
     super.initState();
     _selectedTab = widget.selectedTab ?? 0;
-    if (!widget.fromFilter) _getData();
+    _getData();
 
     isOnMyWayEnable();
   }

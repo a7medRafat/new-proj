@@ -104,9 +104,6 @@ class NotificationCard extends StatelessWidget {
               break;
 
             // Add other cases if needed
-            case 3:
-              openPopUp();
-              break;
 
             default:
               showCustomSnackBar(

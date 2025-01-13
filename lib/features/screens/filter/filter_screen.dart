@@ -280,11 +280,12 @@ class _FilterScreenState extends State<FilterScreen> {
                                       context,
                                       CupertinoPageRoute(
                                           builder: (_) => RestaurantsScreen(
-                                              filterModel: FilterModel(
-                                                  rates: _rating,
-                                                  radius: _rating,
-                                                  categories: _types),
-                                              fromFilter: true)));
+                                                filterModel: FilterModel(
+                                                    rates: _rating,
+                                                    radius: _rating,
+                                                    categories: _types),
+                                                fromFilter: true,
+                                              )));
                                   // }
                                 },
                                 title: tr('apply'),

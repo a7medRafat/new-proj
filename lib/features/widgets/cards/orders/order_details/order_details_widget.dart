@@ -14,6 +14,7 @@ class OrderDetailsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 8,
       children: [
         Text(
           tr('order_details'),
@@ -21,9 +22,9 @@ class OrderDetailsWidget extends StatelessWidget {
               fontSize: Dimensions.FONT_SIZE_DEFAULT,
               fontWeight: FontWeight.w700),
         ),
-        const SizedBox(height: 12),
         ...?order.details?.map(
           (detail) => OrderMealCard(
+            key: ValueKey(detail.id),
             languageCode: languageCode,
             orderDetail: detail,
           ),

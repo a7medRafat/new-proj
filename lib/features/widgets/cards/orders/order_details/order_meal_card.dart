@@ -10,7 +10,7 @@ import 'package:quiver/strings.dart';
 
 class OrderMealCard extends StatelessWidget {
   const OrderMealCard(
-      {super.key, required this.orderDetail, this.languageCode});
+      {required super.key, required this.orderDetail, this.languageCode});
 
   final String? languageCode;
   final CartDetails orderDetail;
@@ -21,11 +21,8 @@ class OrderMealCard extends StatelessWidget {
       alignment: AlignmentDirectional.centerStart,
       children: [
         Container(
-          margin: EdgeInsets.only(
-            right:
-                (languageCode ?? context.locale.languageCode) == 'ar' ? 32 : 0,
-            left:
-                (languageCode ?? context.locale.languageCode) == 'en' ? 32 : 0,
+          margin: const EdgeInsetsDirectional.only(
+            start: 32,
             bottom: 8,
           ),
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
@@ -56,8 +53,8 @@ class OrderMealCard extends StatelessWidget {
           placeholder: (context, url) => AppProgressBar(),
           errorWidget: (context, url, error) => CircleAvatar(
             radius: 35,
-            backgroundColor: ColorsManager.scaffoldBackgroundColor,
-            child: const Icon(Icons.error, size: 24),
+            backgroundColor: ColorsManager.grayColor,
+            child: const Icon(Icons.error, color: ColorsManager.bodyLargeColor),
           ),
         ),
       ],

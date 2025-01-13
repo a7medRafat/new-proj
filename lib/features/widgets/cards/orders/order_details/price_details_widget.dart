@@ -9,10 +9,6 @@ class PriceDetailsWidget extends StatelessWidget {
   final String? languageCode;
   final OrderModel? order;
 
-  _calculateTaxAmount(BuildContext context) {
-    return order?.paymentSummary?.tax;
-  }
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -38,8 +34,7 @@ class PriceDetailsWidget extends StatelessWidget {
           ),
         DetailsRow(
           title: tr('tax'),
-          data:
-              '${_calculateTaxAmount(context).toStringAsFixed(2)} ${tr('rs')}',
+          data: '${order?.paymentSummary?.tax?.toStringAsFixed(2)} ${tr('rs')}',
           languageCode: languageCode,
         ),
         const Divider(),

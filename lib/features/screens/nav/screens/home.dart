@@ -499,12 +499,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
                                                             const RestaurantsScreen(
-                                                                filterModel:
-                                                                    null,
-                                                                allTypesOfBranches:
-                                                                    true,
-                                                                selectedTab:
-                                                                    0))),
+                                                              filterModel: null,
+                                                              allTypesOfBranches:
+                                                                  true,
+                                                              selectedTab: 0,
+                                                            ))),
                                                 title: tr('all'),
                                                 assetPath: 'type_all'.toSvg,
                                                 textStyle: Theme.of(context)
@@ -516,7 +515,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     context,
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
-                                                            RestaurantsScreen(
+                                                            const RestaurantsScreen(
                                                                 filterModel:
                                                                     null,
                                                                 allTypesOfBranches:

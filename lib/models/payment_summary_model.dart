@@ -2,7 +2,7 @@ class PaymentSummaryModel {
   num? price;
   num? discount;
   num? extras;
-  num? tax;
+  num? tax = 0;
   num? finalPrice;
 
   PaymentSummaryModel({this.price, this.discount, this.extras, this.tax});
