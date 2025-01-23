@@ -162,14 +162,16 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
           leading: const Back(),
           elevation: 0,
           actions: [
-            isOnMyWayActive == true
-                ? InkWell(
-                    onTap: () => Navigator.push(
-                        context,
-                        CupertinoPageRoute(
-                            builder: (_) => const YourDestinationScreen())),
-                    child: SvgPicture.asset('route'.toSvg))
-                : const SizedBox.shrink(),
+            if (isOnMyWayActive == true)
+              InkWell(
+                onTap: () => Navigator.push(
+                  context,
+                  CupertinoPageRoute(
+                    builder: (_) => const YourDestinationScreen(),
+                  ),
+                ),
+                child: SvgPicture.asset('route'.toSvg),
+              ),
             // const SizedBox(width: 8),
             // InkWell(
             // onTap: () => Navigator.push(context,

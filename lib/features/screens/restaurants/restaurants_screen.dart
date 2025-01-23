@@ -65,7 +65,6 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
   Future<void> isOnMyWayEnable() async {
     final SharedPreferences sharedPreferences =
         await SharedPreferences.getInstance();
-
     setState(() {
       isOnMyWayActive =
           sharedPreferences.getBool(AppConstants.onMyWayKey) ?? false;
@@ -82,9 +81,10 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
       branchesCubit.getSpecialOfferBranches(location: location);
     } else if (widget.allTypesOfBranches || widget.fromFilter) {
       branchesCubit.getAllBranches(
-          isFilter: widget.fromFilter,
-          filterModel: widget.filterModel,
-          location: location);
+        isFilter: widget.fromFilter,
+        filterModel: widget.filterModel,
+        location: location,
+      );
     } else {
       branchesCubit.getBranches(location: location);
     }
@@ -119,14 +119,16 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
           leading: const Back(),
           elevation: 0,
           actions: [
-            isOnMyWayActive == true
-                ? InkWell(
-                    onTap: () => Navigator.push(
-                        context,
-                        CupertinoPageRoute(
-                            builder: (_) => const YourDestinationScreen())),
-                    child: SvgPicture.asset('route'.toSvg))
-                : const SizedBox.shrink(),
+            if (isOnMyWayActive == true)
+              InkWell(
+                onTap: () => Navigator.push(
+                  context,
+                  CupertinoPageRoute(
+                    builder: (_) => const YourDestinationScreen(),
+                  ),
+                ),
+                child: SvgPicture.asset('route'.toSvg),
+              ),
             const SizedBox(width: 8),
             BlocBuilder<NotificationsCubit, NotificationsState>(
               buildWhen: (previous, current) =>

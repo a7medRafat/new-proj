@@ -39,18 +39,21 @@ class _RestaurantCardState extends State<RestaurantCard> {
     super.initState();
     branch = widget.branch;
     _isFavorite = branch.favorite ?? false;
+    _calculateDistance();
+  }
+
+  void _calculateDistance() {
     final LocationCubit cubit = LocationCubit.get(context);
     if (cubit.selectedLocation != null &&
-        cubit.selectedLocation != null &&
         branch.addressLat != null &&
         branch.addressLong != null) {
       _distance = Utils.calculateDistance(
-          myLat: cubit.selectedLocation!.latitude.toString(),
-          myLng: cubit.selectedLocation!.longitude.toString(),
-          branchLat: branch.addressLat!,
-          branchLng: branch.addressLong!);
+        myLat: cubit.selectedLocation!.latitude.toString(),
+        myLng: cubit.selectedLocation!.longitude.toString(),
+        branchLat: branch.addressLat!,
+        branchLng: branch.addressLong!,
+      );
     }
-    setState(() {});
   }
 
   @override

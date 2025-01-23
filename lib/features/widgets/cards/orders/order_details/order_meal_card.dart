@@ -109,13 +109,13 @@ class MealDesc extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(width: 8),
         Text(
           '${orderDetail.price} ${tr('rs')}',
           style: Theme.of(context).textTheme.labelLarge?.copyWith(
               fontSize: Dimensions.FONT_SIZE_SMALL,
               fontWeight: FontWeight.w400),
         ),
-        const SizedBox(width: 14),
       ],
     );
   }
@@ -135,7 +135,7 @@ class MealDescScreenshot extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             const SizedBox(
-              width: 64,
+              width: 60,
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -174,16 +174,12 @@ class MealDescScreenshot extends StatelessWidget {
             ),
           ],
         ),
-        Row(
-          children: [
-            Text(
-              '${orderDetail.price} ${tr('rs')}',
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  fontSize: Dimensions.FONT_SIZE_SMALL,
-                  fontWeight: FontWeight.w400),
-            ),
-            const SizedBox(width: 14),
-          ],
+        const SizedBox(width: 8),
+        Text(
+          '${orderDetail.price} ${tr('rs')}',
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              fontSize: Dimensions.FONT_SIZE_SMALL,
+              fontWeight: FontWeight.w400),
         ),
       ],
     );
