@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
+
+import '../../../core/widgets/phoneCodeWidget.dart';
 
 class InputFormField extends StatelessWidget {
   final Widget? prefixIcon;
@@ -32,8 +32,7 @@ class InputFormField extends StatelessWidget {
   final bool filled;
   final bool readOnly;
   final bool above;
-  final BorderRadius? borderRadius;
-  final double? height;
+  final BorderRadius borderRadius;
   final double? fontSize;
   final TextEditingController? controller;
   final Function()? onTap;
@@ -50,7 +49,6 @@ class InputFormField extends StatelessWidget {
     this.textDirection,
     this.labelText,
     this.onTap,
-    this.height,
     this.readOnly = false,
     this.above = false,
     this.hasConstraints = true,
@@ -70,7 +68,7 @@ class InputFormField extends StatelessWidget {
     this.autofillHints,
     this.textInputAction,
     this.borderColor,
-    this.borderRadius,
+    this.borderRadius = BorderRadius.zero,
     this.controller,
   });
 
@@ -78,10 +76,12 @@ class InputFormField extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 8,
       children: [
         if (labelText != null && above) ...{
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
+            spacing: 4,
             children: [
               Text(
                 labelText!,
@@ -90,148 +90,116 @@ class InputFormField extends StatelessWidget {
                     fontWeight: FontWeight.w700),
               ),
               if (isShowRequired)
-                Row(
-                  children: [
-                    const SizedBox(width: 2),
-                    Text(
-                      '*',
-                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                          fontWeight: FontWeight.w400),
-                    ),
-                  ],
+                Text(
+                  '*',
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                      fontWeight: FontWeight.w400),
                 ),
             ],
           ),
-          const SizedBox(height: 4),
         },
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               flex: 3,
-              child: SizedBox(
-                height: height,
-                child: TextFormField(
-                  // textDirection: textDirection,
-                  onTap: onTap,
-                  controller: controller,
-                  enabled: enabled ?? true,
-                  obscureText: obscure ?? false,
-                  keyboardType: keyboardType,
-                  maxLength: maxLength,
-                  autofillHints: autofillHints,
-                  textAlign: TextAlign.start,
-                  inputFormatters: inputFormatters,
-                  textInputAction: textInputAction,
-                  validator: validator,
-                  onSaved: onSaved,
-                  onChanged: onChanged,
-                  minLines: minLines,
-                  maxLines: maxLines ?? 1,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w400,
-                        fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE,
-                      ),
-                  cursorColor: Theme.of(context).primaryColor,
-                  readOnly: readOnly,
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor:
-                        fillColor ?? ColorsManager.scaffoldBackgroundColor,
-                    hintText: hintText,
-                    labelText: above ? null : labelText,
-                    hintStyle: isSearch
-                        ? Theme.of(context).textTheme.displaySmall?.copyWith(
-                            fontWeight: FontWeight.w400,
-                            fontSize: Dimensions.FONT_SIZE_SMALL)
-                        : null,
-                    prefixIcon: prefixIcon == null
-                        ? null
-                        : Padding(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: hasConstraints ? 8.0 : 0.0),
-                            child: prefixIcon,
-                          ),
-                    disabledBorder: borderRadius == null && borderColor == null
-                        ? null
-                        : OutlineInputBorder(
-                            borderSide: borderColor == null
-                                ? BorderSide.none
-                                : BorderSide(color: borderColor!),
-                            borderRadius: borderRadius!,
-                          ),
-                    enabledBorder: borderRadius == null && borderColor == null
-                        ? null
-                        : OutlineInputBorder(
-                            borderSide: borderColor == null
-                                ? BorderSide.none
-                                : BorderSide(color: borderColor!),
-                            borderRadius: borderRadius!,
-                          ),
-                    focusedBorder: borderRadius == null && borderColor == null
-                        ? null
-                        : OutlineInputBorder(
-                            borderSide: borderColor == null
-                                ? BorderSide.none
-                                : BorderSide(color: borderColor!),
-                            borderRadius: borderRadius!,
-                          ),
-                    border: borderRadius == null && borderColor == null
-                        ? null
-                        : OutlineInputBorder(
-                            borderSide: borderColor == null
-                                ? BorderSide.none
-                                : BorderSide(color: borderColor!),
-                            borderRadius: borderRadius!,
-                          ),
-                    prefixIconConstraints:
-                        const BoxConstraints(maxWidth: 60, maxHeight: 60),
-                    // prefixIconConstraints: hasConstraints
-                    //     ? const BoxConstraints(maxWidth: 60, maxHeight: 60)
-                    //     : null,
-                    suffixIcon: suffixIcon == null
-                        ? null
-                        : Padding(
-                            padding: EdgeInsets.all(isSearch ? 2 : 12),
-                            child: suffixIcon,
-                          ),
-                    counterText: "",
-                  ),
+              child: TextFormField(
+                // textDirection: textDirection,
+                onTap: onTap,
+                controller: controller,
+
+                enabled: enabled ?? true,
+                obscureText: obscure ?? false,
+                keyboardType: keyboardType,
+                maxLength: maxLength,
+                autofillHints: autofillHints,
+                textAlign: TextAlign.start,
+                inputFormatters: inputFormatters,
+                textInputAction: textInputAction,
+                validator: validator,
+                onSaved: onSaved,
+                onChanged: onChanged,
+                minLines: minLines,
+                maxLines: maxLines ?? 1,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w400,
+                      fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE,
+                    ),
+                cursorColor: Theme.of(context).primaryColor,
+                readOnly: readOnly,
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: fillColor ?? ColorsManager.scaffoldBackgroundColor,
+                  hintText: hintText,
+                  labelText: above ? null : labelText,
+                  hintStyle: isSearch
+                      ? Theme.of(context).textTheme.displaySmall?.copyWith(
+                          fontWeight: FontWeight.w400,
+                          fontSize: Dimensions.FONT_SIZE_SMALL)
+                      : null,
+                  prefixIcon: prefixIcon == null
+                      ? null
+                      : Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: hasConstraints ? 8.0 : 0.0),
+                          child: prefixIcon,
+                        ),
+                  disabledBorder: borderColor == null
+                      ? null
+                      : OutlineInputBorder(
+                          borderSide: borderColor == null
+                              ? BorderSide.none
+                              : BorderSide(color: borderColor!),
+                          borderRadius: borderRadius,
+                        ),
+                  enabledBorder: borderColor == null
+                      ? null
+                      : OutlineInputBorder(
+                          borderSide: borderColor == null
+                              ? BorderSide.none
+                              : BorderSide(color: borderColor!),
+                          borderRadius: borderRadius,
+                        ),
+                  focusedBorder: borderColor == null
+                      ? null
+                      : OutlineInputBorder(
+                          borderSide: borderColor == null
+                              ? BorderSide.none
+                              : BorderSide(color: borderColor!),
+                          borderRadius: borderRadius,
+                        ),
+                  border: borderColor == null
+                      ? null
+                      : OutlineInputBorder(
+                          borderSide: borderColor == null
+                              ? BorderSide.none
+                              : BorderSide(color: borderColor!),
+                          borderRadius: borderRadius,
+                        ),
+                  prefixIconConstraints:
+                      const BoxConstraints(maxWidth: 60, maxHeight: 60),
+                  // prefixIconConstraints: hasConstraints
+                  //     ? const BoxConstraints(maxWidth: 60, maxHeight: 60)
+                  //     : null,
+                  suffixIcon: suffixIcon == null
+                      ? null
+                      : Padding(
+                          padding: EdgeInsets.all(isSearch ? 2 : 12),
+                          child: suffixIcon,
+                        ),
+                  counterText: "",
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 ),
               ),
             ),
             if (isPhone) ...{
               const SizedBox(width: 8),
-              Container(
-                height: height,
-                padding: const EdgeInsets.all(10.0),
-                decoration: BoxDecoration(
-                  color: fillColor ?? ColorsManager.scaffoldBackgroundColor,
-                  borderRadius: BorderRadius.circular(
-                      8), // Optional: Adjust for your design
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      tr('saudi_code'),
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontWeight: FontWeight.w400,
-                            fontSize: fontSize ?? Dimensions.FONT_SIZE_LARGE,
-                          ),
-                    ),
-                    const SizedBox(width: 4),
-                    SvgPicture.asset(
-                      'arabic'.toSvg,
-                      height: 13,
-                      width: 13,
-                      fit: BoxFit.scaleDown,
-                    ),
-                  ],
-                ),
-              ),
+              PhoneCodeWidget(
+                fillColor: fillColor,
+                fontSize: fontSize,
+              )
             },
           ],
         ),

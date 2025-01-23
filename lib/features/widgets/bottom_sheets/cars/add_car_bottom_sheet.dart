@@ -74,13 +74,9 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   }
 
   _submit() async {
+    FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate() || _images.isEmpty) {
       if (!_autoValidate) setState(() => _autoValidate = true);
-      // if (isBlank(_plateCharactersController.text)) {
-      //   if (!_plateCharactersNotSet) {
-      //     setState(() => _plateCharactersNotSet = true);
-      //   }
-      // }
       if (_images.isEmpty) {
         if (!_imagesNotSet) {
           setState(() => _imagesNotSet = true);
@@ -93,7 +89,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
     }
 
     _formKey.currentState?.save();
-    FocusScope.of(context).unfocus();
+    // FocusScope.of(context).unfocus();
 
     if (_plateCharactersController.text.length < 2 ||
         ((_plateNumberController.text.length) < 3) ||
@@ -294,6 +290,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                           },
                           const SizedBox(height: 12),
                           Row(
+                            spacing: 4,
                             children: [
                               Text(
                                 tr('car_plate'),
@@ -303,9 +300,6 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                     ?.copyWith(
                                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                         fontWeight: FontWeight.w700),
-                              ),
-                              const SizedBox(
-                                width: 2,
                               ),
                               Text(
                                 '*',
@@ -318,7 +312,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: 8),
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             spacing: 8,
@@ -378,6 +372,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Row(
+                                spacing: 4,
                                 children: [
                                   Text(
                                     tr('car_images'),
@@ -388,9 +383,6 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                             fontSize:
                                                 Dimensions.FONT_SIZE_DEFAULT,
                                             fontWeight: FontWeight.w700),
-                                  ),
-                                  const SizedBox(
-                                    width: 2,
                                   ),
                                   Text(
                                     '*',

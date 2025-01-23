@@ -439,6 +439,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Row(
+                                spacing: 4,
                                 children: [
                                   Text(
                                     tr('car_images'),
@@ -449,9 +450,6 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                             fontSize:
                                                 Dimensions.FONT_SIZE_DEFAULT,
                                             fontWeight: FontWeight.w700),
-                                  ),
-                                  const SizedBox(
-                                    width: 2,
                                   ),
                                   Text(
                                     '*',

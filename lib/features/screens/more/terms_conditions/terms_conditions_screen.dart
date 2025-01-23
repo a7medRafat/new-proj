@@ -8,7 +8,6 @@ import 'package:jai/cubit/general/general_cubit.dart';
 import 'package:jai/cubit/general/general_states.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
-import 'package:quiver/strings.dart';
 
 class TermsConditionsScreen extends StatefulWidget {
   const TermsConditionsScreen({super.key});
@@ -52,7 +51,11 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
               final termsText = context.locale.languageCode == 'ar'
                   ? state.settings?.termsAr ?? ''
                   : state.settings?.termsEn ?? '';
-              return isBlank(termsText)
+              return termsText.isEmpty ||
+                      termsText
+                          .replaceAll(RegExp(r'<[^>]*>|&[^;]+;'), '')
+                          .trim()
+                          .isEmpty
                   ? Center(
                       child: Text(
                         tr('no_data'),

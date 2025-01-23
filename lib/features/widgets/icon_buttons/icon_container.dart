@@ -5,7 +5,6 @@ class IconContainer extends StatelessWidget {
   const IconContainer(
       {super.key,
       required this.iconPath,
-      this.hasShadow = false,
       this.iconColor,
       this.color,
       this.height,
@@ -14,7 +13,6 @@ class IconContainer extends StatelessWidget {
       this.gradientColors,
       this.isGradient = false});
   final String iconPath;
-  final bool hasShadow;
   final Color? color;
   final List<Color>? gradientColors;
   final Color? iconColor;
@@ -33,16 +31,6 @@ class IconContainer extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: isGradient ? null : color ?? Theme.of(context).cardColor,
-          boxShadow: hasShadow
-              ? [
-                  BoxShadow(
-                    color:
-                        Theme.of(context).shadowColor.withValues(alpha: 0.07),
-                    offset: const Offset(12, 26),
-                    blurRadius: 50,
-                  ),
-                ]
-              : null,
           gradient: isGradient
               ? LinearGradient(
                   colors: gradientColors!,

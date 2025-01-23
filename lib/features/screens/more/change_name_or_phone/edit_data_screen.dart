@@ -135,6 +135,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                 top: Radius.circular(8)),
                           ),
                           child: Column(
+                            spacing: 8.0,
                             children: [
                               InputFormField(
                                 above: true,
@@ -168,7 +169,6 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                 //   ],
                                 // ).call,
                               ),
-                              const SizedBox(height: 12),
                               InputFormField(
                                 controller: _nameController,
                                 above: true,
@@ -195,7 +195,6 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                   ],
                                 ).call,
                               ),
-                              const SizedBox(height: 12),
                               InputFormField(
                                 above: true,
                                 readOnly: true,
@@ -229,7 +228,6 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                 //   ],
                                 // ).call,
                               ),
-                              const SizedBox(height: 12),
                               BlocConsumer<GeneralCubit, GeneralStates>(
                                   listener: (context, state) {
                                 if (state is GetDataErrorState) {

@@ -106,110 +106,156 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                 ),
               ],
             ),
-            child: Column(
-              children: [
-                Stack(
-                  alignment: Alignment.topCenter,
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.vertical(
-                              top: Radius.circular(8))),
-                      child: CachedNetworkImage(
-                        imageUrl: widget.branch.logo ?? '',
-                        width: 200.w,
-                        height: 100.h,
-                        fit: BoxFit.cover,
-                        progressIndicatorBuilder:
-                            (context, url, downloadProgress) => Center(
-                                child: SizedBox(
-                                    height: 20.0,
-                                    width: 20.0,
-                                    child: const AppProgressBar())),
-                        errorWidget: (context, url, error) =>
-                            const Icon(Icons.error),
-                      ),
-                    ),
-                    // Row(
-                    //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    //   children: [
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(
+                  8.0), // Match the Container's borderRadius
 
-                    //   ],
-                    // ),
-
-                    PositionedDirectional(
-                      end: 4,
-                      child: Container(
-                        width: 30,
-                        height: 30,
-                        margin: const EdgeInsets.all(4),
+              child: Column(
+                children: [
+                  Stack(
+                    alignment: Alignment.topCenter,
+                    children: [
+                      Container(
                         decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor,
-                          shape: BoxShape.circle,
-                        ),
-                        child: FavoriteButton(
-                          key: ValueKey(widget.branch.id),
-                          isFavorite: _isFavorite,
-                          onPressed: () {
-                            branchCubit.addFavBranch(
-                                widget.branch.id!, _isFavorite);
-                          },
-                          unSelectedColor: ColorsManager.grayColor,
+                            borderRadius: const BorderRadius.vertical(
+                                top: Radius.circular(8))),
+                        child: CachedNetworkImage(
+                          imageUrl:
+                              widget.branch.coverImages?.first.imagePath ?? '',
+                          width: 200.w,
+                          height: 100.h,
+                          fit: BoxFit.cover,
+                          progressIndicatorBuilder:
+                              (context, url, downloadProgress) => Center(
+                                  child: SizedBox(
+                                      height: 20.0,
+                                      width: 20.0,
+                                      child: const AppProgressBar())),
+                          errorWidget: (context, url, error) =>
+                              const Icon(Icons.error),
                         ),
                       ),
-                    ),
+                      // Row(
+                      //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      //   children: [
 
-                    widget.branch.receiving == false
-                        ? Container(
-                            decoration: BoxDecoration(
-                              color: Colors.black.withValues(alpha: 0.4),
-                              borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(8)),
+                      //   ],
+                      // ),
+
+                      PositionedDirectional(
+                        start: 4,
+                        bottom: 4.0,
+                        child: Container(
+                          width: 40, // Explicit width
+                          height: 40, // Explicit height
+                          margin: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            shape: BoxShape.rectangle,
+                            border: Border.all(
+                              color: Colors.white,
+                              width: 2.0,
                             ),
-                            width: 200.w,
-                            height: 100.h,
-                            child: Center(
-                              child: StatusCard(
-                                isReceiving: widget.branch.receiving ?? true,
+                            borderRadius: BorderRadius.all(
+                                Radius.circular(8.0)), // Rounded corners
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(
+                                8.0), // Match the Container's borderRadius
+                            child: CachedNetworkImage(
+                              imageUrl: widget.branch.logo ?? '',
+                              width: 40,
+                              height: 40,
+                              fit: BoxFit.cover,
+                              progressIndicatorBuilder:
+                                  (context, url, downloadProgress) => Center(
+                                child: SizedBox(
+                                  height: 20.0,
+                                  width: 20.0,
+                                  child: const AppProgressBar(),
+                                ),
                               ),
+                              errorWidget: (context, url, error) =>
+                                  const Icon(Icons.error),
                             ),
-                          )
-                        : PositionedDirectional(
-                            start: 0,
-                            child: widget.branch.hasSpecialOffer ?? false
-                                ? SpecialLabel()
-                                : const SizedBox.shrink()),
-                  ],
-                ),
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  child: SizedBox(
-                    height: 80,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 8,
-                      children: [
-                        RestaurantName(
-                          branchName: widget.branch.name,
-                          maxLine: 2,
+                          ),
                         ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            LocationLabel(distance: _distance),
-                            RestaurantsIcons(
-                                carDelivering: widget.branch.carDelivering,
-                                tableBooking: widget.branch.tableBooking),
-                          ],
+                      ),
+
+                      PositionedDirectional(
+                        end: 4.0,
+                        child: Container(
+                          width: 30,
+                          height: 30,
+                          margin: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            shape: BoxShape.circle,
+                          ),
+                          child: FavoriteButton(
+                            key: ValueKey(widget.branch.id),
+                            isFavorite: _isFavorite,
+                            onPressed: () {
+                              branchCubit.addFavBranch(
+                                  widget.branch.id!, _isFavorite);
+                            },
+                            unSelectedColor: ColorsManager.grayColor,
+                          ),
                         ),
-                      ],
+                      ),
+
+                      widget.branch.receiving == false
+                          ? Container(
+                              decoration: BoxDecoration(
+                                color: Colors.black.withValues(alpha: 0.4),
+                                borderRadius: const BorderRadius.vertical(
+                                    top: Radius.circular(8)),
+                              ),
+                              width: 200.w,
+                              height: 100.h,
+                              child: Center(
+                                child: StatusCard(
+                                  isReceiving: widget.branch.receiving ?? true,
+                                ),
+                              ),
+                            )
+                          : PositionedDirectional(
+                              start: 0,
+                              child: widget.branch.hasSpecialOffer ?? false
+                                  ? SpecialLabel()
+                                  : const SizedBox.shrink()),
+                    ],
+                  ),
+                  Padding(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    child: SizedBox(
+                      height: 80,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 8,
+                        children: [
+                          RestaurantName(
+                            branchName: widget.branch.name,
+                            maxLine: 2,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              LocationLabel(distance: _distance),
+                              RestaurantsIcons(
+                                  carDelivering: widget.branch.carDelivering,
+                                  tableBooking: widget.branch.tableBooking),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         );

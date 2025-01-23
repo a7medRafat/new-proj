@@ -32,10 +32,12 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 8,
       children: [
         if (widget.labelText != null) ...{
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
+            spacing: 4,
             children: [
               Text(
                 widget.labelText!,
@@ -44,20 +46,14 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
                     fontWeight: FontWeight.w700),
               ),
               if (widget.isShowRequired)
-                Row(
-                  children: [
-                    const SizedBox(width: 2),
-                    Text(
-                      '*',
-                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                          fontWeight: FontWeight.w400),
-                    ),
-                  ],
+                Text(
+                  '*',
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                      fontWeight: FontWeight.w400),
                 ),
             ],
           ),
-          const SizedBox(height: 6),
         },
         DropdownMenu<T>(
           dropdownMenuEntries: widget.list
@@ -90,7 +86,7 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
                   fontWeight: FontWeight.w400,
                   fontSize: Dimensions.FONT_SIZE_DEFAULT,
                 ),
-            contentPadding: const EdgeInsets.all(8),
+            contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           ),
           trailingIcon: SvgPicture.asset(
             'arrow_down'.toSvg,

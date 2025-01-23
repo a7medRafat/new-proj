@@ -169,7 +169,6 @@ class _SignupScreenState extends State<SignupScreen> {
                     // readOnly: _isLoading,
                     labelText: tr('full_name'),
                     hintText: tr('enter_full_name'),
-
                     controller: _nameController,
                     validator: Validator(
                       rules: [
