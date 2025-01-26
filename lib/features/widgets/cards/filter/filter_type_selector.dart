@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 
 class FilterTypeSelector extends StatelessWidget {
@@ -18,7 +19,7 @@ class FilterTypeSelector extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15),
           color: selected
-              ? Theme.of(context).textTheme.headlineMedium?.color
+              ? ColorsManager.secondaryColor
               : Theme.of(context).cardColor,
           border: Border.all(
               color: selected

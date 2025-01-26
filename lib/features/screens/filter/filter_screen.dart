@@ -211,17 +211,30 @@ class _FilterScreenState extends State<FilterScreen> {
                                       fontWeight: FontWeight.w700),
                             ),
                             const SizedBox(height: 12),
-                            Slider(
-                              value: _distanceValue.toDouble(),
-                              onChanged: (double value) {
-                                setState(() {
-                                  _distanceValue = value.toInt();
-                                });
-                              },
-                              min: 1,
-                              max: 10,
-                              divisions: 10,
-                              label: '$_distanceValue ${tr('km')}',
+                            SliderTheme(
+                              data: SliderTheme.of(context).copyWith(
+                                thumbShape: RoundSliderThumbShape(
+                                    enabledThumbRadius: 15.0),
+                                overlayShape: RoundSliderOverlayShape(
+                                    overlayRadius: 30.0),
+                                thumbColor: ColorsManager.secondaryColor,
+                                activeTrackColor: ColorsManager.secondaryColor,
+                                overlayColor: Color(0x1fEB1555),
+                                inactiveTrackColor:
+                                    ColorsManager.lightSecondaryColor,
+                              ),
+                              child: Slider(
+                                value: _distanceValue.toDouble(),
+                                onChanged: (double value) {
+                                  setState(() {
+                                    _distanceValue = value.toInt();
+                                  });
+                                },
+                                min: 1,
+                                max: 10,
+                                divisions: 10,
+                                label: '$_distanceValue ${tr('km')}',
+                              ),
                             ),
                             Padding(
                               padding:

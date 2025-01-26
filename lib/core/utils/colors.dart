@@ -7,6 +7,7 @@ class ColorsManager {
   static const Color lightGrayColor = Color(0xFFE8EBEC);
   static const Color primaryColor = Color(0xFF1E3B4B);
   static const Color errorColor = Color(0xFFDB1D1D);
+  static const Color lightSecondaryColor = Color.fromARGB(20, 235, 24, 0);
   static const Color bodyLargeColor = Color(0xFF474749);
   static const Color scaffoldBackgroundColor = Color(0xFFF4F4F4);
 }
