@@ -37,6 +37,7 @@ class OnMyWayMapScreen extends StatefulWidget {
 
 class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   final Completer<GoogleMapController> _controller = Completer();
+  late ClusterManager _clusterManager;
   List<Marker> _myMarker = [];
   late Uint8List _startLocationMarkerIcon;
   late Uint8List _endLocationMarkerIcon;
@@ -60,12 +61,10 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
 
   _enableNavigationMode() {
     _navigationMode = !_navigationMode;
-    setState(() {});
     if (_navigationMode) {
       _geoLocatorLocationSubscription =
           Geolocator.getPositionStream().listen((position) {
         _currentLocation = LatLng(position.latitude, position.longitude);
-
         _updateMapCamera(_currentLocation!);
       });
     } else {
@@ -107,14 +106,11 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
 
   void _updateMapCamera(LatLng newLocation) {
     if (_mapController != null) {
-      // _handleTap(newLocation, isUpdate: true);
       _mapController!.animateCamera(
         CameraUpdate.newCameraPosition(
           CameraPosition(
             target: newLocation,
-
-            ///TODO: make it 15.0
-            zoom: 15.0,
+            zoom: 12.0,
           ),
         ),
       );
@@ -176,8 +172,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       final directions = direction.GoogleMapsDirections(apiKey: mapKey);
       direction.DirectionsResponse response = await directions.directions(
         direction.Location(
-            lat: widget.startLocation.latitude,
-            lng: widget.startLocation.longitude),
+            lat: _currentLocation!.latitude, lng: _currentLocation!.longitude),
         direction.Location(
             lat: widget.endLocation.latitude,
             lng: widget.endLocation.longitude),
@@ -189,8 +184,8 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
             await poly.PolylinePoints().getRouteBetweenCoordinates(
                 googleApiKey: mapKey,
                 request: poly.PolylineRequest(
-                  origin: poly.PointLatLng(widget.startLocation.latitude,
-                      widget.startLocation.longitude),
+                  origin: poly.PointLatLng(
+                      _currentLocation!.latitude, _currentLocation!.longitude),
                   destination: poly.PointLatLng(widget.endLocation.latitude,
                       widget.endLocation.longitude),
                   mode: poly.TravelMode.driving,
@@ -357,7 +352,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                         ),
                         Marker(
                           markerId: const MarkerId('Start'),
-                          position: widget.startLocation,
+                          position: _currentLocation!,
                           infoWindow: InfoWindow(title: tr('starting_point')),
                           icon:
                               BitmapDescriptor.bytes(_startLocationMarkerIcon),
@@ -374,14 +369,8 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                       //     _handleTap(p.target, isUpdate: true),
                       polylines: polyLines,
                       initialCameraPosition: CameraPosition(
-                        target: _currentLocation ??
-                            const LatLng(
-                              29.9728896,
-                              31.2377344,
-                            ),
-
-                        ///TODO: make it 15.0
-                        zoom: 10.0,
+                        target: _currentLocation!,
+                        zoom: _currentLocation != null ? 10.0 : 2.0,
                       ),
                       onMapCreated: _onMapCreated,
                     )

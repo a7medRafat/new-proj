@@ -22,6 +22,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
 
   List<BranchModel>? branches;
   List<BranchModel>? specialOfferBranches;
+  List<BranchModel>? homeSpecialOfferBranches;
 
   List<BranchModel>? allBranches;
 
@@ -119,7 +120,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
           mapBranches =
               branchData.map((branch) => BranchModel.fromJson(branch)).toList();
         } else {
-          specialOfferBranches = branchData
+          homeSpecialOfferBranches = branchData
               .where((branch) =>
                   branch['has_special_offer'] && branch['receiving'])
               .map((branch) => BranchModel.fromJson(branch))
@@ -360,22 +361,4 @@ class BranchesCubit extends Cubit<BranchesStates> {
       emit(GetFavBranchesErrorState(e.toString()));
     });
   }
-
-  // checkFavInSpecialOffers(int branchId, bool fav) async {
-  //   // emit(GetSpecialOfferBranchesLoadingState());
-  //   final tmpIndex =
-  //       specialOfferBranches?.indexWhere((branch) => branch.id == branchId) ??
-  //           -1;
-  //   if (tmpIndex >= 0) {
-  //     specialOfferBranches![tmpIndex].favourite= fav;
-  //     final tmpData = List.of(specialOfferBranches!);
-  //     specialOfferBranches = null;
-  //     emit(GetSpecialOfferBranchesSuccessState());
-  //     await Future.delayed(const Duration(milliseconds: 500));
-  //     specialOfferBranches = List.of(tmpData);
-  //     debugPrint('helloooooo $tmpIndex $fav');
-  //     emit(GetSpecialOfferBranchesSuccessState());
-  //   }
-  //   // emit(GetSpecialOfferBranchesSuccessState());
-  // }
 }

@@ -21,16 +21,14 @@ class EmptyWidget extends StatelessWidget {
       height: height ?? double.infinity,
       width: width ?? double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(8),
-      ),
       alignment: Alignment.center,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SvgPicture.asset(assetPath),
-          const SizedBox(height: 25),
+          SvgPicture.asset(
+            assetPath,
+          ),
+          const SizedBox(height: 8),
           Text(
             title,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(

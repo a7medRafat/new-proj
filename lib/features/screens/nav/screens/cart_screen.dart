@@ -337,8 +337,9 @@ class _CartScreenState extends State<CartScreen> {
                                           cartId: state.cart?.id);
                                       setState(() {});
                                     },
-                                    title: _carSelected != null ||
-                                            state.cart?.car != null
+                                    title: (state.cart?.deliveryTypeId == 2 &&
+                                            (_carSelected != null ||
+                                                state.cart?.car != null))
                                         ? '(${_carSelected?.type ?? state.cart?.car?.type})'
                                         : tr('to_car'),
                                     assetPath: 'type_car'.toSvg,

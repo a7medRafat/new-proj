@@ -151,223 +151,233 @@ class _TableBookingViewState extends State<TableBookingView> {
       key: _formKey,
       autovalidateMode:
           _autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          children: [
-            const SizedBox(height: 12),
-            DateWidget(
-              onChanged: (date) {
-                _selectedDate = date;
-                setState(() {});
-              },
-              disabledDates: getDaysFromStartOfMonth(),
-            ),
-            const SizedBox(height: 16),
-            TimeWidget(
-              onChanged: (time) {
-                _selectedTime = time;
-                setState(() {});
-              },
-              onShiftChanged: (shift) {
-                _selectedShift = shift;
-                setState(() {});
-              },
-              selectedDate: _selectedDate,
-              // disabledTimes: const [
-              //   '12:00',
-              //   '4:00',
-              //   '1:00',
-              // ],
-            ),
-            const SizedBox(height: 24),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                borderRadius: BorderRadius.circular(8),
+      child: GestureDetector(
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            children: [
+              const SizedBox(height: 12),
+              DateWidget(
+                onChanged: (date) {
+                  _selectedDate = date;
+                  setState(() {});
+                },
+                disabledDates: getDaysFromStartOfMonth(),
               ),
-              child: Column(
-                children: [
-                  if (widget.branch.invoiceShare != null &&
-                      widget.branch.invoiceShare != 0) ...{
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context)
-                            .colorScheme
-                            .secondary
-                            .withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(100),
+              const SizedBox(height: 16),
+              TimeWidget(
+                onChanged: (time) {
+                  _selectedTime = time;
+                  setState(() {});
+                },
+                onShiftChanged: (shift) {
+                  _selectedShift = shift;
+                  setState(() {});
+                },
+                selectedDate: _selectedDate,
+                // disabledTimes: const [
+                //   '12:00',
+                //   '4:00',
+                //   '1:00',
+                // ],
+              ),
+              const SizedBox(height: 24),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).cardColor,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  children: [
+                    if (widget.branch.invoiceShare != null &&
+                        widget.branch.invoiceShare != 0) ...{
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .secondary
+                              .withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(100),
+                        ),
+                        child: Text(
+                          tr('table_fees', namedArgs: {
+                            'amount': '${widget.branch.invoiceShare}',
+                            'currency': tr('rs')
+                          }),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                  fontWeight: FontWeight.w400),
+                        ),
                       ),
-                      child: Text(
-                        tr('table_fees', namedArgs: {
-                          'amount': '${widget.branch.invoiceShare}',
-                          'currency': tr('rs')
-                        }),
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      const SizedBox(height: 2),
+                      Text(
+                        tr('table_refund'),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             fontSize: Dimensions.FONT_SIZE_DEFAULT,
                             fontWeight: FontWeight.w400),
                       ),
+                    },
+                    const SizedBox(height: 9),
+                    InputFormField(
+                      above: true,
+                      isShowRequired: true,
+                      readOnly: _isLoading,
+                      controller: _nameController,
+                      labelText: tr('full_name'),
+                      hintText: tr('enter_full_name'),
+                      suffixIcon: SvgPicture.asset('user'.toSvg),
+                      validator: Validator(
+                        rules: [
+                          RequiredRule(
+                              validationMessage: tr('full_name_validation')),
+                          MinLengthRule(3,
+                              validationMessage:
+                                  tr('full_name_min_length_validation')),
+                          MaxLengthRule(50,
+                              validationMessage:
+                                  tr('full_name_max_length_validation')),
+                          RegexRule(r"^[a-zA-Z ا-ي]+$",
+                              validationMessage: tr('full_name_invalid')),
+                        ],
+                      ).call,
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      tr('table_refund'),
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                          fontWeight: FontWeight.w400),
-                    ),
-                  },
-                  const SizedBox(height: 9),
-                  InputFormField(
-                    above: true,
-                    isShowRequired: true,
-                    readOnly: _isLoading,
-                    controller: _nameController,
-                    labelText: tr('full_name'),
-                    hintText: tr('enter_full_name'),
-                    suffixIcon: SvgPicture.asset('user'.toSvg),
-                    validator: Validator(
-                      rules: [
-                        RequiredRule(
-                            validationMessage: tr('full_name_validation')),
-                        MinLengthRule(3,
-                            validationMessage:
-                                tr('full_name_min_length_validation')),
-                        MaxLengthRule(50,
-                            validationMessage:
-                                tr('full_name_max_length_validation')),
-                        RegexRule(r"^[a-zA-Z ا-ي]+$",
-                            validationMessage: tr('full_name_invalid')),
-                      ],
-                    ).call,
-                  ),
-                  const SizedBox(height: 12),
-                  InputFormField(
-                    controller: _phoneController,
-                    above: true,
-                    isShowRequired: true,
-                    readOnly: _isLoading,
+                    const SizedBox(height: 12),
+                    InputFormField(
+                      controller: _phoneController,
+                      above: true,
+                      isShowRequired: true,
+                      readOnly: _isLoading,
 
-                    labelText: tr('phone'),
-                    hintText: '543543543',
-                    suffixIcon: SvgPicture.asset('phone'.toSvg),
-                    keyboardType: TextInputType.phone,
-                    inputFormatters: [
-                      FilteringTextInputFormatter.digitsOnly,
-                      LengthLimitingTextInputFormatter(9)
-                    ],
-                    validator: (phone) {
-                      if (isBlank(phone)) {
-                        return tr('phone_validation');
-                      } else if (PhoneChecker.isNotValid(phone ?? '')) {
-                        return tr('invalid_phone_validation');
-                      } else {
-                        return null;
-                      }
-                    },
-                    // validator: Validator(
-                    //   rules: [
-                    //     RequiredRule(validationMessage: tr('phone_validation')),
-                    //   ],
-                    // ).call,
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Text(
-                        tr('table_position'),
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                            fontWeight: FontWeight.w700),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      TablePositionCard(
-                        onTap: () => setState(() => _tablePosition = 1),
-                        title: tr('inside'),
-                        selected: _tablePosition == 1,
-                      ),
-                      const SizedBox(width: 19),
-                      TablePositionCard(
-                        onTap: () => setState(() => _tablePosition = 2),
-                        title: tr('outside'),
-                        selected: _tablePosition == 2,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  InputFormField(
-                    above: true,
-                    isShowRequired: true,
-                    readOnly: _isLoading,
-                    controller: _membersCountController,
-                    labelText: tr('members_count'),
-                    hintText: '1',
-                    suffixIcon: SvgPicture.asset('members'.toSvg),
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    validator: (v) {
-                      if (isBlank(v)) {
-                        return tr('members_count_validation');
-                      } else if (num.parse(v ?? '0') == 0) {
-                        return tr('members_count_zero_validation');
-                      } else {
-                        return null;
-                      }
-                    },
-                  ),
-                  const SizedBox(height: 12),
-                  InputFormField(
-                    controller: _notesController,
-                    above: true,
-                    readOnly: _isLoading,
-                    maxLines: 3,
-                    labelText: tr('notes'),
-                    hintText: tr('add_notes'),
-                  ),
-                ],
+                      labelText: tr('phone'),
+                      hintText: '543543543',
+                      suffixIcon: SvgPicture.asset('phone'.toSvg),
+                      keyboardType: TextInputType.phone,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(9)
+                      ],
+                      validator: (phone) {
+                        if (isBlank(phone)) {
+                          return tr('phone_validation');
+                        } else if (PhoneChecker.isNotValid(phone ?? '')) {
+                          return tr('invalid_phone_validation');
+                        } else {
+                          return null;
+                        }
+                      },
+                      // validator: Validator(
+                      //   rules: [
+                      //     RequiredRule(validationMessage: tr('phone_validation')),
+                      //   ],
+                      // ).call,
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Text(
+                          tr('table_position'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyLarge
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                  fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        TablePositionCard(
+                          onTap: () => setState(() => _tablePosition = 1),
+                          title: tr('inside'),
+                          selected: _tablePosition == 1,
+                        ),
+                        const SizedBox(width: 19),
+                        TablePositionCard(
+                          onTap: () => setState(() => _tablePosition = 2),
+                          title: tr('outside'),
+                          selected: _tablePosition == 2,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    InputFormField(
+                      above: true,
+                      isShowRequired: true,
+                      readOnly: _isLoading,
+                      controller: _membersCountController,
+                      labelText: tr('members_count'),
+                      hintText: '1',
+                      suffixIcon: SvgPicture.asset('members'.toSvg),
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      validator: (v) {
+                        if (isBlank(v)) {
+                          return tr('members_count_validation');
+                        } else if (num.parse(v ?? '0') == 0) {
+                          return tr('members_count_zero_validation');
+                        } else {
+                          return null;
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    InputFormField(
+                      controller: _notesController,
+                      above: true,
+                      readOnly: _isLoading,
+                      maxLines: 3,
+                      labelText: tr('notes'),
+                      hintText: tr('add_notes'),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
-            BlocConsumer<ReservationsCubit, ReservationsStates>(
-              listener: (context, state) {
-                if (state is AddReservationSuccessState) {
-                  Navigator.pop(context);
-                  showDialog(
-                      context: context,
-                      builder: (_) => ActionDonePopUp(
-                              title: tr('table_reserved_successfully',
-                                  namedArgs: {
-                                'members': _membersCountController.text
-                              })));
-                } else if (state is AddReservationErrorState) {
-                  showCustomSnackBar(state.message, context, isError: true);
-                  if (state.statusCode == 401) {
-                    Navigator.pushAndRemoveUntil(
-                        context,
-                        CupertinoPageRoute(builder: (_) => const LoginScreen()),
-                        (route) => false);
+              const SizedBox(height: 24),
+              BlocConsumer<ReservationsCubit, ReservationsStates>(
+                listener: (context, state) {
+                  if (state is AddReservationSuccessState) {
+                    Navigator.pop(context);
+                    showDialog(
+                        context: context,
+                        builder: (_) => ActionDonePopUp(
+                                title: tr('table_reserved_successfully',
+                                    namedArgs: {
+                                  'members': _membersCountController.text
+                                })));
+                  } else if (state is AddReservationErrorState) {
+                    showCustomSnackBar(state.message, context, isError: true);
+                    if (state.statusCode == 401) {
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          CupertinoPageRoute(
+                              builder: (_) => const LoginScreen()),
+                          (route) => false);
+                    }
                   }
-                }
-              },
-              builder: (context, state) {
-                if (state is AddReservationLoadingState) {
-                  return const AppProgressBar();
-                }
-                return CustomButton(
-                  onTap: _submit,
-                  title: tr('book_table'),
-                  assetPath: 'booking_calendar'.toSvg,
-                );
-              },
-            ),
-          ],
+                },
+                builder: (context, state) {
+                  if (state is AddReservationLoadingState) {
+                    return const AppProgressBar();
+                  }
+                  return CustomButton(
+                    onTap: _submit,
+                    title: tr('book_table'),
+                    assetPath: 'booking_calendar'.toSvg,
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

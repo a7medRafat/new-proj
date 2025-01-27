@@ -75,7 +75,9 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
 
   _submit() async {
     FocusScope.of(context).unfocus();
-    if (!_formKey.currentState!.validate() || _images.isEmpty) {
+    if (!_formKey.currentState!.validate() ||
+        _images.isEmpty ||
+        _carColor == null) {
       if (!_autoValidate) setState(() => _autoValidate = true);
       if (_images.isEmpty) {
         if (!_imagesNotSet) {

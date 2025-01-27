@@ -222,12 +222,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
       logger.d(
           'Session initiated with card brand: ${session.customerTokens?.first.cardBrand}');
     }).catchError((error) {
-      // Display an error message if session initiation fails
       final errorMessage = error?.message ?? 'Failed to initiate session';
+      if (errorMessage == "No element") {
+        setState(() => _isLoading = false);
+        return;
+      }
       showCustomSnackBar(errorMessage, context, isError: true, isToast: true);
-      setState(() {
-        _isLoading = false;
-      });
+      setState(() => _isLoading = false);
     });
   }
 

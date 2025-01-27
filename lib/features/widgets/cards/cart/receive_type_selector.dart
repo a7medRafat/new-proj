@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 
 class ReceiveTypeSelector extends StatelessWidget {
@@ -28,11 +29,8 @@ class ReceiveTypeSelector extends StatelessWidget {
           gradient: selected
               ? LinearGradient(
                   colors: [
-                    Theme.of(context)
-                        .colorScheme
-                        .secondary
-                        .withValues(alpha: 0.75),
-                    Theme.of(context).colorScheme.secondary,
+                    ColorsManager.primaryTeal.withValues(alpha: 0.75),
+                    ColorsManager.primaryTeal,
                   ],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -46,7 +44,7 @@ class ReceiveTypeSelector extends StatelessWidget {
               assetPath,
               color: selected
                   ? Theme.of(context).cardColor
-                  : Theme.of(context).colorScheme.secondary,
+                  : ColorsManager.primaryTeal,
             ),
             const SizedBox(height: 12),
             Text(

@@ -487,7 +487,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                               MainAxisAlignment.spaceBetween,
                                           children: [
                                             if (branchesCubit
-                                                        .specialOfferBranches
+                                                        .homeSpecialOfferBranches
                                                         ?.isNotEmpty ==
                                                     true ||
                                                 branchesCubit
@@ -571,13 +571,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ],
                                     ),
                                   ),
-                                  if (branchesCubit.specialOfferBranches
+                                  if (branchesCubit.homeSpecialOfferBranches
                                               ?.isNotEmpty ==
                                           true ||
                                       branchesCubit.branches?.isNotEmpty ==
                                           true) ...{
-                                    if (branchesCubit
-                                            .specialOfferBranches?.isNotEmpty ??
+                                    if (branchesCubit.homeSpecialOfferBranches
+                                            ?.isNotEmpty ??
                                         false) ...{
                                       Padding(
                                         padding: const EdgeInsets.symmetric(
@@ -603,7 +603,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 8),
                                           children: branchesCubit
-                                                  .specialOfferBranches
+                                                  .homeSpecialOfferBranches
                                                   ?.take(5)
                                                   .map((branch) =>
                                                       BlocProvider<BranchCubit>(
