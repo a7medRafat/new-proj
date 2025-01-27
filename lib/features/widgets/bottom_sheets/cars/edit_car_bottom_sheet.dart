@@ -191,23 +191,21 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   }
 
   void _updateControllers(String input) {
-    // Split the input by spaces
     List<String> parts = input.split(' ');
-
     String characters = '';
     String numbers = '';
+    int splitIndex = parts.length;
 
-    if (parts.length >= 3) {
-      characters =
-          parts.sublist(0, 3).join(' '); // Join first three parts with space
-      numbers = parts.length > 3
-          ? parts.sublist(3).join('')
-          : ''; // Join remaining parts without space
-    } else {
-      // If there are fewer than three parts, treat all as characters
-      characters = parts.join(' ');
+    for (int i = 0; i < parts.length; i++) {
+      if (_isNumeric(parts[i])) {
+        splitIndex = i;
+        break;
+      }
     }
-    // Update controllers without triggering listeners again
+
+    characters = parts.sublist(0, splitIndex).join(' ');
+    numbers = parts.sublist(splitIndex).join('');
+
     _plateCharactersController.value = TextEditingValue(
       text: characters,
       selection: TextSelection.collapsed(offset: characters.length),
@@ -218,6 +216,8 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
       selection: TextSelection.collapsed(offset: numbers.length),
     );
   }
+
+  bool _isNumeric(String s) => RegExp(r'^[0-9]+$').hasMatch(s);
 
   void _formatInput() {
     String text = _plateCharactersController.text.replaceAll(' ', '');

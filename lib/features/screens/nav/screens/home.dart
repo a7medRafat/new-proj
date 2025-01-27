@@ -106,49 +106,65 @@ class _HomeScreenState extends State<HomeScreen> {
   //   }
   //   return null;
   // }
-
   Future<void> _getLocation({LatLng? searchedLocation}) async {
     try {
-      // final LatLng? savedLocation = await getSavedLatLng();
-
       _isLoading = true;
-      setState(() {});
+      if (mounted) setState(() {});
+
       if (searchedLocation != null) {
-        await Future.delayed(const Duration(milliseconds: 300));
+        await Future.delayed(
+            const Duration(milliseconds: 300)); // Simulate delay
         _selectedLocation = searchedLocation;
       } else {
-        LocationPermission permission = await Geolocator.requestPermission();
+        final permission = await Geolocator.requestPermission();
 
         if (permission == LocationPermission.whileInUse ||
             permission == LocationPermission.always) {
-          Position position = await Geolocator.getCurrentPosition(
-              desiredAccuracy: LocationAccuracy.high);
-
-          // if (savedLocation != null) {
-          //   _selectedLocation = savedLocation;
-          // } else {
+          final position = await Geolocator.getCurrentPosition(
+            desiredAccuracy: LocationAccuracy.high,
+          );
           _selectedLocation = LatLng(position.latitude, position.longitude);
-          // }
+        } else {
+          if (mounted) {
+            showCustomSnackBar(
+              'Location permission is required to proceed.',
+              context,
+              isError: true,
+            );
+          }
+          return;
         }
       }
-      if (!mounted) return;
 
-      if (!mounted) return;
-      context.read<LocationCubit>().selectedLocation = _selectedLocation;
-      _location = await Utils.getLocationName(
-        _selectedLocation?.latitude ?? 29.9728896,
-        _selectedLocation?.longitude ?? 31.2377344,
-      );
-      _isLoading = false;
       if (mounted) {
-        setState(() {});
+        context.read<LocationCubit>().selectedLocation = _selectedLocation;
+      }
+
+      if (_selectedLocation != null) {
+        _location = await Utils.getLocationName(
+          _selectedLocation!.latitude,
+          _selectedLocation!.longitude,
+        );
       } else {
-        _isLoading = false;
-        if (mounted) setState(() {});
+        _location = await Utils.getLocationName(
+          29.9728896,
+          31.2377344,
+        );
+      }
+
+      // Update UI
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
       }
     } catch (e) {
-      _isLoading = false;
-      if (mounted) setState(() {});
+      // Handle errors gracefully
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
