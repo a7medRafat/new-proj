@@ -114,8 +114,11 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   }
 
   Future<void> _pickMultiImages() async {
+    var count =
+        AppConstants.MAX_IMAGES - _images.length - _uploadedImages.length;
     Navigator.pop(context);
-    final pFile = await ImagePicker().pickMultiImage(imageQuality: 10);
+    final pFile = await ImagePicker()
+        .pickMultiImage(imageQuality: 10, limit: count > 1 ? count : null);
     if (pFile.isNotEmpty) {
       for (int i = 0; i < pFile.length; i++) {
         if (_images.length < AppConstants.MAX_IMAGES) {
@@ -134,6 +137,12 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
           if (!mounted) return;
           showCustomSnackBar(tr('image_count_validation'), context,
               isError: true, isToast: true);
+          while (AppConstants.MAX_IMAGES -
+                  _images.length -
+                  _uploadedImages.length <
+              0) {
+            _images.removeLast();
+          }
           return;
         }
       }

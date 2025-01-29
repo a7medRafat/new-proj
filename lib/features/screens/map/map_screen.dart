@@ -191,11 +191,8 @@ class _MapScreenState extends State<MapScreen> {
       ),
       body: _isLoading
           ? const AppProgressBar()
-          : _selectedLocation == null
-              ? OpenLocationWidget(
-                  onClick: _getLocation,
-                )
-              : Stack(
+          : _selectedLocation != null
+              ? Stack(
                   children: [
                     GoogleMap(
                       myLocationEnabled: true,
@@ -361,6 +358,9 @@ class _MapScreenState extends State<MapScreen> {
                       ),
                     ),
                   ],
+                )
+              : OpenLocationWidget(
+                  onClick: _getLocation,
                 ),
     );
   }
