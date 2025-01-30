@@ -103,14 +103,8 @@ class NotificationCard extends StatelessWidget {
               );
               break;
 
-            // Add other cases if needed
-
             default:
-              showCustomSnackBar(
-                'Notification type: ${notification?.type}',
-                context,
-                isError: false,
-              );
+              openPopUp();
               break;
           }
         },

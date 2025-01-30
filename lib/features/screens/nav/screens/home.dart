@@ -383,7 +383,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   else
                     _selectedLocation == null
                         ? OpenLocationWidget(
-                            onClick: _getLocation,
+                            onClick: _getData(),
                           )
                         : Expanded(
                             child: SmartRefresher(
