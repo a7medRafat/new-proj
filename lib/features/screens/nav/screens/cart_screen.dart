@@ -306,9 +306,9 @@ class _CartScreenState extends State<CartScreen> {
                                         return;
                                       }
 
-                                      setState(() {
-                                        _carSelected = null;
-                                      });
+                                      // setState(() {
+                                      //   _carSelected = null;
+                                      // });
                                       cubit.updateDeliveryType(
                                           deliveryType: 1,
                                           cartId: state.cart?.id);
@@ -328,14 +328,13 @@ class _CartScreenState extends State<CartScreen> {
                                                   const MyCarsScreen(
                                                       selector: true)));
                                       if (_carSelected == null) {
-                                        state.cart?.deliveryTypeId = 1;
                                         return;
                                       }
                                       cubit.updateDeliveryType(
                                           deliveryType: 2,
                                           carId: _carSelected?.id!,
                                           cartId: state.cart?.id);
-                                      setState(() {});
+                                      // setState(() {});
                                     },
                                     title: (state.cart?.deliveryTypeId == 2 &&
                                             (_carSelected != null ||

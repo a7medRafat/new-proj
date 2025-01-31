@@ -91,15 +91,16 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
   }
 
   bool _isBranchEligible(BranchModel branch) {
+    final isReceiving = branch.receiving ?? false;
     switch (_selectedTab) {
       case 1:
-        return (branch.receiving ?? false) && (branch.receiving == true);
+        return isReceiving;
       case 2:
-        return (branch.carDelivering ?? false) && (branch.receiving == true);
+        return (branch.carDelivering ?? false) && isReceiving;
       case 3:
-        return (branch.tableBooking ?? false) && (branch.receiving == true);
+        return (branch.tableBooking ?? false) && isReceiving;
       default:
-        return true;
+        return isReceiving;
     }
   }
 
