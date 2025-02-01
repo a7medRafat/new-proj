@@ -12,6 +12,7 @@ import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/cubit/restaurant/restaurant_cubit.dart';
+import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
@@ -73,22 +74,6 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
   }
 
   bool? isOnMyWayActive = false;
-
-  // void _getData() async {
-  //   final branchesCubit = BranchesCubit.get(context);
-
-  //   if (widget.specialOffers) {
-  //     branchesCubit.getSpecialOfferBranches(location: widget.location);
-  //   } else if (widget.allTypesOfBranches || widget.fromFilter) {
-  //     branchesCubit.getAllBranches(
-  //       isFilter: widget.fromFilter,
-  //       filterModel: widget.filterModel,
-  //       location: widget.location,
-  //     );
-  //   } else {
-  //     branchesCubit.getBranches(location: widget.location);
-  //   }
-  // }
 
   bool _isBranchEligible(BranchModel branch) {
     final isReceiving = branch.receiving ?? false;
@@ -179,7 +164,17 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
             fromBranches: true,
             location: widget.location,
           ),
-          body: BlocBuilder<RestaurantCubit, RestaurantState>(
+          body: BlocConsumer<RestaurantCubit, RestaurantState>(
+            listener: (context, state) {
+              if (state.isError) {
+                if (state.statusCode == 401) {
+                  Navigator.pushAndRemoveUntil(
+                      context,
+                      CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                      (route) => false);
+                }
+              }
+            },
             builder: (context, state) {
               if (state.isLoading) {
                 return Center(

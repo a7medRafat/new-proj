@@ -416,9 +416,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
 
                                               const SizedBox(height: 8),
                                               Text(
-                                                _meal?.processingTime
-                                                        ?.toString() ??
-                                                    '',
+                                                '${_meal?.processingTime} ${_meal?.processingTime == 1 ? tr('minute') : tr('minutes')}',
                                                 style: Theme.of(context)
                                                     .textTheme
                                                     .labelLarge
