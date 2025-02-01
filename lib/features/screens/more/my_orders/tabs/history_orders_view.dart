@@ -7,12 +7,10 @@ import 'package:jai/features/widgets/cards/orders/order_card.dart';
 
 class HistoryOrdersView extends StatelessWidget {
   final ScrollController? scrollController;
-  final bool shrinkWrap;
 
   const HistoryOrdersView({
     super.key,
     this.scrollController,
-    this.shrinkWrap = false,
   });
 
   @override
@@ -38,7 +36,7 @@ class HistoryOrdersView extends StatelessWidget {
       padding: const EdgeInsets.only(top: 20, bottom: 80),
       itemCount: filteredOrders?.length ?? 0,
       controller: scrollController,
-      shrinkWrap: shrinkWrap,
+      shrinkWrap: false,
       itemBuilder: (context, index) {
         final order = filteredOrders![index];
         return BlocProvider<OrderCubit>(

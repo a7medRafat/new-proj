@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
@@ -8,12 +7,10 @@ import 'package:jai/features/widgets/cards/orders/order_card.dart';
 
 class CurrentOrdersView extends StatelessWidget {
   final ScrollController? scrollController;
-  final bool shrinkWrap;
 
   const CurrentOrdersView({
     super.key,
     this.scrollController,
-    this.shrinkWrap = false,
   });
 
   @override
@@ -39,7 +36,6 @@ class CurrentOrdersView extends StatelessWidget {
       padding: const EdgeInsets.only(top: 16, bottom: 80),
       itemCount: filteredOrders?.length ?? 0,
       controller: scrollController,
-      shrinkWrap: shrinkWrap,
       itemBuilder: (context, index) {
         final order = filteredOrders![index];
         return BlocProvider<OrderCubit>(
