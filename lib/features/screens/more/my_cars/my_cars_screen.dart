@@ -30,18 +30,6 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
   CarModel? _selectedCar;
 
   @override
-  void initState() {
-    super.initState();
-    _getData();
-  }
-
-  _getData() async {
-    // var cubit = CarsCubit.get(context);
-
-    // cubit.getCars();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => CarsCubit()..getCars(),

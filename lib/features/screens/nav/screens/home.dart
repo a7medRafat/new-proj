@@ -120,9 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
         if (permission == LocationPermission.whileInUse ||
             permission == LocationPermission.always) {
-          final position = await Geolocator.getCurrentPosition(
-            desiredAccuracy: LocationAccuracy.high,
-          );
+          final position = await Geolocator.getCurrentPosition();
           _selectedLocation = LatLng(position.latitude, position.longitude);
         } else {
           if (mounted) {
@@ -360,7 +358,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ? Navigator.push(
                                       context,
                                       CupertinoPageRoute(
-                                          builder: (_) => const FilterScreen()))
+                                          builder: (_) => FilterScreen(
+                                                location: _selectedLocation,
+                                              )))
                                   : null,
                               iconPath: 'filter'.toSvg,
                               iconColor: Theme.of(context).primaryColor,
@@ -514,7 +514,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     context,
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
-                                                            const RestaurantsScreen(
+                                                            RestaurantsScreen(
+                                                              location:
+                                                                  _selectedLocation,
                                                               filterModel: null,
                                                               allTypesOfBranches:
                                                                   true,
@@ -531,7 +533,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     context,
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
-                                                            const RestaurantsScreen(
+                                                            RestaurantsScreen(
+                                                                location:
+                                                                    _selectedLocation,
                                                                 filterModel:
                                                                     null,
                                                                 allTypesOfBranches:
@@ -550,7 +554,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     context,
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
-                                                            const RestaurantsScreen(
+                                                            RestaurantsScreen(
+                                                                location:
+                                                                    _selectedLocation,
                                                                 filterModel:
                                                                     null,
                                                                 allTypesOfBranches:
@@ -568,7 +574,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     context,
                                                     CupertinoPageRoute(
                                                         builder: (_) =>
-                                                            const RestaurantsScreen(
+                                                            RestaurantsScreen(
+                                                                location:
+                                                                    _selectedLocation,
                                                                 filterModel:
                                                                     null,
                                                                 allTypesOfBranches:
@@ -603,7 +611,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                               context,
                                               CupertinoPageRoute(
                                                   builder: (_) =>
-                                                      const RestaurantsScreen(
+                                                      RestaurantsScreen(
+                                                          location:
+                                                              _selectedLocation,
                                                           filterModel: null,
                                                           specialOffers:
                                                               true))),
@@ -646,7 +656,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                               context,
                                               CupertinoPageRoute(
                                                   builder: (_) =>
-                                                      const RestaurantsScreen(
+                                                      RestaurantsScreen(
+                                                        location:
+                                                            _selectedLocation,
                                                         filterModel: null,
                                                       ))),
                                           title: tr('stores'),

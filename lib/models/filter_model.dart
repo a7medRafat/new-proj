@@ -1,6 +1,6 @@
 class FilterModel {
   final double? rates;
-  final double? radius;
+  final int? radius;
   final List<int> categories;
 
   FilterModel(
