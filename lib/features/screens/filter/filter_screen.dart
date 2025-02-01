@@ -16,10 +16,8 @@ import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/models/filter_model.dart';
 
 class FilterScreen extends StatefulWidget {
-  const FilterScreen(
-      {super.key, this.fromBranches = false, required this.location});
+  const FilterScreen({super.key, required this.location});
 
-  final bool fromBranches;
   final LatLng? location;
 
   @override

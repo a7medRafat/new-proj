@@ -6,10 +6,8 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/filter/filter_screen.dart';
 
 class FloatingButton extends StatelessWidget {
-  const FloatingButton(
-      {super.key, this.fromBranches = false, required this.location});
+  const FloatingButton({super.key, required this.location});
 
-  final bool fromBranches;
   final LatLng? location;
 
   @override
@@ -19,7 +17,6 @@ class FloatingButton extends StatelessWidget {
           context,
           CupertinoPageRoute(
               builder: (_) => FilterScreen(
-                    fromBranches: fromBranches,
                     location: location,
                   ))),
       child: SvgPicture.asset('filter'.toSvg),

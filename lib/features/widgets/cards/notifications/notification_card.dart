@@ -9,7 +9,6 @@ import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/cubit/reservations/reservation_cubit.dart';
 import 'package:jai/features/screens/more/my_orders/order_details_screen.dart';
 import 'package:jai/features/screens/more/my_reservations/reservation_details_screen.dart';
-import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/notification_model.dart';
 import 'package:jai/models/order_model.dart';
 import 'package:jai/models/reservation_model.dart';

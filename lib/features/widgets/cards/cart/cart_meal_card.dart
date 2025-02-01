@@ -126,7 +126,7 @@ class _CartMealCardState extends State<CartMealCard> {
                             .shadowColor
                             .withValues(alpha: 0.02),
                         offset: const Offset(0, 0),
-                        blurRadius: 5,
+                        blurRadius: 4,
                       ),
                     ],
                   ),

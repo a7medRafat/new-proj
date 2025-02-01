@@ -161,7 +161,6 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
             ],
           ),
           floatingActionButton: FloatingButton(
-            fromBranches: true,
             location: widget.location,
           ),
           body: BlocConsumer<RestaurantCubit, RestaurantState>(
