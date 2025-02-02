@@ -92,29 +92,34 @@ class OrderCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    if (order.statusId == 1 || order.statusId == 2) ...{
-                      Row(
-                        children: [
-                          SvgPicture.asset('green_dot'.toSvg),
-                          const SizedBox(width: 4),
-                          Text(
-                            order.status ?? '',
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelLarge
-                                ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                    fontWeight: FontWeight.w400),
-                          ),
-                        ],
-                      ),
-                    },
-                    if (order.statusId != 1 && order.statusId != 2)
-                      StatusCard(
-                        title: order.status ?? '',
-                        textStyle: statusTextStyle,
-                        color: statusBackgroundColor,
-                      ),
+                    StatusCard(
+                      title: order.status ?? '',
+                      textStyle: statusTextStyle,
+                      color: statusBackgroundColor,
+                    ),
+                    // if (order.statusId == 1 || order.statusId == 2) ...{
+                    //   Row(
+                    //     children: [
+                    //       SvgPicture.asset('green_dot'.toSvg),
+                    //       const SizedBox(width: 4),
+                    //       Text(
+                    //         order.status ?? '',
+                    //         style: Theme.of(context)
+                    //             .textTheme
+                    //             .labelLarge
+                    //             ?.copyWith(
+                    //                 fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                    //                 fontWeight: FontWeight.w400),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // },
+                    // if (order.statusId != 1 && order.statusId != 2)
+                    //   StatusCard(
+                    //     title: order.status ?? '',
+                    //     textStyle: statusTextStyle,
+                    //     color: statusBackgroundColor,
+                    //   ),
                   ],
                 ),
                 const SizedBox(width: 8),
