@@ -75,7 +75,8 @@ class MealCard extends StatelessWidget {
                           SvgPicture.asset('clock'.toSvg),
                           const SizedBox(width: 4),
                           Text(
-                            '${meal.processingTime} ${meal.processingTime == 1 ? tr('minute') : tr('minutes')}',
+                            Utils.getProcessingTimeText(
+                                meal.processingTime, context),
                             style: Theme.of(context)
                                 .textTheme
                                 .displayMedium

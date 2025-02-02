@@ -51,6 +51,25 @@ class Utils {
     return '*' * (number.length - 4) + number.substring(number.length - 4);
   }
 
+  static String getProcessingTimeText(
+      int? processingTime, BuildContext context) {
+    final isArabic = context.locale.languageCode == 'ar';
+
+    if (isArabic) {
+      if (processingTime == 1) {
+        return '$processingTime ${tr('minute')}';
+      } else if (processingTime == 2) {
+        return tr('dual_minute');
+      } else if ((processingTime ?? 0) > 2 && (processingTime ?? 0) < 11) {
+        return '$processingTime ${tr('minutes')}';
+      } else {
+        return '$processingTime ${tr('minute')}';
+      }
+    } else {
+      return '$processingTime ${processingTime == 1 ? tr('minute') : tr('minutes')}';
+    }
+  }
+
   static String? getMessageValue(Map<String, dynamic> data) {
     final message = data.toString();
     int colonIndex = message.indexOf(':');

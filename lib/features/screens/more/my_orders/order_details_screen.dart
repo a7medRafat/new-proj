@@ -140,8 +140,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           CustomDataRow(
             title: tr('preparing_time'),
             tileWidget: StatusCard(
-              title:
-                  '${order.processingTime} ${order.processingTime == 1 ? tr('minute') : tr('minutes')}',
+              title: Utils.getProcessingTimeText(order.processingTime, context),
               textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   fontSize: Dimensions.FONT_SIZE_DEFAULT,
                   fontWeight: FontWeight.w400),
@@ -371,8 +370,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 CustomDataRow(
                   title: tr('preparing_time'),
                   tileWidget: StatusCard(
-                    title:
-                        '${order.processingTime} ${order.processingTime == 1 ? tr('minute') : tr('minutes')}',
+                    title: Utils.getProcessingTimeText(
+                        order.processingTime, context),
                     textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                         fontWeight: FontWeight.w400),
