@@ -58,7 +58,7 @@ class DioHelper {
         queryParameters: query,
         options: Options(
           headers: {
-            if (token != null) 'Authorization': 'Bearer $token',
+            if (token != null) 'Authorization': token,
             'locale': AppConstants.LANGUAGE,
           },
         ),
@@ -87,7 +87,7 @@ class DioHelper {
         data: multiPartBody ?? body,
         options: Options(
           headers: {
-            if (token != null) 'Authorization': 'Bearer $token',
+            if (token != null) 'Authorization': token,
             'locale': AppConstants.LANGUAGE,
           },
         ),

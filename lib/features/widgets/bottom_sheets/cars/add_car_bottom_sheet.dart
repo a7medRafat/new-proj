@@ -33,13 +33,10 @@ class AddCarBottomSheet extends StatefulWidget {
 
 class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  bool _autoValidate = false;
   final TextEditingController _plateCharactersController =
       TextEditingController();
-  final bool _plateCharactersNotSet = false;
   bool _imagesNotSet = false;
   bool _carColorNotSet = false;
-  int pinLength = 3;
   bool hasError = false;
 
   final TextEditingController _carTypeController = TextEditingController();
@@ -78,27 +75,14 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
     if (!_formKey.currentState!.validate() ||
         _images.isEmpty ||
         _carColor == null) {
-      if (!_autoValidate) setState(() => _autoValidate = true);
-      if (_images.isEmpty) {
-        if (!_imagesNotSet) {
-          setState(() => _imagesNotSet = true);
-        }
-      }
-      if (_carColor == null) {
-        setState(() => _carColorNotSet = true);
-      }
+      setState(() {
+        _imagesNotSet = _images.isEmpty;
+        _carColorNotSet = _carColor == null;
+      });
       return;
     }
 
     _formKey.currentState?.save();
-    // FocusScope.of(context).unfocus();
-
-    if (_plateCharactersController.text.length < 2 ||
-        ((_plateNumberController.text.length) < 3) ||
-        (_plateNumberController.text.length) > 12) {
-      showCustomSnackBar(tr('car_plate_validation'), context, isToast: true);
-      return;
-    }
 
     context.read<CarsCubit>().addCar(
         type: _carTypeController.text,
@@ -215,9 +199,6 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
           if (state is GetColorsSuccessState) {
             return Form(
               key: _formKey,
-              autovalidateMode: _autoValidate
-                  ? AutovalidateMode.always
-                  : AutovalidateMode.disabled,
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.vertical(
@@ -343,6 +324,9 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                           validationMessage: tr(
                                               'car_plate_characters_validation')),
                                       MaxLengthRule(5,
+                                          validationMessage:
+                                              tr('car_plate_validation')),
+                                      MinLengthRule(2,
                                           validationMessage:
                                               tr('car_plate_validation')),
                                     ],

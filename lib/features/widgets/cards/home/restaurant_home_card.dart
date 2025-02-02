@@ -107,18 +107,17 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
               ],
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(
-                  8.0), // Match the Container's borderRadius
-
+              borderRadius: BorderRadius.circular(8.0),
               child: Column(
                 children: [
                   Stack(
                     alignment: Alignment.topCenter,
                     children: [
                       Container(
-                        decoration: BoxDecoration(
-                            borderRadius: const BorderRadius.vertical(
-                                top: Radius.circular(8))),
+                        decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(8),
+                                topRight: Radius.circular(8))),
                         child: CachedNetworkImage(
                           imageUrl:
                               widget.branch.coverImages?.first.imagePath ?? '',
@@ -135,13 +134,6 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                               const Icon(Icons.error),
                         ),
                       ),
-                      // Row(
-                      //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      //   children: [
-
-                      //   ],
-                      // ),
-
                       PositionedDirectional(
                         start: 4,
                         bottom: 4.0,
@@ -181,7 +173,6 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                           ),
                         ),
                       ),
-
                       PositionedDirectional(
                         end: 4.0,
                         child: Container(
@@ -203,7 +194,6 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                           ),
                         ),
                       ),
-
                       widget.branch.receiving == false
                           ? Container(
                               decoration: BoxDecoration(

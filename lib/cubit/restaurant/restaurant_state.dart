@@ -1,14 +1,12 @@
 part of 'restaurant_cubit.dart';
 
 enum RestaurantStatus {
-  initial,
   loading,
   loaded,
   error,
 }
 
 extension RestaurantStatusX on RestaurantState {
-  bool get isInitial => status == RestaurantStatus.initial;
   bool get isLoading => status == RestaurantStatus.loading;
   bool get isLoaded => status == RestaurantStatus.loaded;
   bool get isError => status == RestaurantStatus.error;

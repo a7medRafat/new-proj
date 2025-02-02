@@ -12,12 +12,12 @@ import 'package:logger/logger.dart';
 part 'restaurant_state.dart';
 
 class RestaurantCubit extends Cubit<RestaurantState> {
-  RestaurantCubit() : super(RestaurantState(status: RestaurantStatus.initial));
+  RestaurantCubit() : super(RestaurantState(status: RestaurantStatus.loading));
 
   final _api = DioHelper.instance;
   final logger = Logger();
 
-  static RestaurantCubit get(context) => BlocProvider.of(context);
+  // static RestaurantCubit get(context) => BlocProvider.of(context);
 
   Future<void> getSpecialOfferBranches({LatLng? location}) async {
     emit(RestaurantState(status: RestaurantStatus.loading));

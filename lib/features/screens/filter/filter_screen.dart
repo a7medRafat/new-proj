@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -15,9 +16,9 @@ import 'package:jai/features/widgets/icon_buttons/back_button.dart';
 import 'package:jai/models/filter_model.dart';
 
 class FilterScreen extends StatefulWidget {
-  const FilterScreen({super.key, this.fromBranches = false});
+  const FilterScreen({super.key, required this.location});
 
-  final bool fromBranches;
+  final LatLng? location;
 
   @override
   State<FilterScreen> createState() => _FilterScreenState();
@@ -293,9 +294,10 @@ class _FilterScreenState extends State<FilterScreen> {
                                       context,
                                       CupertinoPageRoute(
                                           builder: (_) => RestaurantsScreen(
+                                                location: widget.location,
                                                 filterModel: FilterModel(
                                                     rates: _rating,
-                                                    radius: _rating,
+                                                    radius: _distanceValue,
                                                     categories: _types),
                                                 fromFilter: true,
                                               )));

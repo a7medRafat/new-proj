@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
@@ -32,91 +33,79 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 140,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 120,
-            margin: const EdgeInsetsDirectional.only(end: 10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              color: Theme.of(context).primaryColor.withValues(alpha: 0.04),
-              border: Border.all(
-                color: Theme.of(context).primaryColor.withValues(alpha: 0.02),
-              ),
-            ),
-            child: CachedNetworkImage(
-              imageUrl: widget.imagePath,
-              fit: BoxFit.cover,
-              progressIndicatorBuilder: (context, url, downloadProgress) =>
-                  Center(
-                      child: const SizedBox(
-                          height: 20.0, width: 40, child: AppProgressBar())),
-              errorWidget: (context, url, error) => const Icon(Icons.error),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Column(
-            mainAxisSize: MainAxisSize.max,
-            children: [
-              Text(
-                widget.title,
-                textAlign: TextAlign.start,
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontSize: Dimensions.FONT_SIZE_SMALL,
-                    fontWeight: FontWeight.w400),
-              ),
-              const SizedBox(width: 4),
-              Text(
-                '${widget.price} ${tr('rs')}',
-                textAlign: TextAlign.start,
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontSize: Dimensions.FONT_SIZE_SMALL,
-                    fontWeight: FontWeight.w400),
-              ),
-            ],
-          ),
-          const Spacer(),
-          if (!_added)
-            InkWell(
-              onTap: () {
-                _added = true;
-                setState(() {});
-                widget.onSelected(AddMealToCartParams(
-                  id: widget.id,
-                  quantity: _quantity,
-                  price: widget.price,
-                ));
-              },
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 2, horizontal: 24),
-                margin: EdgeInsets.symmetric(horizontal: 24),
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.secondary,
-                  borderRadius: BorderRadius.circular(30),
+    return Container(
+      width: 160.w,
+      margin: const EdgeInsets.symmetric(horizontal: 4),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: Theme.of(context).cardColor,
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(8.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              height: 140,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                shape: BoxShape.rectangle,
+                color: Theme.of(context).primaryColor.withValues(alpha: 0.04),
+                border: Border.all(
+                  color: Theme.of(context).primaryColor.withValues(alpha: 0.02),
                 ),
-                child: Center(
-                  child: Text(
-                    tr('add'),
-                    style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_LARGE,
-                        fontWeight: FontWeight.w700),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8.0),
+                child: CachedNetworkImage(
+                  imageUrl: widget.imagePath,
+                  fit: BoxFit.cover,
+                  progressIndicatorBuilder: (context, url, downloadProgress) =>
+                      Center(
+                          child: const SizedBox(
+                              height: 20.0,
+                              width: 40,
+                              child: AppProgressBar())),
+                  errorWidget: (context, url, error) => const Icon(Icons.error),
+                ),
+              ),
+            ),
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 4.0, vertical: 8.0),
+              child: Row(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      widget.title,
+                      textAlign: TextAlign.start,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_SMALL,
+                          fontWeight: FontWeight.w400),
+                      softWrap: true,
+                    ),
                   ),
-                ),
+                  const Spacer(),
+                  Text(
+                    '${widget.price} ${tr('rs')}',
+                    textAlign: TextAlign.start,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w400),
+                  ),
+                ],
               ),
-            )
-          else
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                InkWell(
+            ),
+            const Spacer(),
+            if (!_added)
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: InkWell(
                   onTap: () {
-                    _quantity++;
+                    _added = true;
                     setState(() {});
                     widget.onSelected(AddMealToCartParams(
                       id: widget.id,
@@ -124,52 +113,93 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                       price: widget.price,
                     ));
                   },
-                  child: SvgPicture.asset(
-                    'add'.toSvg,
-                    height: 24,
-                    width: 24,
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 2, horizontal: 24),
+                    margin: EdgeInsets.symmetric(horizontal: 24),
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.secondary,
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    child: Center(
+                      child: Text(
+                        tr('add'),
+                        style: Theme.of(context)
+                            .textTheme
+                            .displaySmall
+                            ?.copyWith(
+                                fontSize: Dimensions.FONT_SIZE_LARGE,
+                                fontWeight: FontWeight.w700),
+                      ),
+                    ),
                   ),
                 ),
-                const SizedBox(width: 10),
-                Text(
-                  '$_quantity',
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                      fontWeight: FontWeight.w700),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        _quantity++;
+                        setState(() {});
+                        widget.onSelected(AddMealToCartParams(
+                          id: widget.id,
+                          quantity: _quantity,
+                          price: widget.price,
+                        ));
+                      },
+                      child: SvgPicture.asset(
+                        'add'.toSvg,
+                        height: 24,
+                        width: 24,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Text(
+                      '$_quantity',
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                          fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(width: 10),
+                    InkWell(
+                      onTap: () {
+                        if (_quantity == 1) {
+                          _added = false;
+                          setState(() {});
+                          widget.onSelected(AddMealToCartParams(
+                            id: widget.id,
+                            quantity: 0,
+                            price: widget.price,
+                          ));
+                          return;
+                        }
+                        _quantity--;
+                        setState(() {});
+                        widget.onSelected(AddMealToCartParams(
+                          id: widget.id,
+                          quantity: _quantity,
+                          price: widget.price,
+                        ));
+                      },
+                      child: SvgPicture.asset(
+                        'minus'.toSvg,
+                        color: _quantity == 1
+                            ? null
+                            : Theme.of(context).colorScheme.secondary,
+                        height: 24,
+                        width: 24,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 10),
-                InkWell(
-                  onTap: () {
-                    if (_quantity == 1) {
-                      _added = false;
-                      setState(() {});
-                      widget.onSelected(AddMealToCartParams(
-                        id: widget.id,
-                        quantity: 0,
-                        price: widget.price,
-                      ));
-                      return;
-                    }
-                    _quantity--;
-                    setState(() {});
-                    widget.onSelected(AddMealToCartParams(
-                      id: widget.id,
-                      quantity: _quantity,
-                      price: widget.price,
-                    ));
-                  },
-                  child: SvgPicture.asset(
-                    'minus'.toSvg,
-                    color: _quantity == 1
-                        ? null
-                        : Theme.of(context).colorScheme.secondary,
-                    height: 24,
-                    width: 24,
-                  ),
-                ),
-              ],
-            ),
-        ],
+              ),
+          ],
+        ),
       ),
     );
   }

@@ -50,7 +50,7 @@ class MealCard extends StatelessWidget {
                 BoxShadow(
                   color: Theme.of(context).shadowColor.withValues(alpha: 0.02),
                   offset: const Offset(0, 0),
-                  blurRadius: 5,
+                  blurRadius: 4,
                 ),
               ],
             ),
@@ -75,7 +75,8 @@ class MealCard extends StatelessWidget {
                           SvgPicture.asset('clock'.toSvg),
                           const SizedBox(width: 4),
                           Text(
-                            '${meal.processingTime} ${tr('minute')}',
+                            Utils.getProcessingTimeText(
+                                meal.processingTime, context),
                             style: Theme.of(context)
                                 .textTheme
                                 .displayMedium

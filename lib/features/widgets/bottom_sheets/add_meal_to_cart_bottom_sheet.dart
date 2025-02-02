@@ -416,9 +416,9 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
 
                                               const SizedBox(height: 8),
                                               Text(
-                                                _meal?.processingTime
-                                                        ?.toString() ??
-                                                    '',
+                                                Utils.getProcessingTimeText(
+                                                    _meal?.processingTime,
+                                                    context),
                                                 style: Theme.of(context)
                                                     .textTheme
                                                     .labelLarge
@@ -522,22 +522,28 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                         title: meal.name ?? '',
                                                         onSelected:
                                                             (togetherMeal) {
-                                                          if (_selectedOrderTogetherMeals
-                                                              .contains(
-                                                                  togetherMeal)) {
+                                                          // Check if an item with the same ID already exists in the list
+                                                          final existingIndex =
+                                                              _selectedOrderTogetherMeals
+                                                                  .indexWhere((e) =>
+                                                                      e.id ==
+                                                                      togetherMeal
+                                                                          .id);
+
+                                                          if (existingIndex !=
+                                                              -1) {
+                                                            // If the item exists, remove it
                                                             _selectedOrderTogetherMeals
-                                                                .removeWhere((e) =>
-                                                                    e.id ==
-                                                                    togetherMeal
-                                                                        .id);
-                                                            _selectedOrderTogetherMeals
-                                                                .add(
-                                                                    togetherMeal);
+                                                                .removeAt(
+                                                                    existingIndex);
                                                           } else {
+                                                            // If the item does not exist, add it
                                                             _selectedOrderTogetherMeals
                                                                 .add(
                                                                     togetherMeal);
                                                           }
+
+                                                          // Update the UI
                                                           setState(() {});
                                                         },
                                                       );

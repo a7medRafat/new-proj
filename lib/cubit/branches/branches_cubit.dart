@@ -4,7 +4,6 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/service/dio_helper.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/models/branch_model.dart';
-import 'package:jai/models/filter_model.dart';
 import 'package:jai/models/user_model.dart';
 import 'package:logger/logger.dart';
 
@@ -21,12 +20,11 @@ class BranchesCubit extends Cubit<BranchesStates> {
   final logger = Logger();
 
   List<BranchModel>? branches;
-  List<BranchModel>? specialOfferBranches;
   List<BranchModel>? homeSpecialOfferBranches;
 
-  List<BranchModel>? allBranches;
+  // List<BranchModel>? allBranches;
 
-  List<BranchModel>? filterBranches;
+  // List<BranchModel>? filterBranches;
   List<BranchModel>? mapBranches;
   List<BranchModel>? searchedBranches;
   List<BranchModel>? favBranches;
@@ -149,101 +147,101 @@ class BranchesCubit extends Cubit<BranchesStates> {
     });
   }
 
-  Future<void> getAllBranches(
-      {bool isFilter = false,
-      LatLng? location,
-      FilterModel? filterModel}) async {
-    emit(GetBranchesLoadingState());
-    final token = await UserModel.getToken;
-    if (isFilter) {
-      filterBranches = null;
-    } else {
-      allBranches = null;
-    }
+  // Future<void> getAllBranches(
+  //     {bool isFilter = false,
+  //     LatLng? location,
+  //     FilterModel? filterModel}) async {
+  //   emit(GetBranchesLoadingState());
+  //   final token = await UserModel.getToken;
+  //   if (isFilter) {
+  //     filterBranches = null;
+  //   } else {
+  //     allBranches = null;
+  //   }
 
-    await _api
-        .getData(
-      isFilter ? ApiNames.getFilterBranches : ApiNames.getBranches,
-      query: {
-        'address_lat': location?.latitude,
-        'address_long': location?.longitude,
-        if (filterModel?.rates != null && filterModel?.rates != 0)
-          'rate': filterModel?.rates,
-        'radius': filterModel?.radius,
-        if (filterModel?.categories.isNotEmpty ?? false)
-          'categories[]': filterModel?.categories,
-      },
-      token: token,
-    )
-        .then((value) async {
-      final data = value.data;
+  //   await _api
+  //       .getData(
+  //     isFilter ? ApiNames.getFilterBranches : ApiNames.getBranches,
+  //     query: {
+  //       'address_lat': location?.latitude,
+  //       'address_long': location?.longitude,
+  //       if (filterModel?.rates != null && filterModel?.rates != 0)
+  //         'rate': filterModel?.rates,
+  //       'radius': filterModel?.radius,
+  //       if (filterModel?.categories.isNotEmpty ?? false)
+  //         'categories[]': filterModel?.categories,
+  //     },
+  //     token: token,
+  //   )
+  //       .then((value) async {
+  //     final data = value.data;
 
-      if (value.statusCode == 200 && data['status']) {
-        if (isFilter) {
-          filterBranches = data['data']
-              .map<BranchModel>((branch) => BranchModel.fromJson(branch))
-              .toList();
-        } else {
-          allBranches = data['data']
-              .map<BranchModel>((branch) => BranchModel.fromJson(branch))
-              .toList();
-        }
-        emit(GetBranchesSuccessState(
-          message: data['message'] ?? "",
-        ));
-      } else if (value.statusCode == 401) {
-        UserModel.removeUserData();
-        emit(GetBranchesErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else {
-        emit(GetBranchesErrorState(data['message'] ?? tr('server_error')));
-      }
-    }).catchError((e, s) {
-      logger.e('error:$e message :$s');
-      emit(GetBranchesErrorState(e.toString()));
-    });
-  }
+  //     if (value.statusCode == 200 && data['status']) {
+  //       if (isFilter) {
+  //         filterBranches = data['data']
+  //             .map<BranchModel>((branch) => BranchModel.fromJson(branch))
+  //             .toList();
+  //       } else {
+  //         allBranches = data['data']
+  //             .map<BranchModel>((branch) => BranchModel.fromJson(branch))
+  //             .toList();
+  //       }
+  //       emit(GetBranchesSuccessState(
+  //         message: data['message'] ?? "",
+  //       ));
+  //     } else if (value.statusCode == 401) {
+  //       UserModel.removeUserData();
+  //       emit(GetBranchesErrorState(data['message'],
+  //           statusCode: value.statusCode));
+  //     } else {
+  //       emit(GetBranchesErrorState(data['message'] ?? tr('server_error')));
+  //     }
+  //   }).catchError((e, s) {
+  //     logger.e('error:$e message :$s');
+  //     emit(GetBranchesErrorState(e.toString()));
+  //   });
+  // }
 
-  Future<void> getSpecialOfferBranches({LatLng? location}) async {
-    emit(GetSpecialOfferBranchesLoadingState());
-    final token = await UserModel.getToken;
+  // Future<void> getSpecialOfferBranches({LatLng? location}) async {
+  //   emit(GetSpecialOfferBranchesLoadingState());
+  //   final token = await UserModel.getToken;
 
-    specialOfferBranches = [];
-    await _api
-        .getData(
-      ApiNames.getSpecialOfferBranches,
-      query: {
-        'address_lat': location?.latitude ?? '',
-        'address_long': location?.longitude ?? '',
-      },
-      token: token,
-    )
-        .then((value) async {
-      final data = value.data;
+  //   specialOfferBranches = [];
+  //   await _api
+  //       .getData(
+  //     ApiNames.getSpecialOfferBranches,
+  //     query: {
+  //       'address_lat': location?.latitude ?? '',
+  //       'address_long': location?.longitude ?? '',
+  //     },
+  //     token: token,
+  //   )
+  //       .then((value) async {
+  //     final data = value.data;
 
-      if (value.statusCode == 200 && data['status']) {
-        specialOfferBranches = [];
+  //     if (value.statusCode == 200 && data['status']) {
+  //       specialOfferBranches = [];
 
-        for (final branch in data['data']) {
-          specialOfferBranches?.add(BranchModel.fromJson(branch));
-        }
+  //       for (final branch in data['data']) {
+  //         specialOfferBranches?.add(BranchModel.fromJson(branch));
+  //       }
 
-        emit(GetSpecialOfferBranchesSuccessState(
-          message: data['message'] ?? "",
-        ));
-      } else if (value.statusCode == 401) {
-        UserModel.removeUserData();
-        emit(GetSpecialOfferBranchesErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else {
-        emit(GetSpecialOfferBranchesErrorState(
-            data['message'] ?? tr('server_error')));
-      }
-    }).catchError((e, s) {
-      logger.e('error:$e message :$s');
-      emit(GetSpecialOfferBranchesErrorState(e.toString()));
-    });
-  }
+  //       emit(GetSpecialOfferBranchesSuccessState(
+  //         message: data['message'] ?? "",
+  //       ));
+  //     } else if (value.statusCode == 401) {
+  //       UserModel.removeUserData();
+  //       emit(GetSpecialOfferBranchesErrorState(data['message'],
+  //           statusCode: value.statusCode));
+  //     } else {
+  //       emit(GetSpecialOfferBranchesErrorState(
+  //           data['message'] ?? tr('server_error')));
+  //     }
+  //   }).catchError((e, s) {
+  //     logger.e('error:$e message :$s');
+  //     emit(GetSpecialOfferBranchesErrorState(e.toString()));
+  //   });
+  // }
 
   Future<void> getHomeBranchesData({LatLng? location}) async {
     try {

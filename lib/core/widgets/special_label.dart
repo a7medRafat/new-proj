@@ -11,7 +11,7 @@ class SpecialLabel extends StatelessWidget {
     return Container(
       // margin: const EdgeInsets.all(10),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: ColorsManager.primaryTeal,
         borderRadius: BorderRadiusDirectional.only(
             bottomEnd: Radius.circular(8), topStart: Radius.circular(8)),

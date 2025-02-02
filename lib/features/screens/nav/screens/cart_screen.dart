@@ -47,7 +47,6 @@ class CartScreen extends StatefulWidget {
 class _CartScreenState extends State<CartScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _couponController = TextEditingController();
-  bool _autoValidate = false;
 
   CarModel? _carSelected;
   // String? _coupon;
@@ -75,7 +74,6 @@ class _CartScreenState extends State<CartScreen> {
 
   _submitCoupon(CouponModel? appliedCoupon) {
     if (_formKey.currentState?.validate() == false) {
-      if (!_autoValidate) setState(() => _autoValidate = true);
       return;
     }
 
@@ -182,7 +180,6 @@ class _CartScreenState extends State<CartScreen> {
             }
             if (state.isCouponLoaded) {
               _couponController.text = '';
-              _autoValidate = false;
             }
           },
           builder: (context, state) {
@@ -216,9 +213,6 @@ class _CartScreenState extends State<CartScreen> {
                   )
                 : Form(
                     key: _formKey,
-                    autovalidateMode: _autoValidate
-                        ? AutovalidateMode.always
-                        : AutovalidateMode.disabled,
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
                       padding: const EdgeInsets.symmetric(
@@ -306,9 +300,9 @@ class _CartScreenState extends State<CartScreen> {
                                         return;
                                       }
 
-                                      setState(() {
-                                        _carSelected = null;
-                                      });
+                                      // setState(() {
+                                      //   _carSelected = null;
+                                      // });
                                       cubit.updateDeliveryType(
                                           deliveryType: 1,
                                           cartId: state.cart?.id);
@@ -328,14 +322,13 @@ class _CartScreenState extends State<CartScreen> {
                                                   const MyCarsScreen(
                                                       selector: true)));
                                       if (_carSelected == null) {
-                                        state.cart?.deliveryTypeId = 1;
                                         return;
                                       }
                                       cubit.updateDeliveryType(
                                           deliveryType: 2,
                                           carId: _carSelected?.id!,
                                           cartId: state.cart?.id);
-                                      setState(() {});
+                                      // setState(() {});
                                     },
                                     title: (state.cart?.deliveryTypeId == 2 &&
                                             (_carSelected != null ||

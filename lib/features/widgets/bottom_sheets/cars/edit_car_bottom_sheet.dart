@@ -74,12 +74,6 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
 
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
-    if (_plateCharactersController.text.length < 2 ||
-        ((_plateNumberController.text.length) < 3) ||
-        (_plateNumberController.text.length) > 12) {
-      showCustomSnackBar(tr('car_plate_validation'), context, isToast: true);
-      return;
-    }
 
     context.read<CarsCubit>().editCar(
           carId: widget.car.id,
@@ -121,7 +115,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
         .pickMultiImage(imageQuality: 10, limit: count > 1 ? count : null);
     if (pFile.isNotEmpty) {
       for (int i = 0; i < pFile.length; i++) {
-        if (_images.length < AppConstants.MAX_IMAGES) {
+        if (_images.length + _uploadedImages.length < AppConstants.MAX_IMAGES) {
           if (_isImageSizeValid(File(pFile[i].path))) {
             _images.add(XFile(pFile[i].path));
 
