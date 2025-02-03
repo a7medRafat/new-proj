@@ -85,7 +85,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
       case 3:
         return (branch.tableBooking ?? false) && isReceiving;
       default:
-        return isReceiving;
+        return true;
     }
   }
 
