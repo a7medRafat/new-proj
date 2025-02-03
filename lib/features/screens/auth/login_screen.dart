@@ -20,6 +20,7 @@ import 'package:local_auth/error_codes.dart' as auth_error;
 import 'package:local_auth/local_auth.dart';
 import 'package:quiver/strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:ui' as ui;
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -199,34 +200,37 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     const SizedBox(height: 18),
-                    InputFormField(
-                      above: true,
-                      isPhone: true,
-                      isShowRequired: true,
-                      controller: _phoneController,
-                      // readOnly: _isLoading,
-                      labelText: tr('phone'),
-                      hintText: '543543543',
-                      keyboardType: TextInputType.phone,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                        LengthLimitingTextInputFormatter(9)
-                      ],
-                      validator: (phone) {
-                        if (isBlank(phone)) {
-                          return tr('phone_validation');
-                        } else if (PhoneChecker.isNotValid(phone ?? '')) {
-                          return tr('invalid_phone_validation');
-                        } else {
-                          return null;
-                        }
-                      },
-                      // validator: Validator(
-                      //   rules: [
-                      //     RequiredRule(
-                      //         validationMessage: tr('phone_validation')),
-                      //   ],
-                      // ).call,
+                    Directionality(
+                      textDirection:ui.TextDirection.ltr,
+                      child: InputFormField(
+                        above: true,
+                        isPhone: true,
+                        isShowRequired: true,
+                        controller: _phoneController,
+                        // readOnly: _isLoading,
+                        labelText: tr('phone'),
+                        hintText: '543543543',
+                        keyboardType: TextInputType.phone,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(9)
+                        ],
+                        validator: (phone) {
+                          if (isBlank(phone)) {
+                            return tr('phone_validation');
+                          } else if (PhoneChecker.isNotValid(phone ?? '')) {
+                            return tr('invalid_phone_validation');
+                          } else {
+                            return null;
+                          }
+                        },
+                        // validator: Validator(
+                        //   rules: [
+                        //     RequiredRule(
+                        //         validationMessage: tr('phone_validation')),
+                        //   ],
+                        // ).call,
+                      ),
                     ),
                     const SizedBox(height: 16),
                     BlocConsumer<AuthCubit, AuthStates>(

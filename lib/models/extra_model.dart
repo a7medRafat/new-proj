@@ -16,7 +16,7 @@ class ExtraModel {
   ExtraModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
-    price = json['price'];
+     price = json['price'] is String ? num.tryParse(json['price']) : json['price'];
     branchId = json['branch_id'];
     quantity = json['quantity'];
   }

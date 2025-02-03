@@ -279,7 +279,7 @@
   "stop": "إيقاف",
   "check_internet": "برجاء التحقق من اتصال الانترنت الخاص بك وإعادة المحاولة",
   "too_many_attempts": "المحاولات كثيرة جدًا، يرجى المحاولة مرة أخرى بعد فترة",
-  "branch_not_available": "المحل مغلق، يرجى استكشاف خيارات أخرى.",
+  "branch_not_available": "المحل مغلق. جرب شي ثاني.",
   "refresh_completed": "تم إعادة التحميل",
   "car_plate_validation": "أدخل لوحة سيارة صالحة",
   "have_problem": "هل لديك مشكلة؟",
@@ -306,5 +306,16 @@
   "connectionTimeout": "انتهت مهلة الاتصال بالخادم",
   "unknown": "فشل الاتصال بالخادم بسبب مشكلة في الاتصال بالإنترنت",
   "receiveTimeout": "انتهت مهلة استقبال البيانات من الخادم",
-  "sendTimeout": "انتهت مهلة إرسال البيانات إلى الخادم"
+  "sendTimeout": "انتهت مهلة إرسال البيانات إلى الخادم",
+  "ccv_required": "الرجاء إدخال رمز الأمان",
+  "ccv_length_error": "رمز الأمان يجب أن يتكون من 3 أرقام",
+  "error_invalid_card_number": "رقم البطاقة غير صحيح",
+  "error_insufficient_funds": "لا توجد أموال كافية في الحساب",
+  "error_card_expired": "انتهت صلاحية البطاقة",
+  "error_transaction_declined": "تم رفض المعاملة",
+  "error_invalid_cvv": "رمز CVV غير صحيح",
+  "error_gateway_unavailable": "بوابة الدفع غير متاحة حاليًا",
+  "error_payment_failed": "لم تكتمل عملية الدفع. الرجاء المحاولة مرة أخرى.",
+  "error_card_details_invalid": "تفاصيل البطاقة غير صحيحة أو مفقودة!",
+  "error_generic_payment": "حدث خطأ أثناء معالجة الدفع. الرجاء المحاولة مرة أخرى."
 }

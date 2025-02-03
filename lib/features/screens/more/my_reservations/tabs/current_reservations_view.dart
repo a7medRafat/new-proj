@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/widgets/status_color.dart';
 import 'package:jai/cubit/reservations/reservation_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
 import 'package:jai/features/widgets/cards/reservations/reservation_card.dart';
@@ -43,13 +44,11 @@ class CurrentReservationsView extends StatelessWidget {
                       .textTheme
                       .bodyLarge
                       ?.copyWith(
+                        color: Colors.white,
                           fontSize: Dimensions.FONT_SIZE_SMALL,
                           fontWeight: FontWeight.w700),
-                  statusBackgroundColor: Theme.of(context)
-                      .textTheme
-                      .bodyLarge!
-                      .color!
-                      .withValues(alpha: 0.2),
+                  statusBackgroundColor: getStatusReservationColor(
+                      reservation.statusId, context),
                 ),
               );
             });

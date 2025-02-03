@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:jai/core/utils/dimensions.dart';
+import 'package:jai/core/widgets/status_color.dart';
 import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/features/widgets/cards/orders/order_card.dart';
@@ -12,6 +13,8 @@ class CurrentOrdersView extends StatelessWidget {
     super.key,
     this.scrollController,
   });
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -44,14 +47,13 @@ class CurrentOrdersView extends StatelessWidget {
           child: OrderCard(
             key: ValueKey(order.id),
             statusTextStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              color: Colors.white,
                   fontSize: Dimensions.FONT_SIZE_SMALL,
                   fontWeight: FontWeight.w400,
                 ),
-            statusBackgroundColor: Theme.of(context)
-                .textTheme
-                .bodyLarge!
-                .color!
-                .withValues(alpha: 0.2),
+                //check color depend on status
+            statusBackgroundColor: getStatusOrderColor(order.statusId, context),
+
             order: order,
           ),
         );
