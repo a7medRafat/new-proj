@@ -9,6 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/car_plate_formatter.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -50,7 +51,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   void initState() {
     super.initState();
     context.read<CarsCubit>().getCarColors();
-    _plateCharactersController.addListener(_formatInput);
+    // _plateCharactersController.addListener(_formatInput);
   }
 
   void _formatInput() {
@@ -314,10 +315,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                   hintText: tr('enter_car_plate_characters'),
                                   controller: _plateCharactersController,
                                   maxLength: 5,
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.allow(
-                                        RegExp(r"^[a-zA-Z ا-ي]+$"))
-                                  ],
+                                  inputFormatters: [CarPlateFormatter()],
                                   validator: Validator(
                                     rules: [
                                       RequiredRule(
