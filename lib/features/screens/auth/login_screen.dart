@@ -1,9 +1,12 @@
+import 'dart:ui' as ui;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -20,7 +23,6 @@ import 'package:local_auth/error_codes.dart' as auth_error;
 import 'package:local_auth/local_auth.dart';
 import 'package:quiver/strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:ui' as ui;
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -201,7 +203,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 18),
                     Directionality(
-                      textDirection:ui.TextDirection.ltr,
+                      textDirection: ui.TextDirection.ltr,
                       child: InputFormField(
                         above: true,
                         isPhone: true,
@@ -331,6 +333,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       .textTheme
                                       .labelMedium
                                       ?.copyWith(
+                                          color: ColorsManager.primaryTeal,
                                           fontSize:
                                               Dimensions.FONT_SIZE_DEFAULT,
                                           fontWeight: FontWeight.w400,
@@ -350,32 +353,49 @@ class _LoginScreenState extends State<LoginScreen> {
                             builder: (_) => const ContactUsScreen(),
                           ),
                         ),
-                        child: Text.rich(
-                          TextSpan(
-                            children: [
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          spacing: 8,
+                          children: [
+                            Text(tr('have_problem'),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge
+                                    ?.copyWith(
+                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                        fontWeight: FontWeight.w400)),
+                            SvgPicture.asset(
+                              'contact_us'.toSvg,
+                            ),
+                            Text.rich(
                               TextSpan(
-                                  text: tr('have_problem'),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyLarge
-                                      ?.copyWith(
-                                          fontSize:
-                                              Dimensions.FONT_SIZE_DEFAULT,
-                                          fontWeight: FontWeight.w400)),
-                              WidgetSpan(child: const SizedBox(width: 4)),
-                              TextSpan(
-                                  text: tr('contact_us'),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelMedium
-                                      ?.copyWith(
-                                          fontSize:
-                                              Dimensions.FONT_SIZE_DEFAULT,
-                                          fontWeight: FontWeight.w400,
-                                          decoration:
-                                              TextDecoration.underline)),
-                            ],
-                          ),
+                                children: [
+                                  // TextSpan(
+                                  //     text: tr('have_problem'),
+                                  //     style: Theme.of(context)
+                                  //         .textTheme
+                                  //         .bodyLarge
+                                  //         ?.copyWith(
+                                  //             fontSize:
+                                  //                 Dimensions.FONT_SIZE_DEFAULT,
+                                  //             fontWeight: FontWeight.w400)),
+                                  // WidgetSpan(child: const SizedBox(width: 4)),
+                                  TextSpan(
+                                      text: tr('contact_us'),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyLarge
+                                          ?.copyWith(
+                                              fontSize:
+                                                  Dimensions.FONT_SIZE_DEFAULT,
+                                              fontWeight: FontWeight.w400,
+                                              decoration:
+                                                  TextDecoration.underline)),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
