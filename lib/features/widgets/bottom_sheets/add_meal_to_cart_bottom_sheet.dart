@@ -329,9 +329,8 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                     'minus'.toSvg,
                                                     color: _quantity == 1
                                                         ? null
-                                                        : Theme.of(context)
-                                                            .colorScheme
-                                                            .secondary,
+                                                        : ColorsManager
+                                                            .primaryTeal,
                                                   ),
                                                 ),
                                               ],

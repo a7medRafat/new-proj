@@ -184,7 +184,7 @@ class _CartMealCardState extends State<CartMealCard> {
                                   'minus'.toSvg,
                                   color: _quantity <= 1
                                       ? null
-                                      : Theme.of(context).colorScheme.secondary,
+                                      : ColorsManager.primaryTeal,
                                 ),
                               ),
                             ],

@@ -368,7 +368,8 @@ class _CartScreenState extends State<CartScreen> {
                                           ?.copyWith(
                                               fontSize:
                                                   Dimensions.FONT_SIZE_DEFAULT,
-                                              fontWeight: FontWeight.w400),
+                                              fontWeight: FontWeight.w400,
+                                              color: ColorsManager.primaryTeal),
                                     ),
                                   ),
                             validator: Validator(

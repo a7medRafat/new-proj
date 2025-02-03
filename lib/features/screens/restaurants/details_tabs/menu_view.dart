@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -150,8 +151,7 @@ class _MenuViewState extends State<MenuView>
                       labelPadding: const EdgeInsets.symmetric(horizontal: 8),
                       tabAlignment: TabAlignment.start,
                       dividerColor: Colors.transparent,
-                      indicatorColor:
-                          Theme.of(context).textTheme.headlineSmall?.color,
+                      indicatorColor: ColorsManager.primaryTeal,
                       onTap: (value) {
                         if (_selectedTab != value) {
                           setState(() {
@@ -165,7 +165,10 @@ class _MenuViewState extends State<MenuView>
                       tabs: tabs.map((tab) {
                         final isSelected = tabs[_selectedTab] == tab;
                         final textStyle = isSelected
-                            ? Theme.of(context).textTheme.headlineSmall
+                            ? Theme.of(context)
+                                .textTheme
+                                .headlineSmall
+                                ?.copyWith(color: ColorsManager.primaryTeal)
                             : Theme.of(context).textTheme.bodyLarge;
 
                         return Tab(

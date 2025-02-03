@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -188,9 +189,8 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                       },
                       child: SvgPicture.asset(
                         'minus'.toSvg,
-                        color: _quantity == 1
-                            ? null
-                            : Theme.of(context).colorScheme.secondary,
+                        color:
+                            _quantity == 1 ? null : ColorsManager.primaryTeal,
                         height: 24,
                         width: 24,
                       ),

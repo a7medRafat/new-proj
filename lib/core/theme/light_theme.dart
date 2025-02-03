@@ -33,7 +33,7 @@ class LightAppTheme {
         headlineSmall: TextStyle(color: const Color(0xFFF25822)),
         labelSmall: TextStyle(color: const Color(0xFF97AABD)),
         labelMedium: TextStyle(color: ColorsManager.secondaryColor),
-        headlineMedium: TextStyle(color: const Color(0xFF00ADAB)),
+        headlineMedium: TextStyle(color: ColorsManager.primaryTeal),
         headlineLarge: TextStyle(color: const Color(0xFFFFC10E)),
         labelLarge: TextStyle(color: ColorsManager.primaryColor),
       ),
