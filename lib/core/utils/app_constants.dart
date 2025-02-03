@@ -1,7 +1,7 @@
 abstract class Connection {
   Connection._();
-  //static const base = 'backend.jai.sa';
-  static const base = 'api-prod.jai.sa';
+  static const base = 'backend.jai.sa';
+  //  static const base = 'api-prod.jai.sa';
   static const baseURL = 'https://$base/';
   static const storage = '${baseURL}uploads/labs/';
   static const apiURL = '${baseURL}api/v1/';
@@ -45,6 +45,8 @@ class ApiNames {
   static const String updateLanguage = 'client/update-lang';
   static const String updateFCM = 'client/update-fcm';
   static const String deleteAccount = 'client/delete-account';
+  static const String updateLocation = 'client/updateLocation';
+
 
   ///======================= Branches =======================///
   static const String getBranches = 'client/branches';

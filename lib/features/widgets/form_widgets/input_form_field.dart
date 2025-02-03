@@ -7,6 +7,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import '../../../core/widgets/phoneCodeWidget.dart';
 
 class InputFormField extends StatelessWidget {
+  final FocusNode? focusNode;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final bool isSearch;
@@ -40,6 +41,7 @@ class InputFormField extends StatelessWidget {
 
   const InputFormField({
     super.key,
+    this.focusNode,
     this.prefixIcon,
     this.suffixIcon,
     this.fontSize,

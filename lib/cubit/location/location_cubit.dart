@@ -1,6 +1,11 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:jai/core/service/dio_helper.dart';
+import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/models/user_model.dart';
+import 'package:logger/logger.dart';
 
 // import '../../res/res_api_names.dart';
 import 'location_states.dart';
@@ -16,9 +21,14 @@ class LocationCubit extends Cubit<LocationStates> {
   LatLng? startLocation;
   LatLng? endLocation;
 
-  updateLocation(LatLng newLocation) {
+  final _api = DioHelper.instance;
+  final logger = Logger();
+  updateLocation(LatLng newLocation) async {
     selectedLocation = newLocation;
-    emit(state);
+    // تحديث الواجهة الأمامية
+    emit(EditLocationSuccessdState(newLocation));
+    // إرسال الموقع الجديد إلى الـ Backend
+    await sendLocationToBackend(newLocation);
   }
 
   Future<String> getShortMapLink(String link) async {
@@ -82,4 +92,39 @@ class LocationCubit extends Cubit<LocationStates> {
     // });
     // return link;
   }
+
+  Future<void> sendLocationToBackend(LatLng newLocation) async {
+    emit(EditLocationLoadingState());
+    final token = await UserModel.getToken;
+    final data = {
+      'address_lat': newLocation.latitude,
+      'address_long': newLocation.longitude,
+    };
+    await _api.postData(ApiNames.updateLocation, body: data,token:token ).then((value) async {
+      final data = value.data;
+      if (value.statusCode == 200 && data['status']) {
+        emit(EditLocationSuccessdState(newLocation));
+      }else if (value.statusCode == 401) {
+        UserModel.removeUserData();
+        emit(EditLocationErrorState(data['message'], statusCode: value.statusCode));
+      }
+       else if (value.statusCode == 404) {
+        emit(EditLocationErrorState(data['message']));
+      } else if (value.statusCode == 442) {
+        emit(EditLocationErrorState(data['message']));
+      } else {
+        if (data['message'] != null) {
+          emit(EditLocationErrorState('${data['message']}'));
+        } else {
+          emit(EditLocationErrorState(tr('server_error')));
+        }
+      }
+    }).catchError((e, s) {
+      logger.e(e.toString());
+      logger.e(s.toString());
+      emit(EditLocationErrorState(e.toString()));
+    });
+  }
+
 }
+
