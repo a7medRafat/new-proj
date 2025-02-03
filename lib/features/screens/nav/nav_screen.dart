@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:curved_labeled_navigation_bar/curved_navigation_bar.dart';
 import 'package:curved_labeled_navigation_bar/curved_navigation_bar_item.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -84,7 +86,7 @@ class _NavScreenState extends State<NavScreen> {
                   child: BlocBuilder<CartCubit, CartState>(
                       builder: (context, state) {
                     int count = state.cartCounts?.itemsCount ?? 0;
-
+                    log( 'count: $count');
                     return Stack(
                       alignment: Alignment.topRight,
                       children: [

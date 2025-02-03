@@ -116,6 +116,51 @@ class _FavoriteDestinationsScreenState
     super.dispose();
   }
 
+  Future<void> updateLocation(LatLng newLocation) async {
+    try {
+      // تحديث حالة التحميل
+      setState(() {
+        _isLoading = true;
+      });
+
+      // تحديث الموقع المحدد
+      _startLocation = newLocation;
+
+      // الحصول على اسم المكان من الإحداثيات
+      final placeMarks = await placemarkFromCoordinates(
+        newLocation.latitude,
+        newLocation.longitude,
+      );
+
+      // بناء العنوان من بيانات المكان
+      final placemark = placeMarks.first;
+      _location = [
+        placemark.subLocality,
+        placemark.street?.contains('+') ?? true ? '' : placemark.street,
+        placemark.locality,
+        placemark.administrativeArea,
+        placemark.country,
+      ].where((element) => element != null && element.isNotEmpty).join(', ');
+
+      // تحديث حقل النص بالعنوان الجديد
+      _fromController.text = _location ?? '';
+
+      // إعلام الـ Cubit بتحديث الموقع
+      await context.read<LocationCubit>().updateLocation(newLocation);
+
+      // تحديث الواجهة
+      setState(() {
+        _isLoading = false;
+      });
+    } catch (e) {
+      // معالجة الأخطاء
+      setState(() {
+        _isLoading = false;
+      });
+      showCustomSnackBar(tr('location_update_failed'), context, isError: true);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -310,6 +355,10 @@ class _FavoriteDestinationsScreenState
                                                   CupertinoPageRoute(
                                                       builder: (_) =>
                                                           const MapScreen()));
+                                          if (searchedLocation != null) {
+                                            await updateLocation(
+                                                searchedLocation);
+                                          }
 
                                           await _getLocation(
                                               searchedLocation:
@@ -340,6 +389,11 @@ class _FavoriteDestinationsScreenState
                                   ),
                                   LocationCard(
                                     onTap: () async {
+                                      final position =
+                                          await Geolocator.getCurrentPosition(
+                                        desiredAccuracy: LocationAccuracy.high,
+                                      );
+                                      await updateLocation(LatLng(position.latitude, position.longitude));
                                       await _getLocation();
                                       _fromController.text = _location ?? '';
                                       setState(() {});

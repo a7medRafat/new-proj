@@ -57,7 +57,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   bool _isLoading = true;
   // late MFCardPaymentView mfCardView;
   late String sessionId;
-  String environment = MFEnvironment.LIVE;
+  String environment = MFEnvironment.TEST;
   @override
   void initState() {
     super.initState();
@@ -100,6 +100,23 @@ class _PaymentScreenState extends State<PaymentScreen> {
         if (mounted) setState(() {}); // Update UI after each decrement
       },
     );
+  }
+
+  String _translateErrorMessage(String error) {
+    Map<String, String> errorTranslations = {
+      "Invalid card number": tr('error_invalid_card_number'),
+      "Insufficient funds": tr('error_insufficient_funds'),
+      "Card expired": tr('error_card_expired'),
+      "Transaction declined": tr('error_transaction_declined'),
+      "Invalid CVV": tr('error_invalid_cvv'),
+      "Payment gateway unavailable": tr('error_gateway_unavailable'),
+      "Payment was not completed. Please try again.":
+          tr('error_payment_failed'),
+      "Card details are invalid or missing!": tr('error_card_details_invalid'),
+    };
+
+    // Return the translated message if available, else return a generic error
+    return errorTranslations[error] ?? tr('error_generic_payment');
   }
 
   void _submit() {
@@ -162,9 +179,14 @@ class _PaymentScreenState extends State<PaymentScreen> {
       }
     }).catchError((error) {
       // Handle any errors that occur during payment
-      final errorMessage = error.message ?? 'An error occurred during payment.';
-      logger.e(errorMessage);
-      showCustomSnackBar(errorMessage, context, isError: true, isToast: true);
+      String errorMessage =
+          error.message ?? 'An error occurred during payment.';
+
+      // Translate error messages
+      String translatedMessage = _translateErrorMessage(errorMessage);
+
+      showCustomSnackBar(translatedMessage, context,
+          isError: true, isToast: true);
     });
   }
 
