@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/checkbox_titled.dart';
@@ -41,9 +42,7 @@ class RadioSelectorWidget extends StatelessWidget {
                   children: [
                     SvgPicture.asset(
                         (selected ? 'radio_selected' : 'radio').toSvg,
-                        color: selected
-                            ? Theme.of(context).colorScheme.secondary
-                            : null),
+                        color: selected ? ColorsManager.primaryTeal : null),
                     const SizedBox(width: 8),
                     Text(
                       title,

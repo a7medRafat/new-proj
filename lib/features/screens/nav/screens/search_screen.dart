@@ -82,6 +82,6 @@ class SearchScreen extends SearchDelegate<String> {
 
   @override
   Widget buildSuggestions(BuildContext context) {
-    return Container();
+    return SizedBox();
   }
 }

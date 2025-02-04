@@ -120,9 +120,9 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                     margin: EdgeInsets.symmetric(horizontal: 24),
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.secondary,
-                      borderRadius: BorderRadius.circular(30),
-                    ),
+                        color: ColorsManager.whiteColor,
+                        borderRadius: BorderRadius.circular(30),
+                        border: Border.all(color: ColorsManager.primaryTeal)),
                     child: Center(
                       child: Text(
                         tr('add'),
@@ -131,7 +131,8 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                             .displaySmall
                             ?.copyWith(
                                 fontSize: Dimensions.FONT_SIZE_LARGE,
-                                fontWeight: FontWeight.w700),
+                                fontWeight: FontWeight.w700,
+                                color: ColorsManager.primaryTeal),
                       ),
                     ),
                   ),

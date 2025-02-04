@@ -149,7 +149,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                     // readOnly: _isLoading,
                     labelText: tr('full_name'),
                     hintText: tr('enter_full_name'),
-                    suffixIcon: SvgPicture.asset('user'.toSvg),
+                    // suffixIcon: SvgPicture.asset('user'.toSvg),
                     validator: Validator(
                       rules: [
                         RequiredRule(
@@ -173,7 +173,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                     // readOnly: _isLoading,
                     labelText: tr('subject'),
                     hintText: tr('enter_subject'),
-                    suffixIcon: const Icon(Icons.subject),
+                    // suffixIcon: const Icon(Icons.subject),
                     validator: Validator(
                       rules: [
                         RequiredRule(

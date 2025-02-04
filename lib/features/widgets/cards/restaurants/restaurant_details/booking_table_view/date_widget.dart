@@ -36,13 +36,13 @@ class DateWidget extends StatelessWidget {
                 monthStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
                     fontWeight: FontWeight.w400)),
-            activeColor: Theme.of(context).colorScheme.secondary,
+            activeColor: Theme.of(context).colorScheme.primary,
             dayProps: EasyDayProps(
               height: 80,
               activeDayStyle: DayStyle(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  color: Theme.of(context).colorScheme.secondary,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
                 dayNumStyle: Theme.of(context).textTheme.displaySmall?.copyWith(
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
@@ -94,8 +94,8 @@ class DateWidget extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
                   color: Theme.of(context).colorScheme.surface,
-                  border: Border.all(
-                      color: Theme.of(context).colorScheme.secondary),
+                  border:
+                      Border.all(color: Theme.of(context).colorScheme.primary),
                 ),
                 dayNumStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,

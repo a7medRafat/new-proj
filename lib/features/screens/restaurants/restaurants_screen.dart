@@ -13,12 +13,13 @@ import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/cubit/restaurant/restaurant_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
+import 'package:jai/features/screens/filter/filter_screen.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
-import 'package:jai/features/widgets/icon_buttons/floating_button.dart';
+import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 import 'package:jai/models/branch_model.dart';
 import 'package:jai/models/filter_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -160,9 +161,9 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
               const SizedBox(width: 8),
             ],
           ),
-          floatingActionButton: FloatingButton(
-            location: widget.location,
-          ),
+          // floatingActionButton: FloatingButton(
+          //   location: widget.location,
+          // ),
           body: BlocConsumer<RestaurantCubit, RestaurantState>(
             listener: (context, state) {
               if (state.isError) {
@@ -199,13 +200,30 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 child: Column(
                   children: [
-                    CustomTabBar(
-                      onTap: (value) {
-                        _selectedTab = value;
-                        setState(() {});
-                      },
-                      tabs: _tabs,
-                      selectedTab: widget.selectedTab,
+                    Row(
+                      spacing: 8,
+                      children: [
+                        Expanded(
+                          child: CustomTabBar(
+                            onTap: (value) {
+                              _selectedTab = value;
+                              setState(() {});
+                            },
+                            tabs: _tabs,
+                            selectedTab: widget.selectedTab,
+                          ),
+                        ),
+                        IconContainer(
+                          onTap: () => Navigator.push(
+                              context,
+                              CupertinoPageRoute(
+                                  builder: (_) => FilterScreen(
+                                        location: widget.location,
+                                      ))),
+                          iconPath: 'filter'.toSvg,
+                          iconColor: Theme.of(context).primaryColor,
+                        )
+                      ],
                     ),
                     Expanded(
                       child: (filterList.isEmpty)

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -176,7 +177,6 @@ class _TableBookingViewState extends State<TableBookingView> {
     return SingleChildScrollView(
       controller: _scrollController,
       child: Form(
-        
         key: _formKey,
         autovalidateMode:
             _autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled,
@@ -228,8 +228,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                               horizontal: 12, vertical: 4),
                           decoration: BoxDecoration(
                             color: Theme.of(context)
-                                .colorScheme
-                                .secondary
+                                .disabledColor
                                 .withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(100),
                           ),
@@ -242,6 +241,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                                 .textTheme
                                 .bodySmall
                                 ?.copyWith(
+                                    color: ColorsManager.primaryColor,
                                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                     fontWeight: FontWeight.w400),
                           ),
@@ -249,9 +249,12 @@ class _TableBookingViewState extends State<TableBookingView> {
                         const SizedBox(height: 2),
                         Text(
                           tr('table_refund'),
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                              fontWeight: FontWeight.w400),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                  fontWeight: FontWeight.w400),
                         ),
                       },
                       const SizedBox(height: 9),
@@ -286,7 +289,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                         above: true,
                         isShowRequired: true,
                         readOnly: _isLoading,
-      
+
                         labelText: tr('phone'),
                         hintText: '543543543',
                         suffixIcon: SvgPicture.asset('phone'.toSvg),
@@ -351,7 +354,9 @@ class _TableBookingViewState extends State<TableBookingView> {
                         hintText: '1',
                         suffixIcon: SvgPicture.asset('members'.toSvg),
                         keyboardType: TextInputType.number,
-                        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly
+                        ],
                         validator: (v) {
                           if (isBlank(v)) {
                             return tr('members_count_validation');
