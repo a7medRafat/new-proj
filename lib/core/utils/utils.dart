@@ -1,10 +1,10 @@
 import 'dart:io';
-import 'dart:math';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:logger/logger.dart';
 import 'package:myfatoorah_flutter/myfatoorah_flutter.dart';
@@ -34,17 +34,19 @@ class Utils {
       required String myLng,
       required String branchLat,
       required String branchLng}) {
-    final lat1 = num.parse(myLat);
-    final lat2 = num.parse(branchLat);
-    final lng1 = num.parse(myLng);
-    final lng2 = num.parse(branchLng);
+    final lat1 = double.parse(myLat);
+    final lat2 = double.parse(branchLat);
+    final lng1 = double.parse(myLng);
+    final lng2 = double.parse(branchLng);
 
-    var p = 0.017453292519943295;
-    var c = cos;
-    var a = 0.5 -
-        c((lat2 - lat1) * p) / 2 +
-        c(lat1 * p) * c(lat2 * p) * (1 - c((lng2 - lng1) * p)) / 2;
-    return 12742 * asin(sqrt(a));
+    // var p = 0.017453292519943295;
+    // var c = cos;
+    // var a = 0.5 -
+    //     c((lat2 - lat1) * p) / 2 +
+    //     c(lat1 * p) * c(lat2 * p) * (1 - c((lng2 - lng1) * p)) / 2;
+
+    var distance = Geolocator.distanceBetween(lat1, lng1, lat2, lng2);
+    return distance / 1000;
   }
 
   static String starConvert(String number) {

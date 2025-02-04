@@ -46,8 +46,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                   ),
                 ),
               ),
-              progressIndicatorBuilder: (context, url, downloadProgress) =>
-                  const CupertinoActivityIndicator(),
+              placeholder: (context, url) => const CupertinoActivityIndicator(),
               errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
             Flexible(

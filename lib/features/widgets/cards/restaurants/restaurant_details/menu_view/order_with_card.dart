@@ -62,12 +62,9 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                 child: CachedNetworkImage(
                   imageUrl: widget.imagePath,
                   fit: BoxFit.cover,
-                  progressIndicatorBuilder: (context, url, downloadProgress) =>
-                      Center(
-                          child: const SizedBox(
-                              height: 20.0,
-                              width: 40,
-                              child: AppProgressBar())),
+                  placeholder: (context, url) => Center(
+                      child: const SizedBox(
+                          height: 20.0, width: 40, child: AppProgressBar())),
                   errorWidget: (context, url, error) => const Icon(Icons.error),
                 ),
               ),

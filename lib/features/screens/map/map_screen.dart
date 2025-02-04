@@ -99,14 +99,7 @@ class _MapScreenState extends State<MapScreen> {
 
         if (permission == LocationPermission.whileInUse ||
             permission == LocationPermission.always) {
-          Position position = await Geolocator.getCurrentPosition(
-              desiredAccuracy: LocationAccuracy.high);
-          // if (savedLocation != null) {
-          //   _isLoading = false;
-          //   _selectedLocation = savedLocation;
-          //   _handleTap(_selectedLocation!);
-          //   if (mounted) setState(() {});
-          // } else {
+          Position position = await Geolocator.getCurrentPosition();
           _selectedLocation = LatLng(position.latitude, position.longitude);
           _handleTap(_selectedLocation!);
           _isLoading = false;
@@ -114,11 +107,13 @@ class _MapScreenState extends State<MapScreen> {
           // }
         } else {
           _isLoading = false;
+          _selectedLocation = null;
           if (mounted) setState(() {});
         }
       }
     } catch (e) {
       _isLoading = false;
+      _selectedLocation = null;
       if (mounted) setState(() {});
     }
   }

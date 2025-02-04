@@ -58,7 +58,7 @@ class _OrderDetailRestaurantWidgetState
                   backgroundColor: ColorsManager.scaffoldBackgroundColor,
                   backgroundImage: imageProvider,
                 ),
-                progressIndicatorBuilder: (context, url, downloadProgress) =>
+                placeholder: (context, url) =>
                     const CupertinoActivityIndicator(),
                 errorWidget: (context, url, error) => const Icon(Icons.error),
               ),

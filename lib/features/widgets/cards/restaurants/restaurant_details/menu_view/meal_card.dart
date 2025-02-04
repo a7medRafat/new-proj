@@ -152,8 +152,7 @@ class MealCard extends StatelessWidget {
                 ),
               ),
             ),
-            progressIndicatorBuilder: (context, url, downloadProgress) =>
-                const CupertinoActivityIndicator(),
+            placeholder: (context, url) => const CupertinoActivityIndicator(),
             errorWidget: (context, url, error) => const Icon(Icons.error),
           ),
         ],

@@ -150,7 +150,7 @@ class OrderCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                progressIndicatorBuilder: (context, url, downloadProgress) =>
+                placeholder: (context, url) =>
                     const CupertinoActivityIndicator(),
                 errorWidget: (context, url, error) => const Icon(Icons.error),
               ),

@@ -488,11 +488,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                     'slider_$index',
                                                                 fit: BoxFit
                                                                     .cover,
-                                                                progressIndicatorBuilder:
-                                                                    (context,
-                                                                            url,
-                                                                            downloadProgress) =>
-                                                                        AppProgressBar(),
+                                                                placeholder: (context,
+                                                                        url) =>
+                                                                    AppProgressBar(),
                                                                 errorWidget: (context,
                                                                         url,
                                                                         error) =>

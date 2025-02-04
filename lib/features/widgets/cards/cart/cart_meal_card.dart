@@ -257,7 +257,7 @@ class _CartMealCardState extends State<CartMealCard> {
                     ),
                   ),
                 ),
-                progressIndicatorBuilder: (context, url, downloadProgress) =>
+                placeholder: (context, url) =>
                     const CupertinoActivityIndicator(),
                 errorWidget: (context, url, error) => const Icon(Icons.error),
               ),
