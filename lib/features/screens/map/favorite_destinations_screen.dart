@@ -373,14 +373,12 @@ class _FavoriteDestinationsScreenState
                                             const SizedBox(width: 10),
                                             Text(
                                               tr('select_location_map'),
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                      fontSize: Dimensions
-                                                          .FONT_SIZE_LARGE,
-                                                      fontWeight:
-                                                          FontWeight.w400),
+                                              style: TextStyle(
+                                                  color:
+                                                      ColorsManager.primaryTeal,
+                                                  fontSize: Dimensions
+                                                      .FONT_SIZE_LARGE,
+                                                  fontWeight: FontWeight.w400),
                                             ),
                                           ],
                                         ),
@@ -393,7 +391,9 @@ class _FavoriteDestinationsScreenState
                                           await Geolocator.getCurrentPosition(
                                         desiredAccuracy: LocationAccuracy.high,
                                       );
-                                      await updateLocation(LatLng(position.latitude, position.longitude));
+                                      await updateLocation(LatLng(
+                                          position.latitude,
+                                          position.longitude));
                                       await _getLocation();
                                       _fromController.text = _location ?? '';
                                       setState(() {});

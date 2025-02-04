@@ -268,6 +268,10 @@ class CartCubit extends Cubit<CartState> {
     });
   }
 
+  void clearCouponError() {
+    emit(state.copyWith(couponStatus: CouponStatus.initial));
+  }
+
   Future<void> checkCoupon({required String coupon}) async {
     emit(state.copyWith(
       status: CartStatus.loaded,

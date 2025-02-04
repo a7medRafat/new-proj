@@ -58,10 +58,22 @@ class _CartMealCardState extends State<CartMealCard> {
       endActionPane: ActionPane(
         motion: const BehindMotion(),
         children: [
+          // SlidableAction(
+          //   onPressed: (_) async {
+          //     if (await Vibration.hasVibrator()) {
+          //       Vibration.vibrate(duration: 100);
+          //     }
+          //     widget.onDelete(widget.cartDetails.id!);
+          //   },
+          //   label: tr('delete'),
+          //   icon: Icons.delete_outlined,
+          //   backgroundColor: Theme.of(context).colorScheme.secondary,
+          //   foregroundColor: ColorsManager.whiteColor,
+          // ),
           Expanded(
             child: InkWell(
               onTap: () async {
-                if (await Vibration.hasVibrator() ?? false) {
+                if (await Vibration.hasVibrator()) {
                   Vibration.vibrate(duration: 100);
                 }
                 widget.onDelete(widget.cartDetails.id!);
@@ -174,17 +186,20 @@ class _CartMealCardState extends State<CartMealCard> {
                                         fontWeight: FontWeight.w700),
                               ),
                               IconButton(
-                                onPressed: () {
-                                  if (_quantity <= 1) return;
-                                  _quantity--;
-                                  setState(() {});
-                                  _updateItem();
+                                onPressed: () async {
+                                  if (_quantity > 1) {
+                                    setState(() => _quantity--);
+                                    _updateItem();
+                                  } else {
+                                    Slidable.of(context)?.openEndActionPane();
+                                    await Future.delayed(
+                                        const Duration(milliseconds: 300));
+                                    widget.onDelete(widget.cartDetails.id!);
+                                  }
                                 },
                                 icon: SvgPicture.asset(
                                   'minus'.toSvg,
-                                  color: _quantity <= 1
-                                      ? null
-                                      : ColorsManager.primaryTeal,
+                                  color: ColorsManager.primaryTeal,
                                 ),
                               ),
                             ],

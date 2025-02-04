@@ -350,6 +350,12 @@ class _CartScreenState extends State<CartScreen> {
                             hintText: tr('enter_coupon_code'),
                             fillColor: Theme.of(context).cardColor,
                             prefixIcon: SvgPicture.asset('coupon'.toSvg),
+                            onChanged: (notes) {
+                              if (state.isCouponError) {
+                                cubit.clearCouponError();
+                              }
+                              return null;
+                            },
                             suffixIcon: state.isCouponLoading
                                 ? SizedBox(
                                     height: 24,
