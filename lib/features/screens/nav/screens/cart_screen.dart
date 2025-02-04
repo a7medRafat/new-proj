@@ -29,6 +29,7 @@ import 'package:jai/features/widgets/cards/cart/receive_type_selector.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:jai/features/widgets/pop_ups/confirm_cancel_popup.dart';
 import 'package:jai/models/car_model.dart';
 import 'package:jai/models/cart_details_model.dart';
 import 'package:jai/models/coupon_model.dart';
@@ -267,12 +268,25 @@ class _CartScreenState extends State<CartScreen> {
                                     }
                                   },
                                   onDelete: (id) {
-                                    setState(() {
-                                      meals
-                                          .removeWhere((meal) => meal.id == id);
-                                    });
-
-                                    cubit.deleteCartItem(itemId: id);
+                                    if (cubit.isLastMainMeal()) {
+                                      showDialog(
+                                          context: context,
+                                          builder: (_) => ConfirmCancelPopUp(
+                                                title: tr(
+                                                    'order_together_delete_warning'),
+                                                onConfirm: () {
+                                                  cubit.deleteCart();
+                                                  Navigator.pop(context);
+                                                },
+                                                onCancel: () {},
+                                              ));
+                                    } else {
+                                      setState(() {
+                                        meals.removeWhere(
+                                            (meal) => meal.id == id);
+                                      });
+                                      cubit.deleteCartItem(itemId: id);
+                                    }
                                   },
                                   cartDetails:
                                       meal, // Pass the meal details to the card

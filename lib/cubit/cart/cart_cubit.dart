@@ -143,6 +143,35 @@ class CartCubit extends Cubit<CartState> {
     });
   }
 
+  Future<void> deleteCart() async {
+    final token = await UserModel.getToken;
+
+    await _api.postData(
+      body: {},
+      ApiNames.deleteCart,
+      token: token,
+    ).then((value) async {
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        getCart(withoutReload: true);
+        getCartCounts(withoutReload: true);
+      } else {
+        if (value.statusCode == 401) {
+          UserModel.removeUserData();
+        }
+        emit(state.copyWith(
+            status: CartStatus.error,
+            errorMessage: data['message'] ?? tr('server_error'),
+            statusCode: value.statusCode));
+      }
+    }).catchError((e, s) {
+      logger.e('error:$e message :$s');
+      emit(
+          state.copyWith(status: CartStatus.error, errorMessage: e.toString()));
+    });
+  }
+
   Future<void> updateDeliveryType(
       {required int deliveryType, int? carId, required int? cartId}) async {
     // emit(state.copyWith(
@@ -334,10 +363,15 @@ class CartCubit extends Cubit<CartState> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        emit(state.copyWith(
-            cartCounts: CartCountsModel.fromJson(data['data']),
-            addItemStatus: AddItemStatus.initial,
-            errorMessage: null));
+        var count = CartCountsModel.fromJson(data['data']).itemsCount;
+        if (count == 0) {
+          emit(CartState(status: CartStatus.initial));
+        } else {
+          emit(state.copyWith(
+              cartCounts: CartCountsModel.fromJson(data['data']),
+              addItemStatus: AddItemStatus.initial,
+              errorMessage: null));
+        }
       } else {
         if (value.statusCode == 401) {
           UserModel.removeUserData();
@@ -353,6 +387,17 @@ class CartCubit extends Cubit<CartState> {
       emit(state.copyWith(
           errorMessage: e.toString(), addItemStatus: AddItemStatus.initial));
     });
+  }
+
+  bool isLastMainMeal() {
+    var items = state.cart?.details ?? [];
+
+    int mainMealCount =
+        items.where((item) => item.meal?.orderTogether == false).length;
+    final hasOrderTogether =
+        items.any((item) => item.meal?.orderTogether == true);
+
+    return mainMealCount == 1 && hasOrderTogether;
   }
 
   Future<void> getCart({bool withoutReload = false}) async {

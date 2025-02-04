@@ -70,7 +70,6 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
       setState(() {});
 
       if (searchedLocation != null) {
-        await Future.delayed(const Duration(milliseconds: 300));
         if (isStart) {
           _startLocation = searchedLocation;
         } else {

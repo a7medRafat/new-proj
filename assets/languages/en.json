@@ -317,5 +317,6 @@
   "error_payment_failed": "Payment was not completed. Please try again.",
   "error_card_details_invalid": "Card details are invalid or missing!",
   "error_generic_payment": "An error occurred during payment. Please try again.",
-  "too_many_attempts_with_time": "Too Many incorrect attempts.Please try again in {time}"
+  "too_many_attempts_with_time": "Too Many incorrect attempts.Please try again in {time}",
+  "order_together_delete_warning": "You cannot order an 'order together' meal only.Do you want to proceed?"
 }

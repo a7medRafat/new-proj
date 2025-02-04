@@ -55,7 +55,6 @@ class _FavoriteDestinationsScreenState
       _isLoading = true;
       setState(() {});
       if (searchedLocation != null) {
-        await Future.delayed(const Duration(milliseconds: 300));
         _startLocation = searchedLocation;
         if (!mounted) return;
         final placeMarks = await placemarkFromCoordinates(

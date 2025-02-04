@@ -83,7 +83,6 @@ class _MapScreenState extends State<MapScreen> {
       setState(() {});
 
       if (searchedLocation != null) {
-        await Future.delayed(const Duration(milliseconds: 300));
         _selectedLocation = searchedLocation;
 
         _handleTap(_selectedLocation!);

@@ -47,7 +47,6 @@ class ApiNames {
   static const String deleteAccount = 'client/delete-account';
   static const String updateLocation = 'client/updateLocation';
 
-
   ///======================= Branches =======================///
   static const String getBranches = 'client/branches';
   static const String getFilterBranches = 'client/branches/filters';
@@ -80,6 +79,7 @@ class ApiNames {
   static const String addToCart = 'client/cart/add';
   static const String updateCartItem = 'client/cart/update-item';
   static const String deleteCartItem = 'client/cart/details/delete';
+  static const String deleteCart = 'client/cart/delete';
   static const String checkCoupon = 'client/cart/check-coupon';
   static const String applyCoupon = 'client/cart/apply-coupon';
   static const String deleteCoupon = 'client/cart/delete-coupon';

@@ -112,8 +112,6 @@ class _HomeScreenState extends State<HomeScreen> {
       if (mounted) setState(() {});
 
       if (searchedLocation != null) {
-        await Future.delayed(
-            const Duration(milliseconds: 300)); // Simulate delay
         _selectedLocation = searchedLocation;
       } else {
         final permission = await Geolocator.requestPermission();
@@ -135,7 +133,7 @@ class _HomeScreenState extends State<HomeScreen> {
       }
 
       if (mounted) {
-        context.read<LocationCubit>().selectedLocation = _selectedLocation;
+        LocationCubit.get(context).selectedLocation = _selectedLocation;
       }
 
       if (_selectedLocation != null) {
@@ -150,19 +148,14 @@ class _HomeScreenState extends State<HomeScreen> {
         );
       }
 
-      // Update UI
       if (mounted) {
         setState(() {
           _isLoading = false;
         });
       }
     } catch (e) {
-      // Handle errors gracefully
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
+      _isLoading = false;
+      if (mounted) setState(() {});
     }
   }
 
@@ -390,7 +383,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     else
                       _selectedLocation == null
                           ? OpenLocationWidget(
-                              onClick: _getData(),
+                              onClick: () {
+                                _getData();
+                              },
                             )
                           : Expanded(
                               child: SmartRefresher(
