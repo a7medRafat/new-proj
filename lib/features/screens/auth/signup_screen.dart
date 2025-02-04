@@ -19,6 +19,7 @@ import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/form_widgets/simple_dropdown.dart';
 import 'package:jai/models/general_model.dart';
 import 'package:quiver/strings.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../cubit/general/general_states.dart';
 import '../more/terms_conditions/terms_conditions_screen.dart';
@@ -40,6 +41,21 @@ class _SignupScreenState extends State<SignupScreen> {
   bool _checkboxError = false; // Terms And Condition Checkbox validation error
   GeneralModel? _gender;
   bool _genderNotSet = false;
+  DateTime? savedTime;
+
+  Future<int?> _getHoldTime() async {
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    int? holdTime = preferences.getInt(AppConstants.Hold_TIME_KEY);
+    return holdTime;
+  }
+
+  Future<DateTime?> _loadSavedTime() async {
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    int savedTimestamp =
+        preferences.getInt(AppConstants.OTP_SAVED_TIMER_KEY) ?? 0;
+    savedTime = DateTime.fromMillisecondsSinceEpoch(savedTimestamp);
+    return savedTime;
+  }
 
   _submit() async {
     if (!_formKey.currentState!.validate()) {
@@ -60,6 +76,33 @@ class _SignupScreenState extends State<SignupScreen> {
 
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
+
+    _loadSavedTime();
+    int? holdTime = await _getHoldTime();
+
+    bool isTimeExceeded =
+        Utils.isTimeExceeded(savedTime: savedTime, holdTime: holdTime);
+    if (!isTimeExceeded) {
+      // var remainingTime = DateTime.now().difference(savedTime!).inSeconds;
+      int holdTimeInSeconds =
+          (holdTime ?? 3) * 60; // Convert to seconds (default 3 min)
+
+      int elapsedTime = DateTime.now().difference(savedTime!).inSeconds;
+      int remainingTime =
+          holdTimeInSeconds - elapsedTime; // Correct descending logic
+
+      // var timer = remainingTime > 0 ? remainingTime : (holdTime! * 60);
+      int minutes = (remainingTime ~/ 60);
+      int seconds = (remainingTime % 60);
+      var remaining =
+          '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+
+      showCustomSnackBar(
+          tr('too_many_attempts_with_time', namedArgs: {'time': remaining}),
+          context,
+          isError: true);
+      return;
+    }
 
     final AuthCubit cubit = AuthCubit.get(context);
 

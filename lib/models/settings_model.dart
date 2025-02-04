@@ -80,11 +80,12 @@ class SettingsModel {
     showDeleteAccount = json['show_delete_account'];
     isOnMyWayVisible = json["on_my_way"];
     holdMinutes = json["hold_minutes"];
-    saveData(isOnMyWayVisible == true);
+    saveData(isOnMyWayVisible == true, holdMinutes ?? 3);
   }
 
-  static Future<void> saveData(bool isOnMyWayVisible) async {
+  static Future<void> saveData(bool isOnMyWayVisible, int holdMinutes) async {
     SharedPreferences preferences = await SharedPreferences.getInstance();
     preferences.setBool(AppConstants.onMyWayKey, isOnMyWayVisible);
+    preferences.setInt(AppConstants.Hold_TIME_KEY, holdMinutes);
   }
 }

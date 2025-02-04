@@ -126,7 +126,7 @@ class Utils {
       {required DateTime? savedTime, required int? holdTime}) {
     if (savedTime == null) return true;
     final difference = DateTime.now().difference(savedTime);
-    return difference.inMinutes > (holdTime ?? 5);
+    return difference.inMinutes > (holdTime ?? 3);
   }
 }
 

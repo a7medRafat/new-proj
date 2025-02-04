@@ -46,12 +46,51 @@ class _LoginScreenState extends State<LoginScreen> {
     _checkData();
   }
 
+  Future<int?> _getHoldTime() async {
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    int? holdTime = preferences.getInt(AppConstants.Hold_TIME_KEY);
+    return holdTime;
+  }
+
+  Future<DateTime?> _loadSavedTime() async {
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    int savedTimestamp =
+        preferences.getInt(AppConstants.OTP_SAVED_TIMER_KEY) ?? 0;
+    savedTime = DateTime.fromMillisecondsSinceEpoch(savedTimestamp);
+    return savedTime;
+  }
+
   _submit() async {
     if (!_formKey.currentState!.validate()) {
       if (!_autoValidate) setState(() => _autoValidate = true);
       return;
     }
+    _loadSavedTime();
+    int? holdTime = await _getHoldTime();
 
+    bool isTimeExceeded =
+        Utils.isTimeExceeded(savedTime: savedTime, holdTime: holdTime);
+    if (!isTimeExceeded) {
+      // var remainingTime = DateTime.now().difference(savedTime!).inSeconds;
+      int holdTimeInSeconds =
+          (holdTime ?? 3) * 60; // Convert to seconds (default 3 min)
+
+      int elapsedTime = DateTime.now().difference(savedTime!).inSeconds;
+      int remainingTime =
+          holdTimeInSeconds - elapsedTime; // Correct descending logic
+
+      // var timer = remainingTime > 0 ? remainingTime : (holdTime! * 60);
+      int minutes = (remainingTime ~/ 60);
+      int seconds = (remainingTime % 60);
+      var remaining =
+          '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+
+      showCustomSnackBar(
+          tr('too_many_attempts_with_time', namedArgs: {'time': remaining}),
+          context,
+          isError: true);
+      return;
+    }
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
 

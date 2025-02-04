@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
@@ -15,6 +16,7 @@ import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class OTPScreen extends StatefulWidget {
   final String phone;
@@ -64,12 +66,11 @@ class _OTPScreenState extends State<OTPScreen> {
     return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
   }
 
-  // Future<void> _saveCurrentTime() async {
-  //   SharedPreferences prefs = await SharedPreferences.getInstance();
-  //   await prefs.setInt(AppConstants.OTP_SAVED_TIMER_KEY,
-  //       DateTime.now().millisecondsSinceEpoch);
-  //   _setTimer();
-  // }
+  Future<void> _saveCurrentTime() async {
+    SharedPreferences preference = await SharedPreferences.getInstance();
+    await preference.setInt(AppConstants.OTP_SAVED_TIMER_KEY,
+        DateTime.now().millisecondsSinceEpoch);
+  }
 
   _setTimer() async {
     _timer?.cancel();
@@ -219,6 +220,7 @@ class _OTPScreenState extends State<OTPScreen> {
                   showCustomSnackBar(state.message, context, isError: true);
                   if (state.statusCode == 429) {
                     showCustomSnackBar(state.message, context, isError: true);
+                    _saveCurrentTime();
                     Navigator.pop(context);
                     return;
                   }
