@@ -26,7 +26,7 @@ class CartMealCard extends StatefulWidget {
       required this.onPressed});
 
   final CartDetails cartDetails;
-  final Function(int) onDelete;
+  final Function(CartDetails) onDelete;
   final Function() onPressed;
 
   @override
@@ -76,7 +76,7 @@ class _CartMealCardState extends State<CartMealCard> {
                 if (await Vibration.hasVibrator()) {
                   Vibration.vibrate(duration: 100);
                 }
-                widget.onDelete(widget.cartDetails.id!);
+                widget.onDelete(widget.cartDetails);
               },
               child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
@@ -194,7 +194,7 @@ class _CartMealCardState extends State<CartMealCard> {
                                     Slidable.of(context)?.openEndActionPane();
                                     await Future.delayed(
                                         const Duration(milliseconds: 300));
-                                    widget.onDelete(widget.cartDetails.id!);
+                                    widget.onDelete(widget.cartDetails);
                                   }
                                 },
                                 icon: SvgPicture.asset(

@@ -10,14 +10,12 @@ class InputFormField extends StatelessWidget {
   final FocusNode? focusNode;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
-  final bool isSearch;
   final String? hintText;
   final String? labelText;
   final TextInputType? keyboardType;
   final List<TextInputFormatter>? inputFormatters;
   final String? Function(String?)? validator;
   final int? maxLength;
-  final int? minLines;
   final int? maxLines;
   final bool? obscure;
   final bool? enabled;
@@ -45,7 +43,6 @@ class InputFormField extends StatelessWidget {
     this.prefixIcon,
     this.suffixIcon,
     this.fontSize,
-    this.isSearch = false,
     this.isShowRequired = false,
     this.isPhone = false,
     this.textDirection,
@@ -65,7 +62,6 @@ class InputFormField extends StatelessWidget {
     this.onSaved,
     this.onChanged,
     this.filled = false,
-    this.minLines,
     this.maxLines,
     this.autofillHints,
     this.textInputAction,
@@ -122,7 +118,6 @@ class InputFormField extends StatelessWidget {
                 validator: validator,
                 onSaved: onSaved,
                 onChanged: onChanged,
-                minLines: minLines,
                 maxLines: maxLines ?? 1,
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       fontWeight: FontWeight.w400,
@@ -135,11 +130,6 @@ class InputFormField extends StatelessWidget {
                   fillColor: fillColor ?? ColorsManager.scaffoldBackgroundColor,
                   hintText: hintText,
                   labelText: above ? null : labelText,
-                  hintStyle: isSearch
-                      ? Theme.of(context).textTheme.displaySmall?.copyWith(
-                          fontWeight: FontWeight.w400,
-                          fontSize: Dimensions.FONT_SIZE_SMALL)
-                      : null,
                   prefixIcon: prefixIcon == null
                       ? null
                       : Padding(
@@ -187,7 +177,7 @@ class InputFormField extends StatelessWidget {
                   suffixIcon: suffixIcon == null
                       ? null
                       : Padding(
-                          padding: EdgeInsets.all(isSearch ? 2 : 12),
+                          padding: EdgeInsets.all(12),
                           child: suffixIcon,
                         ),
                   counterText: "",

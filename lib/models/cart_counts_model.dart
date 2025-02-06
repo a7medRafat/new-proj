@@ -1,6 +1,6 @@
 class CartCountsModel {
-  int? itemsCount;
-  num? amount;
+  int? itemsCount = 0;
+  num? amount = 0;
 
   CartCountsModel({
     this.itemsCount,

@@ -242,7 +242,6 @@ class _CartScreenState extends State<CartScreen> {
                               itemBuilder: (context, index) {
                                 CartDetails meal = meals[index];
                                 int? quantity = meal.quantity;
-                                print('quantity: $quantity');
                                 return CartMealCard(
                                   key: ValueKey(meal.id),
                                   onPressed: () {
@@ -267,8 +266,9 @@ class _CartScreenState extends State<CartScreen> {
                                       );
                                     }
                                   },
-                                  onDelete: (id) {
-                                    if (cubit.isLastMainMeal()) {
+                                  onDelete: (item) {
+                                    if (item.meal?.orderTogether == false &&
+                                        cubit.isLastMainMeal()) {
                                       showDialog(
                                           context: context,
                                           builder: (_) => ConfirmCancelPopUp(
@@ -283,9 +283,9 @@ class _CartScreenState extends State<CartScreen> {
                                     } else {
                                       setState(() {
                                         meals.removeWhere(
-                                            (meal) => meal.id == id);
+                                            (meal) => meal.id == item.id);
                                       });
-                                      cubit.deleteCartItem(itemId: id);
+                                      cubit.deleteCartItem(itemId: item.id!);
                                     }
                                   },
                                   cartDetails:

@@ -145,6 +145,7 @@ class CartCubit extends Cubit<CartState> {
 
   Future<void> deleteCart() async {
     final token = await UserModel.getToken;
+    emit(CartState(status: CartStatus.loading, cartCounts: state.cartCounts));
 
     await _api.postData(
       body: {},
@@ -154,8 +155,8 @@ class CartCubit extends Cubit<CartState> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        getCart(withoutReload: true);
-        getCartCounts(withoutReload: true);
+        emit(CartState(
+            status: CartStatus.loaded, cartCounts: CartCountsModel()));
       } else {
         if (value.statusCode == 401) {
           UserModel.removeUserData();
@@ -363,15 +364,10 @@ class CartCubit extends Cubit<CartState> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        var count = CartCountsModel.fromJson(data['data']).itemsCount;
-        if (count == 0) {
-          emit(CartState(status: CartStatus.initial));
-        } else {
-          emit(state.copyWith(
-              cartCounts: CartCountsModel.fromJson(data['data']),
-              addItemStatus: AddItemStatus.initial,
-              errorMessage: null));
-        }
+        emit(state.copyWith(
+            cartCounts: CartCountsModel.fromJson(data['data']),
+            addItemStatus: AddItemStatus.initial,
+            errorMessage: null));
       } else {
         if (value.statusCode == 401) {
           UserModel.removeUserData();
