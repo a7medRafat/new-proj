@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class ColorsManager {
+abstract class ColorsManager {
   static const Color primaryTeal = Color(0xff00ADAB);
   static const Color secondaryColor = Color(0xFFEB1700);
   static const Color grayColor = Color(0xFFBCBCBC);

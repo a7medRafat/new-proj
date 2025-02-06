@@ -62,23 +62,21 @@ class _CustomTabBarState extends State<CustomTabBar>
           borderRadius: BorderRadius.circular(50),
         ),
         tabs: widget.tabs
-            .map((tab) => SizedBox(
-                  child: Tab(
-                      child: FittedBox(
-                    child: Text(
-                      tab,
-                      style: (widget.tabs[_tabController.index] == tab
-                              ? Theme.of(context).textTheme.labelMedium
-                              : Theme.of(context).textTheme.displaySmall)
-                          ?.copyWith(
-                              color: widget.tabs[_tabController.index] == tab
-                                  ? ColorsManager.primaryTeal
-                                  : null,
-                              fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                              fontWeight: FontWeight.w700),
-                    ),
-                  )),
-                ))
+            .map((tab) => Tab(
+                    child: FittedBox(
+                  child: Text(
+                    tab,
+                    style: (widget.tabs[_tabController.index] == tab
+                            ? Theme.of(context).textTheme.labelMedium
+                            : Theme.of(context).textTheme.displaySmall)
+                        ?.copyWith(
+                            color: widget.tabs[_tabController.index] == tab
+                                ? ColorsManager.primaryTeal
+                                : null,
+                            fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                            fontWeight: FontWeight.w700),
+                  ),
+                )))
             .toList(),
       ),
     );

@@ -239,9 +239,9 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                                     ),
                               ),
                             )
-                          : ListView.builder(
+                          : ListView.separated(
                               physics: const BouncingScrollPhysics(),
-                              padding: const EdgeInsets.symmetric(vertical: 20),
+                              padding: const EdgeInsets.symmetric(vertical: 16),
                               itemCount: filterList.length,
                               itemBuilder: (context, index) {
                                 final branch = filterList[index];
@@ -251,6 +251,9 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                                       key: ValueKey(branch.id), branch: branch),
                                 );
                               },
+                              separatorBuilder:
+                                  (BuildContext context, int index) =>
+                                      const SizedBox.shrink(),
                             ),
                     ),
                   ],

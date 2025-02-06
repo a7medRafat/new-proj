@@ -20,9 +20,8 @@ class ReceiveTypeSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      child: AnimatedContainer(
+      child: Container(
         height: 102,
-        duration: const Duration(milliseconds: 300),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
           color: selected ? null : Theme.of(context).cardColor,
