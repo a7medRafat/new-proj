@@ -16,7 +16,7 @@ import 'package:jai/cubit/branches/branches_states.dart';
 import 'package:jai/cubit/location/location_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurant_details_screen.dart';
-import 'package:jai/features/widgets/cards/home/status_card.dart';
+import 'package:jai/features/widgets/cards/home/closed_label.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/branch_model.dart';
 
@@ -137,15 +137,13 @@ class _RestaurantCardState extends State<RestaurantCard> {
                             width: 80.w,
                             height: 80.h,
                             child: Center(
-                              child: StatusCard(
-                                isReceiving: widget.branch.receiving ?? true,
-                              ),
+                              child: const ClosedLabel(),
                             ),
                           )
                         : PositionedDirectional(
                             bottom: 0,
                             child: widget.branch.hasSpecialOffer ?? false
-                                ? SpecialLabel()
+                                ? const SpecialLabel()
                                 : const SizedBox.shrink()),
                   ]),
                   Expanded(

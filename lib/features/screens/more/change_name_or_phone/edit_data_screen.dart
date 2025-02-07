@@ -32,8 +32,7 @@ class EditDataScreen extends StatefulWidget {
 
 class _EditDataScreenState extends State<EditDataScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _birthdateController =
-      TextEditingController(text: '24-09-2023');
+  final TextEditingController _birthdateController = TextEditingController();
   bool _autoValidate = false;
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _nameController = TextEditingController();
@@ -43,6 +42,14 @@ class _EditDataScreenState extends State<EditDataScreen> {
   void initState() {
     super.initState();
     _getData();
+  }
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    _nameController.dispose();
+    _birthdateController.dispose();
+    super.dispose();
   }
 
   _submit() async {

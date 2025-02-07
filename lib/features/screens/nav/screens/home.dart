@@ -11,6 +11,7 @@ import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
+import 'package:jai/core/widgets/notification_icon.dart';
 import 'package:jai/core/widgets/open_location_widget.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
@@ -297,20 +298,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                             state.unreadMessages;
                                       }
                                       return InkWell(
-                                        onTap: () => _selectedLocation != null
-                                            ? Navigator.push(
-                                                context,
-                                                CupertinoPageRoute(
-                                                    builder: (_) =>
-                                                        const NotificationsScreen()))
-                                            : null,
-                                        child: SvgPicture.asset(
-                                          (hasUnreadMessages ?? false
-                                                  ? 'notifications'
-                                                  : 'bell-notification')
-                                              .toSvg,
-                                        ),
-                                      );
+                                          onTap: () => _selectedLocation != null
+                                              ? Navigator.push(
+                                                  context,
+                                                  CupertinoPageRoute(
+                                                      builder: (_) =>
+                                                          const NotificationsScreen()))
+                                              : null,
+                                          child: NotificationIcon(
+                                              isRead: hasUnreadMessages));
                                     },
                                   ),
                                 ],

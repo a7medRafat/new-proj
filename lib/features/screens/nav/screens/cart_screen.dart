@@ -8,6 +8,7 @@ import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
+import 'package:jai/core/widgets/notification_icon.dart';
 import 'package:jai/cubit/cart/cart_cubit.dart';
 import 'package:jai/cubit/cart/cart_states.dart';
 import 'package:jai/cubit/meals/meal_cubit.dart';
@@ -128,17 +129,11 @@ class _CartScreenState extends State<CartScreen> {
                 hasUnreadMessages = state.unreadMessages;
               }
               return InkWell(
-                onTap: () => Navigator.push(
-                    context,
-                    CupertinoPageRoute(
-                        builder: (_) => const NotificationsScreen())),
-                child: SvgPicture.asset(
-                  (hasUnreadMessages ?? false
-                          ? 'notifications'
-                          : 'bell-notification')
-                      .toSvg,
-                ),
-              );
+                  onTap: () => Navigator.push(
+                      context,
+                      CupertinoPageRoute(
+                          builder: (_) => const NotificationsScreen())),
+                  child: NotificationIcon(isRead: hasUnreadMessages));
             },
           ),
           const SizedBox(width: 8),

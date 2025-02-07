@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -251,6 +252,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                                     .textTheme
                                     .labelMedium
                                     ?.copyWith(
+                                        color: ColorsManager.primaryTeal,
                                         fontSize: Dimensions.FONT_SIZE_DEFAULT,
                                         fontWeight: FontWeight.w400,
                                         decoration: TextDecoration.underline)),

@@ -6,6 +6,7 @@ import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
+import 'package:jai/core/widgets/notification_icon.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/meals/meals_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
@@ -100,17 +101,11 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   hasUnreadMessages = state.unreadMessages;
                 }
                 return InkWell(
-                  onTap: () => Navigator.push(
-                      context,
-                      CupertinoPageRoute(
-                          builder: (_) => const NotificationsScreen())),
-                  child: SvgPicture.asset(
-                    (hasUnreadMessages ?? false
-                            ? 'notifications'
-                            : 'bell-notification')
-                        .toSvg,
-                  ),
-                );
+                    onTap: () => Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                            builder: (_) => const NotificationsScreen())),
+                    child: NotificationIcon(isRead: hasUnreadMessages));
               },
             ),
             const SizedBox(width: 8),
