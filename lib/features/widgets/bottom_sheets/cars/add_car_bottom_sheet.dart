@@ -10,6 +10,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/car_plate_formatter.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -451,12 +452,10 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                                         padding:
                                                             const EdgeInsets
                                                                 .all(4),
-                                                        child: Icon(
+                                                        child: const Icon(
                                                           Icons.close,
-                                                          color:
-                                                              Theme.of(context)
-                                                                  .colorScheme
-                                                                  .secondary,
+                                                          color: ColorsManager
+                                                              .secondaryColor,
                                                         ),
                                                       ),
                                                     ],
@@ -500,8 +499,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                     CustomButton(
                                       onTap: () => Navigator.pop(context),
                                       title: tr('cancel'),
-                                      color:
-                                          Theme.of(context).colorScheme.surface,
+                                      color: ColorsManager.surface,
                                       textStyle: Theme.of(context)
                                           .textTheme
                                           .bodyLarge

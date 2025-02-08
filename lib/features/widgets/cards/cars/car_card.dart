@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/cubit/cars/cars_cubit.dart';
@@ -40,7 +41,7 @@ class CarCard extends StatelessWidget {
             Expanded(
               child: InkWell(
                 onTap: () async {
-                  if (await Vibration.hasVibrator() ?? false) {
+                  if (await Vibration.hasVibrator()) {
                     Vibration.vibrate(duration: 100);
                   }
                   onDelete(car.id!);
@@ -85,7 +86,7 @@ class CarCard extends StatelessWidget {
             border: Border.all(
                 width: 1.5,
                 color: selected && selector
-                    ? Theme.of(context).colorScheme.secondary
+                    ? ColorsManager.primaryTeal
                     : Colors.transparent),
           ),
           child: Row(

@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -219,8 +220,8 @@ class TimeCard extends StatelessWidget {
                         .surface
                         .withValues(alpha: 0.2)
                     : selected
-                        ? Theme.of(context).colorScheme.secondary
-                        : Theme.of(context).colorScheme.surface),
+                        ? ColorsManager.secondaryColor
+                        : ColorsManager.surface),
             alignment: Alignment.center,
             child: Text(
               time,

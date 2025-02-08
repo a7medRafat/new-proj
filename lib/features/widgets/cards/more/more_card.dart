@@ -53,7 +53,7 @@ class MoreCard extends StatelessWidget {
             ),
           ),
           Divider(
-            height: isLast ? 0 : 1, // Adjust height for non-last items.
+            height: isLast ? 0 : 1,
             color: Theme.of(context).dividerTheme.color?.withValues(alpha: 0.5),
           ),
         ],

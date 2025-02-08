@@ -311,7 +311,7 @@ class _FilterScreenState extends State<FilterScreen> {
                               child: CustomButton(
                                 onTap: () => Navigator.pop(context),
                                 title: tr('cancel'),
-                                color: Theme.of(context).colorScheme.surface,
+                                color: ColorsManager.surface,
                                 textStyle: Theme.of(context)
                                     .textTheme
                                     .bodyLarge

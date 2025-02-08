@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -207,7 +208,7 @@ class _CancelReservationBottomSheetState
                           child: CustomButton(
                             onTap: () => Navigator.pop(context, false),
                             title: tr('back'),
-                            color: Theme.of(context).colorScheme.surface,
+                            color: ColorsManager.surface,
                             textStyle: Theme.of(context)
                                 .textTheme
                                 .bodyLarge

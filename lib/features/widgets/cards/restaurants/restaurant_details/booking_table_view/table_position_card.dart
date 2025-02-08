@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 
 class TablePositionCard extends StatelessWidget {
@@ -19,12 +20,12 @@ class TablePositionCard extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: selected
-                ? Theme.of(context).colorScheme.secondary.withValues(alpha: 0.1)
-                : Theme.of(context).colorScheme.surface.withValues(alpha: 0.4),
+                ? ColorsManager.primaryTeal.withValues(alpha: 0.1)
+                : ColorsManager.surface.withValues(alpha: 0.4),
             borderRadius: BorderRadius.circular(8),
             border: selected
                 ? Border.all(
-                    color: Theme.of(context).colorScheme.secondary,
+                    color: ColorsManager.primaryTeal,
                   )
                 : null,
           ),

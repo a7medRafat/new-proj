@@ -335,7 +335,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                             title: tr('inside'),
                             selected: _tablePosition == 1,
                           ),
-                          const SizedBox(width: 19),
+                          const SizedBox(width: 8),
                           TablePositionCard(
                             onTap: () => setState(() => _tablePosition = 2),
                             title: tr('outside'),

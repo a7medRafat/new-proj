@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/cards/more/more_card.dart';
@@ -19,7 +20,7 @@ class MoreGroupWidget extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
         color: Theme.of(context).cardColor,
-        border: Border.all(color: Theme.of(context).colorScheme.surface),
+        border: Border.all(color: ColorsManager.surface),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,7 +31,7 @@ class MoreGroupWidget extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(20)),
-                color: Theme.of(context).colorScheme.surface,
+                color: ColorsManager.surface,
               ),
               child: Row(
                 children: [

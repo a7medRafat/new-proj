@@ -294,7 +294,7 @@ class _OTPScreenState extends State<OTPScreen> {
                                   decoration: BoxDecoration(
                                     color: _counter == 0
                                         ? Theme.of(context).primaryColor
-                                        : Theme.of(context).colorScheme.surface,
+                                        : ColorsManager.surface,
                                     shape: BoxShape.circle,
                                   ),
                                   child: Text(

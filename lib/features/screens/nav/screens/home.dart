@@ -22,12 +22,12 @@ import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/filter/filter_screen.dart';
-import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/nav/screens/search_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurants_screen.dart';
 import 'package:jai/features/widgets/cards/base/title_widget.dart';
 import 'package:jai/features/widgets/cards/home/home_banner.dart';
+import 'package:jai/features/widgets/cards/home/on_my_way_banner.dart';
 import 'package:jai/features/widgets/cards/home/order_type_card.dart';
 import 'package:jai/features/widgets/cards/home/reorder_card.dart';
 import 'package:jai/features/widgets/cards/home/restaurant_home_card.dart';
@@ -313,22 +313,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ],
                           ),
-                          isOnMyWayActive == true
-                              ? InkWell(
-                                  onTap: () => _selectedLocation != null
-                                      ? Navigator.push(
-                                          context,
-                                          CupertinoPageRoute(
-                                              builder: (_) =>
-                                                  const YourDestinationScreen()))
-                                      : null,
-                                  child: Image.asset(
-                                    context.locale.languageCode == 'ar'
-                                        ? 'on_your_way_ar_img'.toPng
-                                        : 'on_your_way_img'.toPng,
-                                    width: double.infinity,
-                                  ))
-                              : const SizedBox.shrink(),
+                          if (isOnMyWayActive == true)
+                            OnMyWayBanner(
+                                isClickable: _selectedLocation != null),
                           Row(
                             children: [
                               Expanded(

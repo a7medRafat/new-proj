@@ -398,10 +398,9 @@ class _CartScreenState extends State<CartScreen> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                Icon(
+                                const Icon(
                                   Icons.close,
-                                  color:
-                                      Theme.of(context).colorScheme.secondary,
+                                  color: ColorsManager.secondaryColor,
                                   size: 16,
                                 ),
                                 const SizedBox(width: 4),

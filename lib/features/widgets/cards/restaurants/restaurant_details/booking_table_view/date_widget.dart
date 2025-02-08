@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/features/widgets/custom_packages/easy_date_timeline/easy_date_timeline.dart';
 
@@ -60,7 +61,7 @@ class DateWidget extends StatelessWidget {
               inactiveDayStyle: DayStyle(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  color: Theme.of(context).colorScheme.surface,
+                  color: ColorsManager.surface,
                 ),
                 dayNumStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     fontSize: Dimensions.FONT_SIZE_DEFAULT,
@@ -93,7 +94,7 @@ class DateWidget extends StatelessWidget {
               todayStyle: DayStyle(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  color: Theme.of(context).colorScheme.surface,
+                  color: ColorsManager.surface,
                   border:
                       Border.all(color: Theme.of(context).colorScheme.primary),
                 ),

@@ -11,4 +11,5 @@ abstract class ColorsManager {
   static const Color lightSecondaryColor = Color.fromARGB(20, 235, 24, 0);
   static const Color bodyLargeColor = Color(0xFF474749);
   static const Color scaffoldBackgroundColor = Color(0xFFF4F4F4);
+  static const Color surface = Color(0xFFE8EBEC);
 }

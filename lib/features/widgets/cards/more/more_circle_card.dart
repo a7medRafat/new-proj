@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 
@@ -21,8 +22,8 @@ class MoreCircleCard extends StatelessWidget {
           Container(
             height: 58,
             width: 58,
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surface,
+            decoration: const BoxDecoration(
+              color: ColorsManager.surface,
               shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
@@ -34,7 +35,7 @@ class MoreCircleCard extends StatelessWidget {
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 fontSize: Dimensions.FONT_SIZE_DEFAULT,
                 fontWeight: FontWeight.w400),
-          ),
+          )
         ],
       ),
     );

@@ -457,8 +457,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                     },
                                     hasVibration: true,
                                     title: tr('cancel_order'),
-                                    color:
-                                        Theme.of(context).colorScheme.surface,
+                                    color: ColorsManager.surface,
                                     textStyle: Theme.of(context)
                                         .textTheme
                                         .bodyLarge

@@ -1,6 +1,7 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/models/faq_model.dart';
@@ -51,7 +52,7 @@ class _FaqCardState extends State<FaqCard> {
                           'help'.toSvg,
                           height: 20,
                           width: 20,
-                          color: Theme.of(context).colorScheme.surface,
+                          color: ColorsManager.surface,
                         ),
                         const SizedBox(width: 12),
                         Expanded(

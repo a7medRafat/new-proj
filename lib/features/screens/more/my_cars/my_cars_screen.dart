@@ -97,25 +97,28 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                                   assetPath: 'empty_cars'.toSvg,
                                 )
                               : SlidableAutoCloseBehavior(
-                                  child: Column(
-                                    children: cubit.cars!
-                                        .map(
-                                          (car) => CarCard(
-                                            key: ValueKey(car.id),
-                                            car: car,
-                                            onTap: () {
-                                              _selectedCar = car;
-                                              setState(() {});
-                                            },
-                                            onDelete: cubit.deleteCar,
-                                            selector: widget.selector,
-                                            selected:
-                                                _selectedCar?.id == car.id,
-                                          ),
-                                        )
-                                        .toList(),
-                                  ),
-                                ),
+                                  child: ListView.separated(
+                                  padding: EdgeInsets.zero,
+                                  shrinkWrap: true,
+                                  physics: const ClampingScrollPhysics(),
+                                  itemCount: cubit.cars?.length ?? 0,
+                                  separatorBuilder: (context, index) =>
+                                      const SizedBox.shrink(),
+                                  itemBuilder: (context, index) {
+                                    final car = cubit.cars![index];
+                                    return CarCard(
+                                      key: ValueKey(car.id),
+                                      car: car,
+                                      onTap: () {
+                                        _selectedCar = car;
+                                        setState(() {});
+                                      },
+                                      onDelete: cubit.deleteCar,
+                                      selector: widget.selector,
+                                      selected: _selectedCar?.id == car.id,
+                                    );
+                                  },
+                                )),
                           Column(
                             children: [
                               CustomButton(
@@ -131,7 +134,7 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                                 ),
                                 title: tr('add_new_car'),
                                 color: widget.selector
-                                    ? Theme.of(context).colorScheme.surface
+                                    ? ColorsManager.surface
                                     : null,
                                 textStyle: widget.selector
                                     ? Theme.of(context)
