@@ -21,6 +21,7 @@ import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_v
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
+import 'package:jai/features/widgets/pop_ups/confirm_cancel_popup.dart';
 import 'package:jai/models/add_meal_to_cart_params.dart';
 import 'package:jai/models/extra_model.dart';
 import 'package:jai/models/meal_model.dart';
@@ -136,20 +137,34 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
         return BlocConsumer<CartCubit, cart_state.CartState>(
           listener: (context, cartState) {
             if (cartState.isAddItemError) {
-              showCustomSnackBar(
-                  cartState.errorMessage ?? tr('server_error'), context,
-                  isError: true, isToast: true);
-              if (cartState.statusCode == 401) {
+              if (cartState.statusCode == 402) {
+                showDialog(
+                    context: context,
+                    builder: (_) => ConfirmCancelPopUp(
+                          title: tr('another_cart_item_warning'),
+                          onConfirm: () {
+                            CartCubit.get(context).deleteCart();
+                            Navigator.pop(context);
+                          },
+                          onCancel: () {},
+                        ));
+              } else if (cartState.statusCode == 401) {
                 Navigator.pushAndRemoveUntil(
                     context,
                     CupertinoPageRoute(builder: (_) => const LoginScreen()),
                     (route) => false);
+              } else {
+                showCustomSnackBar(
+                    cartState.errorMessage ?? tr('server_error'), context,
+                    isError: true, isToast: true);
               }
             } else if (cartState.isAddItemLoaded) {
               if (widget.fromCart == true) {
                 widget.onUpdate(_quantity);
               }
               Navigator.pop(context);
+            } else if (cartState.isDeleted) {
+              _submit();
             }
           },
           builder: (context, cartState) {

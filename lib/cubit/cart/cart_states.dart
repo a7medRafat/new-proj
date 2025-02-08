@@ -8,6 +8,7 @@ enum CartStatus {
   loading,
   loaded,
   error,
+  deleted,
 }
 
 extension CartStatusX on CartState {
@@ -15,6 +16,7 @@ extension CartStatusX on CartState {
   bool get isLoading => status == CartStatus.loading;
   bool get isLoaded => status == CartStatus.loaded;
   bool get isError => status == CartStatus.error;
+  bool get isDeleted => status == CartStatus.deleted;
 }
 
 enum AddItemStatus {

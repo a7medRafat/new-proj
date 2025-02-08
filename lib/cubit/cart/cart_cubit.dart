@@ -34,7 +34,9 @@ class CartCubit extends Cubit<CartState> {
     List<AddMealToCartParams>? orderTogethers,
     String? notes,
   }) async {
-    emit(state.copyWith(addItemStatus: AddItemStatus.loading));
+    emit(state.copyWith(
+      addItemStatus: AddItemStatus.loading,
+    ));
 
     final token = await UserModel.getToken;
 
@@ -58,7 +60,10 @@ class CartCubit extends Cubit<CartState> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
-        emit(state.copyWith(addItemStatus: AddItemStatus.loaded));
+        emit(state.copyWith(
+          addItemStatus: AddItemStatus.loaded,
+          status: CartStatus.loaded,
+        ));
         getCartCounts();
         // getCart(withoutReload: true);
       } else {
@@ -156,7 +161,7 @@ class CartCubit extends Cubit<CartState> {
 
       if (value.statusCode == 200 && data['status']) {
         emit(CartState(
-            status: CartStatus.loaded, cartCounts: CartCountsModel()));
+            status: CartStatus.deleted, cartCounts: CartCountsModel()));
       } else {
         if (value.statusCode == 401) {
           UserModel.removeUserData();

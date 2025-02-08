@@ -285,9 +285,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
           } else if (state is GetColorsSuccessState) {
             return Form(
               key: _formKey,
-              autovalidateMode: _autoValidate
-                  ? AutovalidateMode.always
-                  : AutovalidateMode.disabled,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.vertical(

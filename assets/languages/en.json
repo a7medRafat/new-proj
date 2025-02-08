@@ -318,5 +318,6 @@
   "error_card_details_invalid": "Card details are invalid or missing!",
   "error_generic_payment": "An error occurred during payment. Please try again.",
   "too_many_attempts_with_time": "Too Many incorrect attempts.Please try again in {time}",
-  "order_together_delete_warning": "You cannot order an 'order together' meal only.Do you want to proceed?"
+  "order_together_delete_warning": "You cannot order an 'order together' meal only.Do you want to proceed?",
+  "another_cart_item_warning":"You have another cart. Do you want to delete it or continue?"
 }
