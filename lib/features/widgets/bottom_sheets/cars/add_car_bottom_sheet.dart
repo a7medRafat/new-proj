@@ -39,41 +39,21 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
       TextEditingController();
   bool _imagesNotSet = false;
   bool _carColorNotSet = false;
-  bool hasError = false;
 
   final TextEditingController _carTypeController = TextEditingController();
   CarColorModel? _carColor;
   final TextEditingController _plateNumberController = TextEditingController();
-  late CarsCubit cubit;
-
   final List<XFile> _images = [];
 
   @override
   void initState() {
     super.initState();
     context.read<CarsCubit>().getCarColors();
-    // _plateCharactersController.addListener(_formatInput);
-  }
-
-  void _formatInput() {
-    String text = _plateCharactersController.text
-        .replaceAll(' ', ''); // Remove existing spaces
-    if (text.length > 3) {
-      text = text.substring(0, 3); // Limit to 3 characters
-    }
-
-    // Add spaces between characters
-    String formattedText = text.split('').join(' ');
-
-    // Update the controller's text without triggering the listener again
-    _plateCharactersController.value = TextEditingValue(
-      text: formattedText,
-      selection: TextSelection.collapsed(offset: formattedText.length),
-    );
   }
 
   _submit() async {
     FocusScope.of(context).unfocus();
+    setState(() {});
     if (!_formKey.currentState!.validate() ||
         _images.isEmpty ||
         _carColor == null) {
@@ -311,48 +291,61 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                             spacing: 8,
                             children: [
                               Expanded(
-                                child: InputFormField(
-                                  readOnly: state is AddCarLoadingState,
-                                  keyboardType: TextInputType.name,
-                                  hintText: tr('enter_car_plate_characters'),
-                                  controller: _plateCharactersController,
-                                  maxLength: 5,
-                                  inputFormatters: [CarPlateFormatter()],
-                                  validator: Validator(
-                                    rules: [
-                                      RequiredRule(
-                                          validationMessage: tr(
-                                              'car_plate_characters_validation')),
-                                      MaxLengthRule(5,
-                                          validationMessage:
-                                              tr('car_plate_validation')),
-                                      MinLengthRule(2,
-                                          validationMessage:
-                                              tr('car_plate_validation')),
-                                    ],
-                                  ).call,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    InputFormField(
+                                      readOnly: state is AddCarLoadingState,
+                                      keyboardType: TextInputType.name,
+                                      hintText:
+                                          tr('enter_car_plate_characters'),
+                                      controller: _plateCharactersController,
+                                      maxLength: 5,
+                                      inputFormatters: [CarPlateFormatter()],
+                                      validator: Validator(
+                                        rules: [
+                                          RequiredRule(
+                                              validationMessage: tr(
+                                                  'car_plate_characters_validation')),
+                                          MaxLengthRule(5,
+                                              validationMessage:
+                                                  tr('car_plate_validation')),
+                                        ],
+                                      ).call,
+                                    ),
+                                  ],
                                 ),
                               ),
                               Expanded(
-                                child: InputFormField(
-                                  readOnly: state is AddCarLoadingState,
-                                  controller: _plateNumberController,
-                                  keyboardType: TextInputType.number,
-                                  hintText: tr('enter_car_plate_number'),
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly,
-                                    LengthLimitingTextInputFormatter(4)
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    InputFormField(
+                                      readOnly: state is AddCarLoadingState,
+                                      controller: _plateNumberController,
+                                      keyboardType: TextInputType.number,
+                                      hintText: tr('enter_car_plate_number'),
+                                      inputFormatters: [
+                                        FilteringTextInputFormatter.digitsOnly,
+                                        LengthLimitingTextInputFormatter(4)
+                                      ],
+                                      validator: Validator(
+                                        rules: [
+                                          RequiredRule(
+                                              validationMessage: tr(
+                                                  'car_plate_numbers_validation')),
+                                          MinLengthRule(1,
+                                              validationMessage: tr(
+                                                  'car_plate_max_length_validation')),
+                                          MaxLengthRule(4,
+                                              validationMessage: tr(
+                                                  'car_plate_max_length_validation')),
+                                        ],
+                                      ).call,
+                                    ),
                                   ],
-                                  validator: Validator(
-                                    rules: [
-                                      RequiredRule(
-                                          validationMessage: tr(
-                                              'car_plate_numbers_validation')),
-                                      MinLengthRule(1,
-                                          validationMessage: tr(
-                                              'car_plate_max_length_validation')),
-                                    ],
-                                  ).call,
                                 ),
                               ),
                             ],

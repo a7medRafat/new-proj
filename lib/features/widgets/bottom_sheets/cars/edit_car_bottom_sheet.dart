@@ -43,12 +43,9 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   bool _autoValidate = false;
   final TextEditingController _plateCharactersController =
       TextEditingController();
-
   final TextEditingController _plateNumberController = TextEditingController();
   bool _plateCharactersNotSet = false;
   bool _imagesNotSet = false;
-  int pinLength = 3;
-  bool hasError = false;
 
   final TextEditingController _carTypeController = TextEditingController();
 
@@ -184,7 +181,6 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   @override
   void initState() {
     super.initState();
-    // _plateCharactersController.addListener(_formatInput);
     context.read<CarsCubit>().getCarColors();
 
     _updateControllers(widget.car.plate ?? '');
@@ -223,20 +219,6 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   }
 
   bool _isNumeric(String s) => RegExp(r'^[0-9]+$').hasMatch(s);
-
-  void _formatInput() {
-    String text = _plateCharactersController.text.replaceAll(' ', '');
-    if (text.length > 6) {
-      text = text.substring(0, 6);
-    }
-
-    String formattedText = text.split('').join(' ');
-
-    _plateCharactersController.value = TextEditingValue(
-      text: formattedText,
-      selection: TextSelection.collapsed(offset: formattedText.length),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {

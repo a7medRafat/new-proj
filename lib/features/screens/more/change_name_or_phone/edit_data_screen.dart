@@ -181,7 +181,6 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                 // readOnly: _isLoading,
                                 labelText: tr('full_name'),
                                 hintText: tr('enter_full_name'),
-
                                 suffixIcon: SvgPicture.asset('user'.toSvg),
                                 validator: Validator(
                                   rules: [

@@ -83,15 +83,11 @@ class _SignupScreenState extends State<SignupScreen> {
     bool isTimeExceeded =
         Utils.isTimeExceeded(savedTime: savedTime, holdTime: holdTime);
     if (!isTimeExceeded) {
-      // var remainingTime = DateTime.now().difference(savedTime!).inSeconds;
-      int holdTimeInSeconds =
-          (holdTime ?? 3) * 60; // Convert to seconds (default 3 min)
+      int holdTimeInSeconds = (holdTime ?? 3) * 60;
 
       int elapsedTime = DateTime.now().difference(savedTime!).inSeconds;
-      int remainingTime =
-          holdTimeInSeconds - elapsedTime; // Correct descending logic
+      int remainingTime = holdTimeInSeconds - elapsedTime;
 
-      // var timer = remainingTime > 0 ? remainingTime : (holdTime! * 60);
       int minutes = (remainingTime ~/ 60);
       int seconds = (remainingTime % 60);
       var remaining =
