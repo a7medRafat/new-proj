@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
@@ -28,6 +27,7 @@ import 'package:jai/features/screens/nav/screens/search_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurants_screen.dart';
 import 'package:jai/features/widgets/cards/base/title_widget.dart';
+import 'package:jai/features/widgets/cards/home/home_banner.dart';
 import 'package:jai/features/widgets/cards/home/order_type_card.dart';
 import 'package:jai/features/widgets/cards/home/reorder_card.dart';
 import 'package:jai/features/widgets/cards/home/restaurant_home_card.dart';
@@ -452,44 +452,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                 int index,
                                                                 int realIndex) {
                                                           return RepaintBoundary(
-                                                            child: Container(
-                                                              height: 84,
-                                                              clipBehavior: Clip
-                                                                  .antiAlias,
-                                                              margin:
-                                                                  const EdgeInsets
-                                                                      .symmetric(
-                                                                      horizontal:
-                                                                          4),
-                                                              decoration: BoxDecoration(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              20.0)),
-                                                              child:
-                                                                  CachedNetworkImage(
-                                                                imageUrl: state
-                                                                        .sliders[
-                                                                            index]
-                                                                        .image ??
-                                                                    '',
-                                                                width: double
-                                                                    .maxFinite,
-                                                                cacheKey:
-                                                                    'slider_$index',
-                                                                fit: BoxFit
-                                                                    .cover,
-                                                                placeholder: (context,
-                                                                        url) =>
-                                                                    AppProgressBar(),
-                                                                errorWidget: (context,
-                                                                        url,
-                                                                        error) =>
-                                                                    const Icon(Icons
-                                                                        .error),
-                                                              ),
-                                                            ),
-                                                          );
+                                                              child: HomeBanner(
+                                                            imgUrl: state
+                                                                .sliders[index]
+                                                                .image,
+                                                            index: index,
+                                                          ));
                                                         },
                                                       )
                                                     : const SizedBox.shrink();
