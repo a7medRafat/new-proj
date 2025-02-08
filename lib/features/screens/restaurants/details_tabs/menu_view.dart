@@ -10,6 +10,7 @@ import 'package:jai/cubit/meals/meal_cubit.dart';
 import 'package:jai/cubit/meals/meals_cubit.dart';
 import 'package:jai/cubit/meals/meals_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
+import 'package:jai/features/widgets/bottom_sheets/menu_category_bottom_sheet.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/menu_view/meal_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/branch_meal_category_model.dart';
@@ -104,35 +105,59 @@ class _MenuViewState extends State<MenuView>
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
+                  // Padding(
+                  //   padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 0, 0),
+                  //   child: PopupMenuButton<int>(
+                  //     onSelected: (index) {
+                  //       setState(() {
+                  //         _selectedTab = index;
+                  //         _tabController?.index = _selectedTab;
+                  //       });
+
+                  //       cubit.getMeals(
+                  //           widget.branchId, tabs[_selectedTab].id ?? 0);
+                  //     },
+                  //     itemBuilder: (context) {
+                  //       return List.generate(tabs.length, (index) {
+                  //         return PopupMenuItem<int>(
+                  //           value: index,
+                  //           child: Text(
+                  //             tabs[index].name ??
+                  //                 'Tab ${index + 1}', // Show tab name
+                  //             style: Theme.of(context)
+                  //                 .textTheme
+                  //                 .bodyLarge
+                  //                 ?.copyWith(
+                  //                   fontSize: Dimensions.FONT_SIZE_SMALL,
+                  //                   fontWeight: FontWeight.w700,
+                  //                 ),
+                  //           ),
+                  //         );
+                  //       });
+                  //     },
+                  //     child:
+                  //   ),
+                  //),
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 0, 0),
-                    child: PopupMenuButton<int>(
-                      onSelected: (index) {
-                        setState(() {
-                          _selectedTab = index;
-                          _tabController?.index = _selectedTab;
-                        });
-
-                        cubit.getMeals(
-                            widget.branchId, tabs[_selectedTab].id ?? 0);
-                      },
-                      itemBuilder: (context) {
-                        return List.generate(tabs.length, (index) {
-                          return PopupMenuItem<int>(
-                            value: index,
-                            child: Text(
-                              tabs[index].name ??
-                                  'Tab ${index + 1}', // Show tab name
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyLarge
-                                  ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_SMALL,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                            ),
-                          );
-                        });
+                    child: InkWell(
+                      onTap: () {
+                        showModalBottomSheet(
+                          context: context,
+                          backgroundColor: Colors.transparent,
+                          isScrollControlled: true,
+                          useSafeArea: true,
+                          builder: (builder) => MenuCategoryBottomSheet(
+                            onTab: (index) {
+                              setState(() {
+                                _selectedTab = index;
+                                _tabController?.index = _selectedTab;
+                              });
+                            },
+                            selectedIndex: _selectedTab,
+                            menus: tabs,
+                          ),
+                        );
                       },
                       child: SvgPicture.asset(
                         'menu_circle'.toSvg,
