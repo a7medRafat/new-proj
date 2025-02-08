@@ -84,35 +84,33 @@ class _MapScreenState extends State<MapScreen> {
 
       if (searchedLocation != null) {
         _selectedLocation = searchedLocation;
-
         _handleTap(_selectedLocation!);
-        _isLoading = false;
-        if (mounted) {
-          setState(() {});
-        } else {
-          _isLoading = false;
-          if (mounted) setState(() {});
-        }
       } else {
-        LocationPermission permission = await Geolocator.requestPermission();
+        bool isServiceEnable = await Geolocator.isLocationServiceEnabled();
 
-        if (permission == LocationPermission.whileInUse ||
-            permission == LocationPermission.always) {
+        if (isServiceEnable) {
           Position position = await Geolocator.getCurrentPosition();
           _selectedLocation = LatLng(position.latitude, position.longitude);
           _handleTap(_selectedLocation!);
-          _isLoading = false;
-          if (mounted) setState(() {});
-          // }
         } else {
-          _isLoading = false;
-          _selectedLocation = null;
-          if (mounted) setState(() {});
+          LocationPermission permission = await Geolocator.requestPermission();
+
+          if (permission == LocationPermission.whileInUse ||
+              permission == LocationPermission.always) {
+            Position position = await Geolocator.getCurrentPosition();
+            _selectedLocation = LatLng(position.latitude, position.longitude);
+            _handleTap(_selectedLocation!);
+            // }
+          }
         }
+      }
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
       }
     } catch (e) {
       _isLoading = false;
-      _selectedLocation = null;
       if (mounted) setState(() {});
     }
   }

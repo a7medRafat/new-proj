@@ -220,7 +220,7 @@ class TimeCard extends StatelessWidget {
                         .surface
                         .withValues(alpha: 0.2)
                     : selected
-                        ? ColorsManager.secondaryColor
+                        ? ColorsManager.primaryTeal
                         : ColorsManager.surface),
             alignment: Alignment.center,
             child: Text(

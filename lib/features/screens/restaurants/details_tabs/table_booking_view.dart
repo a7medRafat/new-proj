@@ -59,6 +59,15 @@ class _TableBookingViewState extends State<TableBookingView> {
     }
   }
 
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _phoneController.dispose();
+    _notesController.dispose();
+    _membersCountController.dispose();
+    super.dispose();
+  }
+
   void _scrollToField(FocusNode focusNode) {
     _scrollController.animateTo(
       0, // يتم الضبط حسب الحاجة للانتقال إلى الحقل المحدد
@@ -121,22 +130,6 @@ class _TableBookingViewState extends State<TableBookingView> {
                     );
                   },
                 )));
-    // } else {
-    //   cubit.addReservation(
-    //     name: _name,
-    //     branchId: branchCubit.branch.id,
-    //     date: DateFormat('y-MM-dd', 'en').format(_selectedDate),
-    //     membersCount: _membersCount,
-    //     note: _notes,
-    //     phone:
-    //         _phone!.startsWith('966') ? _phone?.replaceRange(0, 3, '') : _phone,
-    //     shift: _selectedShift,
-    //     tablePosition: _tablePosition,
-    //     timeFrom: _selectedShift == 1
-    //         ? _selectedTime
-    //         : ('${int.parse(_selectedTime!.split(':').first)}:00:00'),
-    //   );
-    // }
   }
 
   _getData() async {
@@ -205,11 +198,6 @@ class _TableBookingViewState extends State<TableBookingView> {
                     setState(() {});
                   },
                   selectedDate: _selectedDate,
-                  // disabledTimes: const [
-                  //   '12:00',
-                  //   '4:00',
-                  //   '1:00',
-                  // ],
                 ),
                 const SizedBox(height: 24),
                 Container(
