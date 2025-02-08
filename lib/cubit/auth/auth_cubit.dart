@@ -125,17 +125,13 @@ class AuthCubit extends Cubit<AuthStates> {
     emit(VerifyOtpLoadingState());
     await _api.postData(
       ApiNames.verifyOTP,
-      body: {
-        'otp': otp,
-      },
+      body: {'otp': otp, 'fcm_token': await getFCMToken()},
     ).then((value) async {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
         currentUser =
             UserModel.fromJson(data['client'], token: data[AppConstants.TOKEN]);
-        final String fcmToken = await getFCMToken() ?? '';
-        updateFCM(fcmToken);
         emit(VerifyOtpSuccessState());
       } else if (value.statusCode == 429) {
         emit(
@@ -227,8 +223,6 @@ class AuthCubit extends Cubit<AuthStates> {
       if (value.statusCode == 200) {
         currentUser = UserModel.fromJson(data['client']);
 
-        final String fcmToken = await getFCMToken() ?? '';
-        updateFCM(fcmToken);
         emit(GetProfileSuccessState(userModel: currentUser));
       } else if (value.statusCode == 401) {
         UserModel.removeUserData();
@@ -379,7 +373,7 @@ class AuthCubit extends Cubit<AuthStates> {
     await _api.postData(
       ApiNames.logout,
       token: token,
-      body: {},
+      body: {'fcm_token': null},
     ).then((value) async {
       final data = value.data;
 

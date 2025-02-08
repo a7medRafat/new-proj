@@ -5,7 +5,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:jai/cubit/auth/auth_cubit.dart';
 
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   NotificationHelper.onBgNotificationOpen(json.encode(message.data));
@@ -151,7 +150,7 @@ class NotificationHelper {
 
   Future<void> _onTokenRefresh() async {
     _fcmNotify.onTokenRefresh.listen((String token) async {
-      AuthCubit().updateFCM(token);
+      // AuthCubit().updateFCM(token);
     });
   }
 }
