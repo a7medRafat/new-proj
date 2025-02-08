@@ -218,11 +218,11 @@ class _FilterScreenState extends State<FilterScreen> {
                                     enabledThumbRadius: 15.0),
                                 overlayShape: RoundSliderOverlayShape(
                                     overlayRadius: 30.0),
-                                thumbColor: ColorsManager.secondaryColor,
-                                activeTrackColor: ColorsManager.secondaryColor,
+                                thumbColor: ColorsManager.primaryTeal,
+                                activeTrackColor: ColorsManager.primaryTeal,
                                 overlayColor: Color(0x1fEB1555),
-                                inactiveTrackColor:
-                                    ColorsManager.lightSecondaryColor,
+                                inactiveTrackColor: ColorsManager.primaryTeal
+                                    .withValues(alpha: .1),
                               ),
                               child: Slider(
                                 value: _distanceValue.toDouble(),

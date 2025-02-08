@@ -115,6 +115,8 @@ class _HomeScreenState extends State<HomeScreen> {
       if (searchedLocation != null) {
         _selectedLocation = searchedLocation;
       } else {
+        var loc = Geolocator.isLocationServiceEnabled();
+        print(await loc);
         final permission = await Geolocator.requestPermission();
 
         if (permission == LocationPermission.whileInUse ||
