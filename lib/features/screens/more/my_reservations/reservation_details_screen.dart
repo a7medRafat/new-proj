@@ -8,6 +8,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/core/widgets/notification_icon.dart';
+import 'package:jai/core/widgets/on_may_way_icon.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
@@ -15,7 +16,6 @@ import 'package:jai/cubit/reservations/reservation_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_cubit.dart';
 import 'package:jai/cubit/reservations/reservations_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
-import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/bottom_sheets/cancel_reservation_bottom_sheet.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
@@ -163,16 +163,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
           leading: const Back(),
           elevation: 0,
           actions: [
-            if (isOnMyWayActive == true)
-              InkWell(
-                onTap: () => Navigator.push(
-                  context,
-                  CupertinoPageRoute(
-                    builder: (_) => const YourDestinationScreen(),
-                  ),
-                ),
-                child: SvgPicture.asset('route'.toSvg),
-              ),
+            if (isOnMyWayActive == true) const OnMayWayIcon(),
             // const SizedBox(width: 8),
             // InkWell(
             // onTap: () => Navigator.push(context,

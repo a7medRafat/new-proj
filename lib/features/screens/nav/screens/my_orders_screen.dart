@@ -1,19 +1,17 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/colors.dart';
 import 'package:jai/core/utils/dimensions.dart';
-import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/core/widgets/notification_icon.dart';
+import 'package:jai/core/widgets/on_may_way_icon.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
-import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/more/my_orders/tabs/current_orders_view.dart';
 import 'package:jai/features/screens/more/my_orders/tabs/history_orders_view.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
@@ -86,16 +84,7 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
           leading: widget.fromNav ? null : const Back(),
           elevation: 0,
           actions: [
-            if (isOnMyWayActive == true)
-              InkWell(
-                onTap: () => Navigator.push(
-                  context,
-                  CupertinoPageRoute(
-                    builder: (_) => const YourDestinationScreen(),
-                  ),
-                ),
-                child: SvgPicture.asset('route'.toSvg),
-              ),
+            if (isOnMyWayActive == true) const OnMayWayIcon(),
             // const SizedBox(width: 8),
             // InkWell(
             // onTap: () => Navigator.push(context,
