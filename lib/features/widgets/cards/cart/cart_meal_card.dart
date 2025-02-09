@@ -195,6 +195,7 @@ class _CartMealCardState extends State<CartMealCard> {
                                     await Future.delayed(
                                         const Duration(milliseconds: 300));
                                     widget.onDelete(widget.cartDetails);
+                                    Slidable.of(context)?.close();
                                   }
                                 },
                                 icon: SvgPicture.asset(

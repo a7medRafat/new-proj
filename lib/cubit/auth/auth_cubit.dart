@@ -227,22 +227,16 @@ class AuthCubit extends Cubit<AuthStates> {
 
       if (value.statusCode == 200) {
         currentUser = UserModel.fromJson(data['client']);
+        final String fcmToken = await getFCMToken() ?? '';
+        updateFCM(fcmToken);
 
         emit(GetProfileSuccessState(userModel: currentUser));
-      } else if (value.statusCode == 401) {
-        UserModel.removeUserData();
-        emit(GetProfileErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(GetProfileErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(GetProfileErrorState(data['message']));
       } else {
-        if (data['message'] != null) {
-          emit(GetProfileErrorState('${data['message']}'));
-        } else {
-          emit(GetProfileErrorState(tr('server_error')));
+        if (value.statusCode == 401) {
+          UserModel.removeUserData();
         }
+        emit(GetProfileErrorState(data['message'] ?? tr('server_error'),
+            statusCode: value.statusCode));
       }
     }).catchError((e, s) {
       logger.e('error:$e message :$s');
