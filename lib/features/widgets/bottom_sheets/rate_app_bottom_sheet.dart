@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
@@ -7,6 +9,7 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class RateAppBottomSheet extends StatefulWidget {
   const RateAppBottomSheet({super.key});
@@ -16,6 +19,22 @@ class RateAppBottomSheet extends StatefulWidget {
 }
 
 class _RateAppBottomSheetState extends State<RateAppBottomSheet> {
+  _openAppStore() async {
+    final String appId = 'com.kabret.jai'; // Replace with your actual App ID
+    final String androidUrl =
+        'https://play.google.com/store/apps/details?id=$appId';
+    final String iosUrl = 'https://apps.apple.com/app/id$appId';
+
+    final String storeUrl = Platform.isAndroid ? androidUrl : iosUrl;
+
+    if (await canLaunchUrl(Uri.parse(storeUrl))) {
+      await launchUrl(Uri.parse(storeUrl),
+          mode: LaunchMode.externalApplication);
+    } else {
+      throw 'Could not launch $storeUrl';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -79,7 +98,9 @@ class _RateAppBottomSheetState extends State<RateAppBottomSheet> {
               const SizedBox(width: 20),
               Expanded(
                 child: CustomButton(
-                  onTap: () {},
+                  onTap: () {
+                    _openAppStore();
+                  },
                   title: tr('go_to_store'),
                 ),
               ),

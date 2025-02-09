@@ -36,12 +36,12 @@ class OnMyWayMapScreen extends StatefulWidget {
 }
 
 class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
-  final Completer<GoogleMapController> _controller = Completer();
+  final Completer<GoogleMapController> _mapController = Completer();
   late ClusterManager _clusterManager;
-  List<Marker> _myMarker = [];
+  final List<Marker> _myMarker = [];
   late Uint8List _startLocationMarkerIcon;
   late Uint8List _endLocationMarkerIcon;
-
+  final PageController _pageController = PageController();
   final logger = Logger();
   bool _isLoading = false;
   bool _navigationMode = false;
@@ -49,7 +49,6 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   List<LatLng> polylineCoordinates = [];
   Set<Polyline> polyLines = {};
   BranchModel? _selectedBranch;
-  GoogleMapController? _mapController;
   StreamSubscription<Position>? _geoLocatorLocationSubscription;
 
   @override
@@ -89,7 +88,6 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
             (await getBytesFromAsset('end_location'.toPng, 24))!;
 
         await _loadMarkers();
-        // _handleTap(_currentLocation!);
         await _getDirections();
         _isLoading = false;
         if (mounted) setState(() {});
@@ -104,22 +102,17 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     }
   }
 
-  void _updateMapCamera(LatLng newLocation) {
-    if (_mapController != null) {
-      _mapController!.animateCamera(
-        CameraUpdate.newCameraPosition(
-          CameraPosition(
-            target: newLocation,
-            zoom: 12.0,
-          ),
+  Future<void> _updateMapCamera(LatLng newLocation) async {
+    final GoogleMapController controller = await _mapController.future;
+
+    await controller.animateCamera(
+      CameraUpdate.newCameraPosition(
+        CameraPosition(
+          target: newLocation,
+          zoom: 12.0,
         ),
-      );
-      setState(() {});
-    } else {
-      Future.delayed(const Duration(milliseconds: 500), () {
-        _updateMapCamera(newLocation);
-      });
-    }
+      ),
+    );
   }
 
   Future<Uint8List?> getBytesFromAsset(String path, int width) async {
@@ -132,39 +125,6 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
         .asUint8List();
   }
 
-  _handleTap(LatLng tappedPoint, {bool isUpdate = false}) async {
-    if (isUpdate) {
-      // _myMarker.removeWhere(
-      //     (mark) => mark.markerId == const MarkerId('currentLocation'));
-      //
-      // _myMarker.insert(
-      //     0,
-      //     Marker(
-      //       markerId:
-      //           const MarkerId('currentLocation'), //tappedPoint.toString()
-      //       position: tappedPoint,
-      //     ));
-      //
-      // setState(() {});
-      return;
-    }
-
-    _myMarker = [];
-
-    await _loadMarkers();
-    await Future.delayed(const Duration(seconds: 2));
-
-    setState(() {});
-  }
-
-  void _onMapCreated(GoogleMapController controller) {
-    _mapController = controller;
-    if (!_controller.isCompleted) {
-      _controller.complete(controller);
-    }
-    setState(() {});
-  }
-
   _getDirections() async {
     try {
       _isLoading = true;
@@ -172,7 +132,8 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       final directions = direction.GoogleMapsDirections(apiKey: mapKey);
       direction.DirectionsResponse response = await directions.directions(
         direction.Location(
-            lat: _currentLocation!.latitude, lng: _currentLocation!.longitude),
+            lat: widget.startLocation.latitude,
+            lng: widget.startLocation.longitude),
         direction.Location(
             lat: widget.endLocation.latitude,
             lng: widget.endLocation.longitude),
@@ -184,8 +145,8 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
             await poly.PolylinePoints().getRouteBetweenCoordinates(
                 googleApiKey: mapKey,
                 request: poly.PolylineRequest(
-                  origin: poly.PointLatLng(
-                      _currentLocation!.latitude, _currentLocation!.longitude),
+                  origin: poly.PointLatLng(widget.startLocation.latitude,
+                      widget.startLocation.longitude),
                   destination: poly.PointLatLng(widget.endLocation.latitude,
                       widget.endLocation.longitude),
                   mode: poly.TravelMode.driving,
@@ -324,7 +285,6 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   @override
   void dispose() {
     _geoLocatorLocationSubscription?.cancel();
-    _mapController?.dispose();
     super.dispose();
   }
 
@@ -342,17 +302,15 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                       myLocationEnabled: true,
                       myLocationButtonEnabled: false,
                       mapToolbarEnabled: false,
-                      // markers: Set.from(_myMarker),
                       markers: {
                         ..._myMarker.map((marker) => marker),
                         Marker(
-                          markerId: const MarkerId(
-                              'currentLocation'), //tappedPoint.toString()
+                          markerId: const MarkerId('currentLocation'),
                           position: _currentLocation!,
                         ),
                         Marker(
                           markerId: const MarkerId('Start'),
-                          position: _currentLocation!,
+                          position: widget.endLocation,
                           infoWindow: InfoWindow(title: tr('starting_point')),
                           icon:
                               BitmapDescriptor.bytes(_startLocationMarkerIcon),
@@ -364,15 +322,14 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                           icon: BitmapDescriptor.bytes(_endLocationMarkerIcon),
                         ),
                       },
-                      zoomControlsEnabled: false,
-                      // onCameraMove: (CameraPosition p) =>
-                      //     _handleTap(p.target, isUpdate: true),
                       polylines: polyLines,
                       initialCameraPosition: CameraPosition(
-                        target: _currentLocation!,
-                        zoom: _currentLocation != null ? 10.0 : 2.0,
+                        target: widget.startLocation,
+                        zoom: 12.0,
                       ),
-                      onMapCreated: _onMapCreated,
+                      onMapCreated: (GoogleMapController controller) {
+                        _mapController.complete(controller);
+                      },
                     )
                   : OpenLocationWidget(
                       onClick: _getLocation,
