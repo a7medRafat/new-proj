@@ -22,11 +22,10 @@ class RateAppBottomSheet extends StatefulWidget {
 
 class _RateAppBottomSheetState extends State<RateAppBottomSheet> {
   _openAppStore() async {
-    final String appId = 'com.kabret.jai'; // Replace with your actual App ID
+    final String appId = 'com.kabret.jai';
     final String androidUrl =
         'https://play.google.com/store/apps/details?id=$appId';
-    final String iosUrl = 'https://apps.apple.com/app/id$appId';
-
+    final String iosUrl = 'https://apps.apple.com/app/id6469503666';
     final String storeUrl = Platform.isAndroid ? androidUrl : iosUrl;
 
     if (await canLaunchUrl(Uri.parse(storeUrl))) {
