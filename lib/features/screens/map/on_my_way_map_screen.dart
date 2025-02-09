@@ -231,55 +231,46 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   }
 
   Future<Uint8List> _convertToCircle(Uint8List imageData) async {
-    // Load the image from the imageData
-    final ui.Codec codec = await ui.instantiateImageCodec(imageData);
+    // Decode the image and resize it to the target dimensions.
+    // This ensures the image is scaled correctly.
+    final ui.Codec codec = await ui.instantiateImageCodec(
+      imageData,
+      targetWidth: 60, // desired marker width
+      targetHeight: 60, // desired marker height
+    );
     final ui.FrameInfo frame = await codec.getNextFrame();
     final ui.Image image = frame.image;
 
-    final double size = 60.0; // Ensure the marker fits within 120x120
+    final double size = 60.0; // final circular image size
 
-    // Create a circular canvas
-    final ui.PictureRecorder pictureRecorder = ui.PictureRecorder();
-    final Canvas canvas = Canvas(pictureRecorder);
+    // Create a canvas to draw the circular image.
+    final ui.PictureRecorder recorder = ui.PictureRecorder();
+    final Canvas canvas = Canvas(recorder);
     final Paint paint = Paint()..isAntiAlias = true;
 
-    // Draw the image inside a circular clip
-    final Rect rect = Rect.fromLTWH(0, 0, size, size);
-    canvas.drawCircle(
-      Offset(size / 2, size / 2),
-      size / 2,
+    // Define a circular path (an oval with equal width and height).
+    final Path circlePath = Path()..addOval(Rect.fromLTWH(0, 0, size, size));
+
+    // Clip the canvas so that drawing is restricted within the circular area.
+    canvas.clipPath(circlePath);
+
+    // Draw the image into the canvas. We use drawImageRect to scale the entire image
+    // into the destination rectangle (which is the full canvas size).
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      Rect.fromLTWH(0, 0, size, size),
       paint,
     );
 
-    // Clip the circle and draw the image into the circular area
-    canvas.clipPath(Path()..addOval(rect));
-    paintImage(
-      canvas: canvas,
-      rect: rect,
-      image: image,
-      fit: BoxFit.cover,
-    );
+    // End the recording to obtain a new image that contains the circular drawing.
+    final ui.Image circularImage =
+        await recorder.endRecording().toImage(size.toInt(), size.toInt());
 
-    final ui.Image circularImage = await pictureRecorder.endRecording().toImage(
-          size.toInt(),
-          size.toInt(),
-        );
-
-    // Convert the ui.Image to bytes (Uint8List)
+    // Convert the ui.Image to PNG bytes.
     final ByteData? byteData =
         await circularImage.toByteData(format: ui.ImageByteFormat.png);
     return byteData!.buffer.asUint8List();
-  }
-
-  Future<Uint8List> _resizeImage(Uint8List imageData) async {
-    // Resize the image to desired dimensions
-    List<int> compressedImage = await FlutterImageCompress.compressWithList(
-      imageData,
-      minHeight: 120, // Set your desired height
-      minWidth: 120, // Set your desired width
-      quality: 100, // Set quality factor
-    );
-    return Uint8List.fromList(compressedImage);
   }
 
   @override
