@@ -32,7 +32,7 @@ class CustomButton extends StatelessWidget {
     return InkWell(
       onTap: hasVibration && onTap != null
           ? () async {
-              if (await Vibration.hasVibrator() ?? false) {
+              if (await Vibration.hasVibrator()) {
                 Vibration.vibrate(duration: 100);
               }
               onTap!();

@@ -36,6 +36,7 @@ class CartCubit extends Cubit<CartState> {
   }) async {
     emit(state.copyWith(
       addItemStatus: AddItemStatus.loading,
+      status: CartStatus.loaded,
     ));
 
     final token = await UserModel.getToken;
@@ -62,7 +63,6 @@ class CartCubit extends Cubit<CartState> {
       if (value.statusCode == 200 && data['status']) {
         emit(state.copyWith(
           addItemStatus: AddItemStatus.loaded,
-          status: CartStatus.loaded,
         ));
         getCartCounts();
         // getCart(withoutReload: true);
