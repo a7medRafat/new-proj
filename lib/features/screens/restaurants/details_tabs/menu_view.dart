@@ -153,6 +153,8 @@ class _MenuViewState extends State<MenuView>
                                 _selectedTab = index;
                                 _tabController?.index = _selectedTab;
                               });
+                              cubit.getMeals(
+                                  widget.branchId, tabs[_selectedTab].id ?? 0);
                             },
                             selectedIndex: _selectedTab,
                             menus: tabs,
