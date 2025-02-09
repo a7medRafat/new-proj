@@ -121,11 +121,16 @@ class AuthCubit extends Cubit<AuthStates> {
 
   Future<void> verifyOtp({
     required String otp,
+    required String phone,
   }) async {
     emit(VerifyOtpLoadingState());
     await _api.postData(
       ApiNames.verifyOTP,
-      body: {'otp': otp, 'fcm_token': await getFCMToken()},
+      body: {
+        'otp': otp,
+        'phone': '966$phone',
+        'fcm_token': await getFCMToken()
+      },
     ).then((value) async {
       final data = value.data;
 

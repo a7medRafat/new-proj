@@ -191,7 +191,7 @@ class _OTPScreenState extends State<OTPScreen> {
                   // _tries++;
                   setState(() {});
                   AuthCubit cubit = AuthCubit.get(context);
-                  cubit.verifyOtp(otp: text);
+                  cubit.verifyOtp(otp: text, phone: widget.phone);
                 },
                 pinBoxWidth: 60.w,
                 pinBoxHeight: 60.h,
@@ -248,7 +248,8 @@ class _OTPScreenState extends State<OTPScreen> {
                           return;
                         }
                         setState(() {});
-                        cubit.verifyOtp(otp: _controller.text);
+                        cubit.verifyOtp(
+                            otp: _controller.text, phone: widget.phone);
                       },
                       title: tr('activate'),
                     ),
