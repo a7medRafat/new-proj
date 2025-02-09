@@ -155,7 +155,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                       rules: [
                         RequiredRule(
                             validationMessage: tr('full_name_validation')),
-                        MinLengthRule(3,
+                        MinLengthRule(2,
                             validationMessage:
                                 tr('full_name_min_length_validation')),
                         MaxLengthRule(50,
