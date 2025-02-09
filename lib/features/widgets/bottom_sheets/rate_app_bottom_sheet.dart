@@ -12,7 +12,9 @@ import 'package:jai/features/widgets/icon_buttons/close.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class RateAppBottomSheet extends StatefulWidget {
-  const RateAppBottomSheet({super.key});
+  const RateAppBottomSheet({super.key, this.description});
+
+  final String? description;
 
   @override
   State<RateAppBottomSheet> createState() => _RateAppBottomSheetState();
@@ -87,7 +89,7 @@ class _RateAppBottomSheetState extends State<RateAppBottomSheet> {
           ),
           const SizedBox(height: 8),
           Text(
-            tr('store_rating'),
+            widget.description ?? tr('store_rating'),
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontSize: Dimensions.FONT_SIZE_LARGE,
                 fontWeight: FontWeight.w400),

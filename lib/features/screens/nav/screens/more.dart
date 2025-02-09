@@ -290,8 +290,7 @@ class _MoreScreenState extends State<MoreScreen> {
                                   ),
                                   MoreCard(
                                     onTap: () async {
-                                      if (await Vibration.hasVibrator() ??
-                                          false) {
+                                      if (await Vibration.hasVibrator()) {
                                         Vibration.vibrate(duration: 100);
                                       }
                                       if (!mounted) return;
