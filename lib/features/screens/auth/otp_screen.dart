@@ -30,28 +30,8 @@ class _OTPScreenState extends State<OTPScreen> {
   final TextEditingController _controller = TextEditingController();
   int pinLength = 4;
   bool hasError = false;
-  // String? _smsCode;
   int _counter = 60;
-  // final int _tries = 1;
   Timer? _timer;
-  // bool isWidgetsEnable = true;
-
-  // Future<int?> _getHoldTime() async {
-  //   SharedPreferences preferences = await SharedPreferences.getInstance();
-  //   int? holdTime = preferences.getInt(AppConstants.Hold_TIME_KEY);
-  //   return holdTime;
-  // }
-
-  // DateTime? savedTime;
-  // Future<DateTime?> _loadSavedTime() async {
-  //   SharedPreferences preferences = await SharedPreferences.getInstance();
-  //   int? savedTimestamp = preferences.getInt(AppConstants.OTP_SAVED_TIMER_KEY);
-  //   if (savedTimestamp != null) {
-  //     savedTime = DateTime.fromMillisecondsSinceEpoch(savedTimestamp);
-  //     return savedTime;
-  //   }
-  //   return null;
-  // }
 
   @override
   void initState() {
@@ -70,6 +50,11 @@ class _OTPScreenState extends State<OTPScreen> {
     SharedPreferences preference = await SharedPreferences.getInstance();
     await preference.setInt(AppConstants.OTP_SAVED_TIMER_KEY,
         DateTime.now().millisecondsSinceEpoch);
+  }
+
+  Future<void> _saveNumber(String number) async {
+    SharedPreferences preference = await SharedPreferences.getInstance();
+    await preference.setString(AppConstants.Hold_NUMBER_KEY, number);
   }
 
   _setTimer() async {
@@ -221,6 +206,7 @@ class _OTPScreenState extends State<OTPScreen> {
                   if (state.statusCode == 429) {
                     showCustomSnackBar(state.message, context, isError: true);
                     _saveCurrentTime();
+                    _saveNumber(widget.phone);
                     Navigator.pop(context);
                     return;
                   }

@@ -18,6 +18,7 @@ class AppConstants {
   static const String TOKEN = 'token';
   static const String OTP_SAVED_TIMER_KEY = 'saved_time';
   static const String Hold_TIME_KEY = 'hold_time';
+  static const String Hold_NUMBER_KEY = 'hold_number';
   static const int MAX_IMAGES = 5;
 }
 

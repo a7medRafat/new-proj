@@ -52,6 +52,12 @@ class _LoginScreenState extends State<LoginScreen> {
     return holdTime;
   }
 
+  Future<String?> _getHoldNumber() async {
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    String? holdNumber = preferences.getString(AppConstants.Hold_NUMBER_KEY);
+    return holdNumber;
+  }
+
   Future<DateTime?> _loadSavedTime() async {
     SharedPreferences preferences = await SharedPreferences.getInstance();
     int savedTimestamp =
@@ -67,10 +73,11 @@ class _LoginScreenState extends State<LoginScreen> {
     }
     _loadSavedTime();
     int? holdTime = await _getHoldTime();
+    String? holdNumber = await _getHoldNumber();
 
     bool isTimeExceeded =
         Utils.isTimeExceeded(savedTime: savedTime, holdTime: holdTime);
-    if (!isTimeExceeded) {
+    if (!isTimeExceeded && holdNumber.toString() == _phoneController.text) {
       int holdTimeInSeconds = (holdTime ?? 3) * 60;
 
       int elapsedTime = DateTime.now().difference(savedTime!).inSeconds;
