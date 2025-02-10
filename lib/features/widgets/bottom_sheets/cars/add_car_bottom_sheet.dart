@@ -48,7 +48,8 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   @override
   void initState() {
     super.initState();
-    context.read<CarsCubit>().getCarColors();
+    final carsCubit = context.read<CarsCubit>();
+    carsCubit.getCarColors();
   }
 
   _submit() async {
@@ -179,6 +180,9 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
         },
         builder: (context, state) {
           if (state is GetColorsSuccessState) {
+            if (_carColor == null && state.colors.isNotEmpty) {
+              _carColor = state.colors.first;
+            }
             return Form(
               key: _formKey,
               autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -244,6 +248,7 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                             isShowRequired: true,
                             labelText: tr('car_color'),
                             hintText: tr('enter_car_color'),
+                            value:_carColor ,
                             onChanged: (color) {
                               setState(() => _carColorNotSet = false);
                               _carColor = color;

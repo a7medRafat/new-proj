@@ -20,6 +20,7 @@ import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/form_widgets/simple_dropdown.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
+import 'package:jai/features/widgets/pop_ups/confirm_popup.dart';
 import 'package:jai/models/general_model.dart';
 import 'package:quiver/strings.dart';
 
@@ -37,6 +38,9 @@ class _EditDataScreenState extends State<EditDataScreen> {
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _nameController = TextEditingController();
   GeneralModel? _gender;
+  String? _oldPhoneNumber;
+
+  
 
   @override
   void initState() {
@@ -60,12 +64,73 @@ class _EditDataScreenState extends State<EditDataScreen> {
 
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
-
-    AuthCubit.get(context).updateProfile(
+    // Check if phone number has changed
+     if (_phoneController.text != _oldPhoneNumber) {
+      // إظهار نافذة التأكيد
+      bool? isConfirmed = await _showConfirmationDialog();
+      if (isConfirmed == true) {
+        // إذا تم التأكيد، يتم تحديث البيانات
+        AuthCubit.get(context).updateProfile(
+          phone: _phoneController.text,
+          name: _nameController.text,
+          gender: _gender?.id,
+          birthDate: _birthdateController.text,
+        );
+      }
+    } else {
+      // إذا لم يتغير الرقم، يتم تحديث البيانات مباشرة
+      AuthCubit.get(context).updateProfile(
         phone: _phoneController.text,
         name: _nameController.text,
         gender: _gender?.id,
-        birthDate: _birthdateController.text);
+        birthDate: _birthdateController.text,
+      );
+    }
+
+    // AuthCubit.get(context).updateProfile(
+    //     phone: _phoneController.text,
+    //     name: _nameController.text,
+    //     gender: _gender?.id,
+    //     birthDate: _birthdateController.text);
+  }
+  // Future<bool?> _showConfirmationDialog() async {
+  //   return showDialog<bool>(
+  //     context: context,
+  //     builder: (context) {
+  //       return AlertDialog(
+  //         title: Center(child: Text(tr('confirm_change'))),
+  //         content: Text(tr('are_you_sure_you_want_to_change_phone${_phoneController.text}')),
+  //         actions: [
+  //           TextButton(
+  //             onPressed: () {
+  //               Navigator.of(context).pop(false);
+  //             },
+  //             child: Text(tr('cancel')),
+  //           ),
+  //           TextButton(
+  //             onPressed: () {
+  //               Navigator.of(context).pop(true);
+  //             },
+  //             child: Text(tr('confirm')),
+  //           ),
+  //         ],
+  //       );
+  //     },
+  //   );
+  // }
+     Future<bool?> _showConfirmationDialog() async {
+    return showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return ConfirmPopUp(
+          title: tr('are_you_sure_you_want_to_change_phone'), 
+          subTitle: _phoneController.text, // هل أنت متأكد من تغيير الرقم؟
+          onConfirm: () {
+            Navigator.pop(context, true); // أكد التغيير
+          },
+        );
+      },
+    );
   }
 
   _getData() async {
@@ -76,6 +141,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
     await generalCubit.getGeneralData(endpoint: ApiNames.genders);
     _phoneController.text =
         cubit.currentUser?.phone?.replaceFirst('966', '') ?? '';
+    _oldPhoneNumber = _phoneController.text;
     _nameController.text = cubit.currentUser?.name ?? '';
     _birthdateController.text = cubit.currentUser?.birthDate ?? '';
     if (cubit.currentUser?.gender != null) {

@@ -57,7 +57,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   bool _isLoading = true;
   // late MFCardPaymentView mfCardView;
   late String sessionId;
-  String environment = MFEnvironment.LIVE;
+  String environment = MFEnvironment.TEST;
   @override
   void initState() {
     super.initState();
@@ -120,6 +120,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   void _submit() {
+    setState(() {
+      _isLoading = true;
+    });
+
     // Create the payment request with session ID and supplier details
 
     var suppliers = widget.supplierDetails
@@ -187,6 +191,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
       showCustomSnackBar(translatedMessage, context,
           isError: true, isToast: true);
+      setState(() {
+        _isLoading = false;
+      });
     });
   }
 
@@ -305,11 +312,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       if (state is AddReservationLoadingState) {
                         return const AppProgressBar();
                       }
-                      return CustomButton(
-                        onTap: _submit,
-                        hasVibration: true,
-                        title: tr('confirm_pay'),
-                      );
+                      return _isLoading
+                          ? const AppProgressBar() // عرض اللودينج إذا كان `_isLoading = true`
+                          : CustomButton(
+                              onTap: _submit,
+                              hasVibration: true,
+                              title: tr('confirm_pay'),
+                            );
                     },
                   )
                 : BlocConsumer<OrdersCubit, OrdersStates>(
@@ -334,6 +343,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     },
                     builder: (context, state) {
                       if (state is ApplyOrderLoadingState) {
+                        _isLoading = true;
                         return const AppProgressBar();
                       }
                       return _isLoading == false

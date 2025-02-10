@@ -46,11 +46,11 @@ class HistoryOrdersView extends StatelessWidget {
           child: OrderCard(
             key: ValueKey(order.id),
             statusTextStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: Colors.white,
+                  color: getStatusOrderColor(order.statusId, context),
                   fontSize: Dimensions.FONT_SIZE_SMALL,
                   fontWeight: FontWeight.w400,
                 ),
-            statusBackgroundColor: getStatusOrderColor(order.statusId, context),
+            statusBorderColor: getStatusBorderOrderColor(order.statusId, context),
             order: order,
           ),
         );

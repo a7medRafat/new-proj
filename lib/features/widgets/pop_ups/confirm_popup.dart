@@ -4,8 +4,8 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 
 class ConfirmPopUp extends StatelessWidget {
-  const ConfirmPopUp({super.key, required this.title, this.onConfirm});
-
+  const ConfirmPopUp({super.key, required this.title, this.onConfirm,this.subTitle});
+  final String? subTitle;
   final String title;
   final VoidCallback? onConfirm;
 
@@ -24,6 +24,14 @@ class ConfirmPopUp extends StatelessWidget {
                 fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 20),
+           Text(
+            subTitle ?? '',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                fontWeight: FontWeight.w700),
+          ), 
+          if(subTitle != null) const SizedBox(height: 20),
           Row(
             children: [
               Expanded(

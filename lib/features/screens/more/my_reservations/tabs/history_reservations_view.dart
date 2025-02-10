@@ -42,10 +42,10 @@ class HistoryReservationsView extends StatelessWidget {
                       .textTheme
                       .bodyLarge
                       ?.copyWith(
-                         color: Colors.white,
+                         color: getStatusReservationColor(reservation.statusId, context),
                           fontSize: Dimensions.FONT_SIZE_SMALL,
                           fontWeight: FontWeight.w700),
-                  statusBackgroundColor:getStatusReservationColor(
+                  statusBorderColor:getStatusReservationBorderColor(
                       reservation.statusId, context),
                 ),
               );
