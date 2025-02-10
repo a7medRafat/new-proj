@@ -51,6 +51,7 @@
   "car_type": "نوع السيارة",
   "car_type_validation": "الرجاء إدخال نوع السيارة",
   "car_type_max_length_validation": "الرجاء إدخال نوع السيارة بحد أقصى 25 حرفًا",
+  "note_max_length_validation":"يجب ألا يتجاوز الملاحظة 255 حرفًا",
   "card_ending_with": "البطاقة التي تنتهي برقم {number}",
   "card_holder_name": "إسم حامل البطاقة",
   "card_holder_name_validation": "الرجاء إدخال إسم حامل البطاقة",

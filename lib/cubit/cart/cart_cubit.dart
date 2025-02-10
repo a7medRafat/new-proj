@@ -161,7 +161,8 @@ class CartCubit extends Cubit<CartState> {
 
       if (value.statusCode == 200 && data['status']) {
         emit(CartState(
-            status: CartStatus.deleted, cartCounts: CartCountsModel()));
+            status: CartStatus.deleted,
+            cartCounts: CartCountsModel(amount: 0, itemsCount: 0)));
       } else {
         if (value.statusCode == 401) {
           UserModel.removeUserData();

@@ -53,6 +53,7 @@
   "otp_max_attempts_message": "Too many wrong attempts. Please log in again.",
   "car_color_max_length_validation": "Please enter car color with maximum 25 characters",
   "car_type_max_length_validation": "Please enter car type with maximum 25 characters",
+  "note_max_length_validation":"Note must not exceed 255 characters",
   "card_ending_with": "Card ending with {number}",
   "card_holder_name": "Card holder name",
   "card_holder_name_validation": "Please enter the card holder name",
