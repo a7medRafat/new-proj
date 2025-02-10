@@ -40,7 +40,7 @@ class _SignupScreenState extends State<SignupScreen> {
   bool _isTermsChecked = false; // Terms And Condition Checkbox state
   bool _checkboxError = false; // Terms And Condition Checkbox validation error
   GeneralModel? _gender;
-  bool _genderNotSet = false;
+
   DateTime? savedTime;
 
   Future<int?> _getHoldTime() async {
@@ -60,9 +60,6 @@ class _SignupScreenState extends State<SignupScreen> {
   _submit() async {
     if (!_formKey.currentState!.validate()) {
       if (!_autoValidate) setState(() => _autoValidate = true);
-      if (_gender == null) {
-        setState(() => _genderNotSet = true);
-      }
       return;
     }
     if (!_isTermsChecked) {
@@ -270,23 +267,19 @@ class _SignupScreenState extends State<SignupScreen> {
                           list: context.read<GeneralCubit>().generalsData,
                           labelText: tr('gender'),
                           hintText: tr('select_gender'),
+                          validator: (value) {
+                            if (value == null) {
+                              return tr('gender_validation');
+                            }
+                            return null;
+                          },
                           onChanged: (gender) {
-                            setState(() => _genderNotSet = false);
                             _gender = gender;
                           }
                           //  validator: null,
                           );
                     },
                   ),
-                  if (_genderNotSet) ...{
-                    const SizedBox(height: 8),
-                    Text(
-                      tr('gender_validation'),
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontSize: Dimensions.FONT_SIZE_SMALL,
-                          fontWeight: FontWeight.w700),
-                    ),
-                  },
                   const SizedBox(height: 16),
                   Row(
                     children: [

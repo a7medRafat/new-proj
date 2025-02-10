@@ -180,9 +180,6 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
         },
         builder: (context, state) {
           if (state is GetColorsSuccessState) {
-            if (_carColor == null && state.colors.isNotEmpty) {
-              _carColor = state.colors.first;
-            }
             return Form(
               key: _formKey,
               autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -248,24 +245,17 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                             isShowRequired: true,
                             labelText: tr('car_color'),
                             hintText: tr('enter_car_color'),
-                            value:_carColor ,
+                            value: _carColor,
                             onChanged: (color) {
-                              setState(() => _carColorNotSet = false);
-                              _carColor = color;
+                              setState(() => _carColor = color);
+                            },
+                            validator: (value) {
+                              if (value == null) {
+                                return tr('car_color_validation');
+                              }
+                              return null;
                             },
                           ),
-                          if (_carColorNotSet) ...{
-                            const SizedBox(height: 8),
-                            Text(
-                              tr('car_color_validation'),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                                      fontWeight: FontWeight.w700),
-                            ),
-                          },
                           const SizedBox(height: 12),
                           Row(
                             spacing: 4,
@@ -341,9 +331,6 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
                                           RequiredRule(
                                               validationMessage: tr(
                                                   'car_plate_numbers_validation')),
-                                          MinLengthRule(1,
-                                              validationMessage: tr(
-                                                  'car_plate_max_length_validation')),
                                           MaxLengthRule(4,
                                               validationMessage: tr(
                                                   'car_plate_max_length_validation')),

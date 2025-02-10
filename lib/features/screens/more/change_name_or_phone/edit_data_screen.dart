@@ -40,8 +40,6 @@ class _EditDataScreenState extends State<EditDataScreen> {
   GeneralModel? _gender;
   String? _oldPhoneNumber;
 
-  
-
   @override
   void initState() {
     super.initState();
@@ -65,7 +63,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
     // Check if phone number has changed
-     if (_phoneController.text != _oldPhoneNumber) {
+    if (_phoneController.text != _oldPhoneNumber) {
       // إظهار نافذة التأكيد
       bool? isConfirmed = await _showConfirmationDialog();
       if (isConfirmed == true) {
@@ -93,6 +91,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
     //     gender: _gender?.id,
     //     birthDate: _birthdateController.text);
   }
+
   // Future<bool?> _showConfirmationDialog() async {
   //   return showDialog<bool>(
   //     context: context,
@@ -118,12 +117,12 @@ class _EditDataScreenState extends State<EditDataScreen> {
   //     },
   //   );
   // }
-     Future<bool?> _showConfirmationDialog() async {
+  Future<bool?> _showConfirmationDialog() async {
     return showDialog<bool>(
       context: context,
       builder: (context) {
         return ConfirmPopUp(
-          title: tr('are_you_sure_you_want_to_change_phone'), 
+          title: tr('are_you_sure_you_want_to_change_phone'),
           subTitle: _phoneController.text, // هل أنت متأكد من تغيير الرقم؟
           onConfirm: () {
             Navigator.pop(context, true); // أكد التغيير
@@ -315,13 +314,12 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                   hintText: tr('select_gender'),
                                   onChanged: (gender) => _gender = gender,
                                   value: _gender,
-                                  // validator: null,
-                                  // validator: Validator(
-                                  //   rules: [
-                                  //     RequiredRule(
-                                  //         validationMessage: tr('gender_validation')),
-                                  //   ],
-                                  // ).call,
+                                  validator: (value) {
+                                    if (value == null) {
+                                      return tr('gender_validation');
+                                    }
+                                    return null;
+                                  },
                                 );
                               }),
                             ],

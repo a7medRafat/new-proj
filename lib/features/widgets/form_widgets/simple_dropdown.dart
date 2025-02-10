@@ -12,6 +12,8 @@ class SimpleDropDown<T> extends StatefulWidget {
   final bool isShowRequired;
   final String? text;
   final List<T>? list;
+  final FormFieldValidator<T>? validator;
+
   const SimpleDropDown({
     super.key,
     this.value,
@@ -21,7 +23,7 @@ class SimpleDropDown<T> extends StatefulWidget {
     this.labelText,
     this.text,
     @required this.list,
-    
+    this.validator,
   });
 
   @override
@@ -33,11 +35,9 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 8,
       children: [
-        if (widget.labelText != null) ...{
+        if (widget.labelText != null)
           Row(
-            mainAxisAlignment: MainAxisAlignment.start,
             spacing: 4,
             children: [
               Text(
@@ -55,48 +55,70 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
                 ),
             ],
           ),
-        },
-        DropdownMenu<T>(
-          dropdownMenuEntries: widget.list
-                  ?.map(
-                    (item) => DropdownMenuEntry<T>(
-                      value: item,
-                      label: item.toString(),
+        FormField<T>(
+          validator: widget.validator,
+          builder: (FormFieldState<T> field) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DropdownMenu<T>(
+                  dropdownMenuEntries: widget.list
+                          ?.map(
+                            (item) => DropdownMenuEntry<T>(
+                              value: item,
+                              label: item.toString(),
+                            ),
+                          )
+                          .toList() ??
+                      [],
+                  enableSearch: false,
+                  width: double.infinity,
+                  initialSelection: widget.value,
+                  menuHeight: 200,
+                  onSelected: (selectedValue) {
+                    widget.onChanged?.call(selectedValue);
+                    field.didChange(selectedValue);
+                  },
+                  keyboardType: TextInputType.none,
+                  hintText: widget.hintText,
+                  textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w400,
+                      fontSize: Dimensions.FONT_SIZE_DEFAULT),
+                  inputDecorationTheme: InputDecorationTheme(
+                    filled: true,
+                    fillColor: ColorsManager.scaffoldBackgroundColor,
+                    hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        ),
+                    labelStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w400,
+                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                        ),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 10),
+                  ),
+                  trailingIcon: SvgPicture.asset(
+                    'arrow_down'.toSvg,
+                    colorFilter: ColorFilter.mode(
+                        (widget.list?.isNotEmpty ?? false)
+                            ? Theme.of(context).primaryColor
+                            : Colors.grey,
+                        BlendMode.srcIn),
+                  ),
+                ),
+                if (field.hasError)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: Text(
+                      field.errorText ?? '',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_SMALL,
+                          fontWeight: FontWeight.w700),
                     ),
-                  )
-                  .toList() ??
-              [],
-          enableSearch: false,
-          width: double.infinity,
-          initialSelection: widget.value,
-          menuHeight: 200,
-          onSelected: widget.onChanged,
-          keyboardType: TextInputType.none,
-          hintText: widget.hintText,
-          // labelText: widget.labelText,
-          textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              fontWeight: FontWeight.w400,
-              fontSize: Dimensions.FONT_SIZE_DEFAULT),
-          inputDecorationTheme: InputDecorationTheme(
-            filled: true,
-            fillColor: ColorsManager.scaffoldBackgroundColor,
-            hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                ),
-            labelStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  fontWeight: FontWeight.w400,
-                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                ),
-            contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          ),
-          trailingIcon: SvgPicture.asset(
-            'arrow_down'.toSvg,
-            colorFilter: ColorFilter.mode(
-                (widget.list?.isNotEmpty ?? false)
-                    ? Theme.of(context).primaryColor
-                    : Colors.grey,
-                BlendMode.srcIn),
-          ),
+                  ),
+              ],
+            );
+          },
         ),
       ],
     );

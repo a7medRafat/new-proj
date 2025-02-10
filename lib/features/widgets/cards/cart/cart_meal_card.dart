@@ -77,6 +77,7 @@ class _CartMealCardState extends State<CartMealCard> {
                   Vibration.vibrate(duration: 100);
                 }
                 widget.onDelete(widget.cartDetails);
+                Slidable.of(context)?.close();
               },
               child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
