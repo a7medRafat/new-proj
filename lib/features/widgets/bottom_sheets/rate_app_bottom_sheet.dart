@@ -87,13 +87,18 @@ class _RateAppBottomSheetState extends State<RateAppBottomSheet> {
                 fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 8),
-          Text(
-            widget.description ?? tr('store_rating'),
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontSize: Dimensions.FONT_SIZE_LARGE,
-                fontWeight: FontWeight.w400),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Text(
+              widget.description ?? tr('store_rating') + tr('store_rating'),
+              softWrap: true,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                  fontWeight: FontWeight.w400),
+            ),
           ),
-          const SizedBox(height: 48),
+          const SizedBox(height: 32),
           Row(
             children: [
               const SizedBox(width: 20),
