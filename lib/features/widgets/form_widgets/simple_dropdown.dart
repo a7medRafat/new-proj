@@ -21,6 +21,7 @@ class SimpleDropDown<T> extends StatefulWidget {
     this.labelText,
     this.text,
     @required this.list,
+    
   });
 
   @override

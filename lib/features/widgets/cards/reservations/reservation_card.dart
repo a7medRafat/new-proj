@@ -13,12 +13,12 @@ import 'package:jai/models/reservation_model.dart';
 class ReservationCard extends StatelessWidget {
   const ReservationCard(
       {super.key,
-      required this.statusBackgroundColor,
+      required this.statusBorderColor,
       this.statusTextStyle,
       required this.reservation});
 
   final TextStyle? statusTextStyle;
-  final Color statusBackgroundColor;
+  final Color statusBorderColor;
   final ReservationModel reservation;
 
   @override
@@ -123,7 +123,7 @@ class ReservationCard extends StatelessWidget {
             StatusCard(
               title: reservation.status ?? '',
               textStyle: statusTextStyle,
-              color: statusBackgroundColor,
+              color: statusBorderColor,
             ),
           ],
         ),

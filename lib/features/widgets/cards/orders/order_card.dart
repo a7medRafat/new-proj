@@ -15,12 +15,12 @@ import 'package:jai/models/order_model.dart';
 class OrderCard extends StatelessWidget {
   const OrderCard(
       {super.key,
-      required this.statusBackgroundColor,
-      this.statusTextStyle,
+      required this.statusBorderColor,
+      required this.statusTextStyle,
       required this.order});
 
   final TextStyle? statusTextStyle;
-  final Color statusBackgroundColor;
+  final Color statusBorderColor;
   final OrderModel order;
 
   @override
@@ -95,7 +95,7 @@ class OrderCard extends StatelessWidget {
                     StatusCard(
                       title: order.status ?? '',
                       textStyle: statusTextStyle,
-                      color: statusBackgroundColor,
+                      color: statusBorderColor,
                     ),
                     // if (order.statusId == 1 || order.statusId == 2) ...{
                     //   Row(
