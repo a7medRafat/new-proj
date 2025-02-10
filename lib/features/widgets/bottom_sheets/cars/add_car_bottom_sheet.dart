@@ -38,7 +38,6 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   final TextEditingController _plateCharactersController =
       TextEditingController();
   bool _imagesNotSet = false;
-  bool _carColorNotSet = false;
 
   final TextEditingController _carTypeController = TextEditingController();
   CarColorModel? _carColor;
@@ -55,12 +54,9 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   _submit() async {
     FocusScope.of(context).unfocus();
     setState(() {});
-    if (!_formKey.currentState!.validate() ||
-        _images.isEmpty ||
-        _carColor == null) {
+    if (!_formKey.currentState!.validate() || _images.isEmpty) {
       setState(() {
         _imagesNotSet = _images.isEmpty;
-        _carColorNotSet = _carColor == null;
       });
       return;
     }

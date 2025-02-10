@@ -86,7 +86,7 @@ class _NavScreenState extends State<NavScreen> {
                   child: BlocBuilder<CartCubit, CartState>(
                       builder: (context, state) {
                     int count = state.cartCounts?.itemsCount ?? 0;
-                    log( 'count: $count');
+                    log('count: $count');
                     return Stack(
                       alignment: Alignment.topRight,
                       children: [
@@ -135,13 +135,13 @@ class _NavScreenState extends State<NavScreen> {
                 child: RepaintBoundary(
                   child: SvgPicture.asset(
                     'orders'.toSvg,
-                    color: _selectedIndex == 3
+                    color: _selectedIndex == 2
                         ? primaryColor
                         : Theme.of(context).textTheme.labelSmall!.color!,
                   ),
                 ),
                 label: tr('orders'),
-                labelStyle: (_selectedIndex == 3
+                labelStyle: (_selectedIndex == 2
                         ? labelLarge
                         : Theme.of(context).textTheme.labelSmall)
                     ?.copyWith(
@@ -153,13 +153,13 @@ class _NavScreenState extends State<NavScreen> {
                     'reservations'.toSvg,
                     height: 24,
                     width: 24,
-                    color: _selectedIndex == 2
+                    color: _selectedIndex == 3
                         ? primaryColor
                         : Theme.of(context).textTheme.labelSmall!.color!,
                   ),
                 ),
                 label: tr('reservations'),
-                labelStyle: (_selectedIndex == 2 ? labelLarge : labelSmall)
+                labelStyle: (_selectedIndex == 3 ? labelLarge : labelSmall)
                     ?.copyWith(
                         fontSize: Dimensions.FONT_SIZE_SMALL,
                         fontWeight: FontWeight.w700)),

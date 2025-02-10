@@ -315,7 +315,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                                   onChanged: (gender) => _gender = gender,
                                   value: _gender,
                                   validator: (value) {
-                                    if (value == null) {
+                                    if (value == null && _gender == null) {
                                       return tr('gender_validation');
                                     }
                                     return null;

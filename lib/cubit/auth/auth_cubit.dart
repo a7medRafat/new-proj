@@ -270,20 +270,12 @@ class AuthCubit extends Cubit<AuthStates> {
         currentUser = UserModel.fromJson(data['client']);
 
         emit(UpdateProfileSuccessState());
-      } else if (value.statusCode == 401) {
-        UserModel.removeUserData();
-        emit(UpdateProfileErrorState(data['message'],
-            statusCode: value.statusCode));
-      } else if (value.statusCode == 404) {
-        emit(UpdateProfileErrorState(data['message']));
-      } else if (value.statusCode == 442) {
-        emit(UpdateProfileErrorState(data['message']));
       } else {
-        if (data['message'] != null) {
-          emit(UpdateProfileErrorState('${data['message']}'));
-        } else {
-          emit(UpdateProfileErrorState(tr('server_error')));
+        if (value.statusCode == 401) {
+          UserModel.removeUserData();
         }
+        emit(UpdateProfileErrorState(data['errors'] ?? tr('server_error'),
+            statusCode: value.statusCode));
       }
     }).catchError((e, s) {
       logger.e('error:$e message :$s');
