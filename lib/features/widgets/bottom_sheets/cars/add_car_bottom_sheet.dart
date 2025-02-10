@@ -48,55 +48,32 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
   @override
   void initState() {
     super.initState();
-    context.read<CarsCubit>().getCarColors();
+    final carsCubit = context.read<CarsCubit>();
+    carsCubit.getCarColors();
   }
 
-_submit() async {
-  FocusScope.of(context).unfocus();
-  setState(() {});
+  _submit() async {
+    FocusScope.of(context).unfocus();
+    setState(() {});
+    if (!_formKey.currentState!.validate() ||
+        _images.isEmpty ||
+        _carColor == null) {
+      setState(() {
+        _imagesNotSet = _images.isEmpty;
+        _carColorNotSet = _carColor == null;
+      });
+      return;
+    }
 
-  // 1️⃣ التحقق من نوع السيارة
-  if (_carTypeController.text.trim().isEmpty) {
-    showCustomSnackBar(tr('car_type_validation'), context, isError: true, isToast: true);
-    return;
+    _formKey.currentState?.save();
+
+    context.read<CarsCubit>().addCar(
+        type: _carTypeController.text,
+        color: _carColor?.id ?? 0,
+        plate:
+            '${_plateCharactersController.text} ${_plateNumberController.text}',
+        images: _images);
   }
-
-  // 2️⃣ التحقق من لون السيارة (إزالة الرسالة من تحت الفيلد)
-  if (_carColor == null) {
-    showCustomSnackBar(tr('car_color_validation'), context, isError: true, isToast: true);
-    return;
-  }
-
-  // 3️⃣ التحقق من حروف اللوحة
-  if (_plateCharactersController.text.trim().isEmpty || _plateCharactersController.text.length > 5) {
-    showCustomSnackBar(tr('car_plate_characters_validation'), context, isError: true, isToast: true);
-    return;
-  }
-
-  // 4️⃣ التحقق من رقم اللوحة
-  if (_plateNumberController.text.trim().isEmpty || _plateNumberController.text.length > 4) {
-    showCustomSnackBar(tr('car_plate_numbers_validation'), context, isError: true, isToast: true);
-    return;
-  }
-
-  // 5️⃣ التحقق من الصور (إزالة الرسالة من تحت الفيلد)
-  if (_images.isEmpty) {
-    showCustomSnackBar(tr('car_images_validation'), context, isError: true, isToast: true);
-    return;
-  }
-
-  _formKey.currentState?.save();
-
-  // استدعاء دالة الإضافة بعد التأكد من صحة جميع البيانات
-  context.read<CarsCubit>().addCar(
-    type: _carTypeController.text,
-    color: _carColor?.id ?? 0,
-    plate: '${_plateCharactersController.text} ${_plateNumberController.text}',
-    images: _images,
-  );
-}
-
-
 
   void _removeSelectedImage(index) {
     setState(() => _images.removeAt(index));
@@ -203,6 +180,9 @@ _submit() async {
         },
         builder: (context, state) {
           if (state is GetColorsSuccessState) {
+            if (_carColor == null && state.colors.isNotEmpty) {
+              _carColor = state.colors.first;
+            }
             return Form(
               key: _formKey,
               autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -251,6 +231,16 @@ _submit() async {
                             readOnly: state is AddCarLoadingState,
                             labelText: tr('car_type'),
                             hintText: tr('enter_car_type'),
+                            validator: Validator(
+                              rules: [
+                                RequiredRule(
+                                    validationMessage:
+                                        tr('car_type_validation')),
+                                MaxLengthRule(25,
+                                    validationMessage:
+                                        tr('car_type_max_length_validation')),
+                              ],
+                            ).call,
                           ),
                           const SizedBox(height: 12),
                           SimpleDropDown<CarColorModel>(
@@ -258,7 +248,9 @@ _submit() async {
                             isShowRequired: true,
                             labelText: tr('car_color'),
                             hintText: tr('enter_car_color'),
+                            value:_carColor ,
                             onChanged: (color) {
+                              setState(() => _carColorNotSet = false);
                               _carColor = color;
                             },
                           ),
@@ -316,7 +308,16 @@ _submit() async {
                                       controller: _plateCharactersController,
                                       maxLength: 5,
                                       inputFormatters: [CarPlateFormatter()],
-                                    
+                                      validator: Validator(
+                                        rules: [
+                                          RequiredRule(
+                                              validationMessage: tr(
+                                                  'car_plate_characters_validation')),
+                                          MaxLengthRule(5,
+                                              validationMessage:
+                                                  tr('car_plate_validation')),
+                                        ],
+                                      ).call,
                                     ),
                                   ],
                                 ),
@@ -335,7 +336,19 @@ _submit() async {
                                         FilteringTextInputFormatter.digitsOnly,
                                         LengthLimitingTextInputFormatter(4)
                                       ],
-                                     
+                                      validator: Validator(
+                                        rules: [
+                                          RequiredRule(
+                                              validationMessage: tr(
+                                                  'car_plate_numbers_validation')),
+                                          MinLengthRule(1,
+                                              validationMessage: tr(
+                                                  'car_plate_max_length_validation')),
+                                          MaxLengthRule(4,
+                                              validationMessage: tr(
+                                                  'car_plate_max_length_validation')),
+                                        ],
+                                      ).call,
                                     ),
                                   ],
                                 ),
