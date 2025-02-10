@@ -33,10 +33,11 @@ class CartMealCard extends StatefulWidget {
   State<CartMealCard> createState() => _CartMealCardState();
 }
 
-class _CartMealCardState extends State<CartMealCard> {
+class _CartMealCardState extends State<CartMealCard>
+    with SingleTickerProviderStateMixin {
   num _quantity = 1;
   Timer? _debounce;
-
+  late SlidableController _slidableController;
   _updateItem() async {
     CartCubit cubit = context.read<CartCubit>();
     // if (_debounce?.isActive ?? false) _debounce?.cancel();
@@ -44,6 +45,18 @@ class _CartMealCardState extends State<CartMealCard> {
     await cubit.updateCartItem(
         itemId: widget.cartDetails.id!, quantity: _quantity);
     // });
+  }
+
+  @override
+  void dispose() {
+    _slidableController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _slidableController = SlidableController(this);
   }
 
   num _getMealPrice() {
@@ -55,29 +68,19 @@ class _CartMealCardState extends State<CartMealCard> {
     _quantity = widget.cartDetails.quantity ?? 1;
     return Slidable(
       key: ValueKey(widget.cartDetails.id.toString()),
+      controller: _slidableController,
       endActionPane: ActionPane(
         motion: const BehindMotion(),
         children: [
-          // SlidableAction(
-          //   onPressed: (_) async {
-          //     if (await Vibration.hasVibrator()) {
-          //       Vibration.vibrate(duration: 100);
-          //     }
-          //     widget.onDelete(widget.cartDetails.id!);
-          //   },
-          //   label: tr('delete'),
-          //   icon: Icons.delete_outlined,
-          //   backgroundColor: Theme.of(context).colorScheme.secondary,
-          //   foregroundColor: ColorsManager.whiteColor,
-          // ),
           Expanded(
             child: InkWell(
               onTap: () async {
                 if (await Vibration.hasVibrator()) {
                   Vibration.vibrate(duration: 100);
                 }
+
                 widget.onDelete(widget.cartDetails);
-                Slidable.of(context)?.close();
+                _slidableController.close();
               },
               child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
@@ -195,8 +198,8 @@ class _CartMealCardState extends State<CartMealCard> {
                                     Slidable.of(context)?.openEndActionPane();
                                     await Future.delayed(
                                         const Duration(milliseconds: 300));
+                                    _slidableController.close();
                                     widget.onDelete(widget.cartDetails);
-                                    Slidable.of(context)?.close();
                                   }
                                 },
                                 icon: SvgPicture.asset(
