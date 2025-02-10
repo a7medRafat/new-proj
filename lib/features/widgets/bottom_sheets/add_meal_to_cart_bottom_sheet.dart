@@ -535,29 +535,45 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                         price: meal.price ?? 0,
                                                         title: meal.name ?? '',
                                                         onSelected:
-                                                            (togetherMeal) {
-                                                          // Check if an item with the same ID already exists in the list
-                                                          final existingIndex =
+                                                            (togetherMeal,
+                                                                isAdd) {
+                                                          final index =
                                                               _selectedOrderTogetherMeals
                                                                   .indexWhere((e) =>
                                                                       e.id ==
                                                                       togetherMeal
                                                                           .id);
-
-                                                          if (existingIndex !=
-                                                              -1) {
-                                                            // If the item exists, remove it
-                                                            _selectedOrderTogetherMeals
-                                                                .removeAt(
-                                                                    existingIndex);
-                                                          } else {
-                                                            // If the item does not exist, add it
+                                                          if (index == -1) {
                                                             _selectedOrderTogetherMeals
                                                                 .add(
                                                                     togetherMeal);
+                                                          } else {
+                                                            if (isAdd) {
+                                                              _selectedOrderTogetherMeals[
+                                                                          index]
+                                                                      .quantity =
+                                                                  (togetherMeal
+                                                                          .quantity ??
+                                                                      1);
+                                                            } else {
+                                                              if ((_selectedOrderTogetherMeals[
+                                                                              index]
+                                                                          .quantity ??
+                                                                      0) >
+                                                                  1) {
+                                                                _selectedOrderTogetherMeals[
+                                                                            index]
+                                                                        .quantity =
+                                                                    (_selectedOrderTogetherMeals[index].quantity ??
+                                                                            0) -
+                                                                        1;
+                                                              } else {
+                                                                _selectedOrderTogetherMeals
+                                                                    .removeAt(
+                                                                        index);
+                                                              }
+                                                            }
                                                           }
-
-                                                          // Update the UI
                                                           setState(() {});
                                                         },
                                                       );

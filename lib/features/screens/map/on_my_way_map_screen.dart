@@ -37,7 +37,6 @@ class OnMyWayMapScreen extends StatefulWidget {
 
 class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   final Completer<GoogleMapController> _mapController = Completer();
-  late ClusterManager _clusterManager;
   final List<Marker> _myMarker = [];
   late Uint8List _startLocationMarkerIcon;
   late Uint8List _endLocationMarkerIcon;

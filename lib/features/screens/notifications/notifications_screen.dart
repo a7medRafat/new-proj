@@ -15,9 +15,7 @@ import 'package:jai/features/widgets/cards/base/empty_widget.dart';
 import 'package:jai/features/widgets/cards/notifications/notification_card.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/icon_buttons/back_button.dart';
-import 'package:jai/features/widgets/icon_buttons/close.dart';
 import 'package:jai/features/widgets/pop_ups/confirm_cancel_popup.dart';
-import 'package:jai/models/notification_model.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class NotificationsScreen extends StatefulWidget {
@@ -180,78 +178,5 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   _updateReadStatus(BuildContext context, int? id) async {
     await NotificationsCubit.get(context).readNotification(id);
-  }
-
-  void _showPopupDialog(BuildContext context, NotificationModel notification) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: <Widget>[
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(children: [
-                    Container(
-                      width: 29,
-                      height: 29,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF9B9B3).withValues(alpha: 0.5),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: SvgPicture.asset(
-                          'red_notification'.toSvg,
-                          height: 12,
-                          width: 12,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(tr('notification_details'),
-                        style:
-                            Theme.of(context).textTheme.displayMedium?.copyWith(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                ))
-                  ]),
-                  Close(),
-                ],
-              ),
-              const Divider(),
-              const SizedBox(height: 24),
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  children: [
-                    Text(
-                      notification.title ?? '',
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_LARGE,
-                            fontWeight: FontWeight.w700,
-                          ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 12),
-                    Text(notification.body ?? '',
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                              fontWeight: FontWeight.w400,
-                            ),
-                        textAlign: TextAlign.center),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 24),
-            ],
-          ),
-        );
-      },
-    );
   }
 }

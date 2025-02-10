@@ -22,7 +22,7 @@ class OrderTogetherCard extends StatefulWidget {
   final String title;
   final int id;
   final num price;
-  final Function(AddMealToCartParams) onSelected;
+  final Function(AddMealToCartParams, bool) onSelected;
 
   @override
   State<OrderTogetherCard> createState() => _OrderTogetherCardState();
@@ -79,7 +79,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                 children: [
                   Expanded(
                     child: Text(
-                      "${widget.title} ssssssssssssssss",
+                      widget.title,
                       textAlign: TextAlign.start,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           fontSize: Dimensions.FONT_SIZE_SMALL,
@@ -107,11 +107,13 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                   onTap: () {
                     _added = true;
                     setState(() {});
-                    widget.onSelected(AddMealToCartParams(
-                      id: widget.id,
-                      quantity: _quantity,
-                      price: widget.price,
-                    ));
+                    widget.onSelected(
+                        AddMealToCartParams(
+                          id: widget.id,
+                          quantity: _quantity,
+                          price: widget.price,
+                        ),
+                        true);
                   },
                   child: Container(
                     padding:
@@ -147,11 +149,13 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                       onTap: () {
                         _quantity++;
                         setState(() {});
-                        widget.onSelected(AddMealToCartParams(
-                          id: widget.id,
-                          quantity: _quantity,
-                          price: widget.price,
-                        ));
+                        widget.onSelected(
+                            AddMealToCartParams(
+                              id: widget.id,
+                              quantity: _quantity,
+                              price: widget.price,
+                            ),
+                            true);
                       },
                       child: SvgPicture.asset(
                         'add'.toSvg,
@@ -172,20 +176,24 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                         if (_quantity == 1) {
                           _added = false;
                           setState(() {});
-                          widget.onSelected(AddMealToCartParams(
-                            id: widget.id,
-                            quantity: 0,
-                            price: widget.price,
-                          ));
+                          widget.onSelected(
+                              AddMealToCartParams(
+                                id: widget.id,
+                                quantity: 0,
+                                price: widget.price,
+                              ),
+                              false);
                           return;
                         }
                         _quantity--;
                         setState(() {});
-                        widget.onSelected(AddMealToCartParams(
-                          id: widget.id,
-                          quantity: _quantity,
-                          price: widget.price,
-                        ));
+                        widget.onSelected(
+                            AddMealToCartParams(
+                              id: widget.id,
+                              quantity: _quantity,
+                              price: widget.price,
+                            ),
+                            false);
                       },
                       child: SvgPicture.asset(
                         'minus'.toSvg,

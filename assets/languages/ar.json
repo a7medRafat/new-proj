@@ -319,7 +319,7 @@
   "error_card_details_invalid": "تفاصيل البطاقة غير صحيحة أو مفقودة!",
   "error_generic_payment": "حدث خطأ أثناء معالجة الدفع. الرجاء المحاولة مرة أخرى.",
    "too_many_attempts_with_time": "عدد المحاولات غير الصحيحة تجاوز الحد. يرجى المحاولة مرة أخرى بعد {time}",
-   "order_together_delete_warning": "لا يمكنك طلب وجبة تُطلب معاً فقط.هل تريد المتابعة؟",
+   "order_together_delete_warning": "لا يمكنك طلب وجبة تُطلب معاً فقط.\nهل تريد المتابعة؟",
    "another_cart_item_warning":"لديك سلة أخرى. هل تريد حذفها أم المتابعة؟",
    "menu_categories":"أقسام قائمة الطعام",
    "are_you_sure_you_want_to_change_phone":"هل أنت متأكد أنك تريد تغيير رقم الهاتف؟"

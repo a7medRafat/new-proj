@@ -9,6 +9,7 @@ import 'package:jai/cubit/orders/order_cubit.dart';
 import 'package:jai/cubit/reservations/reservation_cubit.dart';
 import 'package:jai/features/screens/more/my_orders/order_details_screen.dart';
 import 'package:jai/features/screens/more/my_reservations/reservation_details_screen.dart';
+import 'package:jai/features/widgets/bottom_sheets/rate_app_bottom_sheet.dart';
 import 'package:jai/models/notification_model.dart';
 import 'package:jai/models/order_model.dart';
 import 'package:jai/models/reservation_model.dart';
@@ -102,6 +103,15 @@ class NotificationCard extends StatelessWidget {
               );
               break;
 
+            case 8:
+              showModalBottomSheet(
+                  context: context,
+                  backgroundColor: Colors.transparent,
+                  isScrollControlled: true,
+                  builder: (builder) => RateAppBottomSheet(
+                        description: notification?.body,
+                      ));
+              break;
             default:
               openPopUp();
               break;

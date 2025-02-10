@@ -236,7 +236,6 @@ class _CartScreenState extends State<CartScreen> {
                               itemCount: meals.length,
                               itemBuilder: (context, index) {
                                 CartDetails meal = meals[index];
-                                int? quantity = meal.quantity;
                                 return CartMealCard(
                                   key: ValueKey(meal.id),
                                   onPressed: () {

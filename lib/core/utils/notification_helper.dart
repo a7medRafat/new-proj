@@ -5,6 +5,10 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/cubit/auth/auth_cubit.dart';
+import 'package:quiver/strings.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   NotificationHelper.onBgNotificationOpen(json.encode(message.data));
@@ -150,7 +154,10 @@ class NotificationHelper {
 
   Future<void> _onTokenRefresh() async {
     _fcmNotify.onTokenRefresh.listen((String token) async {
-      // AuthCubit().updateFCM(token);
+      SharedPreferences preferences = await SharedPreferences.getInstance();
+      if (isNotBlank(preferences.getString(AppConstants.TOKEN))) {
+        AuthCubit().updateFCM(token);
+      }
     });
   }
 }
