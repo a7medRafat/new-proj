@@ -36,16 +36,24 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
   Widget build(BuildContext context) {
     return Container(
       width: 160.w,
+      height: 260.h,
       margin: const EdgeInsets.symmetric(horizontal: 4),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: Theme.of(context).cardColor,
-      ),
+          borderRadius: BorderRadius.circular(8),
+          color: Theme.of(context).cardColor,
+          boxShadow: [
+            BoxShadow(
+              color: Theme.of(context).shadowColor.withValues(alpha: 0.05),
+              offset: const Offset(0, 0),
+              blurRadius: 5,
+            ),
+          ]),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(8.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 8,
           children: [
             Container(
               height: 140,
@@ -69,143 +77,161 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                 ),
               ),
             ),
-            Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                spacing: 8,
-                children: [
-                  Expanded(
-                    child: Text(
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                padding:
+                    const EdgeInsets.only(left: 8.0, right: 8.0, bottom: 8.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
                       widget.title,
                       textAlign: TextAlign.start,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           fontSize: Dimensions.FONT_SIZE_SMALL,
                           fontWeight: FontWeight.w400),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       softWrap: true,
                     ),
-                  ),
-                  Text(
-                    '${widget.price} ${tr('rs')}',
-                    textAlign: TextAlign.start,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_SMALL,
-                        fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-            ),
-            const Spacer(),
-            if (!_added)
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: InkWell(
-                  onTap: () {
-                    _added = true;
-                    setState(() {});
-                    widget.onSelected(
-                        AddMealToCartParams(
-                          id: widget.id,
-                          quantity: _quantity,
-                          price: widget.price,
+                    const Spacer(),
+                    Column(
+                      spacing: 4,
+                      mainAxisSize: MainAxisSize.max,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${widget.price} ${tr('rs')}',
+                          textAlign: TextAlign.start,
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyLarge
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_SMALL,
+                                  fontWeight: FontWeight.bold),
                         ),
-                        true);
-                  },
-                  child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 2, horizontal: 24),
-                    margin: EdgeInsets.symmetric(horizontal: 24),
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                        color: ColorsManager.whiteColor,
-                        borderRadius: BorderRadius.circular(30),
-                        border: Border.all(color: ColorsManager.primaryTeal)),
-                    child: Center(
-                      child: Text(
-                        tr('add'),
-                        style: Theme.of(context)
-                            .textTheme
-                            .displaySmall
-                            ?.copyWith(
-                                fontSize: Dimensions.FONT_SIZE_LARGE,
-                                fontWeight: FontWeight.w700,
-                                color: ColorsManager.primaryTeal),
-                      ),
-                    ),
-                  ),
-                ),
-              )
-            else
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        _quantity++;
-                        setState(() {});
-                        widget.onSelected(
-                            AddMealToCartParams(
-                              id: widget.id,
-                              quantity: _quantity,
-                              price: widget.price,
-                            ),
-                            true);
-                      },
-                      child: SvgPicture.asset(
-                        'add'.toSvg,
-                        height: 24,
-                        width: 24,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      '$_quantity',
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
-                          fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(width: 10),
-                    InkWell(
-                      onTap: () {
-                        if (_quantity == 1) {
-                          _added = false;
-                          setState(() {});
-                          widget.onSelected(
-                              AddMealToCartParams(
-                                id: widget.id,
-                                quantity: 0,
-                                price: widget.price,
+                        if (!_added)
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: InkWell(
+                              onTap: () {
+                                _added = true;
+                                setState(() {});
+                                widget.onSelected(
+                                    AddMealToCartParams(
+                                      id: widget.id,
+                                      quantity: _quantity,
+                                      price: widget.price,
+                                    ),
+                                    true);
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 2, horizontal: 8),
+                                margin: EdgeInsets.symmetric(horizontal: 24),
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                    color: ColorsManager.whiteColor,
+                                    borderRadius: BorderRadius.circular(30),
+                                    border: Border.all(
+                                        color: ColorsManager.primaryTeal)),
+                                child: Center(
+                                  child: Text(
+                                    tr('add'),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displaySmall
+                                        ?.copyWith(
+                                            fontSize:
+                                                Dimensions.FONT_SIZE_LARGE,
+                                            fontWeight: FontWeight.w700,
+                                            color: ColorsManager.primaryTeal),
+                                  ),
+                                ),
                               ),
-                              false);
-                          return;
-                        }
-                        _quantity--;
-                        setState(() {});
-                        widget.onSelected(
-                            AddMealToCartParams(
-                              id: widget.id,
-                              quantity: _quantity,
-                              price: widget.price,
                             ),
-                            false);
-                      },
-                      child: SvgPicture.asset(
-                        'minus'.toSvg,
-                        color:
-                            _quantity == 1 ? null : ColorsManager.primaryTeal,
-                        height: 24,
-                        width: 24,
-                      ),
+                          )
+                        else
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                                start: 8.0, end: 8.0, bottom: 8.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    _quantity++;
+                                    setState(() {});
+                                    widget.onSelected(
+                                        AddMealToCartParams(
+                                          id: widget.id,
+                                          quantity: _quantity,
+                                          price: widget.price,
+                                        ),
+                                        true);
+                                  },
+                                  child: SvgPicture.asset(
+                                    'add'.toSvg,
+                                    height: 24,
+                                    width: 24,
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Text(
+                                  '$_quantity',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelLarge
+                                      ?.copyWith(
+                                          fontSize:
+                                              Dimensions.FONT_SIZE_EXTRA_LARGE,
+                                          fontWeight: FontWeight.w700),
+                                ),
+                                const SizedBox(width: 10),
+                                InkWell(
+                                  onTap: () {
+                                    if (_quantity == 1) {
+                                      _added = false;
+                                      setState(() {});
+                                      widget.onSelected(
+                                          AddMealToCartParams(
+                                            id: widget.id,
+                                            quantity: 0,
+                                            price: widget.price,
+                                          ),
+                                          false);
+                                      return;
+                                    }
+                                    _quantity--;
+                                    setState(() {});
+                                    widget.onSelected(
+                                        AddMealToCartParams(
+                                          id: widget.id,
+                                          quantity: _quantity,
+                                          price: widget.price,
+                                        ),
+                                        false);
+                                  },
+                                  child: SvgPicture.asset(
+                                    'minus'.toSvg,
+                                    color: _quantity == 1
+                                        ? null
+                                        : ColorsManager.primaryTeal,
+                                    height: 24,
+                                    width: 24,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                      ],
                     ),
                   ],
                 ),
               ),
+            )
           ],
         ),
       ),

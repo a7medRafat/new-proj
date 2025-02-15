@@ -49,18 +49,17 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
-      await _getLocation(
-          searchedLocation: context.read<LocationCubit>().selectedLocation,
-          isStart: true);
-      _getData();
-    });
+    _getData();
   }
 
   _getData() async {
     BranchesCubit.get(context)
         .getBranches(isMap: true, location: _startLocation);
     favoriteLocationsCubit.get(context).getFavLocations();
+
+    await _getLocation(
+        searchedLocation: context.read<LocationCubit>().selectedLocation,
+        isStart: true);
   }
 
   Future<void> _getLocation(

@@ -139,7 +139,7 @@ class _RateRestaurantBottomSheetState extends State<RateRestaurantBottomSheet> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: CustomButton(
-                            onTap: () => Navigator.pop(context),
+                            onTap: () => Navigator.of(context).pop(),
                             title: tr('not_now'),
                             color: ColorsManager.scaffoldBackgroundColor,
                             textStyle: Theme.of(context)

@@ -109,7 +109,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   Future<void> _pickMultiImages() async {
     var count =
         AppConstants.MAX_IMAGES - _images.length - _uploadedImages.length;
-    Navigator.pop(context);
+    Navigator.of(context).pop();
     final pFile = await ImagePicker()
         .pickMultiImage(imageQuality: 10, limit: count > 1 ? count : null);
     if (pFile.isNotEmpty) {
@@ -143,7 +143,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
   }
 
   Future<void> _takeMultiImage() async {
-    Navigator.pop(context);
+    Navigator.of(context).pop();
     final pFile = await ImagePicker()
         .pickImage(source: ImageSource.camera, imageQuality: 10);
     if (pFile != null) {
@@ -238,7 +238,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
           } else if (state is EditCarSuccessState) {
             showCustomSnackBar(state.message, context,
                 isError: false, isToast: true);
-            Navigator.pop(context);
+            Navigator.of(context).pop();
           } else if (state is GetColorsErrorState) {
             showCustomSnackBar(state.message, context, isError: true);
             if (state.statusCode == 401) {
@@ -606,7 +606,7 @@ class _EditCarBottomSheetState extends State<EditCarBottomSheet> {
                                       title: tr('save'),
                                     ),
                                     CustomButton(
-                                      onTap: () => Navigator.pop(context),
+                                      onTap: () => Navigator.of(context).pop(),
                                       title: tr('cancel'),
                                       color: ColorsManager.surface,
                                       textStyle: Theme.of(context)

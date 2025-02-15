@@ -62,14 +62,14 @@ class _ChangeLanguageBottomSheetState extends State<ChangeLanguageBottomSheet> {
                 LanguageCard(
                   onTap: () async {
                     if (widget.languageCode == 'ar') {
-                      Navigator.pop(context);
+                      Navigator.of(context).pop();
                       return;
                     }
                     AppConstants.LANGUAGE = 'ar';
                     await context.setLocale(const Locale('ar'));
                     if (!mounted) return;
                     cubit.updateLang(lang: "ar");
-                    Navigator.pop(context);
+                    Navigator.of(context).pop();
                   },
                   selected: widget.languageCode == 'ar',
                   title: 'العربية',
@@ -78,14 +78,14 @@ class _ChangeLanguageBottomSheetState extends State<ChangeLanguageBottomSheet> {
                 LanguageCard(
                   onTap: () async {
                     if (widget.languageCode == 'en') {
-                      Navigator.pop(context);
+                      Navigator.of(context).pop();
                       return;
                     }
                     AppConstants.LANGUAGE = 'en';
                     await context.setLocale(const Locale('en'));
                     if (!mounted) return;
                     cubit.updateLang(lang: 'en');
-                    Navigator.pop(context);
+                    Navigator.of(context).pop();
                   },
                   selected: widget.languageCode == 'en',
                   title: 'English',

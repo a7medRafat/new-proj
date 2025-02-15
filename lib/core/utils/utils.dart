@@ -29,24 +29,42 @@ class Utils {
     return int.parse(str.replaceAll('.', '00'));
   }
 
-  static num calculateDistance(
-      {required String myLat,
-      required String myLng,
-      required String branchLat,
-      required String branchLng}) {
-    final lat1 = double.parse(myLat);
-    final lat2 = double.parse(branchLat);
-    final lng1 = double.parse(myLng);
-    final lng2 = double.parse(branchLng);
+  static double calculateDistance({
+    required String myLat,
+    required String myLng,
+    required String branchLat,
+    required String branchLng,
+  }) {
+    try {
+      return Geolocator.distanceBetween(
+            double.parse(myLat),
+            double.parse(myLng),
+            double.parse(branchLat),
+            double.parse(branchLng),
+          ) /
+          1000; // Convert meters to km
+    } catch (e) {
+      print("Error parsing coordinates: $e");
+      return 0.0; // Return 0 if parsing fails
+    }
+  }
 
-    // var p = 0.017453292519943295;
-    // var c = cos;
-    // var a = 0.5 -
-    //     c((lat2 - lat1) * p) / 2 +
-    //     c(lat1 * p) * c(lat2 * p) * (1 - c((lng2 - lng1) * p)) / 2;
-
-    var distance = Geolocator.distanceBetween(lat1, lng1, lat2, lng2);
-    return distance / 1000;
+  static double getZoomLevel(double distanceInKm) {
+    if (distanceInKm <= 1) {
+      return 16;
+    } else if (distanceInKm <= 5) {
+      return 14;
+    } else if (distanceInKm <= 10) {
+      return 11;
+    } else if (distanceInKm <= 50) {
+      return 9;
+    } else if (distanceInKm <= 200) {
+      return 6;
+    } else if (distanceInKm <= 500) {
+      return 4;
+    } else {
+      return 3;
+    }
   }
 
   static String starConvert(String number) {
@@ -92,35 +110,31 @@ class Utils {
   static Future<String?> getLocationName(
       double latitude, double longitude) async {
     try {
-      // Fetch placemarks using coordinates
       final placeMarks = await placemarkFromCoordinates(latitude, longitude);
 
       if (placeMarks.isNotEmpty) {
         final placeMark = placeMarks.first;
 
-        // Extract fields and construct the address
         final subLocality = placeMark.subLocality?.trim() ?? '';
         final locality = placeMark.locality?.trim() ?? '';
         final street = placeMark.street?.trim() ?? '';
         final country = placeMark.country?.trim() ?? '';
 
-        // Build a readable location string
         String location = '';
         if (subLocality.isNotEmpty) location += '$subLocality, ';
         if (locality.isNotEmpty) location += '$locality, ';
         if (street.isNotEmpty) location += '$street, ';
         if (country.isNotEmpty) location += country;
 
-        // Remove the trailing comma and return the result
         return location.isNotEmpty
             ? location.trim().replaceAll(RegExp(r',\s*$'), '')
             : "Unknown location";
       }
 
-      return "Unknown location"; // Fallback if no placemark is found
+      return "Unknown location";
     } catch (e) {
       logger.d('Error fetching location name: $e');
-      return null; // Handle errors gracefully
+      return null;
     }
   }
 

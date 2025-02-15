@@ -90,23 +90,6 @@ class _HomeScreenState extends State<HomeScreen> {
     _refreshController.refreshCompleted();
   }
 
-  // Future<LatLng?> getSavedLatLng() async {
-  //   try {
-  //     final sharedPreferences = await SharedPreferences.getInstance();
-
-  //     final latitude =
-  //         sharedPreferences.getDouble(AppConstants.userLocationLatitudeKey);
-  //     final longitude =
-  //         sharedPreferences.getDouble(AppConstants.userLocationLongitudeKey);
-
-  //     if (latitude != null && longitude != null) {
-  //       return LatLng(latitude, longitude);
-  //     }
-  //   } catch (e) {
-  //     logger.d('Error retrieving saved LatLng: $e');
-  //   }
-  //   return null;
-  // }
   Future<void> _getLocation({LatLng? searchedLocation}) async {
     try {
       _isLoading = true;
@@ -297,7 +280,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         hasUnreadMessages =
                                             state.unreadMessages;
                                       }
-                                      return InkWell(
+                                      return GestureDetector(
                                           onTap: () => _selectedLocation != null
                                               ? Navigator.push(
                                                   context,

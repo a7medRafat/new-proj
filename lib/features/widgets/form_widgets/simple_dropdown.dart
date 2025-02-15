@@ -76,8 +76,8 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
                   initialSelection: widget.value,
                   menuHeight: 200,
                   onSelected: (selectedValue) {
-                    widget.onChanged?.call(selectedValue);
                     field.didChange(selectedValue);
+                    widget.onChanged?.call(selectedValue);
                   },
                   keyboardType: TextInputType.none,
                   hintText: widget.hintText,
@@ -106,9 +106,10 @@ class _SimpleDropDownState<T> extends State<SimpleDropDown<T>> {
                         BlendMode.srcIn),
                   ),
                 ),
-                if (field.hasError)
+                if (field.errorText != null)
                   Padding(
-                    padding: const EdgeInsets.only(top: 8.0),
+                    padding: const EdgeInsetsDirectional.only(
+                        top: 8.0, start: 8.0, end: 8.0),
                     child: Text(
                       field.errorText ?? '',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(

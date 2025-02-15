@@ -102,7 +102,7 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                 } else if (state.isLoaded) {
                   hasUnreadMessages = state.unreadMessages;
                 }
-                return InkWell(
+                return GestureDetector(
                     onTap: () => Navigator.push(
                         context,
                         CupertinoPageRoute(

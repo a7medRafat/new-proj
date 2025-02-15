@@ -125,8 +125,7 @@ class MealCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 IconContainer(
-                  height: 22,
-                  width: 22,
+                  size: 22,
                   iconPath: 'plus'.toSvg,
                 ),
                 const SizedBox(width: 8),

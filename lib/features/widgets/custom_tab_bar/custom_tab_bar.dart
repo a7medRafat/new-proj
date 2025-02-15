@@ -8,11 +8,14 @@ class CustomTabBar extends StatefulWidget {
     required this.onTap,
     required this.tabs,
     this.selectedTab,
+    this.tabColor = ColorsManager.primaryTeal,
   });
 
   final List<String> tabs;
   final int? selectedTab;
   final Function(int) onTap;
+
+  final Color tabColor;
 
   @override
   State<CustomTabBar> createState() => _CustomTabBarState();
@@ -38,7 +41,7 @@ class _CustomTabBarState extends State<CustomTabBar>
       padding: const EdgeInsets.all(2),
       width: double.infinity,
       decoration: BoxDecoration(
-        color: ColorsManager.primaryTeal,
+        color: widget.tabColor,
         borderRadius: BorderRadius.circular(30),
       ),
       alignment: Alignment.center,
@@ -71,7 +74,7 @@ class _CustomTabBarState extends State<CustomTabBar>
                             : Theme.of(context).textTheme.displaySmall)
                         ?.copyWith(
                             color: widget.tabs[_tabController.index] == tab
-                                ? ColorsManager.primaryTeal
+                                ? (widget.tabColor)
                                 : null,
                             fontSize: Dimensions.FONT_SIZE_DEFAULT,
                             fontWeight: FontWeight.w700),

@@ -25,14 +25,14 @@ class ConfirmDeliveredPopUp extends StatelessWidget {
             children: [
               Expanded(
                 child: CustomButton(
-                  onTap: () => Navigator.pop(context),
+                  onTap: () => Navigator.of(context).pop(),
                   title: tr('yes'),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: CustomButton(
-                  onTap: () => Navigator.pop(context),
+                  onTap: () => Navigator.of(context).pop(),
                   title: tr('cancel'),
                   onlyBorder: true,
                 ),

@@ -41,7 +41,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
           listener: (context, state) {
             if (state is GetSettingsErrorState) {
               showCustomSnackBar(state.message, context, isError: true);
-              Navigator.pop(context);
+              Navigator.of(context).pop();
             }
           },
           builder: (context, state) {

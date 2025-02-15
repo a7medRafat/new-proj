@@ -151,7 +151,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                           title: tr('another_cart_item_warning'),
                           onConfirm: () {
                             CartCubit.get(context).deleteCart();
-                            Navigator.pop(context);
+                            Navigator.of(context).pop();
                           },
                           onCancel: () {},
                         ));
@@ -169,7 +169,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
               if (widget.fromCart == true) {
                 widget.onUpdate(_quantity);
               }
-              Navigator.pop(context);
+              Navigator.of(context).pop();
             } else if (cartState.isDeleted) {
               _submit();
             }
@@ -351,8 +351,9 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                   ),
                                                   IconButton(
                                                     onPressed: () {
-                                                      if (_quantity == 1)
+                                                      if (_quantity == 1) {
                                                         return;
+                                                      }
                                                       _quantity--;
                                                       setState(() {});
                                                     },
@@ -396,11 +397,13 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                     ? AppProgressBar()
                                     : Column(
                                         mainAxisSize: MainAxisSize.min,
+                                        spacing: 8,
                                         children: [
                                           Padding(
                                             padding: const EdgeInsets.symmetric(
                                                 horizontal: 20),
                                             child: Column(
+                                              spacing: 8,
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.start,
                                               children: [
@@ -419,7 +422,6 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                                 FontWeight
                                                                     .w700),
                                                   ),
-                                                  const SizedBox(height: 8),
                                                   Text(
                                                     _meal?.note ?? '',
                                                     style: Theme.of(context)
@@ -432,7 +434,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                                 FontWeight
                                                                     .w400),
                                                   ),
-                                                  const SizedBox(height: 16),
+                                                  const SizedBox(height: 8),
                                                 },
 
                                                 Text(
@@ -447,7 +449,6 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                               FontWeight.w700),
                                                 ),
 
-                                                const SizedBox(height: 8),
                                                 Text(
                                                   Utils.getProcessingTimeText(
                                                       _meal?.processingTime,
@@ -461,7 +462,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                           fontWeight:
                                                               FontWeight.w400),
                                                 ),
-                                                const SizedBox(height: 16),
+                                                const SizedBox(height: 8),
 
                                                 if (_meal?.sizes?.isNotEmpty ??
                                                     false) ...{
@@ -516,7 +517,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                         _selectedExtras,
                                                     extras: _meal?.extras ?? [],
                                                   ),
-                                                  const SizedBox(height: 16),
+                                                  const SizedBox(height: 8),
                                                 },
                                                 if ((cubit.orderTogetherMeals
                                                         ?.isNotEmpty ??
@@ -533,9 +534,8 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                                 FontWeight
                                                                     .w700),
                                                   ),
-                                                  const SizedBox(height: 8),
                                                   SizedBox(
-                                                    height: 220,
+                                                    height: 260,
                                                     child: ListView.builder(
                                                       physics:
                                                           const BouncingScrollPhysics(),
@@ -633,7 +633,6 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                                     );
                                                   },
                                                 ),
-                                                const SizedBox(height: 16),
                                               ],
                                             ),
                                           ),

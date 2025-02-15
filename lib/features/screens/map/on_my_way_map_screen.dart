@@ -107,9 +107,12 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     await controller.animateCamera(
       CameraUpdate.newCameraPosition(
         CameraPosition(
-          target: newLocation,
-          zoom: 12.0,
-        ),
+            target: newLocation,
+            zoom: calculateZoomLevel(
+                myLat: widget.startLocation.latitude.toString(),
+                myLng: widget.startLocation.longitude.toString(),
+                branchLat: newLocation.latitude.toString(),
+                branchLng: newLocation.longitude.toString())),
       ),
     );
   }
@@ -278,6 +281,22 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     super.dispose();
   }
 
+  double calculateZoomLevel({
+    required String myLat,
+    required String myLng,
+    required String branchLat,
+    required String branchLng,
+  }) {
+    double distance = Utils.calculateDistance(
+      myLat: myLat,
+      myLng: myLng,
+      branchLat: branchLat,
+      branchLng: branchLng,
+    );
+
+    return Utils.getZoomLevel(distance);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -289,9 +308,11 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                 )
               : _currentLocation != null
                   ? GoogleMap(
+                      mapType: MapType.normal,
                       myLocationEnabled: true,
                       myLocationButtonEnabled: false,
                       mapToolbarEnabled: false,
+                      zoomControlsEnabled: false,
                       markers: {
                         ..._myMarker.map((marker) => marker),
                         Marker(
@@ -314,9 +335,13 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                       },
                       polylines: polyLines,
                       initialCameraPosition: CameraPosition(
-                        target: widget.startLocation,
-                        zoom: 12.0,
-                      ),
+                          target: widget.startLocation,
+                          zoom: calculateZoomLevel(
+                              myLat: widget.startLocation.latitude.toString(),
+                              myLng: widget.startLocation.longitude.toString(),
+                              branchLat: widget.endLocation.latitude.toString(),
+                              branchLng:
+                                  widget.endLocation.longitude.toString())),
                       onMapCreated: (GoogleMapController controller) {
                         _mapController.complete(controller);
                       },
@@ -331,7 +356,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                 Row(
                   children: [
                     IconButton(
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () => Navigator.of(context).pop(),
                       icon: SvgPicture.asset(
                         'arrow_back'.toSvg,
                         matchTextDirection: true,

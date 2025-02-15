@@ -145,6 +145,7 @@ class _TimeWidgetState extends State<TimeWidget> {
                             widget.onShiftChanged!(_tmpShiftId!);
                           },
                           tabs: tabs!,
+                          tabColor: ColorsManager.primaryColor,
                         )),
                   );
                 },

@@ -181,7 +181,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
                 } else if (state.isLoaded) {
                   hasUnreadMessages = state.unreadMessages;
                 }
-                return InkWell(
+                return GestureDetector(
                     onTap: () => Navigator.push(
                         context,
                         CupertinoPageRoute(
@@ -196,7 +196,7 @@ class _ReservationDetailsScreenState extends State<ReservationDetailsScreen> {
           listener: (context, state) {
             if (state is GetReservationDetailsErrorState) {
               showCustomSnackBar(state.message, context, isError: true);
-              Navigator.pop(context);
+              Navigator.of(context).pop();
               if (state.statusCode == 401) {
                 Navigator.pushAndRemoveUntil(
                     context,

@@ -215,7 +215,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                       if (state is ContactUsSuccessState) {
                         showCustomSnackBar(state.message, context,
                             isError: false);
-                        Navigator.pop(context);
+                        Navigator.of(context).pop();
                       } else if (state is ContactUsErrorState) {
                         showCustomSnackBar(state.message, context,
                             isError: true);
@@ -233,7 +233,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                   ),
                   Center(
                     child: TextButton(
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () => Navigator.of(context).pop(),
                       child: Text.rich(
                         TextSpan(
                           children: [

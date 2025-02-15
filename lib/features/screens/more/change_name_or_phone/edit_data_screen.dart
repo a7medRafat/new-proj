@@ -332,7 +332,7 @@ class _EditDataScreenState extends State<EditDataScreen> {
                         child: BlocConsumer<AuthCubit, AuthStates>(
                             listener: (context, state) {
                           if (state is UpdateProfileSuccessState) {
-                            Navigator.pop(context);
+                            Navigator.of(context).pop();
                           } else if (state is UpdateProfileErrorState) {
                             showCustomSnackBar(state.message, context,
                                 isError: true);

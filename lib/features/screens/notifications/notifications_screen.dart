@@ -82,7 +82,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               onConfirm: () {
                                 cubit.deleteNotifications();
                                 if (!mounted) return;
-                                Navigator.pop(context);
+                                Navigator.of(context).pop();
                               },
                             ));
                   },

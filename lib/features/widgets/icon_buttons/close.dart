@@ -8,7 +8,7 @@ class Close extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      onPressed: () => Navigator.pop(context),
+      onPressed: () => Navigator.of(context).pop(),
       icon: SvgPicture.asset(
         'close'.toSvg,
         matchTextDirection: true,

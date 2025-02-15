@@ -230,7 +230,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 } else if (state.isLoaded) {
                   hasUnreadMessages = state.unreadMessages;
                 }
-                return InkWell(
+                return GestureDetector(
                     onTap: () => Navigator.push(
                         context,
                         CupertinoPageRoute(
@@ -245,7 +245,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           listener: (context, state) {
             if (state is GetOrderDetailsErrorState) {
               showCustomSnackBar(state.message, context, isError: true);
-              Navigator.pop(context);
+              Navigator.of(context).pop();
               if (state.statusCode == 401) {
                 Navigator.pushAndRemoveUntil(
                     context,
@@ -419,7 +419,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                             Row(
                               children: [
                                 if ((order.deliveryTypeId == 2 ||
-                                        order.deliveryTypeId == 1) &&
+                                        order.deliveryTypeId == 1 ||
+                                        order.deliveryTypeId == 3) &&
                                     !(order.arrived ?? false) &&
                                     order.car != null)
                                   Expanded(

@@ -8,17 +8,19 @@ class ClosedLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+    return DecoratedBox(
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(30),
           color: ColorsManager.secondaryColor),
-      child: Text(
-        tr('closed'),
-        style: TextStyle(
-            color: ColorsManager.whiteColor,
-            fontSize: Dimensions.FONT_SIZE_DEFAULT,
-            fontWeight: FontWeight.w400),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        child: Text(
+          tr('closed'),
+          style: TextStyle(
+              color: ColorsManager.whiteColor,
+              fontSize: Dimensions.FONT_SIZE_DEFAULT,
+              fontWeight: FontWeight.w400),
+        ),
       ),
     );
   }

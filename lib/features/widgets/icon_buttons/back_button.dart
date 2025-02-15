@@ -8,7 +8,7 @@ class Back extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      onPressed: () => Navigator.pop(context),
+      onPressed: () => Navigator.of(context).pop(),
       icon: SvgPicture.asset(
         'arrow_back'.toSvg,
         matchTextDirection: true,

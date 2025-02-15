@@ -19,56 +19,58 @@ class MenuCategoryBottomSheet extends StatelessWidget {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       child: Container(
-        padding: const EdgeInsetsDirectional.fromSTEB(0.0, 8.0, 0.0, 80),
+        height: MediaQuery.sizeOf(context).height * 5 / 6,
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.vertical(
             top: Radius.circular(16),
           ),
           color: Theme.of(context).cardColor,
         ),
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  const Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Close(),
-                    ],
-                  ),
-                  Text(
-                    tr('menu_categories'),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
-                        fontWeight: FontWeight.w700),
-                  ),
-                ],
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Close(),
+                      ],
+                    ),
+                    Text(
+                      tr('menu_categories'),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                          fontWeight: FontWeight.w700),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            ListView.separated(
-              padding: EdgeInsets.zero,
-              shrinkWrap: true,
-              physics: const ClampingScrollPhysics(),
-              itemCount: menus?.length ?? 0,
-              separatorBuilder: (context, index) => const Divider(),
-              itemBuilder: (context, index) {
-                final menu = menus![index];
-                return MenuListItem(
-                  key: ValueKey(menu.id),
-                  name: menu.name ?? '',
-                  onTab: () {
-                    onTab!(index);
-                    Navigator.pop(context);
-                  },
-                  isSelected: selectedIndex == index,
-                );
-              },
-            ),
-          ],
+              ListView.separated(
+                padding: EdgeInsets.only(bottom: 80),
+                shrinkWrap: true,
+                physics: const ClampingScrollPhysics(),
+                itemCount: menus?.length ?? 0,
+                separatorBuilder: (context, index) => const Divider(),
+                itemBuilder: (context, index) {
+                  final menu = menus![index];
+                  return MenuListItem(
+                    key: ValueKey(menu.id),
+                    name: menu.name ?? '',
+                    onTab: () {
+                      onTab!(index);
+                      Navigator.of(context).pop();
+                    },
+                    isSelected: selectedIndex == index,
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

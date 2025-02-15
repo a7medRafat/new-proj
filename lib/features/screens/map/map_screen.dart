@@ -39,42 +39,8 @@ class _MapScreenState extends State<MapScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      _getLocation();
-    });
+    _getLocation();
   }
-
-  // Future<LatLng?> getSavedLatLng() async {
-  //   try {
-  //     final sharedPreferences = await SharedPreferences.getInstance();
-
-  //     final latitude =
-  //         sharedPreferences.getDouble(AppConstants.userLocationLatitudeKey);
-  //     final longitude =
-  //         sharedPreferences.getDouble(AppConstants.userLocationLongitudeKey);
-
-  //     if (latitude != null && longitude != null) {
-  //       return LatLng(latitude, longitude);
-  //     }
-  //   } catch (e) {
-  //     logger.d('Error retrieving saved LatLng: $e');
-  //   }
-  //   return null;
-  // }
-
-  // Future<void> saveLatLng(LatLng? latLng) async {
-  //   final SharedPreferences sharedPreferences =
-  //       await SharedPreferences.getInstance();
-
-  //   if (latLng != null) {
-  //     await sharedPreferences.setDouble(
-  //         AppConstants.userLocationLatitudeKey, latLng.latitude);
-  //     await sharedPreferences.setDouble(
-  //         AppConstants.userLocationLongitudeKey, latLng.longitude);
-  //   }
-
-  //   logger.d('Location saved: (${latLng?.latitude}, ${latLng?.longitude})');
-  // }
 
   Future<void> _getLocation({LatLng? searchedLocation}) async {
     try {
@@ -86,22 +52,13 @@ class _MapScreenState extends State<MapScreen> {
         _selectedLocation = searchedLocation;
         _handleTap(_selectedLocation!);
       } else {
-        bool isServiceEnable = await Geolocator.isLocationServiceEnabled();
-
-        if (isServiceEnable) {
+        LocationPermission permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.whileInUse ||
+            permission == LocationPermission.always) {
           Position position = await Geolocator.getCurrentPosition();
           _selectedLocation = LatLng(position.latitude, position.longitude);
           _handleTap(_selectedLocation!);
-        } else {
-          LocationPermission permission = await Geolocator.requestPermission();
-
-          if (permission == LocationPermission.whileInUse ||
-              permission == LocationPermission.always) {
-            Position position = await Geolocator.getCurrentPosition();
-            _selectedLocation = LatLng(position.latitude, position.longitude);
-            _handleTap(_selectedLocation!);
-            // }
-          }
+          // }
         }
       }
       if (mounted) {
@@ -187,12 +144,13 @@ class _MapScreenState extends State<MapScreen> {
               ? Stack(
                   children: [
                     GoogleMap(
+                      mapType: MapType.normal,
                       myLocationEnabled: true,
                       myLocationButtonEnabled: false,
                       mapToolbarEnabled: false,
+                      zoomControlsEnabled: false,
                       onCameraIdle: _onCameraIdle,
                       markers: _markers,
-                      zoomControlsEnabled: false,
                       onCameraMove: (CameraPosition p) => _handleTap(p.target),
                       initialCameraPosition: CameraPosition(
                         target: _selectedLocation ??

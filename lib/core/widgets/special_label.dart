@@ -8,18 +8,20 @@ class SpecialLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      // margin: const EdgeInsets.all(10),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: const BoxDecoration(
+    return DecoratedBox(
+      decoration: BoxDecoration(
         color: ColorsManager.primaryTeal,
         borderRadius: BorderRadiusDirectional.only(
             bottomEnd: Radius.circular(8), topStart: Radius.circular(8)),
       ),
-      child: Text(
-        tr('special_offer'),
-        style: Theme.of(context).textTheme.displaySmall?.copyWith(
-            fontSize: Dimensions.FONT_SIZE_SMALL, fontWeight: FontWeight.w400),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        child: Text(
+          tr('special_offer'),
+          style: Theme.of(context).textTheme.displaySmall?.copyWith(
+              fontSize: Dimensions.FONT_SIZE_SMALL,
+              fontWeight: FontWeight.w400),
+        ),
       ),
     );
   }

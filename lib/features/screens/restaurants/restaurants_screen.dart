@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/colors.dart';
@@ -9,13 +8,13 @@ import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/core/widgets/notification_icon.dart';
+import 'package:jai/core/widgets/on_may_way_icon.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/notification/notifications_cubit.dart';
 import 'package:jai/cubit/notification/notifications_states.dart';
 import 'package:jai/cubit/restaurant/restaurant_cubit.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/filter/filter_screen.dart';
-import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_card.dart';
 import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
@@ -123,16 +122,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
             leading: const Back(),
             elevation: 0,
             actions: [
-              if (isOnMyWayActive == true)
-                InkWell(
-                  onTap: () => Navigator.push(
-                    context,
-                    CupertinoPageRoute(
-                      builder: (_) => const YourDestinationScreen(),
-                    ),
-                  ),
-                  child: SvgPicture.asset('route'.toSvg),
-                ),
+              if (isOnMyWayActive == true) OnMayWayIcon(),
               const SizedBox(width: 8),
               BlocBuilder<NotificationsCubit, NotificationsState>(
                 buildWhen: (previous, current) =>
@@ -145,7 +135,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                   } else if (state.isLoaded) {
                     hasUnreadMessages = state.unreadMessages;
                   }
-                  return InkWell(
+                  return GestureDetector(
                       onTap: () => Navigator.push(
                           context,
                           CupertinoPageRoute(

@@ -39,7 +39,7 @@ class ConfirmCancelPopUp extends StatelessWidget {
               Expanded(
                 child: CustomButton(
                   onTap: () {
-                    Navigator.pop(context);
+                    Navigator.of(context).pop();
                     onCancel;
                   },
                   title: tr('cancel'),

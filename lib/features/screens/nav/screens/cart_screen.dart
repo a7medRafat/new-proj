@@ -105,17 +105,6 @@ class _CartScreenState extends State<CartScreen> {
         leading: widget.fromNav ? null : const Back(),
         elevation: 0,
         actions: [
-          // InkWell(
-          //     onTap: () => Navigator.push(
-          //         context,
-          //         CupertinoPageRoute(
-          //             builder: (_) => const YourDestinationScreen())),
-          //     child: SvgPicture.asset('route'.toSvg)),
-          // const SizedBox(width: 8),
-          // InkWell(
-          // onTap: () => Navigator.push(context,
-          //     CupertinoPageRoute(builder: (_) => const MapScreen())),
-          // child: SvgPicture.asset('map'.toSvg)),
           const SizedBox(width: 8),
           BlocBuilder<NotificationsCubit, NotificationsState>(
             buildWhen: (previous, current) =>
@@ -128,7 +117,7 @@ class _CartScreenState extends State<CartScreen> {
               } else if (state.isLoaded) {
                 hasUnreadMessages = state.unreadMessages;
               }
-              return InkWell(
+              return GestureDetector(
                   onTap: () => Navigator.push(
                       context,
                       CupertinoPageRoute(
@@ -270,7 +259,7 @@ class _CartScreenState extends State<CartScreen> {
                                                     'order_together_delete_warning'),
                                                 onConfirm: () {
                                                   cubit.deleteCart();
-                                                  Navigator.pop(context);
+                                                  Navigator.of(context).pop();
                                                 },
                                                 onCancel: () {},
                                               ));

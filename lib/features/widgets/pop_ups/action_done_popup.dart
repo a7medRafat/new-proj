@@ -42,7 +42,7 @@ class ActionDonePopUp extends StatelessWidget {
                     ),
                     const SizedBox(height: 20),
                     CustomButton(
-                      onTap: () => Navigator.pop(context),
+                      onTap: () => Navigator.of(context).pop(),
                       title: tr('okay'),
                     ),
                   ],

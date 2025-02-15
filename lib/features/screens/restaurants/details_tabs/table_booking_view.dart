@@ -371,7 +371,7 @@ class _TableBookingViewState extends State<TableBookingView> {
                 BlocConsumer<ReservationsCubit, ReservationsStates>(
                   listener: (context, state) {
                     if (state is AddReservationSuccessState) {
-                      Navigator.pop(context);
+                      Navigator.of(context).pop();
                       showDialog(
                           context: context,
                           builder: (_) => ActionDonePopUp(

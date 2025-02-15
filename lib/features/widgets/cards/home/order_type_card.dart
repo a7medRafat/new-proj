@@ -25,8 +25,7 @@ class OrderTypeCard extends StatelessWidget {
         children: [
           IconContainer(
             onTap: onTap,
-            height: 64,
-            width: 64,
+            size: 64,
             iconPath: assetPath,
             isGradient: true,
             gradientColors: [

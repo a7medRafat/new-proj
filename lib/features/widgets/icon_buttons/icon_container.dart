@@ -7,18 +7,16 @@ class IconContainer extends StatelessWidget {
       required this.iconPath,
       this.iconColor,
       this.color,
-      this.height,
-      this.width,
       this.onTap,
       this.gradientColors,
+      this.size = 45,
       this.isGradient = false});
   final String iconPath;
   final Color? color;
   final List<Color>? gradientColors;
   final Color? iconColor;
   final bool isGradient;
-  final double? height;
-  final double? width;
+  final double size;
   final Function()? onTap;
 
   @override
@@ -26,8 +24,8 @@ class IconContainer extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        height: height ?? 45,
-        width: width ?? 45,
+        height: size,
+        width: size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: isGradient ? null : color ?? Theme.of(context).cardColor,

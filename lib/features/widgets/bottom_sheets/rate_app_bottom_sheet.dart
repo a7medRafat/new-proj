@@ -113,7 +113,7 @@ class _RateAppBottomSheetState extends State<RateAppBottomSheet> {
               const SizedBox(width: 12),
               Expanded(
                 child: CustomButton(
-                  onTap: () => Navigator.pop(context),
+                  onTap: () => Navigator.of(context).pop(),
                   title: tr('not_now'),
                   color: ColorsManager.scaffoldBackgroundColor,
                   textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(

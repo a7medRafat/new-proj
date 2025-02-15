@@ -309,7 +309,7 @@ class _FilterScreenState extends State<FilterScreen> {
                             const SizedBox(width: 12),
                             Expanded(
                               child: CustomButton(
-                                onTap: () => Navigator.pop(context),
+                                onTap: () => Navigator.of(context).pop(),
                                 title: tr('cancel'),
                                 color: ColorsManager.surface,
                                 textStyle: Theme.of(context)

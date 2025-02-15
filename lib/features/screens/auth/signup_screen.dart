@@ -323,7 +323,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   const SizedBox(height: 8),
                   Center(
                     child: TextButton(
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () => Navigator.of(context).pop(),
                       child: Text.rich(
                         TextSpan(
                           children: [

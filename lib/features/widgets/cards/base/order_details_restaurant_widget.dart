@@ -118,8 +118,7 @@ class _OrderDetailRestaurantWidgetState
         IconContainer(
           onTap: widget.onShare,
           iconPath: 'share'.toSvg,
-          height: 32,
-          width: 32,
+          size: 32,
         ),
       ],
     );

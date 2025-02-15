@@ -103,7 +103,7 @@ class _OTPScreenState extends State<OTPScreen> {
         backgroundColor: Theme.of(context).cardColor,
         elevation: 0,
         leading: IconButton(
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => Navigator.of(context).pop(),
           icon: SvgPicture.asset(
             'arrow_back'.toSvg,
             matchTextDirection: true,
@@ -170,7 +170,7 @@ class _OTPScreenState extends State<OTPScreen> {
                   // return;
                   // }
                   // if (_tries == 4) {
-                  //   Navigator.pop(context);
+                  //   Navigator.of(context).pop();
                   //   return;
                   // }
                   // _tries++;
@@ -207,7 +207,7 @@ class _OTPScreenState extends State<OTPScreen> {
                     showCustomSnackBar(state.message, context, isError: true);
                     _saveCurrentTime();
                     _saveNumber(widget.phone);
-                    Navigator.pop(context);
+                    Navigator.of(context).pop();
                     return;
                   }
                 }

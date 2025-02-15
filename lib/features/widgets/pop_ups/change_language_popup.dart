@@ -32,13 +32,13 @@ class ChangeLanguagePopUp extends StatelessWidget {
           LanguageCard(
             onTap: () {
               if (context.locale.languageCode == 'ar') {
-                Navigator.pop(context);
-                Navigator.pop(context);
+                Navigator.of(context).pop();
+                Navigator.of(context).pop();
                 return;
               }
               context.setLocale(const Locale('ar'));
-              Navigator.pop(context);
-              Navigator.pop(context);
+              Navigator.of(context).pop();
+              Navigator.of(context).pop();
             },
             selected: context.locale.languageCode == 'ar',
             title: 'العربية',
@@ -47,13 +47,13 @@ class ChangeLanguagePopUp extends StatelessWidget {
           LanguageCard(
             onTap: () {
               if (context.locale.languageCode == 'en') {
-                Navigator.pop(context);
-                Navigator.pop(context);
+                Navigator.of(context).pop();
+                Navigator.of(context).pop();
                 return;
               }
               context.setLocale(const Locale('en'));
-              Navigator.pop(context);
-              Navigator.pop(context);
+              Navigator.of(context).pop();
+              Navigator.of(context).pop();
             },
             selected: context.locale.languageCode == 'en',
             title: 'English',
