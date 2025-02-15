@@ -12,6 +12,7 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/core/widgets/notification_icon.dart';
 import 'package:jai/core/widgets/open_location_widget.dart';
+import 'package:jai/cubit/auth/auth_cubit.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
 import 'package:jai/cubit/branches/branches_cubit.dart';
 import 'package:jai/cubit/branches/branches_states.dart' as branches_state;
@@ -681,7 +682,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                             horizontal: 32, vertical: 100),
                                         child: Center(
                                           child: Text(
-                                            tr('no_branches_found'),
+                                            tr('no_branches_found', namedArgs: {
+                                              'client_name':
+                                                  "${AuthCubit.get(context).currentUser?.name?.split(' ').firstOrNull}"
+                                            }),
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .bodyLarge

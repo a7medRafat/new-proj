@@ -125,14 +125,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             tileWidget: StatusCard(
               title: order.deliveryType ?? '',
               textStyle: (order.deliveryTypeId == 2
-                      ? Theme.of(context).textTheme.bodyLarge
+                      ? Theme.of(context).textTheme.headlineMedium
                       : Theme.of(context).textTheme.bodySmall)
                   ?.copyWith(
                       fontSize: Dimensions.FONT_SIZE_SMALL,
                       fontWeight: FontWeight.w400),
               color: (order.deliveryTypeId == 2
                       ? Theme.of(context).textTheme.bodyLarge!.color!
-                      : Theme.of(context).colorScheme.secondary)
+                      : ColorsManager.primaryColor)
                   .withValues(alpha: 0.2),
             ),
             isLast: true,

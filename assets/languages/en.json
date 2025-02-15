@@ -211,7 +211,7 @@
   "sure_logout": "Are you sure you want to log out?",
   "save": "Save",
   "saudi_code": "966+",
-  "no_branches_found": "Welcome to our app!\nWe're excited to have you here, and branches in your area are coming soon! \n ツ",
+  "no_branches_found": "Welcome {client_name}!\nWe're excited to have you here, and branches in your area are coming soon! \n ツ",
   "save_card": "Save card",
   "search_store": "Find a Store",
   "search_text": "Search area, street name",
