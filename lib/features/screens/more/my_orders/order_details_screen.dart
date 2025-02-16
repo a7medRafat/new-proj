@@ -124,16 +124,11 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             title: tr('receive_way'),
             tileWidget: StatusCard(
               title: order.deliveryType ?? '',
-              textStyle: (order.deliveryTypeId == 2
-                      ? Theme.of(context).textTheme.headlineMedium
-                      : Theme.of(context).textTheme.bodySmall)
-                  ?.copyWith(
-                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                      fontWeight: FontWeight.w400),
-              color: (order.deliveryTypeId == 2
-                      ? Theme.of(context).textTheme.bodyLarge!.color!
-                      : ColorsManager.primaryColor)
-                  .withValues(alpha: 0.2),
+              textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontSize: Dimensions.FONT_SIZE_SMALL,
+                  fontWeight: FontWeight.w400,
+                  color: ColorsManager.primaryColor),
+              color: (ColorsManager.primaryColor).withValues(alpha: 0.2),
             ),
             isLast: true,
           ),
@@ -339,16 +334,11 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   title: tr('receive_way'),
                   tileWidget: StatusCard(
                     title: order.deliveryType ?? '',
-                    textStyle: (order.deliveryTypeId == 2
-                            ? Theme.of(context).textTheme.bodyLarge
-                            : Theme.of(context).textTheme.bodySmall)
-                        ?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_SMALL,
-                            fontWeight: FontWeight.w400),
-                    color: (order.deliveryTypeId == 2
-                            ? Theme.of(context).textTheme.bodyLarge!.color!
-                            : Theme.of(context).colorScheme.secondary)
-                        .withValues(alpha: 0.2),
+                    textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w400,
+                        color: ColorsManager.primaryColor),
+                    color: (ColorsManager.primaryColor).withValues(alpha: 0.2),
                   ),
                   isLast: true,
                 ),
