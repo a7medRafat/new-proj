@@ -40,7 +40,8 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   final List<Marker> _myMarker = [];
   late Uint8List _startLocationMarkerIcon;
   late Uint8List _endLocationMarkerIcon;
-  final PageController _pageController = PageController();
+  final PageController _pageController = PageController(viewportFraction: 0.85);
+  int _currentPage = 0;
   final logger = Logger();
   bool _isLoading = false;
   bool _navigationMode = false;
@@ -188,14 +189,11 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   }
 
   Future<void> _addMarker(BranchModel branch) async {
-    // Fetch image bytes using Dio
     Response<List<int>> response = await _dio.get<List<int>>(branch.logo ?? '',
         options: Options(responseType: ResponseType.bytes));
 
-    // Create marker
     final Uint8List markerIcon = Uint8List.fromList(response.data!);
 
-    // final Uint8List resizedMarkerIcon = await _resizeImage(markerIcon);
     final Uint8List circularMarkerIcon =
         await _fetchAndResizeCircularImage(markerIcon);
     final MarkerId markerId = MarkerId(branch.id.toString());
@@ -204,7 +202,6 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       infoWindow: InfoWindow(title: branch.name),
       position: LatLng(double.parse(branch.addressLat ?? '0'),
           double.parse(branch.addressLong ?? '0')),
-      // icon: BitmapDescriptor.fromBytes(markerIcon),
       icon: BitmapDescriptor.bytes(circularMarkerIcon),
       onTap: () async {
         _selectedBranch = null;
@@ -224,40 +221,33 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
   Future<Uint8List> _fetchAndResizeCircularImage(Uint8List imageData) async {
     List<int> resizedImage = await FlutterImageCompress.compressWithList(
       imageData,
-      minWidth: 120, // Width of your marker
-      minHeight: 120, // Height of your marker
-      quality: 100, // Image quality
+      minWidth: 120,
+      minHeight: 120,
+      quality: 100,
     );
 
     return _convertToCircle(Uint8List.fromList(resizedImage));
   }
 
   Future<Uint8List> _convertToCircle(Uint8List imageData) async {
-    // Decode the image and resize it to the target dimensions.
-    // This ensures the image is scaled correctly.
     final ui.Codec codec = await ui.instantiateImageCodec(
       imageData,
-      targetWidth: 60, // desired marker width
-      targetHeight: 60, // desired marker height
+      targetWidth: 60,
+      targetHeight: 60,
     );
     final ui.FrameInfo frame = await codec.getNextFrame();
     final ui.Image image = frame.image;
 
-    final double size = 60.0; // final circular image size
+    final double size = 60.0;
 
-    // Create a canvas to draw the circular image.
     final ui.PictureRecorder recorder = ui.PictureRecorder();
     final Canvas canvas = Canvas(recorder);
     final Paint paint = Paint()..isAntiAlias = true;
 
-    // Define a circular path (an oval with equal width and height).
     final Path circlePath = Path()..addOval(Rect.fromLTWH(0, 0, size, size));
 
-    // Clip the canvas so that drawing is restricted within the circular area.
     canvas.clipPath(circlePath);
 
-    // Draw the image into the canvas. We use drawImageRect to scale the entire image
-    // into the destination rectangle (which is the full canvas size).
     canvas.drawImageRect(
       image,
       Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
@@ -265,11 +255,9 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       paint,
     );
 
-    // End the recording to obtain a new image that contains the circular drawing.
     final ui.Image circularImage =
         await recorder.endRecording().toImage(size.toInt(), size.toInt());
 
-    // Convert the ui.Image to PNG bytes.
     final ByteData? byteData =
         await circularImage.toByteData(format: ui.ImageByteFormat.png);
     return byteData!.buffer.asUint8List();
@@ -328,7 +316,7 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                         ),
                         Marker(
                           markerId: const MarkerId('End'),
-                          position: widget.endLocation, // End point coordinates
+                          position: widget.endLocation,
                           infoWindow: InfoWindow(title: tr('arrival_point')),
                           icon: BitmapDescriptor.bytes(_endLocationMarkerIcon),
                         ),
@@ -415,11 +403,41 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                       ),
                       if (_selectedBranch != null) ...{
                         const SizedBox(height: 24),
-                        BlocProvider<BranchCubit>(
-                          create: (_) => BranchCubit(),
-                          child: RestaurantCard(
-                            fromMap: true,
-                            branch: _selectedBranch!,
+                        SizedBox(
+                          height: 120,
+                          child: PageView.builder(
+                            controller: _pageController,
+                            itemCount: BranchesCubit.get(context)
+                                    .mapBranches
+                                    ?.length ??
+                                0,
+                            onPageChanged: (index) {
+                              setState(() {
+                                _currentPage = index;
+                                _currentLocation = LatLng(
+                                    double.parse(BranchesCubit.get(context)
+                                        .mapBranches![index]
+                                        .addressLat!),
+                                    double.parse(BranchesCubit.get(context)
+                                        .mapBranches![index]
+                                        .addressLong!));
+                                _updateMapCamera(_currentLocation!);
+                              });
+                            },
+                            itemBuilder: (context, index) {
+                              bool isActive = index == _currentPage;
+                              return Transform.scale(
+                                scale: isActive ? 1 : 0.9,
+                                child: BlocProvider(
+                                  create: (_) => BranchCubit(),
+                                  child: RestaurantCard(
+                                    fromMap: true,
+                                    branch: BranchesCubit.get(context)
+                                        .mapBranches![index],
+                                  ),
+                                ),
+                              );
+                            },
                           ),
                         ),
                       }
