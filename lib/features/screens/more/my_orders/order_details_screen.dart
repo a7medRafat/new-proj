@@ -372,64 +372,69 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ),
                   const SizedBox(height: 24),
                   PriceDetailsWidget(order: order),
-                  if ((order.statusId == 1
-                      // || order.statusId == 2
-                      ) &&
-                      !_canceled) ...{
-                    // &&
-                    //                       !_canceled &&
-                    //                       !(order.arrived ?? false)
-                    const SizedBox(height: 48),
-                    BlocConsumer<OrderCubit, OrdersStates>(
-                      listener: (context, state) {
-                        if (state is ConfirmArrivalErrorState) {
-                          showCustomSnackBar(state.message, context);
-                          if (state.statusCode == 401) {
-                            Navigator.pushAndRemoveUntil(
-                                context,
-                                CupertinoPageRoute(
-                                    builder: (_) => const LoginScreen()),
-                                (route) => false);
-                          }
-                        } else if (state is ConfirmArrivalSuccessState) {
-                          order.arrived = true;
-                          ordersCubit.getOrders();
-                          showDialog(
-                              context: context,
-                              builder: (_) => ActionDonePopUp(
-                                  title: tr('arrival_confirmed')));
+                  // if ((order.statusId == 1
+                  //     // || order.statusId == 2
+                  //     ) &&
+                  //     !_canceled) ...{
+                  // &&
+                  //                       !_canceled &&
+                  //                       !(order.arrived ?? false)
+                  const SizedBox(height: 48),
+                  BlocConsumer<OrderCubit, OrdersStates>(
+                    listener: (context, state) {
+                      if (state is ConfirmArrivalErrorState) {
+                        showCustomSnackBar(state.message, context);
+                        if (state.statusCode == 401) {
+                          Navigator.pushAndRemoveUntil(
+                              context,
+                              CupertinoPageRoute(
+                                  builder: (_) => const LoginScreen()),
+                              (route) => false);
                         }
-                      },
-                      builder: (context, state) {
-                        if (state is ConfirmArrivalLoadingState) {
-                          return const AppProgressBar();
-                        }
-                        return Column(
-                          children: [
-                            Row(
-                              children: [
-                                if ((order.deliveryTypeId == 2 ||
-                                        order.deliveryTypeId == 1 ||
-                                        order.deliveryTypeId == 3) &&
-                                    !(order.arrived ?? false) &&
-                                    order.car != null)
-                                  Expanded(
-                                    child: CustomButton(
-                                      onTap: cubit.confirmArrival,
-                                      hasVibration: true,
-                                      title: tr('confirm_arrival'),
-                                      color: Theme.of(context)
-                                          .textTheme
-                                          .headlineMedium
-                                          ?.color,
-                                    ),
+                      } else if (state is ConfirmArrivalSuccessState) {
+                        final orderCubit = OrderCubit.get(context);
+                        orderCubit.order.arrived = true;
+                        _getData();
+                        // order.arrived = true;
+                        // ordersCubit.getOrders();
+                        showDialog(
+                            context: context,
+                            builder: (_) => ActionDonePopUp(
+                                title: tr('arrival_confirmed')));
+                        setState(() {});
+                      }
+                    },
+                    builder: (context, state) {
+                      if (state is ConfirmArrivalLoadingState) {
+                        return const AppProgressBar();
+                      }
+                      return Column(
+                        children: [
+                          Row(
+                            children: [
+                              if ((order.deliveryTypeId == 2 ||
+                                      order.deliveryTypeId == 1 ||
+                                      order.deliveryTypeId == 3) &&
+                                  !(order.arrived ?? false) &&
+                                  order.car != null)
+                                Expanded(
+                                  child: CustomButton(
+                                    onTap: cubit.confirmArrival,
+                                    hasVibration: true,
+                                    title: tr('confirm_arrival'),
+                                    color: Theme.of(context)
+                                        .textTheme
+                                        .headlineMedium
+                                        ?.color,
                                   ),
-                                if ((
-                                        // order.deliveryTypeId == 2 ||
-                                        order.deliveryTypeId == 1) &&
-                                    !(order.arrived ?? false) &&
-                                    order.car != null)
-                                  const SizedBox(width: 10),
+                                ),
+                              if ((
+                                      // order.deliveryTypeId == 2 ||
+                                      order.deliveryTypeId == 1) &&
+                                  !(order.arrived ?? false) &&
+                                  order.car != null)
+                                const SizedBox(width: 10),
+                              if (!_canceled && order.statusId == 1)
                                 Expanded(
                                   child: CustomButton(
                                     onTap: () async {
@@ -458,25 +463,24 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                             fontWeight: FontWeight.w700),
                                   ),
                                 ),
-                              ],
-                            ),
-                            if (order.isRefundable == false) ...{
-                              const SizedBox(height: 12),
-                              Text(
-                                tr('refund_not_available'),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                        fontWeight: FontWeight.w400),
-                              )
-                            }
-                          ],
-                        );
-                      },
-                    ),
-                  },
+                            ],
+                          ),
+                          if (order.isRefundable == false) ...{
+                            const SizedBox(height: 12),
+                            Text(
+                              tr('refund_not_available'),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                      fontWeight: FontWeight.w400),
+                            )
+                          }
+                        ],
+                      );
+                    },
+                  ),
                 },
               ],
             );
