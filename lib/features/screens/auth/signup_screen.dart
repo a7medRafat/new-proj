@@ -170,16 +170,11 @@ class _SignupScreenState extends State<SignupScreen> {
                     controller: _nameController,
                     validator: Validator(
                       rules: [
-                        RequiredRule(
-                            validationMessage: tr('full_name_validation')),
-                        MinLengthRule(2,
-                            validationMessage:
-                                tr('full_name_min_length_validation')),
-                        MaxLengthRule(50,
-                            validationMessage:
-                                tr('full_name_max_length_validation')),
-                        RegexRule(r"^[a-zA-Z ا-يأإآؤءى]+$",
-                            validationMessage: tr('full_name_invalid')),
+                        RegexRule(
+                          r"^[a-zA-Z\u0621-\u064A]{2,}(?:\s+[a-zA-Z\u0621-\u064A]{2,})*$",
+                          validationMessage:
+                              tr('full_name_min_length_validation'),
+                        )
                       ],
                     ).call,
                   ),
