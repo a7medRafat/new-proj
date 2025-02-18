@@ -17,8 +17,8 @@ import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/payment/payment_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/booking_table_view/date_widget.dart';
-import 'package:jai/features/widgets/cards/restaurants/restaurant_details/booking_table_view/table_position_card.dart';
 import 'package:jai/features/widgets/cards/restaurants/restaurant_details/booking_table_view/time_widget.dart';
+import 'package:jai/features/widgets/custom_tab_bar/custom_tab_bar.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/pop_ups/action_done_popup.dart';
@@ -38,6 +38,10 @@ class _TableBookingViewState extends State<TableBookingView> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _autoValidate = false;
   final bool _isLoading = false;
+  final List<String> positionTabs = [
+    tr('inside'),
+    tr('outside'),
+  ];
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
@@ -316,20 +320,17 @@ class _TableBookingViewState extends State<TableBookingView> {
                         ],
                       ),
                       const SizedBox(height: 6),
-                      Row(
-                        children: [
-                          TablePositionCard(
-                            onTap: () => setState(() => _tablePosition = 1),
-                            title: tr('inside'),
-                            selected: _tablePosition == 1,
-                          ),
-                          const SizedBox(width: 8),
-                          TablePositionCard(
-                            onTap: () => setState(() => _tablePosition = 2),
-                            title: tr('outside'),
-                            selected: _tablePosition == 2,
-                          ),
-                        ],
+                      Center(
+                        child: SizedBox(
+                            width: MediaQuery.sizeOf(context).width / 2,
+                            child: CustomTabBar(
+                              onTap: (value) {
+                                _tablePosition = value + 1;
+                                setState(() {});
+                              },
+                              tabs: positionTabs,
+                              tabColor: ColorsManager.primaryColor,
+                            )),
                       ),
                       const SizedBox(height: 12),
                       InputFormField(

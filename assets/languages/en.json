@@ -118,7 +118,7 @@
   "full_name_validation": "Please enter your name",
   "full_name_invalid": "Please enter a valid name with characters only",
   "color_invalid": "Please enter a valid color with characters only",
-  "full_name_min_length_validation": "The name consists of 3 letters or more",
+  "full_name_min_length_validation": "The name consists of 2 letters or more",
   "full_name_max_length_validation": "The name consists of only 50 letters",
   "gallery": "Gallery",
   "gender": "Gender",

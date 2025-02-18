@@ -29,6 +29,7 @@ class TimeWidget extends StatefulWidget {
 
 class _TimeWidgetState extends State<TimeWidget> {
   List<String>? tabs;
+
   int? _tmpShiftId;
   final List<String> _times = [];
   final List<String> _selectedTimes = [];
@@ -153,34 +154,59 @@ class _TimeWidgetState extends State<TimeWidget> {
               const SizedBox(height: 24),
               SizedBox(
                 height: 28,
-                child: ListView(
-                  physics: const BouncingScrollPhysics(),
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  children: _times
-                      .map((time) => TimeCard(
-                            time: time,
-                            isDisabled: widget.disabledTimes?.contains(time) ??
-                                false || _validationOnTime(time),
-                            selected: _selectedTimes.contains(time),
-                            onSelect: (selectedTime) {
-                              if (_selectedTimes.contains(selectedTime)) {
-                                _selectedTimes
-                                    .removeWhere((e) => e == selectedTime);
-                              } else if (_selectedTimes.length == 1) {
-                                //make it if wanted from and two
-                                _selectedTimes.removeAt(0);
-                                _selectedTimes.add(selectedTime);
-                              } else {
-                                _selectedTimes.add(selectedTime);
-                              }
-                              setState(() {});
-                              if (_selectedTimes.isNotEmpty) {
-                                widget.onChanged!(_selectedTimes.first);
-                              }
-                            },
-                          ))
-                      .toList(),
+                child: Builder(
+                  builder: (context) {
+                    final availableTimes = _times
+                        .where((time) =>
+                            !(widget.disabledTimes?.contains(time) ?? false) &&
+                            !_validationOnTime(time))
+                        .toList();
+
+                    if (availableTimes.isEmpty) {
+                      return Center(
+                        child: Text(
+                          tr('no_data'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyLarge
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_LARGE,
+                                  fontWeight: FontWeight.w700),
+                        ),
+                      );
+                    }
+
+                    return ListView(
+                      physics: const BouncingScrollPhysics(),
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      children: availableTimes
+                          .map((time) => TimeCard(
+                                time: time,
+                                isDisabled:
+                                    widget.disabledTimes?.contains(time) ??
+                                        false || _validationOnTime(time),
+                                selected: _selectedTimes.contains(time),
+                                onSelect: (selectedTime) {
+                                  if (_selectedTimes.contains(selectedTime)) {
+                                    _selectedTimes
+                                        .removeWhere((e) => e == selectedTime);
+                                  } else if (_selectedTimes.length == 1) {
+                                    _selectedTimes.removeAt(0);
+                                    _selectedTimes.add(selectedTime);
+                                  } else {
+                                    _selectedTimes.add(selectedTime);
+                                  }
+                                  setState(() {});
+                                  if (_selectedTimes.isNotEmpty) {
+                                    widget.onChanged
+                                        ?.call(_selectedTimes.first);
+                                  }
+                                },
+                              ))
+                          .toList(),
+                    );
+                  },
                 ),
               ),
             ],

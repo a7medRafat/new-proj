@@ -115,7 +115,7 @@
   "full_name_validation": "الرجاء إدخال الاسم",
   "full_name_invalid": "الرجاء إدخال إسم صحيح مكون من حروف فقط",
   "color_invalid": "الرجاء إدخال لون صحيح مكون من حروف فقط",
-  "full_name_min_length_validation": "الإسم يتكون من 3 حروف أو أكثر",
+  "full_name_min_length_validation": "الإسم يتكون من حرفين أو أكثر",
   "full_name_max_length_validation": "الإسم يتكون من 50 حرف فقط",
   "gallery": "المعرض",
   "gender": "النوع",
