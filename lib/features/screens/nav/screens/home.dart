@@ -99,21 +99,22 @@ class _HomeScreenState extends State<HomeScreen> {
       if (searchedLocation != null) {
         _selectedLocation = searchedLocation;
       } else {
-        final permission = await Geolocator.requestPermission();
-
+        LocationPermission permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          _isLoading = false;
+          _showLocationDeniedDialog();
+          setState(() {});
+          return;
+        } else if (permission == LocationPermission.deniedForever) {
+          _isLoading = false;
+          _showLocationSettingsDialog();
+          setState(() {});
+          return;
+        }
         if (permission == LocationPermission.whileInUse ||
             permission == LocationPermission.always) {
           final position = await Geolocator.getCurrentPosition();
           _selectedLocation = LatLng(position.latitude, position.longitude);
-        } else {
-          if (mounted) {
-            showCustomSnackBar(
-              'Location permission is required to proceed.',
-              context,
-              isError: true,
-            );
-          }
-          return;
         }
       }
 
@@ -126,11 +127,6 @@ class _HomeScreenState extends State<HomeScreen> {
           _selectedLocation!.latitude,
           _selectedLocation!.longitude,
         );
-      } else {
-        _location = await Utils.getLocationName(
-          29.9728896,
-          31.2377344,
-        );
       }
 
       if (mounted) {
@@ -142,6 +138,57 @@ class _HomeScreenState extends State<HomeScreen> {
       _isLoading = false;
       if (mounted) setState(() {});
     }
+  }
+
+  void _showLocationSettingsDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(tr("location_access_denied"),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_LARGE,
+                fontWeight: FontWeight.w800)),
+        content: Text(tr("enable_permissions_from_settings"),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_LARGE,
+                fontWeight: FontWeight.w500)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(tr("cancel")),
+          ),
+          TextButton(
+            onPressed: () {
+              Geolocator.openAppSettings();
+              Navigator.pop(context);
+            },
+            child: Text(tr("open_settings")),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showLocationDeniedDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(tr('location_required'),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_LARGE,
+                fontWeight: FontWeight.w800)),
+        content: Text(tr("enable_location_services"),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_LARGE,
+                fontWeight: FontWeight.w500)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(tr("okay")),
+          ),
+        ],
+      ),
+    );
   }
 
   _showSearch() {

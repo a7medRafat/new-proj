@@ -118,6 +118,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
 
   @override
   void dispose() {
+    FocusScope.of(context).unfocus();
     _fromController.dispose();
     _toController.dispose();
     super.dispose();

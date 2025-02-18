@@ -44,7 +44,6 @@ class _MapScreenState extends State<MapScreen> {
 
   Future<void> _getLocation({LatLng? searchedLocation}) async {
     try {
-      // final LatLng? savedLocation = await getSavedLatLng();
       _isLoading = true;
       setState(() {});
 
@@ -53,14 +52,26 @@ class _MapScreenState extends State<MapScreen> {
         _handleTap(_selectedLocation!);
       } else {
         LocationPermission permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          _isLoading = false;
+          _showLocationDeniedDialog();
+          setState(() {});
+          return;
+        } else if (permission == LocationPermission.deniedForever) {
+          _isLoading = false;
+          _showLocationSettingsDialog();
+          setState(() {});
+          return;
+        }
+
         if (permission == LocationPermission.whileInUse ||
             permission == LocationPermission.always) {
           Position position = await Geolocator.getCurrentPosition();
           _selectedLocation = LatLng(position.latitude, position.longitude);
           _handleTap(_selectedLocation!);
-          // }
         }
       }
+
       if (mounted) {
         setState(() {
           _isLoading = false;
@@ -70,6 +81,57 @@ class _MapScreenState extends State<MapScreen> {
       _isLoading = false;
       if (mounted) setState(() {});
     }
+  }
+
+  void _showLocationSettingsDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(tr("location_access_denied"),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_LARGE,
+                fontWeight: FontWeight.w800)),
+        content: Text(tr("enable_permissions_from_settings"),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_LARGE,
+                fontWeight: FontWeight.w500)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(tr("cancel")),
+          ),
+          TextButton(
+            onPressed: () {
+              Geolocator.openAppSettings();
+              Navigator.pop(context);
+            },
+            child: Text(tr("open_settings")),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showLocationDeniedDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(tr('location_required'),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_LARGE,
+                fontWeight: FontWeight.w800)),
+        content: Text(tr("enable_location_services"),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontSize: Dimensions.FONT_SIZE_LARGE,
+                fontWeight: FontWeight.w500)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(tr("okay")),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<Uint8List?> getBytesFromAsset(String path, int width) async {

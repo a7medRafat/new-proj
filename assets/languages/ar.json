@@ -323,5 +323,10 @@
    "order_together_delete_warning": "لا يمكنك طلب وجبة تُطلب معاً فقط.\nهل تريد المتابعة؟",
    "another_cart_item_warning":"لديك سلة أخرى. هل تريد حذفها أم المتابعة؟",
    "menu_categories":"أقسام قائمة الطعام",
-   "are_you_sure_you_want_to_change_phone":"هل أنت متأكد أنك تريد تغيير رقم الهاتف؟"
+   "are_you_sure_you_want_to_change_phone":"هل أنت متأكد أنك تريد تغيير رقم الهاتف؟",
+   "location_required" :"الموقع مطلوب",
+   "enable_location_services": "يرجى تفعيل خدمات الموقع للمتابعة.",
+   "location_access_denied":"تم رفض الوصول إلى الموقع",
+   "enable_permissions_from_settings":"يرجى تفعيل أذونات الموقع من الإعدادات.",
+   "open_settings": "فتح الإعدادات"
 }

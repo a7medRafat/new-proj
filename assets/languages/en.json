@@ -322,5 +322,10 @@
   "order_together_delete_warning": "You cannot order an 'order together' meal only.\nDo you want to proceed?",
   "another_cart_item_warning":"You have another cart. Do you want to delete it or continue?",
   "menu_categories":"Menu Categories",
-  "are_you_sure_you_want_to_change_phone":"Are you sure you want to change your phone number?"
+  "are_you_sure_you_want_to_change_phone":"Are you sure you want to change your phone number?",
+  "location_required" :"Location Required",
+  "enable_location_services": "Please enable location services to continue.",
+  "location_access_denied":"Location Access Denied",
+  "enable_permissions_from_settings":"Please enable location permissions from settings.",
+  "open_settings": "Open Settings"
   }
