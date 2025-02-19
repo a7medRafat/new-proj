@@ -47,6 +47,7 @@ class PaymentScreen extends StatefulWidget {
 }
 
 class _PaymentScreenState extends State<PaymentScreen> {
+  late MFApplePayButton mfApplePayButton;
   String? _savedCardCvv;
   int? _selectedCard;
   late List<CreditCard> _creditCards;
@@ -57,12 +58,17 @@ class _PaymentScreenState extends State<PaymentScreen> {
   bool _isLoading = true;
   // late MFCardPaymentView mfCardView;
   late String sessionId;
-  String environment = MFEnvironment.TEST;
+  String environment = MFEnvironment.LIVE;
   @override
   void initState() {
     super.initState();
     _initiateMyFatoorah();
     _setTimer();
+    mfApplePayButton = MFApplePayButton(
+      applePayStyle: MFApplePayStyle(),
+    );
+    Duration(seconds: 1);
+    applePayPayment();
   }
 
   _initiateMyFatoorah() async {
@@ -197,6 +203,50 @@ class _PaymentScreenState extends State<PaymentScreen> {
     });
   }
 
+  //apple pay
+  void applePayPayment() async {
+    MFExecutePaymentRequest executePaymentRequest =
+        MFExecutePaymentRequest(invoiceValue: widget.total);
+    executePaymentRequest.displayCurrencyIso =
+        MFCurrencyISO.SAUDIARABIA_SAR; // اختيار العملة
+
+    await mfApplePayButton
+        .applePayPayment(
+          executePaymentRequest,
+          context.locale.languageCode == 'en'
+              ? MFLanguage.ENGLISH
+              : MFLanguage.ARABIC,
+          (invoiceId) {
+            debugPrint('Payment Success: Invoice ID: $invoiceId');
+            // قم بتنفيذ الإجراءات اللازمة بعد نجاح الدفع
+            if (widget.isReservation) {
+              widget.submitReservation?.call(invoiceId, 'ApplePay');
+            } else {
+              final OrdersCubit cubit = OrdersCubit.get(context);
+              if (widget.reorder) {
+                cubit.reorder(widget.id!, invoiceId, 'ApplePay');
+              } else {
+                cubit.applyOrder(
+                  skipPayment: false,
+                  invoiceId: invoiceId,
+                  paymentId: 'ApplePay',
+                );
+              }
+            }
+          },
+        )
+        .then((value) => logger.d(value.toString()))
+        .catchError((error) {
+          String errorMessage =
+              error.message ?? 'An error occurred during Apple Pay payment.';
+          showCustomSnackBar(errorMessage, context,
+              isError: true, isToast: true);
+          setState(() {
+            _isLoading = false;
+          });
+        });
+  }
+
   // initiateSession() async {
   //   final cubit = AuthCubit.get(context);
   //   MFInitiateSessionRequest initiateSessionRequest = MFInitiateSessionRequest(
@@ -272,6 +322,22 @@ class _PaymentScreenState extends State<PaymentScreen> {
     });
   }
 
+  Widget applePayView() {
+    return Column(
+      children: [
+        SizedBox(
+          height: 50, // ارتفاع زر Apple Pay
+          child: mfApplePayButton,
+        ),
+        // CustomButton(
+        //   title: tr('pay_with_apple_pay'),
+        //   onTap: applePayPayment,
+        //   hasVibration: true,
+        // )
+      ],
+    );
+  }
+
   Widget embeddedCardView() {
     return Stack(
       children: [
@@ -285,6 +351,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 child: widget.mfCardView,
               ),
             ),
+            applePayView(),
             widget.isReservation
                 ? BlocConsumer<ReservationsCubit, ReservationsStates>(
                     listener: (context, state) async {
