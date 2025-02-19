@@ -416,7 +416,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                       order.deliveryTypeId == 1 ||
                                       order.deliveryTypeId == 3) &&
                                   !(order.arrived ?? false) &&
-                                  order.car != null)
+                                  order.car != null &&
+                                  order.statusId != 5)
                                 Expanded(
                                   child: CustomButton(
                                     onTap: cubit.confirmArrival,
