@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
@@ -47,7 +48,7 @@ class PaymentScreen extends StatefulWidget {
 }
 
 class _PaymentScreenState extends State<PaymentScreen> {
-  late MFApplePayButton mfApplePayButton;
+  MFApplePayButton? mfApplePayButton;
   String? _savedCardCvv;
   int? _selectedCard;
   late List<CreditCard> _creditCards;
@@ -58,17 +59,19 @@ class _PaymentScreenState extends State<PaymentScreen> {
   bool _isLoading = true;
   // late MFCardPaymentView mfCardView;
   late String sessionId;
-  String environment = MFEnvironment.LIVE;
+  String environment = MFEnvironment.TEST;
   @override
   void initState() {
     super.initState();
     _initiateMyFatoorah();
     _setTimer();
-    mfApplePayButton = MFApplePayButton(
-      applePayStyle: MFApplePayStyle(),
-    );
-    Duration(seconds: 1);
-    applePayPayment();
+    if (Platform.isIOS) {
+      mfApplePayButton = MFApplePayButton(
+        applePayStyle: MFApplePayStyle(),
+      );
+      Duration(seconds: 1);
+      applePayPayment();
+    }
   }
 
   _initiateMyFatoorah() async {
@@ -211,7 +214,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         MFCurrencyISO.SAUDIARABIA_SAR; // اختيار العملة
 
     await mfApplePayButton
-        .applePayPayment(
+        ?.applePayPayment(
           executePaymentRequest,
           context.locale.languageCode == 'en'
               ? MFLanguage.ENGLISH
@@ -351,7 +354,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 child: widget.mfCardView,
               ),
             ),
-            applePayView(),
+            if (Platform.isIOS) ...{
+              applePayView(),
+            },
             widget.isReservation
                 ? BlocConsumer<ReservationsCubit, ReservationsStates>(
                     listener: (context, state) async {

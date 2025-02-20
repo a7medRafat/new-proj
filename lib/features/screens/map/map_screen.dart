@@ -47,25 +47,25 @@ class _MapScreenState extends State<MapScreen> {
       _isLoading = true;
       setState(() {});
 
-      if (searchedLocation != null) {
-        _selectedLocation = searchedLocation;
-        _handleTap(_selectedLocation!);
-      } else {
-        LocationPermission permission = await Geolocator.requestPermission();
-        if (permission == LocationPermission.denied) {
-          _isLoading = false;
-          _showLocationDeniedDialog();
-          setState(() {});
-          return;
-        } else if (permission == LocationPermission.deniedForever) {
-          _isLoading = false;
-          _showLocationSettingsDialog();
-          setState(() {});
-          return;
-        }
+      LocationPermission permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        _isLoading = false;
+        _showLocationDeniedDialog();
+        setState(() {});
+        return;
+      } else if (permission == LocationPermission.deniedForever) {
+        _isLoading = false;
+        _showLocationSettingsDialog();
+        setState(() {});
+        return;
+      }
 
-        if (permission == LocationPermission.whileInUse ||
-            permission == LocationPermission.always) {
+      if (permission == LocationPermission.whileInUse ||
+          permission == LocationPermission.always) {
+        if (searchedLocation != null) {
+          _selectedLocation = searchedLocation;
+          _handleTap(_selectedLocation!);
+        } else {
           Position position = await Geolocator.getCurrentPosition();
           _selectedLocation = LatLng(position.latitude, position.longitude);
           _handleTap(_selectedLocation!);
@@ -202,8 +202,11 @@ class _MapScreenState extends State<MapScreen> {
       ),
       body: _isLoading
           ? const AppProgressBar()
-          : _selectedLocation != null
-              ? Stack(
+          : (_selectedLocation == null && !_isLoading)
+              ? OpenLocationWidget(
+                  onClick: _getLocation,
+                )
+              : Stack(
                   children: [
                     GoogleMap(
                       mapType: MapType.normal,
@@ -370,9 +373,6 @@ class _MapScreenState extends State<MapScreen> {
                       ),
                     ),
                   ],
-                )
-              : OpenLocationWidget(
-                  onClick: _getLocation,
                 ),
     );
   }

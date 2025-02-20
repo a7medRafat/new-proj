@@ -23,6 +23,7 @@ dependencies:
   flrx_validator: ^0.6.0
   flutter:
     sdk: flutter
+  flutter_animate: ^4.5.2
   flutter_bloc: ^8.1.3
   flutter_google_maps_webservices: ^1.1.1
   flutter_image_compress: ^2.1.0
