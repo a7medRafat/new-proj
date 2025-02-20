@@ -193,7 +193,6 @@ class _EditDataScreenState extends State<EditDataScreen> {
                     children: [
                       Form(
                         key: _formKey,
-                        autovalidateMode: AutovalidateMode.onUserInteraction,
                         child: Container(
                           width: double.infinity,
                           padding: const EdgeInsets.symmetric(

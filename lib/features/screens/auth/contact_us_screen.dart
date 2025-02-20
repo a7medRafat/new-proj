@@ -63,7 +63,6 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
       backgroundColor: Theme.of(context).colorScheme.secondary,
       body: Form(
         key: _formKey,
-        autovalidateMode: AutovalidateMode.onUserInteraction,
         child: ListView(
           physics: const BouncingScrollPhysics(),
           reverse: true,

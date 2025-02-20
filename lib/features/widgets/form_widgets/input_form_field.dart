@@ -106,7 +106,7 @@ class InputFormField extends StatelessWidget {
                 // textDirection: textDirection,
                 onTap: onTap,
                 controller: controller,
-
+                autovalidateMode: AutovalidateMode.onUserInteraction,
                 enabled: enabled ?? true,
                 obscureText: obscure ?? false,
                 keyboardType: keyboardType,

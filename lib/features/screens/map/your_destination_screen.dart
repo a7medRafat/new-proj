@@ -117,11 +117,13 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
   }
 
   @override
-  void dispose() {
-    if (mounted) {
-      FocusScope.of(context).unfocus();
-    }
+  void deactivate() {
+    FocusScope.of(context).unfocus();
+    super.deactivate();
+  }
 
+  @override
+  void dispose() {
     _fromController.dispose();
     _toController.dispose();
     super.dispose();

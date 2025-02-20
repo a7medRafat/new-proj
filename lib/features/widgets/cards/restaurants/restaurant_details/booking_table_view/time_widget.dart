@@ -32,7 +32,7 @@ class _TimeWidgetState extends State<TimeWidget> {
 
   int? _tmpShiftId;
   final List<String> _times = [];
-  final List<String> _selectedTimes = [];
+  String? _selectedTime;
 
   @override
   void initState() {
@@ -186,22 +186,12 @@ class _TimeWidgetState extends State<TimeWidget> {
                                 isDisabled:
                                     widget.disabledTimes?.contains(time) ??
                                         false || _validationOnTime(time),
-                                selected: _selectedTimes.contains(time),
+                                selected: _selectedTime == time,
                                 onSelect: (selectedTime) {
-                                  if (_selectedTimes.contains(selectedTime)) {
-                                    _selectedTimes
-                                        .removeWhere((e) => e == selectedTime);
-                                  } else if (_selectedTimes.length == 1) {
-                                    _selectedTimes.removeAt(0);
-                                    _selectedTimes.add(selectedTime);
-                                  } else {
-                                    _selectedTimes.add(selectedTime);
-                                  }
+                                  _selectedTime =
+                                      selectedTime; // Always set a valid time
                                   setState(() {});
-                                  if (_selectedTimes.isNotEmpty) {
-                                    widget.onChanged
-                                        ?.call(_selectedTimes.first);
-                                  }
+                                  widget.onChanged?.call(_selectedTime!);
                                 },
                               ))
                           .toList(),

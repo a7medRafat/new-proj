@@ -283,7 +283,7 @@ Future<void> takeAndShareScreenshot(
 class CardView {
   static MFCardViewStyle cardViewStyle() {
     MFCardViewStyle cardViewStyle = MFCardViewStyle();
-    cardViewStyle.cardHeight = 200;
+    cardViewStyle.cardHeight = 240;
     cardViewStyle.hideCardIcons = false;
     cardViewStyle.input?.inputMargin = 5;
     cardViewStyle.label?.fontFamily = MFFontFamily.SansSerif;

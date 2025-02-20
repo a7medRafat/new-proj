@@ -19,8 +19,8 @@ class OnMayWayIcon extends StatelessWidget {
             ),
         child: Image.asset(
           imagePath,
-          width: 70.0,
-          height: 50.0,
+          width: 60.0,
+          height: 35.0,
         )
             .animate(
               delay: 5000.ms,

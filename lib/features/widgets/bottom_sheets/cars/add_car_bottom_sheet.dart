@@ -178,7 +178,6 @@ class _AddCarBottomSheetState extends State<AddCarBottomSheet> {
           if (state is GetColorsSuccessState) {
             return Form(
               key: _formKey,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.vertical(
