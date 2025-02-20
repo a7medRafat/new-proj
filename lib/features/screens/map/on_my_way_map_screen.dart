@@ -56,7 +56,9 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
     super.initState();
     _dio = Dio();
     _getLocation();
-    _selectedBranch = BranchesCubit.get(context).mapBranches?.first;
+    if (BranchesCubit.get(context).mapBranches != null) {
+      _selectedBranch = BranchesCubit.get(context).mapBranches?.first;
+    }
   }
 
   _enableNavigationMode() {
