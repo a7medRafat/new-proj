@@ -50,11 +50,13 @@ class _MapScreenState extends State<MapScreen> {
       LocationPermission permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
         _isLoading = false;
+        _selectedLocation = null;
         _showLocationDeniedDialog();
         setState(() {});
         return;
       } else if (permission == LocationPermission.deniedForever) {
         _isLoading = false;
+        _selectedLocation = null;
         _showLocationSettingsDialog();
         setState(() {});
         return;
