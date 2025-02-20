@@ -75,7 +75,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   _initiateMyFatoorah() async {
-    await MFSDK.init(myFatoorahApiToken, MFCountry.SAUDIARABIA, environment);
+    await MFSDK.init(
+        environment == MFEnvironment.TEST
+            ? myFatoorahApiTestToken
+            : myFatoorahApiLiveToken,
+        MFCountry.SAUDIARABIA,
+        environment);
 
     await initiateSession();
   }
