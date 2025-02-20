@@ -106,7 +106,7 @@ class _FavoriteDestinationsScreenState
   }
 
   _getData() {
-    favoriteLocationsCubit.get(context).getFavLocations();
+    FavoriteLocationsCubit.get(context).getFavLocations();
   }
 
   @override
@@ -174,7 +174,7 @@ class _FavoriteDestinationsScreenState
         leading: const Back(),
         elevation: 0,
       ),
-      body: BlocConsumer<favoriteLocationsCubit, FavoriteLocationsStates>(
+      body: BlocConsumer<FavoriteLocationsCubit, FavoriteLocationsStates>(
         listener: (context, state) {
           if (state is GetFavLocationErrorState) {
             showCustomSnackBar(state.message, context, isError: true);
@@ -187,8 +187,8 @@ class _FavoriteDestinationsScreenState
           }
         },
         builder: (context, state) {
-          final favoriteLocationsCubit cubit =
-              favoriteLocationsCubit.get(context);
+          final FavoriteLocationsCubit cubit =
+              FavoriteLocationsCubit.get(context);
           if (state is GetFavLocationLoadingState || _isLoading) {
             return const AppProgressBar();
           }
@@ -428,10 +428,10 @@ class _FavoriteDestinationsScreenState
                                               assetPath: 'location_icon'.toSvg,
                                               canFav: true,
                                               onDeleteLocation: () async {
-                                                final favoriteLocationsCubit
+                                                final FavoriteLocationsCubit
                                                     cubit =
-                                                    favoriteLocationsCubit
-                                                        .get(context);
+                                                    FavoriteLocationsCubit.get(
+                                                        context);
 
                                                 cubit.deleteFavLocation(
                                                     favLocation.id!);

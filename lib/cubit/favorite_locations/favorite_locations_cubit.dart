@@ -10,12 +10,12 @@ import 'favorite_locations_states.dart';
 
 export 'package:flutter_bloc/flutter_bloc.dart';
 
-class favoriteLocationsCubit extends Cubit<FavoriteLocationsStates> {
-  favoriteLocationsCubit() : super(favoriteLocationsInitState());
+class FavoriteLocationsCubit extends Cubit<FavoriteLocationsStates> {
+  FavoriteLocationsCubit() : super(favoriteLocationsInitState());
 
   final _api = DioHelper.instance;
   final logger = Logger();
-  static favoriteLocationsCubit get(context) => BlocProvider.of(context);
+  static FavoriteLocationsCubit get(context) => BlocProvider.of(context);
 
   List<FavoriteLocationModel>? favoriteLocations;
 

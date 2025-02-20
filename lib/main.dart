@@ -45,8 +45,8 @@ void main() async {
             create: (BuildContext context) => BranchesCubit()),
         BlocProvider<MealsCubit>(
             create: (BuildContext context) => MealsCubit()),
-        BlocProvider<favoriteLocationsCubit>(
-            create: (BuildContext context) => favoriteLocationsCubit()),
+        BlocProvider<FavoriteLocationsCubit>(
+            create: (BuildContext context) => FavoriteLocationsCubit()),
         BlocProvider<CartCubit>(create: (BuildContext context) => CartCubit()),
         BlocProvider<OrdersCubit>(
             create: (BuildContext context) => OrdersCubit()),
@@ -73,7 +73,9 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    NotificationHelper(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      NotificationHelper(context);
+    });
   }
 
   // This widget is the root of your application.

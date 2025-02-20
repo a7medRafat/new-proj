@@ -42,14 +42,14 @@ class _AddfavoriteLocationBottomSheetState
     _formKey.currentState?.save();
     FocusScope.of(context).unfocus();
 
-    final favoriteLocationsCubit cubit = favoriteLocationsCubit.get(context);
+    final FavoriteLocationsCubit cubit = FavoriteLocationsCubit.get(context);
 
     cubit.addFavLocation(_locationNameController.text, widget.lat, widget.long);
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<favoriteLocationsCubit, FavoriteLocationsStates>(
+    return BlocConsumer<FavoriteLocationsCubit, FavoriteLocationsStates>(
       listener: (context, state) {
         if (state is AddFavLocationErrorState) {
           if (state.statusCode == 200) {

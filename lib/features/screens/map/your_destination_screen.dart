@@ -58,7 +58,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
         searchedLocation: context.read<LocationCubit>().selectedLocation,
         isStart: true);
 
-    favoriteLocationsCubit.get(context).getFavLocations();
+    FavoriteLocationsCubit.get(context).getFavLocations();
   }
 
   _submit() {
@@ -176,7 +176,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
           }
         },
         builder: (context, state) {
-          return BlocConsumer<favoriteLocationsCubit, FavoriteLocationsStates>(
+          return BlocConsumer<FavoriteLocationsCubit, FavoriteLocationsStates>(
             listener: (context, state) {
               if (state is GetFavLocationErrorState) {
                 showCustomSnackBar(state.message, context, isError: true);
@@ -189,8 +189,8 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
               }
             },
             builder: (context, state) {
-              final favoriteLocationsCubit cubit =
-                  favoriteLocationsCubit.get(context);
+              final FavoriteLocationsCubit cubit =
+                  FavoriteLocationsCubit.get(context);
               if (state is GetFavLocationLoadingState || _isLoading) {
                 return const AppProgressBar();
               }
@@ -649,9 +649,9 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                                                       canFav: true,
                                                       onDeleteLocation:
                                                           () async {
-                                                        final favoriteLocationsCubit
+                                                        final FavoriteLocationsCubit
                                                             cubit =
-                                                            favoriteLocationsCubit
+                                                            FavoriteLocationsCubit
                                                                 .get(context);
 
                                                         cubit.deleteFavLocation(
