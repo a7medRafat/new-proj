@@ -389,13 +389,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       if (state is AddReservationLoadingState) {
                         return const AppProgressBar();
                       }
-                      return _isLoading
-                          ? const AppProgressBar() // عرض اللودينج إذا كان `_isLoading = true`
-                          : CustomButton(
-                              onTap: _submit,
-                              hasVibration: true,
-                              title: tr('confirm_pay'),
-                            );
+                      return CustomButton(
+                        onTap: _submit,
+                        hasVibration: true,
+                        title: tr('confirm_pay'),
+                      );
                     },
                   )
                 : BlocConsumer<OrdersCubit, OrdersStates>(

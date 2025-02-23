@@ -170,7 +170,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     validator: Validator(
                       rules: [
                         RegexRule(
-                          r"^[a-zA-Z\u0621-\u064A]{2,}(?:\s+[a-zA-Z\u0621-\u064A]{2,})*$",
+                          r"^\s*[a-zA-Z\u0621-\u064A]{2,}(?:\s+[a-zA-Z\u0621-\u064A]{2,})*\s*$",
                           validationMessage:
                               tr('full_name_min_length_validation'),
                         )
