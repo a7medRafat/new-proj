@@ -151,11 +151,16 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                     // suffixIcon: SvgPicture.asset('user'.toSvg),
                     validator: Validator(
                       rules: [
-                        RegexRule(
-                          r"^[a-zA-Z\u0621-\u064A]{2,}(?:\s+[a-zA-Z\u0621-\u064A]{2,})*$",
-                          validationMessage:
-                              tr('full_name_min_length_validation'),
-                        )
+                        MinLengthRule(2,
+                            validationMessage:
+                                tr('full_name_min_length_validation')),
+
+                        // RegexRule(
+                        //   r"^[a-zA-Z\u0621-\u064A]",
+                        //   validationMessage:
+                        //       tr('full_name_min_length_validation'),
+
+                        // )
                       ],
                     ).call,
                   ),
@@ -172,9 +177,9 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                       rules: [
                         RequiredRule(
                             validationMessage: tr('subject_validation')),
-                        MinLengthRule(3,
-                            validationMessage:
-                                tr('subject_min_length_validation')),
+                        // MinLengthRule(3,
+                        //     validationMessage:
+                        //         tr('subject_min_length_validation')),
                         MaxLengthRule(50,
                             validationMessage:
                                 tr('subject_max_length_validation')),
@@ -196,9 +201,9 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                       rules: [
                         RequiredRule(
                             validationMessage: tr('problem_validation')),
-                        MinLengthRule(20,
-                            validationMessage:
-                                tr('problem_min_length_validation')),
+                        // MinLengthRule(20,
+                        //     validationMessage:
+                        //         tr('problem_min_length_validation')),
                       ],
                     ).call,
                   ),
