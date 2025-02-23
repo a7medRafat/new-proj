@@ -375,12 +375,12 @@ class _CartScreenState extends State<CartScreen> {
                                               color: ColorsManager.primaryTeal),
                                     ),
                                   ),
-                            validator: Validator(
-                              rules: [
-                                RequiredRule(
-                                    validationMessage: tr('coupon_validation')),
-                              ],
-                            ).call,
+                            validator: (value) {
+                              if (state.isCouponError) {
+                                return tr('coupon_validation');
+                              }
+                              return null;
+                            },
                           ),
                           if (state.isCouponError) ...{
                             Row(
