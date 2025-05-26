@@ -1,0 +1,2 @@
+D:/android/project/kabret/Jai_App/android/app/.cxx/RelWithDebInfo/52v2w2qx/arm64-v8a/CMakeFiles/edit_cache.dir
+D:/android/project/kabret/Jai_App/android/app/.cxx/RelWithDebInfo/52v2w2qx/arm64-v8a/CMakeFiles/rebuild_cache.dir
