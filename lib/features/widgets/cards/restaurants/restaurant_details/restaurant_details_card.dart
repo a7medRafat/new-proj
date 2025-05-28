@@ -1,5 +1,4 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jai/core/utils/dimensions.dart';
@@ -46,7 +45,7 @@ class _RestaurantDetailsCardState extends State<RestaurantDetailsCard> {
                   ),
                 ),
               ),
-              placeholder: (context, url) => const CupertinoActivityIndicator(),
+              placeholder: (context, url) => const CircularProgressIndicator(),
               errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
             Flexible(

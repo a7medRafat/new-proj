@@ -1345,10 +1345,10 @@ packages:
     dependency: "direct main"
     description:
       name: myfatoorah_flutter
-      sha256: "8aef676103c7cae2b8b644a624395cc31fa16eb7c044f0d106144adc60bc5983"
+      sha256: d93ce58f617cd354c164622bf96bc5b7879dc1b430c7be6253e47c35b43e44f4
       url: "https://pub.dev"
     source: hosted
-    version: "3.1.5"
+    version: "3.2.2"
   nested:
     dependency: transitive
     description:
