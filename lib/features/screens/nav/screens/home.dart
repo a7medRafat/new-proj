@@ -113,7 +113,9 @@ class _HomeScreenState extends State<HomeScreen> {
         }
         if (permission == LocationPermission.whileInUse ||
             permission == LocationPermission.always) {
-          final position = await Geolocator.getCurrentPosition();
+          final position = await Geolocator.getCurrentPosition(
+              locationSettings:
+                  const LocationSettings(accuracy: LocationAccuracy.high));
           _selectedLocation = LatLng(position.latitude, position.longitude);
         }
       }

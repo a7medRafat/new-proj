@@ -96,7 +96,9 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
       if (permission == LocationPermission.whileInUse ||
           permission == LocationPermission.always) {
         Position position = await Geolocator.getCurrentPosition(
-            desiredAccuracy: LocationAccuracy.high);
+          locationSettings:
+              const LocationSettings(accuracy: LocationAccuracy.high),
+        );
         _currentLocation = LatLng(position.latitude, position.longitude);
         _startLocationMarkerIcon =
             (await getBytesFromAsset('start_location'.toPng, 24))!;

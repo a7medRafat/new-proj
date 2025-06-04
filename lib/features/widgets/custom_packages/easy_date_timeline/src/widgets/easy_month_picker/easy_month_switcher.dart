@@ -54,7 +54,6 @@ class _EasyMonthSwitcherState extends State<EasyMonthSwitcher> {
     _currentMonth = widget.value != null ? ((widget.value!.vale - 1)) : 0;
   }
 
-  bool get _isLastMonth => _currentMonth == _yearMonths.length - 1;
   bool get _isFirstMonth => _currentMonth == DateTime.now().month - 1;
 
   @override

@@ -41,9 +41,11 @@ class ReceiveTypeSelector extends StatelessWidget {
           children: [
             SvgPicture.asset(
               assetPath,
-              color: selected
-                  ? Theme.of(context).cardColor
-                  : ColorsManager.primaryTeal,
+              colorFilter: ColorFilter.mode(
+                  selected
+                      ? Theme.of(context).cardColor
+                      : ColorsManager.primaryTeal,
+                  BlendMode.srcIn),
             ),
             const SizedBox(height: 12),
             Text(

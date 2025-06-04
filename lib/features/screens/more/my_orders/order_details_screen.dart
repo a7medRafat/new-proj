@@ -251,7 +251,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           },
           builder: (context, state) {
             final cubit = OrderCubit.get(context);
-            final ordersCubit = OrdersCubit.get(context);
             final order = cubit.order;
 
             if (order.branch == null) {

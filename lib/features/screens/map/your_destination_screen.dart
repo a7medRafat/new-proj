@@ -89,7 +89,9 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
         if (permission == LocationPermission.whileInUse ||
             permission == LocationPermission.always) {
           Position position = await Geolocator.getCurrentPosition(
-              desiredAccuracy: LocationAccuracy.high);
+            locationSettings:
+                const LocationSettings(accuracy: LocationAccuracy.high),
+          );
           if (isStart) {
             _startLocation = LatLng(position.latitude, position.longitude);
           } else {

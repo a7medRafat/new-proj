@@ -79,9 +79,6 @@ class NotificationHelper {
         sound: true,
       );
 
-      void onDidReceiveLocalNotification(
-          int? id, String? title, String? body, String? payload) async {}
-
       // Init Local Notifications Settings.
       var initializationSettingsAndroid =
           const AndroidInitializationSettings('app_icon');

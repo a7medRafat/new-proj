@@ -39,7 +39,7 @@ class CreditCard extends StatelessWidget {
             Expanded(
               child: InkWell(
                 onTap: () async {
-                  if (await Vibration.hasVibrator() ?? false) {
+                  if (await Vibration.hasVibrator()) {
                     Vibration.vibrate(duration: 100);
                   }
                   onDelete(index);

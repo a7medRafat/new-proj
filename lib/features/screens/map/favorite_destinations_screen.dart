@@ -77,7 +77,9 @@ class _FavoriteDestinationsScreenState
         if (permission == LocationPermission.whileInUse ||
             permission == LocationPermission.always) {
           Position position = await Geolocator.getCurrentPosition(
-              desiredAccuracy: LocationAccuracy.high);
+            locationSettings:
+                const LocationSettings(accuracy: LocationAccuracy.high),
+          );
           _startLocation = LatLng(position.latitude, position.longitude);
         }
 
@@ -388,7 +390,10 @@ class _FavoriteDestinationsScreenState
                                     onTap: () async {
                                       final position =
                                           await Geolocator.getCurrentPosition(
-                                        desiredAccuracy: LocationAccuracy.high,
+                                        locationSettings:
+                                            const LocationSettings(
+                                                accuracy:
+                                                    LocationAccuracy.high),
                                       );
                                       await updateLocation(LatLng(
                                           position.latitude,

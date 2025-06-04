@@ -36,7 +36,6 @@ class CartMealCard extends StatefulWidget {
 class _CartMealCardState extends State<CartMealCard>
     with SingleTickerProviderStateMixin {
   num _quantity = 1;
-  Timer? _debounce;
   late SlidableController _slidableController;
   _updateItem() async {
     CartCubit cubit = context.read<CartCubit>();
@@ -204,7 +203,9 @@ class _CartMealCardState extends State<CartMealCard>
                                 },
                                 icon: SvgPicture.asset(
                                   'minus'.toSvg,
-                                  color: ColorsManager.primaryTeal,
+                                  colorFilter: const ColorFilter.mode(
+                                      ColorsManager.primaryTeal,
+                                      BlendMode.srcIn),
                                 ),
                               ),
                             ],
