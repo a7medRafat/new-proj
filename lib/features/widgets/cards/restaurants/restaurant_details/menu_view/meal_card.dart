@@ -12,9 +12,10 @@ import 'package:jai/features/widgets/bottom_sheets/add_meal_to_cart_bottom_sheet
 import 'package:jai/features/widgets/icon_buttons/icon_container.dart';
 import 'package:jai/models/meal_model.dart';
 
-class MealCard extends StatelessWidget {
-  const MealCard({required super.key, this.onTap, required this.meal});
 
+class MealCard extends StatelessWidget {
+  const MealCard({required super.key, this.onTap, required this.meal,required this.checked});
+ final int checked;
   final MealModel meal;
   final VoidCallback? onTap;
 
@@ -29,132 +30,123 @@ class MealCard extends StatelessWidget {
           isScrollControlled: true,
           useSafeArea: true,
           builder: (builder) => BlocProvider<MealCubit>.value(
-              value: mealCubit,
-              child: AddMealToCartBottomSheet(
-                fromCart: false,
-                onUpdate: (_) {},
-                meal: meal,
-              )),
-        );
-      },
-      child: Stack(
-        alignment: AlignmentDirectional.centerStart,
-        children: [
-          Container(
-            margin: EdgeInsetsDirectional.fromSTEB(32, 0, 0, 0),
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              color: Theme.of(context).cardColor,
-              boxShadow: [
-                BoxShadow(
-                  color: Theme.of(context).shadowColor.withValues(alpha: 0.02),
-                  offset: const Offset(0, 0),
-                  blurRadius: 4,
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                const SizedBox(width: 68),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        meal.name ?? '',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_SMALL,
-                            fontWeight: FontWeight.w400),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SvgPicture.asset('clock'.toSvg),
-                          const SizedBox(width: 4),
-                          Text(
-                            Utils.getProcessingTimeText(
-                                meal.processingTime, context),
-                            style: Theme.of(context)
-                                .textTheme
-                                .displayMedium
-                                ?.copyWith(
-                                    fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                    fontWeight: FontWeight.w400),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Text(
-                            '${meal.price} ${tr('rs')}',
-                            style: (meal.offerPrice ?? 0) > 0
-                                ? Theme.of(context)
-                                    .textTheme
-                                    .displayMedium
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_SMALL,
-                                        fontWeight: FontWeight.w700,
-                                        decoration: TextDecoration.lineThrough)
-                                : Theme.of(context)
-                                    .textTheme
-                                    .displayMedium
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_SMALL,
-                                        fontWeight: FontWeight.w700),
-                          ),
-                          if ((meal.offerPrice ?? 0) > 0) ...{
-                            const SizedBox(width: 4),
-                            Text(
-                              '${meal.offerPrice} ${tr('rs')}',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelMedium
-                                  ?.copyWith(
-                                      fontSize: Dimensions.FONT_SIZE_SMALL,
-                                      fontWeight: FontWeight.w700),
-                            ),
-                          }
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                IconContainer(
-                  size: 22,
-                  iconPath: 'plus'.toSvg,
-                ),
-                const SizedBox(width: 8),
-              ],
+            value: mealCubit,
+            child: AddMealToCartBottomSheet(
+              checkCart: checked,
+              fromCart: false,
+              onUpdate: (_) {},
+              meal: meal,
             ),
           ),
-          CachedNetworkImage(
-            imageUrl: meal.imagePath ?? '',
-            width: 90.w,
-            height: 90.h,
-            fit: BoxFit.cover,
-            imageBuilder: (context, imageProvider) => CircleAvatar(
-              radius: 56,
-              backgroundColor: ColorsManager.scaffoldBackgroundColor,
-              child: Container(
-                margin: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  image: DecorationImage(
-                    image: imageProvider,
-                    fit: BoxFit.cover,
+        );
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: Theme.of(context).cardColor,
+          boxShadow: [
+            BoxShadow(
+              color: Theme.of(context).shadowColor.withOpacity(0.02),
+              offset: const Offset(0, 0),
+              blurRadius: 4,
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            // صورة الوجبة
+            CachedNetworkImage(
+              imageUrl: meal.imagePath ?? '',
+              width: 70,
+              height: 70,
+              fit: BoxFit.cover,
+              imageBuilder: (context, imageProvider) => CircleAvatar(
+                radius: 40,
+                backgroundColor: ColorsManager.scaffoldBackgroundColor,
+                child: Container(
+                  margin: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                      image: imageProvider,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
               ),
+              placeholder: (context, url) => const CupertinoActivityIndicator(),
+              errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
-            placeholder: (context, url) => const CupertinoActivityIndicator(),
-            errorWidget: (context, url, error) => const Icon(Icons.error),
-          ),
-        ],
+
+            const SizedBox(width: 12),
+
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    meal.name ?? '',
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          fontSize: Dimensions.FONT_SIZE_SMALL,
+                          fontWeight: FontWeight.w400,
+                        ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                   SizedBox(height: 4.h),
+                  Row(
+                    children: [
+                      SvgPicture.asset('clock'.toSvg),
+                       SizedBox(width: 4.w),
+                      Text(
+                        Utils.getProcessingTimeText(
+                            meal.processingTime, context),
+                        style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                              fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                              fontWeight: FontWeight.w400,
+                            ),
+                      ),
+                    ],
+                  ),
+                   SizedBox(height: 4.h),
+                  Row(
+                    children: [
+                      Text(
+                        '${meal.price} ${tr('rs')}',
+                        style: (meal.offerPrice ?? 0) > 0
+                            ? Theme.of(context).textTheme.displayMedium?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_SMALL,
+                                  fontWeight: FontWeight.w700,
+                                  decoration: TextDecoration.lineThrough,
+                                )
+                            : Theme.of(context).textTheme.displayMedium?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_SMALL,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                      ),
+                      if ((meal.offerPrice ?? 0) > 0) ...{
+                        const SizedBox(width: 4),
+                        Text(
+                          '${meal.offerPrice} ${tr('rs')}',
+                          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                                fontSize: Dimensions.FONT_SIZE_SMALL,
+                                fontWeight: FontWeight.w700,
+                              ),
+                        ),
+                      }
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            IconContainer(
+              size: 22,
+              iconPath: 'plus'.toSvg,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -59,10 +59,10 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyC1l-HT48jvuQ_2XMM4mTXvw6cPO5V9Y3U',
-    appId: '1:975855405654:ios:b8e52c2a8af08945efc9f7',
+    appId: '1:975855405654:ios:b62d5f1bafca30e9efc9f7',
     messagingSenderId: '975855405654',
     projectId: 'jai-app-c0d84',
-    storageBucket: 'jai-app-c0d84.appspot.com',
-    iosBundleId: 'com.kabret.jai',
+    storageBucket: 'jai-app-c0d84.firebasestorage.app',
+    iosBundleId: 'com.kabret.jai.client',
   );
 }

@@ -135,6 +135,7 @@ class AuthCubit extends Cubit<AuthStates> {
       final data = value.data;
 
       if (value.statusCode == 200 && data['status']) {
+        await UserModel.saveIsGuestMode(false);
         currentUser =
             UserModel.fromJson(data['client'], token: data[AppConstants.TOKEN]);
         emit(VerifyOtpSuccessState());
@@ -424,5 +425,45 @@ class AuthCubit extends Cubit<AuthStates> {
       logger.e('error:$e message :$s');
       emit(DeleteAccountErrorState(e.toString()));
     });
+  }
+
+  Future<void> loginGuestFlow() async {
+    emit(LoginLoadingState());
+    try {
+      // Step 1: call login (OTP request)
+      await _api.postData(
+        ApiNames.login,
+        body: {
+          'phone': '966400040004',
+          'is_registration': false,
+        },
+      );
+
+      // Step 2: directly verify (OTP)
+      final verifyResponse = await _api.postData(
+        ApiNames.verifyOTP,
+        body: {
+          'otp': '0000', // أو otp اللي الباك يقبله كـ Guest
+          'phone': '966400040004',
+          'fcm_token': await getFCMToken(),
+        },
+      );
+
+      final data = verifyResponse.data;
+      if (verifyResponse.statusCode == 200 && data['status']) {
+        await UserModel.saveIsGuestMode(true);
+        currentUser = UserModel.fromJson(
+          data['client'],
+          token: data[AppConstants.TOKEN],
+        );
+
+        emit(GetProfileSuccessState(userModel: currentUser));
+      } else {
+        emit(LoginErrorState(data['message'] ?? tr('server_error')));
+      }
+    } catch (e, s) {
+      logger.e('Guest login error: $e', error: e, stackTrace: s);
+      emit(LoginErrorState(e.toString()));
+    }
   }
 }

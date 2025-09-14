@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flrx_validator/flrx_validator.dart';
@@ -24,20 +26,35 @@ import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
 import 'package:jai/features/widgets/icon_buttons/close.dart';
 import 'package:jai/features/widgets/pop_ups/confirm_cancel_popup.dart';
 import 'package:jai/models/add_meal_to_cart_params.dart';
+import 'package:jai/models/cart_details_model.dart';
 import 'package:jai/models/extra_model.dart';
 import 'package:jai/models/meal_model.dart';
 import 'package:jai/models/meal_size_model.dart';
 import 'package:quiver/strings.dart';
 
 class AddMealToCartBottomSheet extends StatefulWidget {
-  const AddMealToCartBottomSheet(
-      {super.key,
-      required this.meal,
-      required this.onUpdate,
-      required this.fromCart});
+  const AddMealToCartBottomSheet({
+    super.key,
+    this.count = 1,
+    this.selectedSize =0,
+    this.selectedExtraId = const [],
+    this.cartDetails,
+    this.selectedOrderTogethers = const [],
+    required this.checkCart,
+    required this.meal,
+    required this.onUpdate,
+    required this.fromCart,
+  });
+
   final MealModel? meal;
+  final CartDetails? cartDetails;
+  final int selectedSize;
   final Function(num) onUpdate;
   final bool fromCart;
+  final int count;
+  final List<ExtraModel> selectedExtraId;
+  final List<AddMealToCartParams> selectedOrderTogethers;
+  final int checkCart;
 
   @override
   State<AddMealToCartBottomSheet> createState() =>
@@ -51,25 +68,55 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
   MealSizeModel? _selectedSize;
   final TextEditingController _notesController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  num _quantity = 1;
-  final List<ExtraModel> _selectedExtras = [];
+
+  late num _quantity;
+  late num _selectedSizeId;
+
+  late Set<String> _selectedExtraNames = <String>{};
+
   final List<AddMealToCartParams> _selectedOrderTogetherMeals = [];
   MealModel? _meal;
-  _submit() async {
-    if (_formKey.currentState?.validate() == false) {
-      return;
+
+  // ---------- Helpers ----------
+  String _safeName(String? s) => (s ?? '').trim();
+
+  String? _nameById(int id) {
+    final list = _meal?.extras ?? const <ExtraModel>[];
+    for (final e in list) {
+      if (e.id == id) return _safeName(e.name);
     }
+    return null;
+  }
+
+  // ---------- Submit / Price ----------
+  _submit() async {
+    if (_formKey.currentState?.validate() == false) return;
 
     _formKey.currentState?.save();
-    CartCubit cubit = CartCubit.get(context);
+    final cubit = CartCubit.get(context);
 
-    List<AddMealToCartParams> extrasData = [];
+    // في الإرسال: بنحوّل الأسماء المختارة إلى IDs الخاصة بإضافات الوجبة
+    final extrasList = _meal?.extras ?? const <ExtraModel>[];
+    final selectedExtras = extrasList
+        .where((e) => _selectedExtraNames.contains(_safeName(e.name)))
+        .toList();
 
-    for (final extra in _selectedExtras) {
-      extrasData.add(AddMealToCartParams(id: extra.id, quantity: _quantity));
-    }
+    final List<AddMealToCartParams> extrasData = selectedExtras
+        .where((e) => e.id != null)
+        .map((e) => AddMealToCartParams(id: e.id!, quantity: _quantity))
+        .toList();
 
-    cubit.addToCart(
+    (widget.checkCart == 0)
+        ? cubit.addToCart(
+      branchId: widget.meal?.branchId ?? 0,
+      mealId: widget.meal?.id ?? 0,
+      quantity: _quantity,
+      notes: _notesController.text,
+      sizeId: _selectedSize?.id,
+      extras: extrasData,
+      orderTogethers: _selectedOrderTogetherMeals,
+    )
+        : cubit.updateCart(
       branchId: widget.meal?.branchId ?? 0,
       mealId: widget.meal?.id ?? 0,
       quantity: _quantity,
@@ -80,39 +127,21 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
     );
   }
 
-  @override
-  void initState() {
-    super.initState();
-    _favorite = widget.meal?.favorite ?? false;
-    _getData();
-  }
-
-  _getData() async {
-    MealCubit cubit = MealCubit.get(context);
-    _meal = widget.meal;
-    _favorite = widget.meal?.favorite ?? false;
-    _selectedSize = widget.meal?.sizes?.firstOrNull;
-    cubit.getOrderTogetherMeals(
-      branchId: widget.meal?.branchId ?? 0,
-      mealCategoryId: widget.meal?.mealCategoryId ?? 0,
-    );
-    // Future.wait({
-
-    //   cubit.getMealDetails(mealId: widget.mealId),
-    // });
-  }
-
-  _calculatePrice(MealModel? meal) {
-    final totalPrice = _quantity *
+  num _calculatePrice(MealModel? meal) {
+    final base = _quantity *
         ((_selectedSize?.offerPrice == null || _selectedSize?.offerPrice == 0
-                ? _selectedSize?.price
-                : _selectedSize?.offerPrice) ??
+            ? _selectedSize?.price
+            : _selectedSize?.offerPrice) ??
             (meal?.offerPrice == null || meal?.offerPrice == 0
                 ? (meal?.price ?? 0)
                 : (meal?.offerPrice ?? 0)));
+
     num extrasPrice = 0;
-    for (final selectedExtra in _selectedExtras) {
-      extrasPrice += selectedExtra.price ?? 0;
+    final extrasList = meal?.extras ?? [];
+    for (final extra in extrasList) {
+      if (_selectedExtraNames.contains(_safeName(extra.name))) {
+        extrasPrice += extra.price ?? 0;
+      }
     }
 
     num togetherPrice = 0;
@@ -121,9 +150,56 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
           (selectedTogether.price ?? 0) * (selectedTogether.quantity ?? 1);
     }
 
-    return totalPrice + (_quantity * extrasPrice) + togetherPrice;
+    return base + (_quantity * extrasPrice) + togetherPrice;
   }
 
+  // ---------- Lifecycle ----------
+  @override
+  void initState() {
+    super.initState();
+    _favorite = widget.meal?.favorite ?? false;
+    if(widget.selectedSize != 0){
+      _selectedSizeId = widget.selectedSize;
+    }
+
+
+    _selectedExtraNames = widget.selectedExtraId
+        .map((e) => _safeName(e.name))
+        .where((s) => s.isNotEmpty)
+        .toSet();
+
+    _selectedOrderTogetherMeals.addAll(widget.selectedOrderTogethers);
+    log('Selected Extra NAMES from cart: $_selectedExtraNames');
+    debugPrint('[SHEET INIT] incoming selectedOrderTogethers → ${widget.selectedOrderTogethers}');
+    debugPrint('[SHEET INIT] _selectedOrderTogetherMeals → $_selectedOrderTogetherMeals');
+    _getData();
+  }
+
+  _getData() async {
+    final cubit = MealCubit.get(context);
+    _meal = widget.meal;
+    _quantity = widget.cartDetails?.quantity ?? widget.count;
+    _favorite = widget.meal?.favorite ?? false;
+
+    final mealExtras = _meal?.extras ?? [];
+    debugPrint('[INIT] Meal extras count: ${mealExtras.length}');
+    debugPrint('[INIT] Meal extras names: ${mealExtras.map((e) => e.name).toList()}');
+    debugPrint('[INIT] Meal extras ids: ${mealExtras.map((e) => e.id).toList()}');
+
+    setState(() {});
+
+    _selectedSize = _meal?.sizes?.firstWhere(
+          (size) => size.id == _selectedSizeId,
+      orElse: () => MealSizeModel(id: _selectedSizeId.toInt(), price: 0, offerPrice: 0),
+    );
+
+    cubit.getOrderTogetherMeals(
+      branchId: widget.meal?.branchId ?? 0,
+      mealCategoryId: widget.meal?.mealCategoryId ?? 0,
+    );
+  }
+
+  // ---------- UI ----------
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<MealCubit, meal_state.MealsStates>(
@@ -134,9 +210,10 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
           setState(() {});
           if (mealState.statusCode == 401) {
             Navigator.pushAndRemoveUntil(
-                context,
-                CupertinoPageRoute(builder: (_) => const LoginScreen()),
-                (route) => false);
+              context,
+              CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                  (route) => false,
+            );
           }
         }
       },
@@ -146,29 +223,32 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
             if (cartState.isAddItemError) {
               if (cartState.statusCode == 402) {
                 showDialog(
-                    context: context,
-                    builder: (_) => ConfirmCancelPopUp(
-                          title: tr('another_cart_item_warning'),
-                          onConfirm: () {
-                            CartCubit.get(context).deleteCart();
-                            Navigator.of(context).pop();
-                          },
-                          onCancel: () {},
-                        ));
+                  context: context,
+                  builder: (_) => ConfirmCancelPopUp(
+                    title: tr('another_cart_item_warning'),
+                    onConfirm: () {
+                      CartCubit.get(context).deleteCart();
+                      Navigator.of(context).pop();
+                    },
+                    onCancel: () {},
+                  ),
+                );
               } else if (cartState.statusCode == 401) {
                 Navigator.pushAndRemoveUntil(
-                    context,
-                    CupertinoPageRoute(builder: (_) => const LoginScreen()),
-                    (route) => false);
+                  context,
+                  CupertinoPageRoute(builder: (_) => const LoginScreen()),
+                      (route) => false,
+                );
               } else {
                 showCustomSnackBar(
-                    cartState.errorMessage ?? tr('server_error'), context,
-                    isError: true, isToast: true);
+                  cartState.errorMessage ?? tr('server_error'),
+                  context,
+                  isError: true,
+                  isToast: true,
+                );
               }
             } else if (cartState.isAddItemLoaded) {
-              if (widget.fromCart == true) {
-                widget.onUpdate(_quantity);
-              }
+              if (widget.fromCart == true) widget.onUpdate(_quantity);
               Navigator.of(context).pop();
             } else if (cartState.isDeleted) {
               _submit();
@@ -190,8 +270,9 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                         physics: const BouncingScrollPhysics(),
                         child: ConstrainedBox(
                           constraints: BoxConstraints(
-                              minWidth: constraints.maxWidth,
-                              minHeight: constraints.maxHeight),
+                            minWidth: constraints.maxWidth,
+                            minHeight: constraints.maxHeight,
+                          ),
                           child: Container(
                             decoration: BoxDecoration(
                               borderRadius: const BorderRadius.vertical(
@@ -203,8 +284,7 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Padding(
@@ -216,153 +296,95 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                             height: 80.h,
                                             width: 80.w,
                                             fit: BoxFit.cover,
-                                            imageBuilder:
-                                                (context, imageProvider) =>
-                                                    Container(
+                                            imageBuilder: (context, imageProvider) => Container(
                                               decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(15),
+                                                borderRadius: BorderRadius.circular(15),
                                                 image: DecorationImage(
                                                   image: imageProvider,
                                                   fit: BoxFit.cover,
                                                 ),
                                               ),
                                             ),
-                                            progressIndicatorBuilder: (context,
-                                                    url, downloadProgress) =>
-                                                const AppProgressBar(),
-                                            errorWidget:
-                                                (context, url, error) =>
-                                                    const Icon(Icons.error),
+                                            progressIndicatorBuilder: (context, url, downloadProgress) =>
+                                            const AppProgressBar(),
+                                            errorWidget: (context, url, error) => const Icon(Icons.error),
                                           ),
                                           const SizedBox(width: 12),
                                           Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
+                                            crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
                                                 _meal?.name ?? '',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .labelLarge
-                                                    ?.copyWith(
-                                                        fontSize: Dimensions
-                                                            .FONT_SIZE_DEFAULT,
-                                                        fontWeight:
-                                                            FontWeight.w700),
+                                                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
                                               ),
                                               const SizedBox(height: 6),
                                               Row(
                                                 children: [
-                                                  if (_selectedSize?.price !=
-                                                          null ||
-                                                      _meal?.price != null) ...{
+                                                  if (_selectedSize?.price != null || _meal?.price != null) ...{
                                                     Text(
                                                       '${_selectedSize?.price ?? _meal?.price} ${tr('rs')}',
-                                                      style: ((_meal?.offerPrice ?? 0) > 0 &&
-                                                                  _selectedSize ==
-                                                                      null) ||
-                                                              ((_selectedSize?.offerPrice ?? 0) > 0 &&
-                                                                  _selectedSize !=
-                                                                      null)
-                                                          ? Theme.of(context)
-                                                              .textTheme
-                                                              .displayMedium
-                                                              ?.copyWith(
-                                                                  fontSize: Dimensions
-                                                                      .FONT_SIZE_SMALL,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w700,
-                                                                  decoration:
-                                                                      TextDecoration
-                                                                          .lineThrough)
-                                                          : Theme.of(context)
-                                                              .textTheme
-                                                              .displayMedium
-                                                              ?.copyWith(
-                                                                  fontSize: Dimensions
-                                                                      .FONT_SIZE_SMALL,
-                                                                  fontWeight:
-                                                                      FontWeight.w700),
+                                                      style: ((_meal?.offerPrice ?? 0) > 0 && _selectedSize == null) ||
+                                                          ((_selectedSize?.offerPrice ?? 0) > 0 && _selectedSize != null)
+                                                          ? Theme.of(context).textTheme.displayMedium?.copyWith(
+                                                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                                                        fontWeight: FontWeight.w700,
+                                                        decoration: TextDecoration.lineThrough,
+                                                      )
+                                                          : Theme.of(context).textTheme.displayMedium?.copyWith(
+                                                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                                                        fontWeight: FontWeight.w700,
+                                                      ),
                                                     ),
                                                   },
-                                                  if (((_meal?.offerPrice ??
-                                                                  0) >
-                                                              0 &&
-                                                          _selectedSize ==
-                                                              null) ||
-                                                      ((_selectedSize?.offerPrice ??
-                                                                  0) >
-                                                              0 &&
-                                                          _selectedSize !=
-                                                              null)) ...{
+                                                  if (((_meal?.offerPrice ?? 0) > 0 && _selectedSize == null) ||
+                                                      ((_selectedSize?.offerPrice ?? 0) > 0 && _selectedSize != null)) ...{
                                                     const SizedBox(width: 4),
                                                     Text(
                                                       '${_selectedSize?.offerPrice ?? _meal?.offerPrice} ${tr('rs')}',
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .labelMedium
-                                                          ?.copyWith(
-                                                              fontSize: Dimensions
-                                                                  .FONT_SIZE_SMALL,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w700),
+                                                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                                                        fontSize: Dimensions.FONT_SIZE_SMALL,
+                                                        fontWeight: FontWeight.w700,
+                                                      ),
                                                     ),
                                                   },
                                                 ],
                                               ),
                                               Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.center,
+                                                crossAxisAlignment: CrossAxisAlignment.center,
                                                 children: [
                                                   Text(
                                                     tr('quantity'),
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .labelLarge
-                                                        ?.copyWith(
-                                                            fontSize: Dimensions
-                                                                .FONT_SIZE_DEFAULT,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w700),
+                                                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                                      fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                                      fontWeight: FontWeight.w700,
+                                                    ),
                                                   ),
                                                   IconButton(
                                                     onPressed: () {
                                                       _quantity++;
                                                       setState(() {});
                                                     },
-                                                    icon: SvgPicture.asset(
-                                                        'add'.toSvg),
+                                                    icon: SvgPicture.asset('add'.toSvg),
                                                   ),
                                                   Text(
                                                     '$_quantity',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .labelLarge
-                                                        ?.copyWith(
-                                                            fontSize: Dimensions
-                                                                .FONT_SIZE_EXTRA_LARGE,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w700),
+                                                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                                      fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE,
+                                                      fontWeight: FontWeight.w700,
+                                                    ),
                                                   ),
                                                   IconButton(
                                                     onPressed: () {
-                                                      if (_quantity == 1) {
-                                                        return;
-                                                      }
+                                                      if (_quantity == 1) return;
                                                       _quantity--;
                                                       setState(() {});
                                                     },
                                                     icon: SvgPicture.asset(
                                                       'minus'.toSvg,
-                                                      color: _quantity == 1
-                                                          ? null
-                                                          : ColorsManager
-                                                              .primaryTeal,
+                                                      color: _quantity == 1 ? null : ColorsManager.primaryTeal,
                                                     ),
                                                   ),
                                                 ],
@@ -383,311 +405,219 @@ class _AddMealToCartBottomSheetState extends State<AddMealToCartBottomSheet> {
                                             _favorite = !_favorite;
                                             setState(() {});
                                           },
-                                          unSelectedColor:
-                                              ColorsManager.primaryColor,
+                                          unSelectedColor: ColorsManager.primaryColor,
                                         ),
                                       ],
                                     ),
                                   ],
                                 ),
-                                mealState is meal_state
-                                            .GetMealDetailsLoadingState ||
-                                        mealState
-                                            is meal_state.GetMealsLoadingState
-                                    ? AppProgressBar()
+                                mealState is meal_state.GetMealDetailsLoadingState ||
+                                    mealState is meal_state.GetMealsLoadingState
+                                    ? const AppProgressBar()
                                     : Column(
-                                        mainAxisSize: MainAxisSize.min,
+                                  mainAxisSize: MainAxisSize.min,
+                                  spacing: 8,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                                      child: Column(
                                         spacing: 8,
+                                        crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 20),
-                                            child: Column(
-                                              spacing: 8,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                // const SizedBox(height: 24),
-                                                if (isNotBlank(
-                                                    _meal?.note)) ...{
-                                                  Text(
-                                                    tr('desc'),
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .labelLarge
-                                                        ?.copyWith(
-                                                            fontSize: Dimensions
-                                                                .FONT_SIZE_DEFAULT,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w700),
-                                                  ),
-                                                  Text(
-                                                    _meal?.note ?? '',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .labelLarge
-                                                        ?.copyWith(
-                                                            fontSize: Dimensions
-                                                                .FONT_SIZE_SMALL,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w400),
-                                                  ),
-                                                  const SizedBox(height: 8),
-                                                },
-
-                                                Text(
-                                                  tr('preparing_time'),
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .labelLarge
-                                                      ?.copyWith(
-                                                          fontSize: Dimensions
-                                                              .FONT_SIZE_DEFAULT,
-                                                          fontWeight:
-                                                              FontWeight.w700),
-                                                ),
-
-                                                Text(
-                                                  Utils.getProcessingTimeText(
-                                                      _meal?.processingTime,
-                                                      context),
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .labelLarge
-                                                      ?.copyWith(
-                                                          fontSize: Dimensions
-                                                              .FONT_SIZE_SMALL,
-                                                          fontWeight:
-                                                              FontWeight.w400),
-                                                ),
-                                                const SizedBox(height: 8),
-
-                                                if (_meal?.sizes?.isNotEmpty ??
-                                                    false) ...{
-                                                  MealSizesWidget(
-                                                    title: tr('size'),
-                                                    onSelect: (id) {
-                                                      if (_selectedSize?.id ==
-                                                          id) {
-                                                        return;
-                                                      }
-                                                      _selectedSize = _meal
-                                                          ?.sizes
-                                                          ?.firstWhere((size) =>
-                                                              size.id == id);
-                                                      setState(() {});
-                                                    },
-                                                    sizes: _meal?.sizes ?? [],
-                                                    selectedSize: _selectedSize,
-                                                  ),
-                                                  const SizedBox(height: 8),
-                                                },
-                                                if (_meal?.extras?.isNotEmpty ??
-                                                    false) ...{
-                                                  MealExtrasWidget(
-                                                    title: tr('extra_options'),
-                                                    onSelect: (id) {
-                                                      final extra = _meal
-                                                          ?.extras
-                                                          ?.firstWhere(
-                                                              (extra) =>
-                                                                  extra.id ==
-                                                                  id);
-                                                      if (_selectedExtras
-                                                          .contains(extra)) {
-                                                        _selectedExtras
-                                                            .removeWhere((e) =>
-                                                                e == extra);
-                                                      } else if (_selectedExtras
-                                                              .length ==
-                                                          2) {
-                                                        _selectedExtras
-                                                            .removeAt(0);
-                                                        _selectedExtras
-                                                            .add(extra!);
-                                                      } else {
-                                                        _selectedExtras
-                                                            .add(extra!);
-                                                      }
-                                                      setState(() {});
-                                                    },
-                                                    selectedExtras:
-                                                        _selectedExtras,
-                                                    extras: _meal?.extras ?? [],
-                                                  ),
-                                                  const SizedBox(height: 8),
-                                                },
-                                                if ((cubit.orderTogetherMeals
-                                                        ?.isNotEmpty ??
-                                                    false)) ...{
-                                                  Text(
-                                                    tr('order_together'),
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .labelLarge
-                                                        ?.copyWith(
-                                                            fontSize: Dimensions
-                                                                .FONT_SIZE_DEFAULT,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w700),
-                                                  ),
-                                                  SizedBox(
-                                                    height: 260,
-                                                    child: ListView.builder(
-                                                      physics:
-                                                          const BouncingScrollPhysics(),
-                                                      scrollDirection:
-                                                          Axis.horizontal,
-                                                      itemCount: cubit
-                                                              .orderTogetherMeals
-                                                              ?.length ??
-                                                          0,
-                                                      itemBuilder:
-                                                          (context, index) {
-                                                        final meal = cubit
-                                                                .orderTogetherMeals![
-                                                            index];
-                                                        return OrderTogetherCard(
-                                                          key:
-                                                              ValueKey(meal.id),
-                                                          id: meal.id!,
-                                                          imagePath:
-                                                              meal.imagePath ??
-                                                                  '',
-                                                          price:
-                                                              meal.price ?? 0,
-                                                          title:
-                                                              meal.name ?? '',
-                                                          onSelected:
-                                                              (togetherMeal,
-                                                                  isAdd) {
-                                                            final index =
-                                                                _selectedOrderTogetherMeals
-                                                                    .indexWhere((e) =>
-                                                                        e.id ==
-                                                                        togetherMeal
-                                                                            .id);
-                                                            if (index == -1) {
-                                                              _selectedOrderTogetherMeals
-                                                                  .add(
-                                                                      togetherMeal);
-                                                            } else {
-                                                              if (isAdd) {
-                                                                _selectedOrderTogetherMeals[
-                                                                            index]
-                                                                        .quantity =
-                                                                    (togetherMeal
-                                                                            .quantity ??
-                                                                        1);
-                                                              } else {
-                                                                if ((_selectedOrderTogetherMeals[index]
-                                                                            .quantity ??
-                                                                        0) >
-                                                                    1) {
-                                                                  _selectedOrderTogetherMeals[
-                                                                          index]
-                                                                      .quantity = (_selectedOrderTogetherMeals[index]
-                                                                              .quantity ??
-                                                                          0) -
-                                                                      1;
-                                                                } else {
-                                                                  _selectedOrderTogetherMeals
-                                                                      .removeAt(
-                                                                          index);
-                                                                }
-                                                              }
-                                                            }
-                                                            setState(() {});
-                                                          },
-                                                        );
-                                                      },
-                                                    ),
-                                                  ),
-                                                  const SizedBox(height: 24),
-                                                },
-                                                InputFormField(
-                                                  above: true,
-                                                  controller: _notesController,
-                                                  maxLines: 3,
-                                                  labelText: tr('notes'),
-                                                  hintText: tr('add_notes'),
-                                                  validator: Validator(
-                                                    rules: [
-                                                      MaxLengthRule(255,
-                                                          validationMessage: tr(
-                                                              'note_max_length_validation')),
-                                                    ],
-                                                  ).call,
-                                                  onTap: () async {
-                                                    await _scrollController
-                                                        .animateTo(
-                                                      _scrollController.position
-                                                              .maxScrollExtent +
-                                                          150,
-                                                      duration: const Duration(
-                                                          milliseconds: 700),
-                                                      curve: Curves.easeInOut,
-                                                    );
-                                                  },
-                                                ),
-                                              ],
+                                          if (isNotBlank(_meal?.note)) ...{
+                                            Text(
+                                              tr('desc'),
+                                              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                                fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            ),
+                                            Text(
+                                              _meal?.note ?? '',
+                                              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                                fontSize: Dimensions.FONT_SIZE_SMALL,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 8),
+                                          },
+                                          Text(
+                                            tr('preparing_time'),
+                                            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                              fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                              fontWeight: FontWeight.w700,
                                             ),
                                           ),
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 16),
-                                            child: Column(
-                                              spacing: 24,
-                                              children: [
-                                                Row(
-                                                  children: [
-                                                    Text(
-                                                      '${tr('total_price')}: ',
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .labelLarge
-                                                          ?.copyWith(
-                                                              fontSize: Dimensions
-                                                                  .FONT_SIZE_DEFAULT,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w700),
-                                                    ),
-                                                    Text(
-                                                      '${_calculatePrice(_meal)} ${tr('rs')}',
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .labelLarge
-                                                          ?.copyWith(
-                                                              fontSize: Dimensions
-                                                                  .FONT_SIZE_DEFAULT,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w700),
-                                                    ),
-                                                  ],
-                                                ),
-                                                cartState.isLoading
-                                                    ? AppProgressBar()
-                                                    : CustomButton(
-                                                        onTap: _submit,
-                                                        title: tr('add_cart'),
-                                                        assetPath:
-                                                            'add_to_cart'.toSvg,
-                                                      ),
-                                                SizedBox(
-                                                    height:
-                                                        MediaQuery.viewInsetsOf(
-                                                                context)
-                                                            .bottom)
-                                              ],
+                                          Text(
+                                            Utils.getProcessingTimeText(_meal?.processingTime, context),
+                                            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                              fontSize: Dimensions.FONT_SIZE_SMALL,
+                                              fontWeight: FontWeight.w400,
                                             ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          if (_meal?.sizes?.isNotEmpty ?? false) ...{
+                                            MealSizesWidget(
+                                              title: tr('size'),
+                                              onSelect: (id) {
+                                                if (_selectedSize?.id == id) return;
+                                                _selectedSize = _meal?.sizes?.firstWhere((size) => size.id == id);
+                                                setState(() {});
+                                              },
+                                              sizes: _meal?.sizes ?? [],
+                                              selectedSize: _selectedSize,
+                                            ),
+                                            const SizedBox(height: 8),
+                                          },
+                                          if (_meal?.extras?.isNotEmpty ?? false) ...{
+                                            MealExtrasWidget(
+                                              title: tr('extra_options'),
+                                              onSelect: (id) {
+                                                final name = _nameById(id);
+                                                if (name == null || name.isEmpty) return;
+
+                                                debugPrint('[onSelect] tap id=$id name="$name"');
+                                                debugPrint('[onSelect] BEFORE names=$_selectedExtraNames');
+
+                                                if (_selectedExtraNames.contains(name)) {
+                                                  _selectedExtraNames.remove(name);
+                                                } else {
+                                                  // حد أقصى 2 (لو شرطك)
+                                                  if (_selectedExtraNames.length == 2) {
+                                                    final removedName = _selectedExtraNames.first;
+                                                    _selectedExtraNames.remove(removedName);
+                                                    debugPrint('[onSelect] limit reached → removed "$removedName"');
+                                                  }
+                                                  _selectedExtraNames.add(name);
+                                                }
+
+                                                debugPrint('[onSelect] AFTER  names=$_selectedExtraNames');
+                                                setState(() {});
+                                              },
+                                              selectedExtraNames: _selectedExtraNames,
+                                              extras: _meal?.extras ?? [],
+                                            ),
+                                            const SizedBox(height: 8),
+                                          },
+                                          if ((cubit.orderTogetherMeals?.isNotEmpty ?? false)) ...{
+                                            Text(
+                                              tr('order_together'),
+                                              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                                fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            ),
+                                            SizedBox(
+                                              height: 260.h,
+                                              child: ListView.builder(
+                                                physics: const BouncingScrollPhysics(),
+                                                scrollDirection: Axis.horizontal,
+                                                itemCount: cubit.orderTogetherMeals?.length ?? 0,
+                                                itemBuilder: (context, index) {
+                                                  final meal = cubit.orderTogetherMeals![index];
+
+                                                  // نشوف لو الوجبة موجودة في _selectedOrderTogetherMeals
+                                                  final existing = _selectedOrderTogetherMeals.firstWhere(
+                                                        (e) => e.id == meal.id,
+                                                    orElse: () => AddMealToCartParams(id: meal.id!, quantity: 0, price: meal.price ?? 0),
+                                                  );
+
+                                                  return OrderTogetherCard(
+                                                    key: ValueKey(meal.id),
+                                                    id: meal.id!,
+                                                    imagePath: meal.imagePath ?? '',
+                                                    price: meal.price ?? 0,
+                                                    title: meal.name ?? '',
+                                                    initialQuantity: existing.quantity!.toInt() ?? 0, // pre-fill الكمية
+                                                    onSelected: (togetherMeal, isAdd) {
+                                                      debugPrint('[onSelected] before update → $_selectedOrderTogetherMeals');
+                                                      final i = _selectedOrderTogetherMeals.indexWhere((e) => e.id == togetherMeal.id);
+                                                      if (i == -1) {
+                                                        _selectedOrderTogetherMeals.add(togetherMeal);
+                                                      } else {
+                                                        if (isAdd) {
+                                                          _selectedOrderTogetherMeals[i].quantity = (togetherMeal.quantity ?? 1);
+                                                        } else {
+                                                          if ((_selectedOrderTogetherMeals[i].quantity ?? 0) > 1) {
+                                                            _selectedOrderTogetherMeals[i].quantity =
+                                                                (_selectedOrderTogetherMeals[i].quantity ?? 0) - 1;
+                                                          } else {
+                                                            _selectedOrderTogetherMeals.removeAt(i);
+                                                          }
+                                                        }
+                                                      }
+                                                      debugPrint('[onSelected] after update → $_selectedOrderTogetherMeals');
+                                                      setState(() {});
+                                                    },
+                                                  );
+                                                },
+                                              ),
+                                            ),
+                                            const SizedBox(height: 24),
+                                          },
+                                          InputFormField(
+                                            above: true,
+                                            controller: _notesController,
+                                            maxLines: 3,
+                                            labelText: tr('notes'),
+                                            hintText: tr('add_notes'),
+                                            validator: Validator(
+                                              rules: [
+                                                MaxLengthRule(
+                                                  255,
+                                                  validationMessage: tr('note_max_length_validation'),
+                                                ),
+                                              ],
+                                            ).call,
+                                            onTap: () async {
+                                              await _scrollController.animateTo(
+                                                _scrollController.position.maxScrollExtent + 150,
+                                                duration: const Duration(milliseconds: 700),
+                                                curve: Curves.easeInOut,
+                                              );
+                                            },
                                           ),
                                         ],
                                       ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                                      child: Column(
+                                        spacing: 24,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Text(
+                                                '${tr('total_price')}: ',
+                                                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                              Text(
+                                                '${_calculatePrice(_meal)} ${tr('rs')}',
+                                                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          cartState.isLoading
+                                              ? const AppProgressBar()
+                                              : CustomButton(
+                                            onTap: _submit,
+                                            title: tr('add_cart'),
+                                            assetPath: 'add_to_cart'.toSvg,
+                                          ),
+                                          SizedBox(
+                                            height: MediaQuery.viewInsetsOf(context).bottom,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ],
                             ),
                           ),

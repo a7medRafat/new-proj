@@ -1,7 +1,7 @@
 abstract class Connection {
   Connection._();
-  static const base = 'backend.jai.sa';
-  //static const base = 'api-prod.jai.sa';
+  // static const base = 'backend.jai.sa';
+  static const base = 'api-prod.jai.sa';
   static const baseURL = 'https://$base/';
   static const storage = '${baseURL}uploads/labs/';
   static const apiURL = '${baseURL}api/v1/';
@@ -9,6 +9,7 @@ abstract class Connection {
 }
 
 class AppConstants {
+  static const String IS_GUEST_KEY = 'is_guest';
   static const String APP_NAME = 'Jai';
   static String? LANGUAGE;
   static const String onMyWayKey = "OnMyWay";
@@ -78,6 +79,7 @@ class ApiNames {
 
   ///======================= Cart =======================///
   static const String addToCart = 'client/cart/add';
+  static const String updateCart = 'client/cart/edit-cart';
   static const String updateCartItem = 'client/cart/update-item';
   static const String deleteCartItem = 'client/cart/details/delete';
   static const String deleteCart = 'client/cart/delete';

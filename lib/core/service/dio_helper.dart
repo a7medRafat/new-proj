@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:chucker_flutter/chucker_flutter.dart';
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
@@ -38,7 +37,7 @@ class DioHelper {
     // Attach Logger
     if (kDebugMode) {
       dio.interceptors.add(_logger);
-      dio.interceptors.add(ChuckerDioInterceptor());
+      // dio.interceptors.add(ChuckerDioInterceptor());
     }
   }
 
@@ -106,12 +105,19 @@ class DioHelper {
     required String url,
     required Map<String, dynamic> data,
     Map<String, dynamic>? query,
+    String? token,
   }) async {
     try {
       return dio.put(
         url,
         queryParameters: query,
         data: data,
+        options: Options(
+          headers: {
+            if (token != null) 'Authorization': token,
+            'locale': AppConstants.LANGUAGE,
+          },
+        ),
       );
     } on DioException catch (error) {
       if (error.type == DioExceptionType.badResponse) {

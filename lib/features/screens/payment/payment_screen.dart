@@ -59,7 +59,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   bool _isLoading = true;
   // late MFCardPaymentView mfCardView;
   late String sessionId;
-  String environment = MFEnvironment.LIVE;
+  String environment = MFEnvironment.LIVE; // or MFEnvironment.LIVE
   @override
   void initState() {
     super.initState();
@@ -80,7 +80,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             ? myFatoorahApiTestToken
             : myFatoorahApiLiveToken,
         MFCountry.SAUDIARABIA,
-        environment);
+        MFEnvironment.LIVE,);
 
     await initiateSession();
   }
@@ -116,75 +116,81 @@ class _PaymentScreenState extends State<PaymentScreen> {
     );
   }
 
-  String _translateErrorMessage(String error) {
-    Map<String, String> errorTranslations = {
-      "Invalid card number": tr('error_invalid_card_number'),
-      "Insufficient funds": tr('error_insufficient_funds'),
-      "Card expired": tr('error_card_expired'),
-      "Transaction declined": tr('error_transaction_declined'),
-      "Invalid CVV": tr('error_invalid_cvv'),
-      "Payment gateway unavailable": tr('error_gateway_unavailable'),
-      "Payment was not completed. Please try again.":
-          tr('error_payment_failed'),
-      "Card details are invalid or missing!": tr('error_card_details_invalid'),
-    };
+  String mapGatewayError(String? codeOrMessage) {
+    if (codeOrMessage == null) return tr("error_generic_payment");
 
-    // Return the translated message if available, else return a generic error
-    return errorTranslations[error] ?? tr('error_generic_payment');
+    switch (codeOrMessage) {
+      case 'MF001':
+        return tr("error_invalid_card_number");
+      case 'MF002':
+        return tr("error_authentication_failed"); // DECLINED : Do not honour
+      case 'MF003':
+        return tr("error_transaction_declined");
+      case 'MF004':
+        return tr("error_insufficient_funds");
+      case 'MF005':
+        return tr("error_card_expired");
+      case 'MF006':
+        return tr("error_invalid_cvv");
+      case 'MF010':
+        return tr("error_gateway_unavailable");
+
+    // حالات البنوك (أرقام بتظهر في error.code زي 107)
+      case '107':
+        return tr("error_transaction_declined");
+      case '108':
+        return tr("error_authentication_failed");
+    // تقدر تزود أكواد تانية هنا حسب اللي بيرجعلك
+
+      default:
+        return codeOrMessage; // أو ترجمته لو حابب
+    }
   }
+
 
   void _submit() {
     setState(() {
       _isLoading = true;
     });
 
-    // Create the payment request with session ID and supplier details
-
     var suppliers = widget.supplierDetails
         ?.map(
           (supplier) => MFSupplier(
-              supplierCode: supplier.id,
-              supplierName: supplier.name,
-              depositShare: supplier.depositShare,
-              invoiceShare: supplier.invoiceShare ?? widget.total,
-              proposedShare: supplier.proposedShare),
-        )
+        supplierCode: supplier.id,
+        supplierName: supplier.name,
+        depositShare: supplier.depositShare,
+        invoiceShare: supplier.invoiceShare ?? widget.total,
+        proposedShare: supplier.proposedShare,
+      ),
+    )
         .toList();
+
     final executePaymentRequest = MFExecutePaymentRequest();
     executePaymentRequest.sessionId = sessionId;
     executePaymentRequest.invoiceValue = widget.total;
     executePaymentRequest.suppliers = suppliers;
-    logger.d(
-        'Initiating payment for supplier: ${executePaymentRequest.suppliers}');
 
-    // Execute the payment request
+
+
+    logger.d('Initiating payment for supplier: ${executePaymentRequest.suppliers}');
+    logger.d('Execute Payment Request: ${executePaymentRequest.toJson()}');
+
     widget.mfCardView?.pay(
       executePaymentRequest,
-      context.locale.languageCode == 'en'
-          ? MFLanguage.ENGLISH
-          : MFLanguage.ARABIC,
-      (invoiceId) {
+      context.locale.languageCode == 'en' ? MFLanguage.ENGLISH : MFLanguage.ARABIC,
+          (invoiceId) {
         logger.d('Payment initiated, Invoice ID: $invoiceId');
       },
     ).then((paymentResult) {
-      // Ensure the result is not null
-      // if (paymentResult == null) {
-      //   throw Exception('Payment was not completed. Please try again.');
-
-      // }
-
       final invoiceId = paymentResult.invoiceId?.toString() ?? '';
-      final paymentId =
-          paymentResult.invoiceTransactions?.first.paymentId ?? '';
+      final paymentId = paymentResult.invoiceTransactions?.first.paymentId ?? '';
 
-      logger
-          .d('Payment Success: Invoice ID: $invoiceId, Payment ID: $paymentId');
-
+      logger.d('Payment Success: Invoice ID: $invoiceId, Payment ID: $paymentId');
+      logger.d('Payment Result: ${paymentResult.toJson()}');
       if (widget.isReservation) {
         widget.submitReservation?.call(invoiceId, paymentId);
       } else {
         final OrdersCubit cubit = OrdersCubit.get(context);
-
         if (widget.reorder) {
           cubit.reorder(widget.id!, invoiceId, paymentId);
         } else {
@@ -196,19 +202,19 @@ class _PaymentScreenState extends State<PaymentScreen> {
         }
       }
     }).catchError((error) {
-      // Handle any errors that occur during payment
-      String errorMessage =
-          error.message ?? 'An error occurred during payment.';
+      setState(() => _isLoading = false);
+      String friendly = tr("error_generic_payment");
 
-      // Translate error messages
-      String translatedMessage = _translateErrorMessage(errorMessage);
+      if (error is MFError) {
+        friendly = mapGatewayError(error.code?.toString() ?? error.message);
+        logger.e('Payment Failed - Code: ${error.code}, Message: ${error.message}');
+      } else if (error is String) {
+        friendly = error;
+      }
 
-      showCustomSnackBar(translatedMessage, context,
-          isError: true, isToast: true);
-      setState(() {
-        _isLoading = false;
-      });
+      showCustomSnackBar(friendly, context, isError: true);
     });
+
   }
 
   //apple pay

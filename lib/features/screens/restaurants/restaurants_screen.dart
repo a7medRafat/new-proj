@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/utils/app_constants.dart';
 import 'package:jai/core/utils/colors.dart';
+import 'package:jai/core/utils/dialog_utils.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -47,6 +48,7 @@ class RestaurantsScreen extends StatefulWidget {
 
 class _RestaurantsScreenState extends State<RestaurantsScreen> {
   int? _selectedTab;
+  bool _isGuest = false;
 
   List<BranchModel> filterList = [];
   final List<String> _tabs = [
@@ -61,8 +63,17 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
     super.initState();
     _selectedTab = widget.selectedTab ?? 0;
     // _getData();
-
+    checkIsGuest();
     isOnMyWayEnable();
+  }
+
+  Future<void> checkIsGuest() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final isGuest = prefs.getBool(AppConstants.IS_GUEST_KEY) ?? false;
+    if (!mounted) return;
+    setState(() {
+      _isGuest = isGuest;
+    });
   }
 
   Future<void> isOnMyWayEnable() async {
@@ -122,27 +133,29 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
             leading: const Back(),
             elevation: 0,
             actions: [
-              if (isOnMyWayActive == true) OnMayWayIcon(),
+              if (!_isGuest)
+                if (isOnMyWayActive == true) OnMayWayIcon(),
               const SizedBox(width: 8),
-              BlocBuilder<NotificationsCubit, NotificationsState>(
-                buildWhen: (previous, current) =>
-                    current.isError || current.isLoaded,
-                builder: (context, state) {
-                  bool? hasUnreadMessages = false;
+              if (!_isGuest)
+                BlocBuilder<NotificationsCubit, NotificationsState>(
+                  buildWhen: (previous, current) =>
+                      current.isError || current.isLoaded,
+                  builder: (context, state) {
+                    bool? hasUnreadMessages = false;
 
-                  if (state.isError) {
-                    hasUnreadMessages = false;
-                  } else if (state.isLoaded) {
-                    hasUnreadMessages = state.unreadMessages;
-                  }
-                  return GestureDetector(
-                      onTap: () => Navigator.push(
-                          context,
-                          CupertinoPageRoute(
-                              builder: (_) => const NotificationsScreen())),
-                      child: NotificationIcon(isRead: hasUnreadMessages));
-                },
-              ),
+                    if (state.isError) {
+                      hasUnreadMessages = false;
+                    } else if (state.isLoaded) {
+                      hasUnreadMessages = state.unreadMessages;
+                    }
+                    return GestureDetector(
+                        onTap: () => Navigator.push(
+                            context,
+                            CupertinoPageRoute(
+                                builder: (_) => const NotificationsScreen())),
+                        child: NotificationIcon(isRead: hasUnreadMessages));
+                  },
+                ),
               const SizedBox(width: 8),
             ],
           ),
@@ -191,6 +204,10 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                         Expanded(
                           child: CustomTabBar(
                             onTap: (value) {
+                              // if (_isGuest) {
+                              //   showLoginRequiredDialog(context);
+                              //   return;
+                              // }
                               _selectedTab = value;
                               setState(() {});
                             },
@@ -199,12 +216,18 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                           ),
                         ),
                         IconContainer(
-                          onTap: () => Navigator.push(
-                              context,
-                              CupertinoPageRoute(
-                                  builder: (_) => FilterScreen(
-                                        location: widget.location,
-                                      ))),
+                          onTap: () {
+                            // if (_isGuest) {
+                            //   showLoginRequiredDialog(context);
+                            //   return;
+                            // }
+                            Navigator.push(
+                                context,
+                                CupertinoPageRoute(
+                                    builder: (_) => FilterScreen(
+                                          location: widget.location,
+                                        )));
+                          },
                           iconPath: 'filter'.toSvg,
                           iconColor: Theme.of(context).primaryColor,
                         )
@@ -233,7 +256,13 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                                 return BlocProvider<BranchCubit>(
                                   create: (context) => BranchCubit(),
                                   child: RestaurantCard(
-                                      key: ValueKey(branch.id), branch: branch),
+                                    key: ValueKey(branch.id),
+                                    branch: branch,
+                                    isGuest: _isGuest,
+                                    showLoginDialog: () {
+                                      showLoginRequiredDialog(context);
+                                    },
+                                  ),
                                 );
                               },
                               separatorBuilder:

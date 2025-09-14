@@ -25,4 +25,10 @@ class AddMealToCartParams {
 
   @override
   int get hashCode => id.hashCode;
+
+  @override
+  String toString() {
+    return 'AddMealToCartParams(id: $id, quantity: $quantity, price: $price)';
+  }
+
 }

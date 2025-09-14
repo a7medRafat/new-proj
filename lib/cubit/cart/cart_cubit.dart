@@ -85,6 +85,67 @@ class CartCubit extends Cubit<CartState> {
     }
   }
 
+
+  Future<void> updateCart({
+    required int branchId,
+    required int mealId,
+    num quantity = 1,
+    int? sizeId,
+    List<AddMealToCartParams>? extras,
+    List<AddMealToCartParams>? orderTogethers,
+    String? notes,
+  }) async {
+    emit(state.copyWith(
+      addItemStatus: AddItemStatus.loading,
+      status: CartStatus.loaded,
+    ));
+
+    final token = await UserModel.getToken;
+
+    try {
+      final value = await _api.putData(
+        url: ApiNames.updateCart,
+        data: {
+          'branch_id': branchId,
+          'meal_id': mealId,
+          'quantity': quantity,
+          'size_id': sizeId,
+          'note': notes,
+          'extras': extras?.map((extra) => extra.toJson()).toList(),
+          'order_together': orderTogethers
+              ?.map((orderTogether) => orderTogether.toJson())
+              .toList(),
+        },
+        token: token,
+      );
+
+      final data = value.data;
+
+      if (value.statusCode == 200 && data['status']) {
+        emit(state.copyWith(
+          addItemStatus: AddItemStatus.loaded,
+        ));
+        getCartCounts();
+        // getCart(withoutReload: true);
+      } else {
+        if (value.statusCode == 401) {
+          UserModel.removeUserData();
+        }
+        emit(state.copyWith(
+          addItemStatus: AddItemStatus.error,
+          errorMessage: data['message'] ?? tr('server_error'),
+          statusCode: value.statusCode,
+        ));
+      }
+    } catch (e) {
+      logger.e('Error adding to cart: $e');
+      emit(state.copyWith(
+        addItemStatus: AddItemStatus.error,
+        errorMessage: e.toString(),
+      ));
+    }
+  }
+
   Future<void> updateCartItem(
       {required int itemId, required num quantity}) async {
     final token = await UserModel.getToken;

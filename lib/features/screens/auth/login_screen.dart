@@ -19,6 +19,7 @@ import 'package:jai/features/screens/nav/nav_screen.dart';
 import 'package:jai/features/widgets/buttons/custom_button.dart';
 import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/features/widgets/form_widgets/input_form_field.dart';
+import 'package:jai/models/user_model.dart';
 import 'package:local_auth/error_codes.dart' as auth_error;
 import 'package:local_auth/local_auth.dart';
 import 'package:quiver/strings.dart';
@@ -35,7 +36,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _autoValidate = false;
   bool _hasBiometricLogin = true;
-
+  bool _isGuest = false;
   final TextEditingController _phoneController = TextEditingController();
 
   SharedPreferences? _preferences;
@@ -145,6 +146,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _initialSharedpreferences() async {
     _preferences = await SharedPreferences.getInstance();
+    _isGuest = _preferences?.getBool(AppConstants.IS_GUEST_KEY) ?? false;
     setState(() {});
   }
 
@@ -277,6 +279,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     BlocConsumer<AuthCubit, AuthStates>(
                       listener: (context, state) {
                         if (state is LoginSuccessState) {
+                          SharedPreferences.getInstance().then(
+                            (prefs) =>
+                                prefs.setBool(AppConstants.IS_GUEST_KEY, false),
+                          );
+
                           showCustomSnackBar(state.message, context,
                               isError: false);
                           Navigator.push(
@@ -346,6 +353,26 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 30),
                     Center(
                       child: TextButton(
+                        onPressed: () {
+                          FocusScope.of(context).unfocus();
+                          final AuthCubit cubit = AuthCubit.get(context);
+                          cubit.loginGuestFlow();
+                        },
+                        child: Text(
+                          tr('login_as_guest'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelMedium
+                              ?.copyWith(
+                                  color: ColorsManager.primaryTeal,
+                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                  fontWeight: FontWeight.w400,
+                                  decoration: TextDecoration.underline),
+                        ),
+                      ),
+                    ),
+                    Center(
+                      child: TextButton(
                         onPressed: () => Navigator.push(
                           context,
                           CupertinoPageRoute(
@@ -383,58 +410,61 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
-                    Center(
-                      child: TextButton(
-                        onPressed: () => Navigator.push(
-                          context,
-                          CupertinoPageRoute(
-                            fullscreenDialog: true,
-                            builder: (_) => const ContactUsScreen(),
+                    SafeArea(
+                      top: false,
+                      child: Center(
+                        child: TextButton(
+                          onPressed: () => Navigator.push(
+                            context,
+                            CupertinoPageRoute(
+                              fullscreenDialog: true,
+                              builder: (_) => const ContactUsScreen(),
+                            ),
                           ),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          spacing: 8,
-                          children: [
-                            Text(tr('have_problem'),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(
-                                        fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                                        fontWeight: FontWeight.w400)),
-                            SvgPicture.asset(
-                              'contact_us'.toSvg,
-                            ),
-                            Text.rich(
-                              TextSpan(
-                                children: [
-                                  // TextSpan(
-                                  //     text: tr('have_problem'),
-                                  //     style: Theme.of(context)
-                                  //         .textTheme
-                                  //         .bodyLarge
-                                  //         ?.copyWith(
-                                  //             fontSize:
-                                  //                 Dimensions.FONT_SIZE_DEFAULT,
-                                  //             fontWeight: FontWeight.w400)),
-                                  // WidgetSpan(child: const SizedBox(width: 4)),
-                                  TextSpan(
-                                      text: tr('contact_us'),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyLarge
-                                          ?.copyWith(
-                                              fontSize:
-                                                  Dimensions.FONT_SIZE_DEFAULT,
-                                              fontWeight: FontWeight.w400,
-                                              decoration:
-                                                  TextDecoration.underline)),
-                                ],
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            spacing: 8,
+                            children: [
+                              Text(tr('have_problem'),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.copyWith(
+                                          fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                          fontWeight: FontWeight.w400)),
+                              SvgPicture.asset(
+                                'contact_us'.toSvg,
                               ),
-                            ),
-                          ],
+                              Text.rich(
+                                TextSpan(
+                                  children: [
+                                    // TextSpan(
+                                    //     text: tr('have_problem'),
+                                    //     style: Theme.of(context)
+                                    //         .textTheme
+                                    //         .bodyLarge
+                                    //         ?.copyWith(
+                                    //             fontSize:
+                                    //                 Dimensions.FONT_SIZE_DEFAULT,
+                                    //             fontWeight: FontWeight.w400)),
+                                    // WidgetSpan(child: const SizedBox(width: 4)),
+                                    TextSpan(
+                                        text: tr('contact_us'),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyLarge
+                                            ?.copyWith(
+                                                fontSize:
+                                                    Dimensions.FONT_SIZE_DEFAULT,
+                                                fontWeight: FontWeight.w400,
+                                                decoration:
+                                                    TextDecoration.underline)),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

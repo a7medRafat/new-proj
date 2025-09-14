@@ -50,7 +50,7 @@ class favoriteMealsView extends StatelessWidget {
           final meal = cubit.favMeals![index];
           return BlocProvider<MealCubit>(
             create: (_) => MealCubit(),
-            child: MealCard(key: ValueKey(meal.id), meal: meal),
+            child: MealCard(key: ValueKey(meal.id), meal: meal,checked: 0,),
           );
         },
       );

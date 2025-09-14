@@ -229,6 +229,7 @@ class _MenuViewState extends State<MenuView>
                               return BlocProvider<MealCubit>(
                                 create: (_) => MealCubit(),
                                 child: MealCard(
+                                  checked: 0,
                                     key: ValueKey(meal?.id), meal: meal!),
                               );
                             },

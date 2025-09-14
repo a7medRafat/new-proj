@@ -30,7 +30,7 @@
 
 
     <application
-        android:label="Jai"
+        android:label="jai-جاي"
         android:name="${applicationName}"
         android:usesCleartextTraffic="true"
         android:icon="@mipmap/ic_launcher">

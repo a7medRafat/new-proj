@@ -21,9 +21,18 @@ import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/branch_model.dart';
 
 class RestaurantCard extends StatefulWidget {
-  const RestaurantCard({super.key, this.fromMap = false, required this.branch});
+  const RestaurantCard({
+    super.key,
+    this.fromMap = false,
+    required this.branch,
+    required this.isGuest,
+    required this.showLoginDialog,
+  });
+
   final bool fromMap;
   final BranchModel branch;
+  final bool isGuest;
+  final VoidCallback showLoginDialog;
 
   @override
   State<RestaurantCard> createState() => _RestaurantCardState();
@@ -81,6 +90,11 @@ class _RestaurantCardState extends State<RestaurantCard> {
       builder: (context, state) {
         return InkWell(
           onTap: () {
+            if (widget.isGuest) {
+              widget.showLoginDialog();
+              return;
+            }
+
             if (widget.branch.receiving == true) {
               Navigator.push(
                   context,
@@ -133,18 +147,19 @@ class _RestaurantCardState extends State<RestaurantCard> {
                         ? Container(
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(50),
-                                color: Colors.black.withValues(alpha: 0.4)),
+                                color: Colors.black.withOpacity(0.4)),
                             width: 80.w,
                             height: 80.h,
-                            child: Center(
-                              child: const ClosedLabel(),
+                            child: const Center(
+                              child: ClosedLabel(),
                             ),
                           )
                         : PositionedDirectional(
                             bottom: 0,
                             child: widget.branch.hasSpecialOffer ?? false
                                 ? const SpecialLabel()
-                                : const SizedBox.shrink()),
+                                : const SizedBox.shrink(),
+                          ),
                   ]),
                   Expanded(
                     child: Column(
@@ -174,6 +189,10 @@ class _RestaurantCardState extends State<RestaurantCard> {
                                   key: ValueKey(widget.branch.id),
                                   isFavorite: _isFavorite,
                                   onPressed: () {
+                                    if (widget.isGuest) {
+                                      widget.showLoginDialog();
+                                      return;
+                                    }
                                     BranchCubit.get(context).addFavBranch(
                                         widget.branch.id!, _isFavorite);
                                   },
@@ -184,8 +203,9 @@ class _RestaurantCardState extends State<RestaurantCard> {
                         ),
                         LocationLabel(distance: _distance),
                         RestaurantsIcons(
-                            carDelivering: branch.carDelivering,
-                            tableBooking: branch.tableBooking),
+                          carDelivering: branch.carDelivering,
+                          tableBooking: branch.tableBooking,
+                        ),
                       ],
                     ),
                   ),

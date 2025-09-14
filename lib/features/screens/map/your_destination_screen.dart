@@ -134,28 +134,7 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: ColorsManager.scaffoldBackgroundColor,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              tr('your_destination'),
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
-                  fontWeight: FontWeight.w700),
-            ),
-            Text(
-              tr('your_destination_desc'),
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
-                  fontWeight: FontWeight.w700),
-            ),
-          ],
-        ),
-        leading: const Back(),
-        elevation: 0,
-      ),
+
       body: BlocConsumer<BranchesCubit, BranchesStates>(
         listener: (context, state) {
           if (state is GetBranchesErrorState) {
@@ -208,6 +187,35 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    const Back(),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            tr('your_destination'),
+                                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                                  fontSize: Dimensions.FONT_SIZE_EXTRA_HIGH_LARGE,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                          ),
+                                          Text(
+                                            tr('your_destination_desc'),
+                                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                                  fontSize: Dimensions.FONT_SIZE_DEFAULT,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                        const SizedBox(height: 20),
                               FocusScope(
                                 child: Focus(
                                   onFocusChange: (focus) => setState(() {
@@ -695,3 +703,5 @@ class _YourDestinationScreenState extends State<YourDestinationScreen> {
     );
   }
 }
+
+

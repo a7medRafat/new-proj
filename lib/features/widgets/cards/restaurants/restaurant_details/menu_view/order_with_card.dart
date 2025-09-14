@@ -10,18 +10,21 @@ import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/models/add_meal_to_cart_params.dart';
 
 class OrderTogetherCard extends StatefulWidget {
-  const OrderTogetherCard(
-      {required super.key,
-      required this.id,
-      required this.title,
-      required this.price,
-      required this.onSelected,
-      required this.imagePath});
+  const OrderTogetherCard({
+    required super.key,
+    required this.id,
+    required this.title,
+    required this.price,
+    required this.onSelected,
+    required this.imagePath,
+    this.initialQuantity = 0,
+  });
 
   final String imagePath;
   final String title;
   final int id;
   final num price;
+  final int initialQuantity;
   final Function(AddMealToCartParams, bool) onSelected;
 
   @override
@@ -33,21 +36,32 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
   int _quantity = 1;
 
   @override
+  void initState() {
+    super.initState();
+    // لو جاي من الكارت قبل كده، نعمل pre-fill
+    if (widget.initialQuantity > 0) {
+      _added = true;
+      _quantity = widget.initialQuantity;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Container(
       width: 160.w,
       height: 260.h,
       margin: const EdgeInsets.symmetric(horizontal: 4),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          color: Theme.of(context).cardColor,
-          boxShadow: [
-            BoxShadow(
-              color: Theme.of(context).shadowColor.withValues(alpha: 0.05),
-              offset: const Offset(0, 0),
-              blurRadius: 5,
-            ),
-          ]),
+        borderRadius: BorderRadius.circular(8),
+        color: Theme.of(context).cardColor,
+        boxShadow: [
+          BoxShadow(
+            color: Theme.of(context).shadowColor.withValues(alpha: 0.05),
+            offset: const Offset(0, 0),
+            blurRadius: 5,
+          ),
+        ],
+      ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(8.0),
         child: Column(
@@ -71,17 +85,25 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                   imageUrl: widget.imagePath,
                   fit: BoxFit.cover,
                   placeholder: (context, url) => Center(
-                      child: const SizedBox(
-                          height: 20.0, width: 40, child: AppProgressBar())),
-                  errorWidget: (context, url, error) => const Icon(Icons.error),
+                    child: const SizedBox(
+                      height: 20.0,
+                      width: 40,
+                      child: AppProgressBar(),
+                    ),
+                  ),
+                  errorWidget: (context, url, error) =>
+                  const Icon(Icons.error),
                 ),
               ),
             ),
             Expanded(
               child: Container(
                 width: double.infinity,
-                padding:
-                    const EdgeInsets.only(left: 8.0, right: 8.0, bottom: 8.0),
+                padding: const EdgeInsets.only(
+                  left: 8.0,
+                  right: 8.0,
+                  bottom: 8.0,
+                ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,12 +127,9 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                         Text(
                           '${widget.price} ${tr('rs')}',
                           textAlign: TextAlign.start,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(
-                                  fontSize: Dimensions.FONT_SIZE_SMALL,
-                                  fontWeight: FontWeight.bold),
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontSize: Dimensions.FONT_SIZE_SMALL,
+                              fontWeight: FontWeight.bold),
                         ),
                         if (!_added)
                           Padding(
@@ -120,23 +139,27 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                                 _added = true;
                                 setState(() {});
                                 widget.onSelected(
-                                    AddMealToCartParams(
-                                      id: widget.id,
-                                      quantity: _quantity,
-                                      price: widget.price,
-                                    ),
-                                    true);
+                                  AddMealToCartParams(
+                                    id: widget.id,
+                                    quantity: _quantity,
+                                    price: widget.price,
+                                  ),
+                                  true,
+                                );
                               },
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
                                     vertical: 2, horizontal: 8),
-                                margin: EdgeInsets.symmetric(horizontal: 24),
+                                margin:
+                                const EdgeInsets.symmetric(horizontal: 24),
                                 width: double.infinity,
                                 decoration: BoxDecoration(
-                                    color: ColorsManager.whiteColor,
-                                    borderRadius: BorderRadius.circular(30),
-                                    border: Border.all(
-                                        color: ColorsManager.primaryTeal)),
+                                  color: ColorsManager.whiteColor,
+                                  borderRadius: BorderRadius.circular(30),
+                                  border: Border.all(
+                                    color: ColorsManager.primaryTeal,
+                                  ),
+                                ),
                                 child: Center(
                                   child: Text(
                                     tr('add'),
@@ -144,10 +167,10 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                                         .textTheme
                                         .displaySmall
                                         ?.copyWith(
-                                            fontSize:
-                                                Dimensions.FONT_SIZE_LARGE,
-                                            fontWeight: FontWeight.w700,
-                                            color: ColorsManager.primaryTeal),
+                                      fontSize: Dimensions.FONT_SIZE_LARGE,
+                                      fontWeight: FontWeight.w700,
+                                      color: ColorsManager.primaryTeal,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -156,7 +179,10 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                         else
                           Padding(
                             padding: const EdgeInsetsDirectional.only(
-                                start: 8.0, end: 8.0, bottom: 8.0),
+                              start: 8.0,
+                              end: 8.0,
+                              bottom: 8.0,
+                            ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -165,12 +191,13 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                                     _quantity++;
                                     setState(() {});
                                     widget.onSelected(
-                                        AddMealToCartParams(
-                                          id: widget.id,
-                                          quantity: _quantity,
-                                          price: widget.price,
-                                        ),
-                                        true);
+                                      AddMealToCartParams(
+                                        id: widget.id,
+                                        quantity: _quantity,
+                                        price: widget.price,
+                                      ),
+                                      true,
+                                    );
                                   },
                                   child: SvgPicture.asset(
                                     'add'.toSvg,
@@ -185,9 +212,10 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                                       .textTheme
                                       .labelLarge
                                       ?.copyWith(
-                                          fontSize:
-                                              Dimensions.FONT_SIZE_EXTRA_LARGE,
-                                          fontWeight: FontWeight.w700),
+                                    fontSize:
+                                    Dimensions.FONT_SIZE_EXTRA_LARGE,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                                 const SizedBox(width: 10),
                                 InkWell(
@@ -196,23 +224,25 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                                       _added = false;
                                       setState(() {});
                                       widget.onSelected(
-                                          AddMealToCartParams(
-                                            id: widget.id,
-                                            quantity: 0,
-                                            price: widget.price,
-                                          ),
-                                          false);
+                                        AddMealToCartParams(
+                                          id: widget.id,
+                                          quantity: 0,
+                                          price: widget.price,
+                                        ),
+                                        false,
+                                      );
                                       return;
                                     }
                                     _quantity--;
                                     setState(() {});
                                     widget.onSelected(
-                                        AddMealToCartParams(
-                                          id: widget.id,
-                                          quantity: _quantity,
-                                          price: widget.price,
-                                        ),
-                                        false);
+                                      AddMealToCartParams(
+                                        id: widget.id,
+                                        quantity: _quantity,
+                                        price: widget.price,
+                                      ),
+                                      false,
+                                    );
                                   },
                                   child: SvgPicture.asset(
                                     'minus'.toSvg,
@@ -225,7 +255,7 @@ class _OrderTogetherCardState extends State<OrderTogetherCard> {
                                 ),
                               ],
                             ),
-                          )
+                          ),
                       ],
                     ),
                   ],

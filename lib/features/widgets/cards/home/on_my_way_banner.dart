@@ -5,19 +5,16 @@ import 'package:jai/core/utils/utils.dart';
 import 'package:jai/features/screens/map/your_destination_screen.dart';
 
 class OnMyWayBanner extends StatelessWidget {
-  const OnMyWayBanner({super.key, required this.isClickable});
+  const OnMyWayBanner({super.key, required this.isClickable,required this.onClick,});
   final bool isClickable;
+  final VoidCallback? onClick;
+
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
         // ignore: unnecessary_null_comparison
-        onTap: () => isClickable != null
-            ? Navigator.push(
-                context,
-                CupertinoPageRoute(
-                    builder: (_) => const YourDestinationScreen()))
-            : null,
+        onTap: isClickable ? onClick : null,
         child: Image.asset(
           context.locale.languageCode == 'ar'
               ? 'on_your_way_ar_img'.toPng

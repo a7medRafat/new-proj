@@ -61,6 +61,15 @@ class UserModel {
     SharedPreferences preferences = await SharedPreferences.getInstance();
     preferences.setString(AppConstants.TOKEN, token);
   }
+  static Future<bool> get isGuestMode async {
+  final prefs = await SharedPreferences.getInstance();
+  return prefs.getBool(AppConstants.IS_GUEST_KEY) ?? false;
+}
+static Future<void> saveIsGuestMode(bool isGuest) async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setBool(AppConstants.IS_GUEST_KEY, isGuest);
+}
+
 
   static Future<void> removeUserData() async {
     SharedPreferences preferences = await SharedPreferences.getInstance();
