@@ -1,0 +1,2 @@
+D:/kapret/kabret_jai_client/android/app/.cxx/Debug/415v6t30/armeabi-v7a/CMakeFiles/edit_cache.dir
+D:/kapret/kabret_jai_client/android/app/.cxx/Debug/415v6t30/armeabi-v7a/CMakeFiles/rebuild_cache.dir

@@ -51,7 +51,7 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>This app needs access to microphone to record in search.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app needs access to location when open.</string>
+	<string>نستخدم موقعك لعرض المطاعم القريبة منك وتسهيل طلب الطعام.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app need photo gallery access for taking photo for user profile picture.</string>
 	<key>NSTouchIDUsageDescription</key>

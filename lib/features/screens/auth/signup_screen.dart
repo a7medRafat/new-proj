@@ -200,12 +200,12 @@ class _SignupScreenState extends State<SignupScreen> {
                     labelText: tr('birthdate'),
                     hintText: tr('enter_birthdate'),
                     suffixIcon: SvgPicture.asset('calendar'.toSvg),
-                    validator: Validator(
-                      rules: [
-                        RequiredRule(
-                            validationMessage: tr('birthdate_validation')),
-                      ],
-                    ).call,
+                    // validator: Validator(
+                    //   rules: [
+                    //     RequiredRule(
+                    //         validationMessage: tr('birthdate_validation')),
+                    //   ],
+                    // ).call,
                   ),
                   const SizedBox(height: 12),
                   BlocConsumer<GeneralCubit, GeneralStates>(
@@ -223,12 +223,12 @@ class _SignupScreenState extends State<SignupScreen> {
                           list: context.read<GeneralCubit>().generalsData,
                           labelText: tr('gender'),
                           hintText: tr('select_gender'),
-                          validator: (value) {
-                            if (value == null) {
-                              return tr('gender_validation');
-                            }
-                            return null;
-                          },
+                          // validator: (value) {
+                          //   if (value == null) {
+                          //     return tr('gender_validation');
+                          //   }
+                          //   return null;
+                          // },
                           onChanged: (gender) {
                             _gender = gender;
                           }

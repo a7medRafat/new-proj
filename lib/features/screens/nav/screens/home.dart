@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:jai/core/utils/app_constants.dart';
+import 'package:jai/core/utils/dialog_utils.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
@@ -23,6 +24,7 @@ import 'package:jai/cubit/orders/orders_cubit.dart';
 import 'package:jai/cubit/orders/orders_states.dart';
 import 'package:jai/features/screens/auth/login_screen.dart';
 import 'package:jai/features/screens/filter/filter_screen.dart';
+import 'package:jai/features/screens/map/your_destination_screen.dart';
 import 'package:jai/features/screens/nav/screens/search_screen.dart';
 import 'package:jai/features/screens/notifications/notifications_screen.dart';
 import 'package:jai/features/screens/restaurants/restaurants_screen.dart';
@@ -56,6 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _isLoading = true;
   LatLng? _selectedLocation;
   bool? isOnMyWayActive = false;
+  bool _isGuest = false;
   final Logger logger = Logger();
 
   @override
@@ -63,6 +66,16 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     _getData();
     isOnMyWayEnable();
+    checkIsGuest();
+  }
+
+  Future<void> checkIsGuest() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final isGuest = prefs.getBool(AppConstants.IS_GUEST_KEY) ?? false;
+    if (!mounted) return;
+    setState(() {
+      _isGuest = isGuest;
+    });
   }
 
   Future<void> isOnMyWayEnable() async {
@@ -91,56 +104,81 @@ class _HomeScreenState extends State<HomeScreen> {
     _refreshController.refreshCompleted();
   }
 
-  Future<void> _getLocation({LatLng? searchedLocation}) async {
-    try {
-      _isLoading = true;
-      if (mounted) setState(() {});
+Future<void> _getLocation({LatLng? searchedLocation}) async {
+  try {
+    _isLoading = true;
+    if (mounted) setState(() {});
 
-      if (searchedLocation != null) {
-        _selectedLocation = searchedLocation;
-      } else {
-        LocationPermission permission = await Geolocator.requestPermission();
-        if (permission == LocationPermission.denied) {
-          _isLoading = false;
-          _showLocationDeniedDialog();
-          setState(() {});
-          return;
-        } else if (permission == LocationPermission.deniedForever) {
-          _isLoading = false;
-          _showLocationSettingsDialog();
-          setState(() {});
-          return;
-        }
-        if (permission == LocationPermission.whileInUse ||
-            permission == LocationPermission.always) {
-          final position = await Geolocator.getCurrentPosition(
-              locationSettings:
-                  const LocationSettings(accuracy: LocationAccuracy.high));
-          _selectedLocation = LatLng(position.latitude, position.longitude);
-        }
+    // لو فيه موقع متبحث عنه مسبقًا، نستخدمه مباشرة
+    if (searchedLocation != null) {
+      _selectedLocation = searchedLocation;
+    } else {
+      // نطلب صلاحية الموقع بدون أي رسائل مخصصة
+      LocationPermission permission = await Geolocator.requestPermission();
+
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        // نوقف التحميل بدون أي محاولة توجيه المستخدم
+        _isLoading = false;
+        setState(() {});
+        return;
       }
 
-      if (mounted) {
-        LocationCubit.get(context).selectedLocation = _selectedLocation;
-      }
-
-      if (_selectedLocation != null) {
-        _location = await Utils.getLocationName(
-          _selectedLocation!.latitude,
-          _selectedLocation!.longitude,
+      if (permission == LocationPermission.whileInUse ||
+          permission == LocationPermission.always) {
+        final position = await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
         );
+        _selectedLocation = LatLng(position.latitude, position.longitude);
       }
-
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
-    } catch (e) {
-      _isLoading = false;
-      if (mounted) setState(() {});
     }
+
+    if (mounted) {
+      LocationCubit.get(context).selectedLocation = _selectedLocation;
+    }
+
+    if (_selectedLocation != null) {
+      _location = await Utils.getLocationName(
+        _selectedLocation!.latitude,
+        _selectedLocation!.longitude,
+      );
+    }
+
+    if (mounted) {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  } catch (e) {
+    _isLoading = false;
+    if (mounted) setState(() {});
   }
+}
+Widget buildLocationFallback() {
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          tr('location_unavailable'),
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+        const SizedBox(height: 8),
+        Text(
+          tr('we_need_location_to_show_nearby'),
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+        const SizedBox(height: 16),
+        ElevatedButton(
+          onPressed: () => _getData(),
+          child: Text(tr('try_again')),
+        )
+      ],
+    ),
+  );
+}
+
 
   void _showLocationSettingsDialog() {
     showDialog(
@@ -193,16 +231,37 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  _showSearch() {
-    showSearch(
-      context: context,
-      delegate: SearchScreen(BranchCubit()),
-      query: "",
-    );
+  void _navigateToRestaurants(int selectedTab) {
+    Navigator.push(
+        context,
+        CupertinoPageRoute(
+            builder: (_) => RestaurantsScreen(
+                  location: _selectedLocation,
+                  filterModel: null,
+                  allTypesOfBranches: true,
+                  selectedTab: selectedTab,
+                )));
   }
+
+  _showSearch() {
+  showSearch(
+    context: context,
+    delegate: SearchScreen(
+      branchCubit: BranchCubit(),
+      isGuest: _isGuest,
+      showLoginDialog: () {
+        showLoginRequiredDialog(context);
+      },
+    ),
+    query: "",
+  );
+}
+
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return BlocConsumer<BranchesCubit, branches_state.BranchesStates>(
       listener: (context, state) {
         if (state is branches_state.GetSpecialOfferBranchesErrorState) {
@@ -303,59 +362,77 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ],
                                 ),
                               ),
-                              Row(
-                                children: [
-                                  // const SizedBox(width: 8),
-                                  // InkWell(
-                                  // onTap: () async {
-                                  //   final searchedLocation = await Navigator.push(
-                                  //       context,
-                                  //       CupertinoPageRoute(
-                                  //           builder: (_) => const MapScreen()));
-                                  //
-                                  //   _getLocation(searchedLocation: searchedLocation);
-                                  // },
-                                  // child: SvgPicture.asset('map'.toSvg)),
-                                  const SizedBox(width: 8),
-                                  BlocBuilder<NotificationsCubit,
-                                      NotificationsState>(
-                                    buildWhen: (previous, current) =>
-                                        current.isError || current.isLoaded,
-                                    builder: (context, state) {
-                                      bool? hasUnreadMessages = false;
+                              if (!_isGuest)
+                                Row(
+                                  children: [
+                                    // const SizedBox(width: 8),
+                                    // InkWell(
+                                    // onTap: () async {
+                                    //   final searchedLocation = await Navigator.push(
+                                    //       context,
+                                    //       CupertinoPageRoute(
+                                    //           builder: (_) => const MapScreen()));
+                                    //
+                                    //   _getLocation(searchedLocation: searchedLocation);
+                                    // },
+                                    // child: SvgPicture.asset('map'.toSvg)),
+                                    const SizedBox(width: 8),
+                                    BlocBuilder<NotificationsCubit,
+                                        NotificationsState>(
+                                      buildWhen: (previous, current) =>
+                                          current.isError || current.isLoaded,
+                                      builder: (context, state) {
+                                        bool? hasUnreadMessages = false;
 
-                                      if (state.isError) {
-                                        hasUnreadMessages = false;
-                                      } else if (state.isLoaded) {
-                                        hasUnreadMessages =
-                                            state.unreadMessages;
-                                      }
-                                      return GestureDetector(
-                                          onTap: () => _selectedLocation != null
-                                              ? Navigator.push(
-                                                  context,
-                                                  CupertinoPageRoute(
-                                                      builder: (_) =>
-                                                          const NotificationsScreen()))
-                                              : null,
-                                          child: NotificationIcon(
-                                              isRead: hasUnreadMessages));
-                                    },
-                                  ),
-                                ],
-                              ),
+                                        if (state.isError) {
+                                          hasUnreadMessages = false;
+                                        } else if (state.isLoaded) {
+                                          hasUnreadMessages =
+                                              state.unreadMessages;
+                                        }
+                                        return GestureDetector(
+                                            onTap: () => _selectedLocation !=
+                                                    null
+                                                ? Navigator.push(
+                                                    context,
+                                                    CupertinoPageRoute(
+                                                        builder: (_) =>
+                                                            const NotificationsScreen()))
+                                                : null,
+                                            child: NotificationIcon(
+                                                isRead: hasUnreadMessages));
+                                      },
+                                    ),
+                                  ],
+                                ),
                             ],
                           ),
                           if (isOnMyWayActive == true)
                             OnMyWayBanner(
-                                isClickable: _selectedLocation != null),
+                              isClickable: _selectedLocation != null,
+                              onClick: () {
+                                if (_isGuest) {
+                                  showLoginRequiredDialog(context);
+                                  return;
+                                }
+                                // التصرف الأساسي
+                                Navigator.push(
+                                  context,
+                                  CupertinoPageRoute(
+                                    builder: (_) => YourDestinationScreen(),
+                                  ),
+                                );
+                              },
+                            ),
                           Row(
                             children: [
                               Expanded(
                                 child: BlocProvider<BranchCubit>(
                                   create: (context) => BranchCubit(),
                                   child: InputFormField(
-                                    onTap: _showSearch,
+                                    onTap: () {
+                                      _showSearch();
+                                    },
                                     readOnly: true,
                                     enabled: _selectedLocation != null,
                                     fillColor: Theme.of(context).cardColor,
@@ -370,14 +447,20 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               const SizedBox(width: 10),
                               IconContainer(
-                                onTap: () => _selectedLocation != null
-                                    ? Navigator.push(
+                                onTap: () {
+                                  // if (_isGuest) {
+                                  //   showLoginRequiredDialog(context);
+                                  //   return;
+                                  // }
+                                  if (_selectedLocation != null) {
+                                    Navigator.push(
                                         context,
                                         CupertinoPageRoute(
                                             builder: (_) => FilterScreen(
                                                   location: _selectedLocation,
-                                                )))
-                                    : null,
+                                                )));
+                                  }
+                                },
                                 iconPath: 'filter'.toSvg,
                                 iconColor: Theme.of(context).primaryColor,
                               )
@@ -498,19 +581,21 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           ?.isNotEmpty ==
                                                       true) ...{
                                                 OrderTypeCard(
-                                                  onTap: () => Navigator.push(
-                                                      context,
-                                                      CupertinoPageRoute(
-                                                          builder: (_) =>
-                                                              RestaurantsScreen(
-                                                                location:
-                                                                    _selectedLocation,
-                                                                filterModel:
-                                                                    null,
-                                                                allTypesOfBranches:
-                                                                    true,
-                                                                selectedTab: 0,
-                                                              ))),
+                                                  onTap: () =>
+                                                      _navigateToRestaurants(0),
+                                                  // onTap: () => Navigator.push(
+                                                  //     context,
+                                                  //     CupertinoPageRoute(
+                                                  //         builder: (_) =>
+                                                  //             RestaurantsScreen(
+                                                  //               location:
+                                                  //                   _selectedLocation,
+                                                  //               filterModel:
+                                                  //                   null,
+                                                  //               allTypesOfBranches:
+                                                  //                   true,
+                                                  //               selectedTab: 0,
+                                                  //             ))),
                                                   title: tr('all'),
                                                   assetPath: 'type_all'.toSvg,
                                                   textStyle: Theme.of(context)
@@ -518,19 +603,21 @@ class _HomeScreenState extends State<HomeScreen> {
                                                       .labelLarge!,
                                                 ),
                                                 OrderTypeCard(
-                                                  onTap: () => Navigator.push(
-                                                      context,
-                                                      CupertinoPageRoute(
-                                                          builder: (_) =>
-                                                              RestaurantsScreen(
-                                                                  location:
-                                                                      _selectedLocation,
-                                                                  filterModel:
-                                                                      null,
-                                                                  allTypesOfBranches:
-                                                                      true,
-                                                                  selectedTab:
-                                                                      1))),
+                                                  onTap: () =>
+                                                      _navigateToRestaurants(1),
+                                                  // onTap: () => Navigator.push(
+                                                  //     context,
+                                                  //     CupertinoPageRoute(
+                                                  //         builder: (_) =>
+                                                  //             RestaurantsScreen(
+                                                  //                 location:
+                                                  //                     _selectedLocation,
+                                                  //                 filterModel:
+                                                  //                     null,
+                                                  //                 allTypesOfBranches:
+                                                  //                     true,
+                                                  //                 selectedTab:
+                                                  //                     1))),
                                                   title: tr('pick_up'),
                                                   assetPath:
                                                       'type_receiving'.toSvg,
@@ -539,19 +626,21 @@ class _HomeScreenState extends State<HomeScreen> {
                                                       .labelMedium!,
                                                 ),
                                                 OrderTypeCard(
-                                                  onTap: () => Navigator.push(
-                                                      context,
-                                                      CupertinoPageRoute(
-                                                          builder: (_) =>
-                                                              RestaurantsScreen(
-                                                                  location:
-                                                                      _selectedLocation,
-                                                                  filterModel:
-                                                                      null,
-                                                                  allTypesOfBranches:
-                                                                      true,
-                                                                  selectedTab:
-                                                                      2))),
+                                                  onTap: () =>
+                                                      _navigateToRestaurants(2),
+                                                  // onTap: () => Navigator.push(
+                                                  //     context,
+                                                  //     CupertinoPageRoute(
+                                                  //         builder: (_) =>
+                                                  //             RestaurantsScreen(
+                                                  //                 location:
+                                                  //                     _selectedLocation,
+                                                  //                 filterModel:
+                                                  //                     null,
+                                                  //                 allTypesOfBranches:
+                                                  //                     true,
+                                                  //                 selectedTab:
+                                                  //                     2))),
                                                   title: tr('to_car'),
                                                   assetPath: 'type_car'.toSvg,
                                                   textStyle: Theme.of(context)
@@ -559,19 +648,21 @@ class _HomeScreenState extends State<HomeScreen> {
                                                       .headlineSmall!,
                                                 ),
                                                 OrderTypeCard(
-                                                  onTap: () => Navigator.push(
-                                                      context,
-                                                      CupertinoPageRoute(
-                                                          builder: (_) =>
-                                                              RestaurantsScreen(
-                                                                  location:
-                                                                      _selectedLocation,
-                                                                  filterModel:
-                                                                      null,
-                                                                  allTypesOfBranches:
-                                                                      true,
-                                                                  selectedTab:
-                                                                      3))),
+                                                  onTap: () =>
+                                                      _navigateToRestaurants(3),
+                                                  // onTap: () => Navigator.push(
+                                                  //     context,
+                                                  //     CupertinoPageRoute(
+                                                  //         builder: (_) =>
+                                                  //             RestaurantsScreen(
+                                                  //                 location:
+                                                  //                     _selectedLocation,
+                                                  //                 filterModel:
+                                                  //                     null,
+                                                  //                 allTypesOfBranches:
+                                                  //                     true,
+                                                  //                 selectedTab:
+                                                  //                     3))),
                                                   title: tr('booking'),
                                                   assetPath:
                                                       'type_booking'.toSvg,
@@ -628,6 +719,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                               BranchCubit(),
                                                           child:
                                                               RestaurantHomeCard(
+                                                                isGuest: _isGuest,
                                                                   key: ValueKey(
                                                                       branch
                                                                           .id),
@@ -673,6 +765,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                             BranchCubit(),
                                                         child:
                                                             RestaurantHomeCard(
+                                                              isGuest: _isGuest,
                                                                 key: ValueKey(
                                                                     branch.id),
                                                                 branch:

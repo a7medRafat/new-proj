@@ -53,6 +53,8 @@ class favoriteRestaurantsView extends StatelessWidget {
             return BlocProvider(
               create: (context) => BranchCubit(),
               child: RestaurantCard(
+                isGuest: false,
+                showLoginDialog: () {},
                 key: ValueKey(branch.id),
                 branch: branch,
               ),

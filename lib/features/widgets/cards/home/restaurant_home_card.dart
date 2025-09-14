@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jai/core/utils/colors.dart';
+import 'package:jai/core/utils/dialog_utils.dart';
 import 'package:jai/core/utils/utils.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/core/widgets/favorite_button.dart';
@@ -21,8 +22,14 @@ import 'package:jai/features/widgets/data_widgets/custom_snackbar.dart';
 import 'package:jai/models/branch_model.dart';
 
 class RestaurantHomeCard extends StatefulWidget {
-  const RestaurantHomeCard({required super.key, required this.branch});
+  const RestaurantHomeCard({
+    required super.key,
+    required this.branch,
+    this.isGuest = false,
+  });
   final BranchModel branch;
+  final bool isGuest;
+
   @override
   State<RestaurantHomeCard> createState() => _RestaurantHomeCardState();
 }
@@ -54,6 +61,8 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return BlocConsumer<BranchCubit, BranchesStates>(
       listener: (context, state) {
         if (state is AddFavBranchErrorState) {
@@ -77,15 +86,23 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
         final branchCubit = BranchCubit.get(context);
         return InkWell(
           onTap: () {
+            if (widget.isGuest) {
+              showLoginRequiredDialog(context);
+              return;
+            }
+
             if (widget.branch.receiving == true) {
               Navigator.push(
-                  context,
-                  CupertinoPageRoute(
-                      builder: (_) => BlocProvider.value(
-                          value: branchCubit,
-                          child: RestaurantDetailsScreen(
-                            branch: widget.branch,
-                          ))));
+                context,
+                CupertinoPageRoute(
+                  builder: (_) => BlocProvider.value(
+                    value: branchCubit,
+                    child: RestaurantDetailsScreen(
+                      branch: widget.branch,
+                    ),
+                  ),
+                ),
+              );
             } else {
               showCustomSnackBar(tr('branch_not_available'), context,
                   isToast: true);
@@ -187,6 +204,10 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                             key: ValueKey(widget.branch.id),
                             isFavorite: _isFavorite,
                             onPressed: () {
+                              if (widget.isGuest) {
+                                showLoginRequiredDialog(context);
+                                return;
+                              }
                               branchCubit.addFavBranch(
                                   widget.branch.id!, _isFavorite);
                             },
@@ -217,31 +238,30 @@ class _RestaurantHomeCardState extends State<RestaurantHomeCard> {
                   Padding(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    child: SizedBox(
-                      height: 80,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 8,
-                        children: [
-                          RestaurantName(
-                            branchName: widget.branch.name,
-                            maxLine: 2,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              LocationLabel(distance: _distance),
-                              RestaurantsIcons(
-                                  carDelivering: widget.branch.carDelivering,
-                                  tableBooking: widget.branch.tableBooking),
-                            ],
-                          ),
-                        ],
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        RestaurantName(
+                          branchName: widget.branch.name,
+                          maxLine: 2,
+                        ),
+
+                        const SizedBox(height: 18),
+
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            LocationLabel(distance: _distance),
+                            RestaurantsIcons(
+                              carDelivering: widget.branch.carDelivering,
+                              tableBooking: widget.branch.tableBooking,
+                            ),
+                          ]
+                        ),
+                      ],
                     ),
-                  ),
+                  )
                 ],
               ),
             ),

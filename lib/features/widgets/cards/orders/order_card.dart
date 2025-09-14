@@ -23,151 +23,256 @@ class OrderCard extends StatelessWidget {
   final Color statusBorderColor;
   final OrderModel order;
 
-  @override
-  Widget build(BuildContext context) {
-    final cubit = OrderCubit.get(context);
-    return InkWell(
-      onTap: () => Navigator.push(
-          context,
-          CupertinoPageRoute(
-              builder: (_) => BlocProvider<OrderCubit>.value(
-                  value: cubit, child: const OrderDetailsScreen()))),
-      child: Stack(
-        alignment: AlignmentDirectional.centerStart,
+@override
+Widget build(BuildContext context) {
+  final cubit = OrderCubit.get(context);
+  return InkWell(
+    onTap: () => Navigator.push(
+      context,
+      CupertinoPageRoute(
+        builder: (_) => BlocProvider<OrderCubit>.value(
+          value: cubit,
+          child: const OrderDetailsScreen(),
+        ),
+      ),
+    ),
+    child: Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+       decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: Theme.of(context).cardColor,
+          boxShadow: [
+            BoxShadow(
+              color: Theme.of(context).shadowColor.withValues(alpha: 0.02),
+              offset: const Offset(0, 0),
+              blurRadius: 4,
+            ),
+          ],
+        ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Container(
-            margin: EdgeInsetsDirectional.fromSTEB(32, 8, 0, 8),
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              color: Theme.of(context).cardColor,
-              boxShadow: [
-                BoxShadow(
-                  color: Theme.of(context).shadowColor.withValues(alpha: 0.02),
-                  offset: const Offset(0, 0),
-                  blurRadius: 4,
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                const SizedBox(
-                  width: 68,
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        order.branch?.name ?? '',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            fontSize: Dimensions.FONT_SIZE_SMALL,
-                            fontWeight: FontWeight.w400),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '${tr('order_number')}: #${order.id}',
-                        style: Theme.of(context)
-                            .textTheme
-                            .displayMedium
-                            ?.copyWith(
-                                fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                fontWeight: FontWeight.w400),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        order.date ?? '',
-                        style: Theme.of(context)
-                            .textTheme
-                            .displayMedium
-                            ?.copyWith(
-                                fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                                fontWeight: FontWeight.w400),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    StatusCard(
-                      title: order.status ?? '',
-                      textStyle: statusTextStyle,
-                      color: statusBorderColor,
-                    ),
-                    // if (order.statusId == 1 || order.statusId == 2) ...{
-                    //   Row(
-                    //     children: [
-                    //       SvgPicture.asset('green_dot'.toSvg),
-                    //       const SizedBox(width: 4),
-                    //       Text(
-                    //         order.status ?? '',
-                    //         style: Theme.of(context)
-                    //             .textTheme
-                    //             .labelLarge
-                    //             ?.copyWith(
-                    //                 fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
-                    //                 fontWeight: FontWeight.w400),
-                    //       ),
-                    //     ],
-                    //   ),
-                    // },
-                    // if (order.statusId != 1 && order.statusId != 2)
-                    //   StatusCard(
-                    //     title: order.status ?? '',
-                    //     textStyle: statusTextStyle,
-                    //     color: statusBackgroundColor,
-                    //   ),
-                  ],
-                ),
-                const SizedBox(width: 8),
-              ],
-            ),
-          ),
-          Stack(
-            alignment: context.locale.languageCode == 'ar'
-                ? Alignment.topRight
-                : Alignment.topLeft,
-            children: [
-              CachedNetworkImage(
-                imageUrl: order.branch?.logo ?? '',
-                width: 88.w,
-                height: 88.h,
-                fit: BoxFit.cover,
-                imageBuilder: (context, imageProvider) => CircleAvatar(
-                  radius: 56,
-                  backgroundColor: ColorsManager.scaffoldBackgroundColor,
-                  child: Container(
-                    margin: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: imageProvider,
-                        fit: BoxFit.cover,
+          // صورة الفرع
+             Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  CachedNetworkImage(
+                    imageUrl: order.branch?.logo ?? '',
+                    width: 70.w,
+                    height: 70.h,
+                    fit: BoxFit.cover,
+                    imageBuilder: (context, imageProvider) => CircleAvatar(
+                      radius: 56,
+                      backgroundColor: ColorsManager.scaffoldBackgroundColor,
+                      child: Container(
+                        margin: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          image: DecorationImage(
+                            image: imageProvider,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
                       ),
                     ),
+                    progressIndicatorBuilder:
+                        (context, url, downloadProgress) =>
+                            const CupertinoActivityIndicator(),
+                    errorWidget: (context, url, error) =>
+                        const Icon(Icons.error),
                   ),
-                ),
-                placeholder: (context, url) =>
-                    const CupertinoActivityIndicator(),
-                errorWidget: (context, url, error) => const Icon(Icons.error),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${tr('order_number')}: #${order.id}',
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelLarge
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_SMALL,
+                                  fontWeight: FontWeight.w400),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          order.date ?? '',
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayMedium
+                              ?.copyWith(
+                                  fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+                                  fontWeight: FontWeight.w400),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              if (order.car != null)
-                Container(
-                  padding: const EdgeInsets.all(4),
-                  margin: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.secondary,
-                    shape: BoxShape.circle,
-                  ),
-                  child: SvgPicture.asset('car_receiving'.toSvg),
-                ),
-            ],
-          ),
+            ),
+          const SizedBox(width: 8),
+           StatusCard(
+                title: order.status ?? '',
+                textStyle: statusTextStyle,
+                color: statusBorderColor,
+              ),
+          // Expanded(
+          //   child: Column(
+          //     crossAxisAlignment: CrossAxisAlignment.start,
+          //     children: [
+          //       Text(
+          //         order.branch?.name ?? '',
+          //         style: Theme.of(context).textTheme.labelLarge?.copyWith(
+          //               fontSize: 11.sp,
+          //               fontWeight: FontWeight.w400,
+          //             ),
+          //         overflow: TextOverflow.ellipsis,
+          //       ),
+          //       SizedBox(height: 4.h),
+          //       Text(
+          //         '${tr('order_number')}: #${order.id}',
+          //         style: Theme.of(context).textTheme.displayMedium?.copyWith(
+          //               fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+          //               fontWeight: FontWeight.w400,
+          //             ),
+          //       ),
+          //       SizedBox(height: 4.h),
+          //       Text(
+          //         order.date ?? '',
+          //         style: Theme.of(context).textTheme.displayMedium?.copyWith(
+          //               fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+          //               fontWeight: FontWeight.w400,
+          //             ),
+          //       ),
+          //     ],
+          //   ),
+          // ),
+
+          // حالة الطلب
+          // Column(
+          //   crossAxisAlignment: CrossAxisAlignment.end,
+          //   children: [
+          //     StatusCard(
+          //       title: order.status ?? '',
+          //       textStyle: statusTextStyle,
+          //       color: statusBorderColor,
+          //     ),
+          //     if (order.car != null)
+          //       Container(
+          //         padding: EdgeInsets.all(4.w),
+          //         margin: EdgeInsets.only(top: 6.h),
+          //         decoration: BoxDecoration(
+          //           color: Theme.of(context).colorScheme.secondary,
+          //           shape: BoxShape.circle,
+          //         ),
+          //         child: SvgPicture.asset('car_receiving'.toSvg),
+          //       ),
+          //   ],
+          // ),
         ],
       ),
-    );
-  }
+    ),
+  );
 }
+}
+
+
+// //
+// Container(
+//         margin: const EdgeInsets.only(bottom: 8),
+//         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+//         decoration: BoxDecoration(
+//           borderRadius: BorderRadius.circular(8),
+//           color: Theme.of(context).cardColor,
+//           boxShadow: [
+//             BoxShadow(
+//               color: Theme.of(context).shadowColor.withValues(alpha: 0.02),
+//               offset: const Offset(0, 0),
+//               blurRadius: 4,
+//             ),
+//           ],
+//         ),
+//         child: Row(
+//           mainAxisAlignment: MainAxisAlignment.start,
+//           children: [
+//             Expanded(
+//               child: Row(
+//                 mainAxisAlignment: MainAxisAlignment.start,
+//                 children: [
+//                   CachedNetworkImage(
+//                     imageUrl: reservation.branch?.logo ?? '',
+//                     width: 70.w,
+//                     height: 70.h,
+//                     fit: BoxFit.cover,
+//                     imageBuilder: (context, imageProvider) => CircleAvatar(
+//                       radius: 56,
+//                       backgroundColor: ColorsManager.scaffoldBackgroundColor,
+//                       child: Container(
+//                         margin: const EdgeInsets.all(8),
+//                         decoration: BoxDecoration(
+//                           shape: BoxShape.circle,
+//                           image: DecorationImage(
+//                             image: imageProvider,
+//                             fit: BoxFit.cover,
+//                           ),
+//                         ),
+//                       ),
+//                     ),
+//                     progressIndicatorBuilder:
+//                         (context, url, downloadProgress) =>
+//                             const CupertinoActivityIndicator(),
+//                     errorWidget: (context, url, error) =>
+//                         const Icon(Icons.error),
+//                   ),
+//                   const SizedBox(width: 12),
+//                   Expanded(
+//                     child: Column(
+//                       crossAxisAlignment: CrossAxisAlignment.start,
+//                       children: [
+//                         Text(
+//                           '${tr('reservation_number')}: #${reservation.id}',
+//                           style: Theme.of(context)
+//                               .textTheme
+//                               .labelLarge
+//                               ?.copyWith(
+//                                   fontSize: Dimensions.FONT_SIZE_SMALL,
+//                                   fontWeight: FontWeight.w400),
+//                         ),
+//                         const SizedBox(height: 4),
+//                         Text(
+//                           '${tr('members_count')}: ${reservation.membersCount}',
+//                           style: Theme.of(context)
+//                               .textTheme
+//                               .displayMedium
+//                               ?.copyWith(
+//                                   fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+//                                   fontWeight: FontWeight.w400),
+//                         ),
+//                         const SizedBox(height: 4),
+//                         Text(
+//                           reservation.date ?? '',
+//                           style: Theme.of(context)
+//                               .textTheme
+//                               .displayMedium
+//                               ?.copyWith(
+//                                   fontSize: Dimensions.FONT_SIZE_EXTRA_SMALL,
+//                                   fontWeight: FontWeight.w400),
+//                         ),
+//                       ],
+//                     ),
+//                   ),
+//                 ],
+//               ),
+//             ),
+//             const SizedBox(width: 8),
+//             StatusCard(
+//               title: reservation.status ?? '',
+//               textStyle: statusTextStyle,
+//               color: statusBorderColor,
+//             ),
+//           ],
+//         ),
+//       ),

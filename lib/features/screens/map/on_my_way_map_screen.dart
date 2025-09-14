@@ -503,6 +503,8 @@ class _OnMyWayMapScreenState extends State<OnMyWayMapScreen> {
                                 child: BlocProvider(
                                   create: (_) => BranchCubit(),
                                   child: RestaurantCard(
+                                    isGuest: false,
+                                    showLoginDialog: () {},
                                     fromMap: true,
                                     branch: BranchesCubit.get(context)
                                         .mapBranches![index],

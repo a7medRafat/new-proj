@@ -210,7 +210,8 @@
   "rs": "£",
   "saudi_code":"966+",
   "save": "حفظ",
-  "no_branches_found": "\n {client_name} مرحبا بك !\n وجودك يسعدنا، وستتوفر خدماتنا في منطقتك قريبًا!\n ツ",  "otp_hold_time" : "الرجاء الانتظار قبل إعادة إرسال رمز التحقق.",
+  "no_branches_found": "\n ودّع الانتظار!\n اطلب من مطعمك المفضل مسبقًا، واستلم وجبتك جاهزة بدون تأخير ولا طوابير\n ツ",
+  "otp_hold_time" : "الرجاء الانتظار قبل إعادة إرسال رمز التحقق.",
   "save_card": "احفظ البطاقة",
   "search_store": "البحث عن محل",
   "search_text": "ابحث عن منطقة, اسم شارع",
@@ -327,5 +328,25 @@
    "enable_location_services": "يرجى تفعيل خدمات الموقع للمتابعة.",
    "location_access_denied":"تم رفض الوصول إلى الموقع",
    "enable_permissions_from_settings":"يرجى تفعيل أذونات الموقع من الإعدادات.",
-   "open_settings": "فتح الإعدادات"
+   "open_settings": "فتح الإعدادات",
+   "login_as_guest": "تسجيل الدخول كزائر",
+  "login_required_title": "تسجيل الدخول مطلوب",
+  "login_required_message": "يجب تسجيل الدخول للمتابعة.",
+  "Onboarding_title1": "ودّع الانتظار!",
+  "Onboarding_description1": "اطلب من مطعمك المفضل مسبقًا، واستلم وجبتك جاهزة بدون تأخير ولا طوابير",
+  "Onboarding_title2": "كلّك مرتاح بسيارتك",
+  "Onboarding_description2": "استخدم خاصية الـ Drive-Thru الذكي اطلب من التطبيق واستلم الطلب من سيارتك",
+  "Onboarding_title3": "احجز طاولتك بثواني",
+  "Onboarding_description3":"لا داعي للاتصال أو الانتظار احجز وعدل وأكد حجزك من التطبيق فورًا",
+  "An unexpected error occurred": "حدث خطأ غير متوقع",
+  "Insufficient card balance": "رصيد البطاقة غير كافٍ",
+  "The card has expired": "انتهت صلاحية البطاقة",
+  "The transaction was declined by the bank": "تم رفض المعاملة من البنك",
+  "Invalid CVV code": "رمز CVV غير صالح",
+  "Payment gateway is currently unavailable": "بوابة الدفع غير متاحة حاليًا",
+  "Invalid card number": "رقم البطاقة غير صالح",
+  "Error in payment process": "فشل في عملية الدفع",
+  "error_authentication_failed": "فشل التوثيق، برجاء مراجعة مفاتيح API أو بيانات الاعتماد"
+
+
 }

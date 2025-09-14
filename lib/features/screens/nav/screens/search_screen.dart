@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jai/core/utils/dimensions.dart';
 import 'package:jai/core/widgets/app_progress_bar.dart';
 import 'package:jai/cubit/branches/branch_cubit.dart';
@@ -9,8 +10,16 @@ import 'package:jai/models/branch_model.dart';
 import 'package:quiver/strings.dart';
 
 class SearchScreen extends SearchDelegate<String> {
-  SearchScreen(this.branchCubit);
   final BranchCubit branchCubit;
+  final bool isGuest;
+  final VoidCallback showLoginDialog;
+
+  SearchScreen({
+    required this.branchCubit,
+    required this.isGuest,
+    required this.showLoginDialog,
+  });
+
   Future<List<BranchModel>?> _search(BuildContext context) async {
     final cubit = BranchesCubit.get(context);
     if (isBlank(query)) return null;
@@ -46,13 +55,14 @@ class SearchScreen extends SearchDelegate<String> {
   }
 
   @override
-  buildResults(BuildContext context) {
+  Widget buildResults(BuildContext context) {
     return FutureBuilder<List<BranchModel>?>(
       future: _search(context),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const AppProgressBar();
         }
+
         final data = snapshot.data;
 
         if (data == null || data.isEmpty) {
@@ -70,11 +80,15 @@ class SearchScreen extends SearchDelegate<String> {
         return BlocProvider<BranchCubit>.value(
           value: branchCubit,
           child: ListView.builder(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 24),
-              itemCount: data.length,
-              itemBuilder: (context, index) => RestaurantCard(
-                  key: ValueKey(data[index].id), branch: data[index])),
+            padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 24),
+            itemCount: data.length,
+            itemBuilder: (context, index) => RestaurantCard(
+              key: ValueKey(data[index].id),
+              branch: data[index],
+              isGuest: isGuest,
+              showLoginDialog: showLoginDialog,
+            ),
+          ),
         );
       },
     );
@@ -82,6 +96,6 @@ class SearchScreen extends SearchDelegate<String> {
 
   @override
   Widget buildSuggestions(BuildContext context) {
-    return SizedBox();
+    return const SizedBox();
   }
 }

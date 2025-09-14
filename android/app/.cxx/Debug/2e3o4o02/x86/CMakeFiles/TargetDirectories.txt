@@ -1,0 +1,2 @@
+D:/jai_new/Jai_App/android/app/.cxx/Debug/2e3o4o02/x86/CMakeFiles/edit_cache.dir
+D:/jai_new/Jai_App/android/app/.cxx/Debug/2e3o4o02/x86/CMakeFiles/rebuild_cache.dir

@@ -327,5 +327,26 @@
   "enable_location_services": "Please enable location services to continue.",
   "location_access_denied":"Location Access Denied",
   "enable_permissions_from_settings":"Please enable location permissions from settings.",
-  "open_settings": "Open Settings"
+  "open_settings": "Open Settings",
+  "login_as_guest": "Login as Guest",
+  "login_required_title": "Login Required",
+  "login_required_message": "You need to log in to continue.",
+  "Onboarding_title1": "Say Goodbye to Waiting!",
+  "Onboarding_description1": "Order ahead from your favorite restaurant and pick up your meal ready—no lines, no delays.",
+  "Onboarding_title2": "Relax in Your Car",
+  "Onboarding_description2": "Use our smart Drive-Thru feature: order through the app and get your food delivered to your car.",
+  "Onboarding_title3": "Book a Table in Seconds",
+  "Onboarding_description3": "No calls, no delays—reserve, modify, and confirm your table instantly from the app.",
+  "An unexpected error occurred": "An unexpected error occurred",
+  "Insufficient card balance": "Insufficient card balance",
+  "The card has expired": "The card has expired",
+  "The transaction was declined by the bank": "The transaction was declined by the bank",
+  "Invalid CVV code": "Invalid CVV code",
+  "Payment gateway is currently unavailable": "Payment gateway is currently unavailable",
+  "Invalid card number": "Invalid card number",
+  "Error in payment process": "Error in payment process",
+  "error_authentication_failed": "Authentication failed, please check your API keys or credentials"
+
+
+
   }

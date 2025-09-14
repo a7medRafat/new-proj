@@ -24,17 +24,17 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
 
   final List<OnBoardingModel> models = [
     OnBoardingModel(
-        title: 'لوريم إيبسوم',
+        title: 'Onboarding_title1'.tr(),
         description:
-            'طريقة لكتابة النصوص في النشر والتصميم الجرافيكي تستخدم بشكل شائع لتوضيح'),
+        'Onboarding_description1'.tr(),),
     OnBoardingModel(
-        title: 'لوريم إيبسوم',
+        title: 'Onboarding_title2'.tr(),
         description:
-            'طريقة لكتابة النصوص في النشر والتصميم الجرافيكي تستخدم بشكل شائع لتوضيح'),
+        'Onboarding_description2'.tr(),),
     OnBoardingModel(
-        title: 'لوريم إيبسوم',
+        title: 'Onboarding_title3'.tr(),
         description:
-            'طريقة لكتابة النصوص في النشر والتصميم الجرافيكي تستخدم بشكل شائع لتوضيح'),
+        'Onboarding_description3'.tr(),),
   ];
 
   @override
